@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T08:20:00+05:30",
+  "mail": {
+    "window": "24h to 08:15 IST",
+    "n_scanned": 7,
+    "sectors": [
+      {"sector": "Power", "bullets": [
+        {"text": "BESS orders dominate the week: Power Grid floats 100MW/400MWh Rayalaseema tender; NTPC Green awards Pace Digitek Rs26.9bn; APTRANSCO tenders 1GW/4GWh.",
+         "source": "Kotak - [Kotak] ESG: Weekly Wrap | November 28, 2026",
+         "received": "23:44",
+         "detail": {"summary": "Kotak's ESG wrap frames the week around COP31 ending without a pact and India's accelerating battery-storage build-out. Storage orders and state mandates were the domestic theme; renewable capacity commitments also continued.",
+                    "points": ["Power Grid tender: 100MW/400MWh BESS at Rayalaseema thermal plant", "NTPC Green: Rs26.9bn BESS order to Pace Digitek", "APTRANSCO: 1GW/4GWh standalone BESS tender", "Odisha mandates storage for solar above 100kW", "KSEB pact with NTPC and NGEL for green projects", "Indian Oil targets 31GW renewables in five years"],
+                    "read": "body"}}
+      ]},
+      {"sector": "EMS", "bullets": [
+        {"text": "Kotak: LME copper and aluminium (Rs/t) fell 9% w/w, but RAC/fridge/washer raw-material indices still run 20-53% above last year.",
+         "source": "Kotak - [Kotak] India durables/electricals: Weekly wrap on news flow, weather patterns, and valuations",
+         "received": "09:58",
+         "detail": {"summary": "Kotak's weekly durables wrap: input costs eased sharply on the week but remain far above last year, and consumer-goods makers are lining up post-Diwali price hikes. Stock moves were small.",
+                    "points": ["Copper -9% w/w, +13% y/y (Rs/t)", "Aluminium -9% w/w, +5% y/y", "Domestic HRC flat w/w, +38% y/y", "Theoretical RM indices +20-53% y/y", "Phones/TVs/fridges: post-Diwali price hikes lined up", "LG Electronics sells 2% of Indian unit (MPS norms)"],
+                    "read": "body"}}
+      ]},
+      {"sector": "Steel", "bullets": [
+        {"text": "Tata Steel features in CLSA Event Driven's APAC weekly highlights; the email names it only, the content is in the PDF.",
+         "source": "CLSA - CLSA Event Driven • APAC Weekly Highlights (27 Nov) PDF attached",
+         "received": "05:20"}
+      ]},
+      {"sector": "Macro & strategy", "bullets": [
+        {"text": "I-Sec: listed corporate capex hit INR13.7trn TTM, 1.2x central government's INR11.4trn; capex/depreciation at 2x signals discretionary spend; cement capex fell y/y.",
+         "source": "I-Sec - Strategy: Listed corporate capex (INR 13.7trn) outpacing central government capex (INR 11.4trn)",
+         "received": "13:17",
+         "detail": {"summary": "I-Sec argues the corporate capex line has started diverging above government capex, as at the start of the 2003-08 cycle, led by old-economy sectors. Funding is not yet a constraint; energy and cement capex fell y/y.",
+                    "points": ["Corporate capex INR13.7trn TTM vs govt INR11.4trn", "Capex/depreciation 2x", "178 companies with >=INR10bn capex, cycle high", "CFO/capex 1.4x, starting to dip", "Growth led by utilities, industrials, auto, telecom, metals", "Energy, RIL, cement, staples capex down y/y"],
+                    "read": "body"}},
+        {"text": "Elara call Wed 2-Dec 14:00 IST: 'Great De-Concentration: AI trade unwind and India's large caps' (Sunil Jain).",
+         "source": "Elara - Signature Theme Series - Great De-Concentration: AI Trade Unwind and India's Large Caps - Sunil Jain - Wednesday, 2 December 2026 at 2.00 PM IST",
+         "received": "12:29"}
+      ]}
+    ],
+    "quiet": ["Non-ferrous", "Cement", "Mining", "IT / AI-tech", "Other coverage-adjacent"]
+  },
+  "global": {
+    "ai_semis": [
+      {"text": "I-Sec flags the global AI-infrastructure stock reversal (credit, rates, monetisation) and calls India's old-economy-led capex an AI-euphoria hedge.",
+       "source": "I-Sec - Strategy: Listed corporate capex (INR 13.7trn) outpacing central government capex (INR 11.4trn)"}
+    ],
+    "bellwethers": [
+      {"name": "Accenture", "reason": null},
+      {"name": "Cognizant", "reason": null}
+    ]
+  }
+}
