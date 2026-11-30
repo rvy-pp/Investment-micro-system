@@ -1311,6 +1311,22 @@ def _pick_anchor_open(day: tuple | None, stored_close: float | None) -> float:
     return float(o)
 
 
+# A stored anchor more than this far from the stored `prices` open of its own
+# date is on another basis (both come from the same Yahoo chart endpoint).
+ANCHOR_REBASE_TOL = 0.005
+
+
+def _anchor_rebased(anchor_open: float | None,
+                    stored_open: float | None) -> bool:
+    """True when a persisted anchor no longer matches the stored open.
+
+    No stored open (the 2026-09-07 hole: closes with no OHLC) is NOT a
+    disagreement — the anchor is kept, since there is nothing to test it by.
+    """
+    return bool(anchor_open and stored_open) and \
+        abs(anchor_open / stored_open - 1) > ANCHOR_REBASE_TOL
+
+
 def fetch_entry_anchors(conn: sqlite3.Connection | None = None) -> dict:
     """Fetch and persist the OPEN of each live leg's entry day.
 
@@ -1341,7 +1357,7 @@ def fetch_entry_anchors(conn: sqlite3.Connection | None = None) -> dict:
 
     latest = conn.execute(
         "SELECT MAX(snap_date) FROM book_snapshots").fetchone()[0]
-    out = {"fetched": [], "have": [], "failed": []}
+    out = {"fetched": [], "have": [], "failed": [], "rebased": []}
     if not latest:
         if own:
             conn.close()
@@ -1355,12 +1371,25 @@ def fetch_entry_anchors(conn: sqlite3.Connection | None = None) -> dict:
         root = r["root"]
         anch = _entry_anchor(conn, root, latest, snaps)
         adate = anch["snap_date"]
-        if conn.execute("SELECT 1 FROM book_entry_anchors WHERE root=? AND "
-                        "anchor_date=?", (root, adate)).fetchone():
-            out["have"].append(root)
-            continue
         tok = (root.split() or [""])[0]
         eid = tmap.get(tok) or tmap.get(root)
+        have = conn.execute("SELECT open_price FROM book_entry_anchors WHERE "
+                            "root=? AND anchor_date=?", (root, adate)).fetchone()
+        if have:
+            # A stored anchor is a Yahoo open frozen at the basis Yahoo used
+            # THAT day; a later split re-bases `prices` and not this row.
+            # TECHM's read 1,605.1 for 2026-09-04 against a re-based close of
+            # 906.95 (1:1 bonus, ex 30-Nov-2026), so its since-entry move
+            # showed -43.5% for +13.0%. Re-checked against the stored open of
+            # the same date and re-fetched when they disagree — SILENT_BUGS 18.
+            po = (conn.execute("SELECT open FROM prices WHERE entity_id=? AND "
+                               "date=?", (eid, adate)).fetchone()
+                  if eid else None)
+            po = po[0] if po else None
+            if not _anchor_rebased(have[0], po):
+                out["have"].append(root)
+                continue
+            out["rebased"].append((root, adate, have[0], po))
         sym = (yp.CANDIDATES.get(eid) or [(None, None)])[0][0] if eid else None
         if not sym:
             out["failed"].append((root, "no entity/symbol mapping"))
@@ -1389,9 +1418,12 @@ def fetch_entry_anchors(conn: sqlite3.Connection | None = None) -> dict:
             o = _pick_anchor_open(chart_cache[sym].get(adate),
                                   stored["close"] if stored else None)
             with conn:
+                # OR REPLACE: a re-based anchor (above) is overwritten only
+                # once its replacement has passed the same guard.
                 conn.execute(
-                    "INSERT INTO book_entry_anchors (root, anchor_date, "
-                    "open_price, source, fetched_at) VALUES (?,?,?,?,?)",
+                    "INSERT OR REPLACE INTO book_entry_anchors (root, "
+                    "anchor_date, open_price, source, fetched_at) "
+                    "VALUES (?,?,?,?,?)",
                     (root, adate, o, sym, dt.datetime.now(dt.timezone.utc)
                      .isoformat(timespec="seconds")))
             out["fetched"].append((root, adate, o))
@@ -2392,6 +2424,11 @@ def _selftest() -> None:
     telx = leg(pair_report(c4), "B 1")
     assert telx["entry_open"] is None               # nothing stored -> fallback
     assert _pick_anchor_open((2410.0, 2452.0), 2455.0) == 2410.0
+    # a split re-bases `prices` and not the frozen anchor: caught both ways
+    assert _anchor_rebased(1605.1, 802.55)          # TECHM, 1:1 bonus
+    assert not _anchor_rebased(1605.1, 1605.1)      # same basis: kept
+    assert not _anchor_rebased(1605.1, 1600.0)      # inside 0.5%: kept
+    assert not _anchor_rebased(1605.1, None)        # no stored open: kept
     for day, sc in [(None, 2455.0),                 # no data for the date
                     ((2410.0, 2452.0), None),       # nothing stored to verify
                     ((2410.0, 2600.0), 2455.0),     # close mismatch: wrong symbol
@@ -2498,6 +2535,9 @@ if __name__ == "__main__":
     def _fetch_anchors_step():
         try:
             fa = fetch_entry_anchors()
+            for root, adate, was, po in fa["rebased"]:
+                print(f"  anchor open {display_name(root)} RE-BASED: stored "
+                      f"{was:g} vs prices open {po:g} ({adate}) — re-fetched")
             for root, adate, o in fa["fetched"]:
                 print(f"  anchor open {display_name(root)}: {o:g} ({adate})")
             for root, why in fa["failed"]:

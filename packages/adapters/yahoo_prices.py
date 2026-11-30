@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import pathlib
 import sqlite3
 import sys
@@ -269,6 +270,101 @@ MIN_MOVED_RATIO = 0.5
 # dead 2019 contract (ZNC=F) and a live alumina series (ALA=F). Liveness and
 # the name pattern do the discriminating.
 
+# --- split / bonus RE-BASING ------------------------------------------------
+# SILENT_BUGS entry 18. Yahoo split-adjusts an equity's WHOLE history at
+# fetch time, and the daily load only rewrites its own window (refresh.py:
+# 3mo, the orchestrator: 1mo). So the first load after Yahoo books a split
+# leaves the store on TWO bases with a step exactly where the window starts.
+#
+# Measured 2026-11-30 on Tech Mahindra, 1:1 bonus, record/ex date 30-Nov-2026
+# (allotment 1-Dec, trading 2-Dec). Yahoo booked it over the weekend; the
+# 08:00 refresh then rewrote 27-Aug..27-Nov at the halved basis and left
+# 4,850 older rows raw. The store read 1,571.0 on 26-Aug and 792.5 on 27-Aug:
+# a -49.6% day that never traded (NSE's own bhavcopy close for 27-Aug is
+# 1,585.0, futures 1,599.9). It became the book's worst VaR day at -$16,172
+# and put TECHM_WPRO's spread sigma at 91.1% against ~20-50% for every other
+# pair. Nothing raised: the closes were real closes, on the wrong basis. Three
+# rows INSIDE the rewritten window stayed raw too (14-Sep and 2-Oct phantoms,
+# the 8-Nov Muhurat session), because Yahoo no longer serves those dates.
+#
+# It is NOT a CONFIRMED_ACTIONS case (core/corporate_actions.py): nothing
+# happened on 27-Aug, and Yahoo's re-served history has no step at all —
+# that is how this repo treats a split (Tata Steel's 1:10 is smooth through
+# 2022-07-28), as against a demerger, which Yahoo leaves unadjusted (VEDL).
+#
+# The test: stored / fetched on the OLDEST dates both hold. A uniform factor
+# away from 1 there is a re-basing; a revision of one close is not uniform,
+# and the newest close (Yahoo improves it intraday) is never in the probe.
+REBASE_PROBE = 3          # oldest overlapping sessions compared
+REBASE_UNIFORM = 0.005    # all probe ratios within 0.5% of each other
+REBASE_MIN = 0.02         # ...and the common factor more than 2% from 1
+
+
+def _rebase_factor(conn: sqlite3.Connection, eid: str,
+                   series: list[tuple[str, float, dict]]) -> float | None:
+    """stored ÷ fetched when Yahoo has uniformly rescaled history, else None.
+
+    Only rows WE wrote from Yahoo are compared: a cell owned by a higher-ranked
+    source (the metals pack) differs from Yahoo for a reason that is not a
+    split, and an equity has no other source anyway.
+    """
+    stored = dict(conn.execute(
+        "SELECT date, close FROM prices WHERE entity_id=? AND source='yahoo'",
+        (eid,)).fetchall())
+    ks = [stored[d] / c for d, c, _b in series if stored.get(d) and c]
+    ks = ks[:REBASE_PROBE]
+    if len(ks) < REBASE_PROBE or max(ks) / min(ks) - 1 > REBASE_UNIFORM:
+        return None
+    k = sorted(ks)[len(ks) // 2]
+    return k if abs(k - 1) > REBASE_MIN else None
+
+
+def _rebase(conn: sqlite3.Connection, eid: str, sym: str, pat: str | None,
+            k: float, rng: str, series: list) -> dict:
+    """Rewrite the entity's whole Yahoo history on Yahoo's new basis.
+
+    Two parts, and the second is the one a plain deep backfill misses:
+      1. every date Yahoo still serves is re-fetched from the earliest stored
+         date (ISO path, never range=max) and written over;
+      2. a stored Yahoo row Yahoo NO LONGER serves (phantom holiday rows,
+         which basket_index deliberately leaves in `prices`, and the Muhurat
+         session) is rescaled by the measured factor — but only when that
+         moves it TOWARD the previous served close. A row already on the new
+         basis is left alone and reported.
+    """
+    first = conn.execute(
+        "SELECT MIN(date) FROM prices WHERE entity_id=? AND source='yahoo'",
+        (eid,)).fetchone()[0]
+    deep = (series if re.fullmatch(r"\d{4}-\d{2}-\d{2}", rng) and rng <= first
+            else fetch_bars(sym, first, pat))
+    res = prices_io.upsert(conn, [(eid, d, c, b) for d, c, b in deep], "yahoo")
+    served = {d for d, _c, _b in deep}
+    rows = conn.execute(
+        "SELECT date, close, source FROM prices WHERE entity_id=? "
+        "ORDER BY date", (eid,)).fetchall()
+    rescaled, left = [], []
+    prev = None                          # last SERVED close before this row
+    for d, c, src in rows:
+        if d in served:
+            prev = c
+            continue
+        if src != "yahoo" or not c:
+            continue
+        if prev is None:                 # nothing served before it to test by
+            left.append(d)
+            continue
+        if abs(math.log(c / k / prev)) < abs(math.log(c / prev)):
+            conn.execute(
+                "UPDATE prices SET open=open/?, high=high/?, low=low/?, "
+                "close=close/?, volume=volume*? WHERE entity_id=? AND date=?",
+                (k, k, k, k, k, eid, d))
+            rescaled.append(d)
+        else:
+            left.append(d)
+    conn.commit()
+    return {"from": first, "wrote": res["wrote"], "rescaled": rescaled,
+            "left": left}
+
 
 def fetch_bars(symbol: str, rng: str = "3mo",
                name_pattern: str | None = None
@@ -445,6 +541,22 @@ def load(rng: str = "3mo", only: set[str] | None = None) -> int:
                 "VALUES (?,?,?,?,1)",
                 (eid, _kind_of(eid), eid, 1),
             )
+            # Split / bonus re-basing — see REBASE_PROBE. Equities only: a
+            # split is an equity event, and a commodity's older cells belong
+            # to other sources.
+            k = _rebase_factor(conn, eid, series) if eid in EQUITIES else None
+            if k:
+                rb = _rebase(conn, eid, sym, pat, k, rng, series)
+                print(f"   {eid}: RE-BASED — Yahoo rescaled its history by "
+                      f"1/{k:.4f} (a split or bonus). Rewrote {rb['wrote']} "
+                      f"rows from {rb['from']}, rescaled {len(rb['rescaled'])} "
+                      f"it no longer serves {rb['rescaled'][:8]}"
+                      + (f"; LEFT {len(rb['left'])} already on the new basis "
+                         f"{rb['left'][:8]}" if rb["left"] else "")
+                      + ". Book entry anchors on this name: run "
+                        "book_io.py --fetch-anchors")
+                n_rows += rb["wrote"]
+                break
             # Through prices_io, not INSERT OR REPLACE. Yahoo is the LOWEST-ranked
             # source, so it can fill a cell nobody owns but can never overwrite the
             # metals pack or westmetall. It used to silently win every race by
@@ -477,8 +589,133 @@ def _kind_of(eid: str) -> str:
     return "commodity"
 
 
+def _selftest() -> int:
+    """The re-basing guard: acceptance beside rejection (the GLOB lesson).
+
+    No network: fetch_bars is stubbed, the store is a temp file.
+    """
+    import os
+    import tempfile
+    global DB, CANDIDATES
+    fails: list[str] = []
+    ran = [0]
+
+    def check(name, got, want):
+        ran[0] += 1
+        if got != want:
+            fails.append(f"{name}: got {got!r}, want {want!r}")
+
+    fd, path = tempfile.mkstemp(suffix=".db")
+    os.close(fd)
+    conn = sqlite3.connect(path)
+    conn.execute("CREATE TABLE entities (id TEXT PRIMARY KEY, kind TEXT, "
+                 "name TEXT, is_tradeable INTEGER, active INTEGER)")
+    conn.execute("""CREATE TABLE prices (
+        entity_id TEXT NOT NULL, date TEXT NOT NULL, open REAL, high REAL,
+        low REAL, close REAL NOT NULL, volume REAL, currency TEXT, source TEXT,
+        PRIMARY KEY (entity_id, date))""")
+
+    days = [f"2026-08-{d:02d}" for d in range(3, 29)]          # 26 dates
+    raw = {d: 1500.0 + i for i, d in enumerate(days)}
+
+    def bar(c, v=1000.0):
+        return {"open": c, "high": c * 1.01, "low": c * 0.99, "volume": v}
+
+    def seed(eid, src="yahoo", only=None):
+        conn.execute("DELETE FROM prices WHERE entity_id=?", (eid,))
+        for d in (only or days):
+            c = raw[d]
+            conn.execute("INSERT INTO prices VALUES (?,?,?,?,?,?,?,?,?)",
+                         (eid, d, *[bar(c)[x] for x in ("open", "high", "low")],
+                          c, 1000.0, None, src))
+        conn.commit()
+
+    half = [(d, raw[d] / 2, bar(raw[d] / 2, 2000.0)) for d in days]
+
+    # 1. ACCEPTANCE — Yahoo halved its history (1:1 bonus): factor 2.0.
+    seed("x")
+    check("bonus detected", _rebase_factor(conn, "x", half[-10:]), 2.0)
+
+    # 2. REJECTION — same basis reads None, or the guard fires every morning.
+    same = [(d, raw[d], bar(raw[d])) for d in days]
+    check("same basis", _rebase_factor(conn, "x", same[-10:]), None)
+    # 3. REJECTION — one revised close is a revision, not a re-basing.
+    rev = [(d, c * (1.03 if i == 1 else 1.0), b)
+           for i, (d, c, b) in enumerate(same[-10:])]
+    check("one revision", _rebase_factor(conn, "x", rev), None)
+    # 4. REJECTION — a uniform 1.5% gap is under REBASE_MIN.
+    small = [(d, c / 1.015, b) for d, c, b in same[-10:]]
+    check("1.5% uniform", _rebase_factor(conn, "x", small), None)
+    # 5. REJECTION — fewer than REBASE_PROBE overlapping dates.
+    check("thin overlap", _rebase_factor(conn, "x", half[-2:]), None)
+    # 6. REJECTION — a cell another source owns is not Yahoo's to compare.
+    seed("y", src="metals_pack")
+    check("other source", _rebase_factor(conn, "y", half[-10:]), None)
+
+    # 7. ACCEPTANCE, the rewrite: every served date rewritten, a row Yahoo no
+    #    longer serves (an Aug-14 phantom, raw) rescaled, and a stale row
+    #    already on the new basis (Aug-21) LEFT, not halved twice.
+    seed("x")
+    conn.execute("UPDATE prices SET close=close/2 WHERE entity_id='x' AND "
+                 "date='2026-08-21'")
+    conn.commit()
+    served = [h for h in half if h[0] not in ("2026-08-14", "2026-08-21")]
+    real_fetch = globals()["fetch_bars"]
+    globals()["fetch_bars"] = lambda sym, rng, pat=None: served
+    try:
+        rb = _rebase(conn, "x", "X.NS", None, 2.0, "3mo", served[-10:])
+    finally:
+        globals()["fetch_bars"] = real_fetch
+    got = dict(conn.execute("SELECT date, close FROM prices WHERE "
+                            "entity_id='x'").fetchall())
+    check("served rewritten", got["2026-08-03"], raw["2026-08-03"] / 2)
+    check("phantom rescaled", got["2026-08-14"], raw["2026-08-14"] / 2)
+    check("new-basis row left", got["2026-08-21"], raw["2026-08-21"] / 2)
+    check("rescaled list", rb["rescaled"], ["2026-08-14"])
+    check("left list", rb["left"], ["2026-08-21"])
+    vol = conn.execute("SELECT volume FROM prices WHERE entity_id='x' AND "
+                       "date='2026-08-14'").fetchone()[0]
+    check("phantom volume x2", vol, 2000.0)
+    steps = [abs(b / a - 1) for a, b in zip(
+        [got[d] for d in days], [got[d] for d in days][1:])]
+    check("no step left anywhere", max(steps) < 0.01, True)
+
+    # 8. load() end to end: the 3mo window on an equity re-bases the whole
+    #    history; the same factor on a NON-equity is never acted on.
+    seed("tech_mahindra")
+    seed("brent")
+    saved = (DB, CANDIDATES)
+    DB, CANDIDATES = pathlib.Path(path), {"tech_mahindra": [("T.NS", None)],
+                                          "brent": [("BZ=F", None)]}
+    globals()["fetch_bars"] = (lambda sym, rng, pat=None:
+                               half if re.fullmatch(r"\d{4}-.*", rng)
+                               else half[-10:])
+    try:
+        load("3mo")
+    finally:
+        globals()["fetch_bars"] = real_fetch
+        DB, CANDIDATES = saved
+    c3 = dict(conn.execute("SELECT date, close FROM prices WHERE "
+                           "entity_id='tech_mahindra'").fetchall())
+    check("load re-bases the oldest row", c3["2026-08-03"],
+          raw["2026-08-03"] / 2)
+    cb = dict(conn.execute("SELECT date, close FROM prices WHERE "
+                           "entity_id='brent'").fetchall())
+    check("non-equity left two-based (window only)", cb["2026-08-03"],
+          raw["2026-08-03"])
+    conn.close()
+    os.remove(path)
+
+    for f in fails:
+        print("FAIL", f)
+    n = ran[0]
+    print(f"yahoo_prices selftest: {n - len(fails)}/{n} checks pass")
+    return 1 if fails else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--load", action="store_true")
     ap.add_argument("--range", default="3mo",
@@ -497,6 +734,8 @@ def main() -> int:
                          "back-cast shows it joining there.")
     a = ap.parse_args()
 
+    if a.selftest:
+        return _selftest()
     if a.probe:
         f = probe()
         print(f"{'entity':24} {'status':10} {'symbol':22} {'n':>4} {'last':>12} {'chg%':>7}")

@@ -1898,6 +1898,15 @@ no.
   date — `fetch_bars` routes it through `period1`/`period2`, which holds `1d`
   out to 31 years — and never trust the interval you asked for: `fetch_bars`
   asserts `meta.dataGranularity` now. Range tokens are daily up to `20y`.
+- **Yahoo split-adjusts an equity's WHOLE history; the daily load rewrites
+  only its window.** Tech Mahindra's 1:1 bonus (ex 30-Nov-2026) left the store
+  raw before 27-Aug and halved after it: a −49.6% day that never traded, the
+  book's worst VaR day, and a −43.5% since-entry reading for +13.0%.
+  `yahoo_prices.load` now detects the re-basing on the oldest overlapping
+  dates and re-fetches the whole history. `book_io --fetch-anchors`
+  re-checks stored entry anchors against the stored open. A split is NOT a
+  `CONFIRMED_ACTIONS` entry: that list is for demergers, which Yahoo leaves
+  unadjusted. SILENT_BUGS entry 18.
 - **Verify a Yahoo symbol by NAME, not instrumentType.** `ZN=F` is the 10-Year
   T-Note. `ZNC=F` is a dead 2019 contract returning a frozen price. `ALA=F`
   reports `ALTSYMBOL` and is perfectly live. Resolve tickers with

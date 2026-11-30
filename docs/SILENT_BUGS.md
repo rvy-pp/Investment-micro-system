@@ -346,6 +346,74 @@ passed, because that was the bug. When the code turns a number back into
 itself, the price carries no information from the model. The check to write
 is the opposite one: move the model's earnings and the price must move.
 
+### 18. A source that restated its past, and a refresh that only rewrote its window — Tech Mahindra's bonus
+
+*Found 2026-11-30, by a month-forward TECHM pair return of −23.6% / −51.4%
+in another session's replay.*
+
+Tech Mahindra's 1:1 bonus has its record date on **30-Nov-2026**, which is
+also the ex date under T+1; the new shares trade from 2-Dec. Yahoo booked it
+over the weekend and split-adjusted the stock's **whole** history. The 08:00
+refresh fetches `range=3mo`, so it rewrote 27-Aug..27-Nov at half the price
+and twice the volume, and left the 4,850 rows from 2007 to 26-Aug raw. The
+store read **1,571.0 on 26-Aug and 792.5 on 27-Aug, −49.6%**, a session that
+never happened: NSE's own bhavcopy close for 27-Aug (`deliveries`) is 1,585.0
+and the future settled at 1,599.9. Three rows INSIDE the rewritten window
+stayed raw too: the 14-Sep and 2-Oct phantom rows and the 8-Nov Muhurat
+session (1,829.9 between 915.5 and 902.5). Yahoo no longer serves those
+dates, so no re-fetch ever reaches them.
+
+**What it moved, on the 27-Nov book, broken vs clean:**
+- VaR: 1-day 99% EWMA headline $3,445 vs **$3,152**; 1y historical 99.9%
+  $13,282 vs **$4,434**. The book's worst day on record was 27-Aug at
+  −$16,172. TECHM carried 21.9% of VaR against **4.9%**, and the excess
+  kurtosis read 14.63 against **0.56**.
+- Kelly: TECHM_WPRO's spread σ read 91.1% against **24.6%**.
+- Factor check: R² 0.015 against **0.023**. TECHM's 12-1 momentum read −39.
+- `sector_rel`: the two raw rows inside the 60-day window lifted every IT
+  name's "sector" by ~4pp. Infosys read −1.5 against **+2.7**, HCL Tech
+  −1.4 against **+2.5**, Coforge −2.3 against **+2.4**.
+- The Book tab: the entry anchor is a Yahoo open stored once, on 7-Sep, at
+  the raw 1,605.1. Against the re-based close of 906.95, TECHM read
+  **−43.5% since entry for +13.0%**, and its pair −52.2% for +4.3%.
+- Grading: the 13-week TECHM_LTM grade freezes on 4-Dec. Its β read −0.368
+  against **−0.511**.
+
+**It is not a `CONFIRMED_ACTIONS` case.** Nothing happened on 27-Aug; that
+is only where the window started. Yahoo's re-served history has no step
+anywhere, which is how this repo treats a split (Tata Steel's 1:10 is smooth
+through 2022-07-28), as against a demerger, which Yahoo leaves unadjusted
+(VEDL). An allow-list entry for 27-Aug would have deleted a real +0.9% day.
+
+**Fix:** `yahoo_prices.load` compares stored against fetched on the three
+OLDEST dates the two share. A uniform factor more than 2% from 1 is a
+re-basing. The loader then re-fetches the entity's history from its earliest
+stored date through the ISO path. It also rescales each stored row Yahoo no
+longer serves by the measured factor, when that moves the row toward the
+previous served close; a row already on the new basis is left and reported.
+`book_io.fetch_entry_anchors` re-checks every stored anchor against the
+stored open of its own date and re-fetches when they disagree. Data:
+TECHM re-fetched the same day (4,910 rows rewritten, 6 rescaled), anchor
+802.55. An audit of all 48 equities against Yahoo's current history found
+every row within 2%, so no other name was split this way.
+
+**Not fixed here:** per-share inputs other than price. Yahoo's TECHM
+consensus EPS was still pre-bonus on 30-Nov (FY28 89.13), against a
+post-bonus price, so a forward P/E reads half. When Yahoo restates the EPS,
+`estimates` will show a −50% "revision". The TECHM case's EPS build is
+pre-bonus as well.
+
+**What caught it, and what did not:** the refresh's own `corporate actions`
+step printed all seven TECHM seams at 08:15, in a list with 64 other
+entities, and reported `ok`. It prints VEDL's demerger every morning too. A
+printout nobody reads is not a guard.
+
+**What this one adds:** a window refresh is safe only while the source's
+past is fixed. A source that restates its history (a split adjustment)
+turns every partial rewrite into a seam at the window's edge, and a value
+persisted once (an anchor) needs re-checking against the series it was cut
+from.
+
 ## What actually caught them
 
 Worth being honest, because it is thin and it is not the code:

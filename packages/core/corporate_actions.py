@@ -53,6 +53,15 @@ CANDIDATES DELIBERATELY NOT ADDED, because they are not verified:
       it has not been checked against a filing. Anything regressing JSL across
       2015-16 is comparing two different companies; that warning lives in
       specs/sectors/steel.yaml known_discontinuities instead of here.
+  tech_mahindra 2026-08-27  -49.6%. NOT a corporate action on that date. The
+      real event is a 1:1 bonus. NSE's corporate-actions record reads
+      "Bonus 1:1", ex and record date 30-Nov-2026; NSE's own 27-Aug close was
+      1,585.0 (`deliveries`), +0.9% on the day. Yahoo
+      split-adjusted the whole history, and the 3mo refresh rewrote only
+      27-Aug onward. Fixed by re-fetching (yahoo_prices REBASE_PROBE,
+      SILENT_BUGS 18). SPLITS AND BONUSES NEVER BELONG HERE: Yahoo adjusts
+      them, so the re-served series has no step to allow-list. This list is
+      for what Yahoo leaves unadjusted: demergers.
 """
 
 from __future__ import annotations
