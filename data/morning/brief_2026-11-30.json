@@ -1,0 +1,242 @@
+{
+ "date": "2026-11-30",
+ "generated_at": "2026-11-30T08:15:00+05:30",
+ "mail": {
+  "window": "24h to 08:03 IST",
+  "n_scanned": 51,
+  "sectors": [
+   {
+    "sector": "Steel",
+    "bullets": [
+     {
+      "text": "India HRC eased INR200/t w-w to INR63,800/t (week to 27-Nov), near a four-year high; spot margin ~INR36,000/t, up INR3,200/t q-q; Buy on Tata, JSW, Jindal Steel kept.",
+      "source": "Nomura — India steel - Steel weekly trends (week ended 27 Nov 2026)",
+      "received": "07:33",
+      "detail": {
+       "summary": "Nomura stays positive on Indian steel. It argues the price hikes already taken in 2HFY27 more than cover raw-material inflation. Flat products are now outpacing long products.",
+       "points": [
+        "HRC INR63,800/t, -INR200/t w-w",
+        "Rebar INR62,500/t, -INR650/t w-w",
+        "Flat-long spread +INR1,300/t, now favouring flat",
+        "Coking coal USD253/t, -USD4/t w-w",
+        "Buy: Tata Steel, JSW Steel, Jindal Steel"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Ambit: SELL APL Apollo (TP cut to INR1,200) and SELL Tata Steel on the APL-Tata deal, citing four forensic red flags.",
+      "source": "Ambit — Ambit Fortnightly Edit | Banks THEMATIC; DCB Initiate; 2Q Reviews; Channel Checks & More...",
+      "received": "21:09",
+      "detail": {
+       "summary": "Ambit says the deal is circular: APL borrows INR280bn to buy Tata's businesses, and Tata uses that cash to buy control of APL. The debt stays with APL and minorities vote only on the asset sale. Tata Steel's INR200bn mcap loss already prices in the worst case.",
+       "points": [
+        "APL borrows INR280bn to buy Tata's businesses",
+        "APL SELL, TP cut to INR1,200",
+        "Tata Steel SELL",
+        "Four red flags from forensic team",
+        "Tata mcap loss of INR200bn already priced"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Iron ore (62% Fe CFR China) at USD85/t, the CY26 low; China exports fell 6.1% m-m to 9.85MT in Oct while India turned a net importer.",
+      "source": "Nomura — India steel - Steel weekly trends (week ended 27 Nov 2026)",
+      "received": "07:33",
+      "detail": {
+       "summary": "Global ore is weak while coking coal has eased from its sharp rally. In India, Oct imports rose and exports fell, leaving a net import position of 0.33MT. Consumption growth held up.",
+       "points": [
+        "India Oct imports 0.76MT, +66% y-y",
+        "India Oct exports 0.44MT, -32% y-y",
+        "India finished steel consumption +6.6% y-y",
+        "China Oct exports -6.1% m-m",
+        "Chinese domestic coking coal USD322/t"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Mining",
+    "bullets": [
+     {
+      "text": "NMDC lump price raised INR150/t to INR5,400/t, effective Sep-26 per Nomura's wording; fines unchanged at INR4,500/t.",
+      "source": "Nomura — India steel - Steel weekly trends (week ended 27 Nov 2026)",
+      "received": "07:33",
+      "detail": {
+       "summary": "Nomura reports the NMDC hike within its input-cost section. The body gives the effective date only as Sep-26, with no exact day, in a note dated 30-Nov. Seaborne ore at USD85/t is at its CY26 low, so domestic prices are rising while the benchmark falls.",
+       "points": [
+        "Lumps +INR150/t to INR5,400/t",
+        "Fines steady at INR4,500/t",
+        "Effective Sep-26, as stated in the note",
+        "Iron ore 62% Fe CFR China USD85/t",
+        "NMDC not rated by Nomura"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "BofA lifts India power to OPF: prefers Power Grid and NTPC; transmission has the cleanest visibility, generation the highest upside, distribution least certain.",
+      "source": "BofA — BofA India Insight - Power Sector - Demand thesis Infact- Prefer PWGR, NTPC, Coal and GAIL",
+      "received": "08:02",
+      "detail": {
+       "summary": "BofA's sales note says the power-demand thesis is intact and easing rate headwinds improve the setup, but selectivity across utilities matters. It sees large-cap defensives as the next rotation as SMID opportunities narrow. The Asia Daily repeats the call, headlined 'recharged to opf'.",
+       "points": [
+        "Prefers PWGR, NTPC, COAL and GAIL",
+        "Transmission: cleanest visibility",
+        "Generation: highest upside",
+        "Distribution: less certain",
+        "Large-cap defensives seen as next rotation"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "I-Sec upgrades Siemens Energy India to BUY from Add; order book ~INR204bn (+26% YoY), Q4FY26 order inflow nearly doubled to INR45bn.",
+      "source": "I-Sec — i-Opener (Siemens Energy India, Havells India, HealthCare Global Enterprises, Dodla Dairy, NBFCs, Plastic and Strategy)",
+      "received": "06:51",
+      "detail": {
+       "summary": "I-Sec argues electrification and renewable targets are driving a generation and transmission capex cycle, with the order outlook led by transmission. Siemens Energy India is doubling transformer and switchgear capacity, likely live in FY27. A grid-capex read-across for Power Grid and Adani Energy Solutions.",
+       "points": [
+        "FY26 revenue above INR100bn, +31% YoY",
+        "PAT +62% YoY in FY26",
+        "Q4FY26 revenue/EBITDA/PAT +30%/+72%/+81% YoY",
+        "Export share 30% in FY26 vs 23%",
+        "Transformer and switchgear capacity doubling, live FY27"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Macro & strategy",
+    "bullets": [
+     {
+      "text": "MSCI rebalance at today's close: JSW Steel +$57mn, Coal India +$42mn, NTPC -$80mn passive flows; Coforge +$547mn on addition.",
+      "source": "Kotak — [Kotak] MSCI November Changes (Effective on Close Today)",
+      "received": "05:45",
+      "detail": {
+       "summary": "The rebalance touches the book directly: small passive bids for steel and mining names, and NTPC the largest weight cut in the power roster. Flows are modest against ADV, so any move is close-auction noise rather than a thesis change. India's EM weight rises about 23bps.",
+       "points": [
+        "JSTL +$57mn, 1.7x ADV",
+        "COAL +$42mn, 1.2x ADV",
+        "NTPC -$80mn, 2.5x ADV on free-float cut",
+        "COFORGE +$547mn, 9.6x ADV addition",
+        "India EM weight 13.98% to 14.21%"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "CLSA: kharif output -6%, worst in 18 years, crop output -8.9% YoY; keeps sub-6% real GDP growth for 2HFY27.",
+      "source": "CLSA — CLSA: India Economics: El Niño weighs on kharif output",
+      "received": "22:04",
+      "detail": {
+       "summary": "The first advance estimates confirm the El Niño damage because yields, not acreage, took the hit. CLSA expects the drag to land in 2HFY27, hitting rural wages and consumption on top of weaker fiscal spending. Advance estimates are usually revised up, which is the only cushion.",
+       "points": [
+        "Crop output -8.9% YoY in 2026-27, steepest in 18 years",
+        "Oilseeds -10.9%, sugarcane -9.8%, cotton -11.2%",
+        "Kharif acreage -1.2% despite 12.6% rainfall deficit",
+        "Sub-6% real GDP growth expected in 2HFY27"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "RBI restores 90% daily CRR maintenance as system liquidity tightens; RBI also steps up gold-loan scrutiny.",
+      "source": "Kotak — BFSI Daily Wrap: November 30, 2026 (+2 more in Outlook)",
+      "received": "06:57",
+      "detail": {
+       "summary": "Moving the daily CRR requirement back to 90% removes a liquidity buffer just as the system tightens, pushing up bank and NBFC funding costs.",
+       "points": [
+        "Daily CRR requirement back to 90%",
+        "RBI scrutinising gold loans"
+       ],
+       "read": "snippet"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Other coverage-adjacent",
+    "bullets": [
+     {
+      "text": "Oct-26 major-port iron ore cargo +24% yoy and coal +12%, major ports +23% overall; steel and coal volume read-across stays firm.",
+      "source": "Emkay — Logistics & Ports: Oct-26 – Freight and cargo monthly",
+      "received": "18:03",
+      "detail": {
+       "summary": "Port data show bulk raw-material flows growing well ahead of trade in general, which supports steel and coal volume assumptions. Truck freight is rising with fuel, a cost headwind for cement and steel logistics.",
+       "points": [
+        "Total port volumes +19% yoy; major +23%, non-major +14%",
+        "Iron ore +24% yoy, coal +12%, POL +45% at major ports",
+        "GST e-way bills +23% yoy, +10% mom",
+        "Truck freight rates +4% yoy, rising six months"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak raises L&T FV to Rs4,600 from Rs4,300 (BUY, CMP Rs4,109); FY27 estimates +2% on heavy engineering and offshore ordering.",
+      "source": "Kotak — [Kotak] L&T (CMP: Rs4,109, FV: Rs4,600, BUY): De-risking away from infra segment to continue",
+      "received": "07:25",
+      "detail": {
+       "summary": "Capex-cycle read: heavy engineering, offshore and thermal ordering are lifting L&T's order inflow while infra salience falls. Thermal power ordering feeds the power-sector capex theme.",
+       "points": [
+        "FV Rs4,600 vs Rs4,300; FY28-29 estimates +3-5%",
+        "Infra share of PPM EBITDA ~35% in FY27, from 62-63% in FY22",
+        "Sarkhej-Dholera rail line (US$2bn) near-term",
+        "Dankuni-Surat potentially >US$20bn"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Emkay initiates HEG at BUY, TP Rs775, on a graphite electrode upcycle: capacity rationalisation and successive price hikes.",
+      "source": "Emkay — Emkay Morning Post: HEG Ltd: A pure-play electrode franchise entering the next upcycle; Logistics & Ports: Oct-26 – Freight and cargo monthly; and more...",
+      "received": "06:34"
+     }
+    ]
+   }
+  ],
+  "quiet": [
+   "Non-ferrous",
+   "Cement",
+   "EMS",
+   "IT / AI-tech"
+  ]
+ },
+ "global": {
+  "ai_semis": [
+   {
+    "text": "BofA: SOX -37% from peak despite a $2.6tn cloud backlog; sees a possible Q1 trough 10-15% lower until AI capex estimates reset.",
+    "source": "BofA — BofA China Daily - US Semis Capex reset, Global Memory"
+   },
+   {
+    "text": "BofA: memory stocks down 50-60% from the June high; 2028 DRAM operating margin seen at 50-60% versus about 80% now.",
+    "source": "BofA — BofA China Daily - US Semis Capex reset, Global Memory"
+   },
+   {
+    "text": "JPM: hedge funds net sold US semis over 20 days while shorting rose; Nvidia's Huang testifies Dec 3, Marvell reports Tuesday.",
+    "source": "JPM — JPM Overnight Brief! 11/30 - 2027 JPM outlook Constructive on US equities"
+   }
+  ],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": null
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ }
+}

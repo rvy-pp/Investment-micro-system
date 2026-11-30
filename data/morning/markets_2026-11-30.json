@@ -1,0 +1,237 @@
+{
+ "date": "2026-11-30",
+ "fetched_at": "2026-11-30T08:12:06",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-11-27",
+    "close": 7297.49,
+    "prev_date": "2026-11-25",
+    "chg_pct": 1.6,
+    "weekdays_skipped": 1
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-11-27",
+    "close": 24129.5,
+    "prev_date": "2026-11-25",
+    "chg_pct": 2.31,
+    "weekdays_skipped": 1
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-11-27",
+    "close": 50774.94,
+    "prev_date": "2026-11-25",
+    "chg_pct": 1.18,
+    "weekdays_skipped": 1
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-11-27",
+    "close": 9186.71,
+    "prev_date": "2026-11-25",
+    "chg_pct": 4.69,
+    "weekdays_skipped": 1
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-11-27",
+    "close": 150.49,
+    "prev_date": "2026-11-25",
+    "chg_pct": 0.8,
+    "weekdays_skipped": 1
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-11-27",
+    "close": 424.54,
+    "prev_date": "2026-11-25",
+    "chg_pct": 4.56,
+    "weekdays_skipped": 1
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-11-27",
+    "close": 353.34,
+    "prev_date": "2026-11-25",
+    "chg_pct": 3.21,
+    "weekdays_skipped": 1
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-11-27",
+    "close": 312.34,
+    "prev_date": "2026-11-25",
+    "chg_pct": 3.82,
+    "weekdays_skipped": 1
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-11-27",
+    "close": 241.84,
+    "prev_date": "2026-11-25",
+    "chg_pct": 0.56,
+    "weekdays_skipped": 1
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-11-27",
+    "close": 63.42,
+    "prev_date": "2026-11-25",
+    "chg_pct": 0.16,
+    "weekdays_skipped": 1
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "Accenture vs. Intuit: Which Technology Stock Is a Better Buy for 2027?",
+    "publisher": "Motley Fool",
+    "when": "2026-11-28 01:06Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-vs-intuit-technology-stock-010626724.html"
+   },
+   {
+    "title": "ETFs Are Net Sellers of Accenture (ACN) on Wednesday",
+    "publisher": "GuruFocus.com",
+    "when": "2026-11-27 11:03Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/etfs-net-sellers-accenture-acn-110302708.html"
+   },
+   {
+    "title": "Accenture PLC (ACN) is Attracting Investor Attention: Here is What You Should Know",
+    "publisher": "Zacks",
+    "when": "2026-11-26 13:00Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-plc-acn-attracting-investor-130003602.html"
+   },
+   {
+    "title": "50 ETFs Add to Accenture (ACN) Holdings on Tuesday",
+    "publisher": "GuruFocus.com",
+    "when": "2026-11-26 11:02Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/50-etfs-add-accenture-acn-110209157.html"
+   },
+   {
+    "title": "Global Risk Advisory Services Market Report 2026 | Capitalize on 11.2% CAGR to $151.31 Billion by 2030 as Accenture, Deloitte, KPMG and Aon Accelerate Cyber Risk Innovation",
+    "publisher": "GlobeNewswire",
+    "when": "2026-11-25 14:26Z",
+    "link": "https://finance.yahoo.com/technology/articles/global-risk-advisory-services-market-142600306.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Cognizant Technology Solutions Corporation (CTSH) Rebounds on Solid Q2 Results and Tech Services Recovery",
+    "publisher": "Insider Monkey",
+    "when": "2026-11-27 15:02Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cognizant-technology-solutions-corporation-ctsh-150229328.html"
+   },
+   {
+    "title": "HSBC Adjusts Price Target on Cognizant Technology Solutions to $80 From $75",
+    "publisher": "MT Newswires",
+    "when": "2026-11-27 15:01Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/hsbc-adjusts-price-target-cognizant-150117381.html"
+   },
+   {
+    "title": "Innodata vs. Cognizant: Which AI Services Stock Is a Better Buy?",
+    "publisher": "Zacks",
+    "when": "2026-11-26 16:23Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/innodata-vs-cognizant-ai-services-162300683.html"
+   },
+   {
+    "title": "Cognizant: 3 Key Takeaways for Long-Term Investors",
+    "publisher": "Motley Fool",
+    "when": "2026-11-26 02:03Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cognizant-3-key-takeaways-long-020352883.html"
+   },
+   {
+    "title": "S&P Global may sell parts of Capital IQ unit to Cognizant - report",
+    "publisher": "Investing.com",
+    "when": "2026-11-25 14:07Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/p-global-may-sell-parts-140744300.html"
+   },
+   {
+    "title": "Cognizant to Present at the 30th Annual UBS Global Technology and AI Conference",
+    "publisher": "PR Newswire",
+    "when": "2026-11-25 13:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-present-30th-annual-ubs-130000175.html"
+   },
+   {
+    "title": "Market Chatter: Cognizant Technology Solutions in Talks to Take Over Some S&P Global Operations",
+    "publisher": "MT Newswires",
+    "when": "2026-11-25 09:55Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-cognizant-technology-solutions-095513597.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Dow, S&P 500, Nasdaq Futures Build On Thanksgiving Rally As Nvidia Hearing, Jobs Report Loom: TSLA, SPCX, MRK, JNJ, ABBV, MA Stocks In Focus",
+    "publisher": "Stocktwits",
+    "when": "2026-11-30 01:51Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/dow-p-500-nasdaq-futures-015113841.html"
+   },
+   {
+    "title": "3 Artificial Intelligence Stocks I\u2019d Buy Before Nvidia, Even After Jensen Huang\u2019s Return",
+    "publisher": "Motley Fool",
+    "when": "2026-11-30 01:20Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/3-artificial-intelligence-stocks-d-012002861.html"
+   },
+   {
+    "title": "\u2018I Have Not Felt This Gut Punched Since 2008,\u2019 Says \u2018Big Short\u2019 Investor Steve Eisman. He Wants Nvidia\u2019s Board to Resign for Rehiring Jensen Huang and Says 60% of the S&P 500 Now Rides on One Trade",
+    "publisher": "24/7 Wall St.",
+    "when": "2026-11-30 01:17Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/not-felt-gut-punched-since-011700586.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Alphabet Just Shared Bad News For Broadcom Investors. Here\u2019s Why I\u2019m Not Selling.",
+    "publisher": "Motley Fool",
+    "when": "2026-11-29 18:20Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/alphabet-just-shared-bad-news-182002608.html"
+   },
+   {
+    "title": "Broadcom Is the Real Winner as TPUs Beat Nvidia on Performance per Dollar",
+    "publisher": "TIKR",
+    "when": "2026-11-29 17:50Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-real-winner-tpus-beat-175031440.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": [
+   {
+    "title": "AMD Versus NVDA Stock: AMD Is Coming For Nvidia\u2019s AI Crown In 2027, Says Beth Kindig \u2014 Analyst Sees Two Chipmakers Heading For A Showdown",
+    "publisher": "Stocktwits",
+    "when": "2026-11-29 07:33Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-versus-nvda-stock-amd-073313145.html"
+   }
+  ]
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 25828.0,
+  "chg_pct": -0.18,
+  "stamp": "30-Nov-2026 08:12:06",
+  "expiry": "29-Dec-2026",
+  "volume": 1447,
+  "nifty_close": {
+   "close": 25607.2,
+   "stamp": "27-Nov-2026 15:30"
+  },
+  "gap_pts": 220.8,
+  "gap_pct": 0.86
+ }
+}
