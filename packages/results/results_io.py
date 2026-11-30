@@ -844,10 +844,16 @@ def periods_for(conn: sqlite3.Connection, entity_id: str,
         seen.add(k)
         acts.append(a)
     yahoo = {}
+    sys.path.insert(0, str(REPO / "packages" / "core"))
+    from corporate_actions import yahoo_basis
     for r in conn.execute(
             "SELECT period, value_num, as_of FROM estimates WHERE entity_id=? AND "
             "broker='consensus_yahoo' AND metric='eps' ORDER BY as_of", (entity_id,)):
-        yahoo[r["period"]] = {"eps": r["value_num"], "as_of": r["as_of"]}
+        # Across a bonus / split, on today's per-share basis and flagged: Tech
+        # Mahindra's FY27 read 76.33 after its 1:1 (ex 30-Nov-2026), against a
+        # post-bonus print that will land near 38.
+        v, note = yahoo_basis(conn, entity_id, r["as_of"], r["period"], "eps", r["value_num"])
+        yahoo[r["period"]] = {"eps": v, "as_of": r["as_of"], **({"basis": note} if note else {})}
     views = _views(conn, entity_id)
     cal = {}
     for r in conn.execute(

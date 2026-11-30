@@ -106,6 +106,8 @@ from bridge import load_specs  # noqa: E402
 from scoring import score as to_score, solve_k  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(REPO / "packages" / "core"))
+from corporate_actions import yahoo_basis  # noqa: E402
 DB = REPO / "data" / "ims.db"
 
 # One leg at 1.5x the group's growth-adjusted multiple reads 2.0 (rich) /
@@ -186,7 +188,14 @@ def consensus_asof(conn, eid: str, as_of: str) -> dict | None:
     for period, metric, val in conn.execute(
             "SELECT period, metric, value_num FROM estimates WHERE entity_id=? "
             "AND broker='consensus_yahoo' AND as_of=?", (eid, cap)):
-        out.setdefault(period, {})[metric] = val
+        # Per-share values onto the closes' basis across a bonus / split. On
+        # Tech Mahindra's 1:1 (ex 30-Nov-2026) Yahoo re-based TTM EPS and not
+        # the forward EPS in the same capture: fwd P/E 10.7x beside TTM 29.2x.
+        # A no-op for every name without a registered action (all of EMS).
+        v, note = yahoo_basis(conn, eid, cap, period, metric, val)
+        out.setdefault(period, {})[metric] = v
+        if note:
+            out.setdefault("basis", []).append(note)
     return out
 
 
@@ -302,6 +311,7 @@ def _eps_anchors(conn, eid: str, as_of: str) -> dict[str, dict[str, float]]:
             "SELECT as_of, period, metric, value_num FROM estimates "
             "WHERE entity_id=? AND broker='consensus_yahoo' AND as_of<=? "
             "AND period LIKE 'FY%'", (eid, as_of)):
+        val = yahoo_basis(conn, eid, cap, period, metric, val)[0]   # one basis across a bonus / split
         if metric == "eps":
             direct.setdefault(cap, {})[period] = val
         elif metric in lag_days:

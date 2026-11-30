@@ -93,3 +93,127 @@ def confirmed_cut(entity_id: str, rows, jump: float = 0.15):
         if c0 and abs(c1 / c0 - 1) >= jump and d1 in known:
             return d1, (c1 / c0 - 1) * 100
     return None, None
+
+
+# ------------------------------------------------------------- share actions
+# Bonuses and splits: the share count multiplies by `factor` on `ex` and every
+# per-share number divides by it. They are NOT CONFIRMED_ACTIONS (the
+# tech_mahindra note above says why): Yahoo split-adjusts the PRICE history,
+# and yahoo_prices.load re-fetches it whole when it does (SILENT_BUGS 18), so
+# `prices` needs nothing. What Yahoo does NOT re-base on the same day is its
+# CONSENSUS, and the case files are typed by hand.
+#
+# Measured on Tech Mahindra's 1:1 bonus (ex 30-Nov-2026), in the 30-Nov
+# capture: eps_ttm 31.11 against 62.22 on 27-Nov, re-based; FY28 eps 89.13
+# against 89.21, NOT re-based. One capture, two bases. The case brief read
+# P/E 10.2x against a sector median of 18.8x and priced the bonus as juice:
+# bear +81.9% / base +104.0% / bull +128.9%, where the 27-Nov run on one
+# basis read -9.1% / +1.9% / +14.3%. Nothing raised; the brief has no idea
+# what a share is.
+#
+# REGISTER AN ACTION ONLY ONCE `prices` IS ON THE NEW BASIS. Every reader
+# takes a registered action to mean "the store's closes already reflect it"
+# and moves the consensus onto the same basis; registered early, it would
+# halve the EPS under an unadjusted price. A missing entry is the loud
+# failure (a halved P/E, a doubled juice), a wrong one the silent kind.
+#
+# entity_id -> [(ex date, factor, what)], verified against the exchange.
+SHARE_ACTIONS: dict[str, list[tuple[str, float, str]]] = {
+    # NSE corporate actions: "Bonus 1:1", ex and record date 30-Nov-2026
+    # (shares trade 2-Dec). Store re-based 30-Nov morning (SILENT_BUGS 18).
+    "tech_mahindra": [("2026-11-30", 2.0, "1:1 bonus")],
+}
+
+YAHOO_PER_SHARE = ("eps", "eps_ttm", "eps_7d_ago", "eps_30d_ago", "eps_60d_ago", "eps_90d_ago")  # unit INR/sh
+
+
+def share_actions(entity_id: str) -> list[tuple[str, float, str]]:
+    return list(SHARE_ACTIONS.get(entity_id) or [])
+
+
+def yahoo_basis(conn, entity_id: str, as_of: str, period: str, metric: str, value):
+    """(value on the price store's basis, note or None) for one consensus_yahoo
+    row. The note names the raw figure, the factor and why; every reader that
+    divides one carries it, so a mixed capture is flagged, never smoothed.
+
+    Per registered action (ex, f):
+      captured BEFORE ex  -> the old basis by date: divide by f.
+      captured ON/AFTER   -> Yahoo may lag, and re-bases field by field (see
+                             above). Compare with the same (period, metric) in
+                             the last capture before ex: a ratio above
+                             1/sqrt(f) is still the old basis (a 29% revision
+                             in one capture would be misread; nothing that size
+                             has been seen); at or below it, already re-based.
+                             With no pre-ex capture to compare, it is taken as
+                             reported and the note says the basis is unknown.
+    """
+    acts = SHARE_ACTIONS.get(entity_id)
+    if not acts or metric not in YAHOO_PER_SHARE or not isinstance(value, (int, float)) or value <= 0:
+        return value, None
+    v, why = float(value), []
+    for ex, f, what in acts:
+        if as_of < ex:
+            v /= f
+            why.append(f"captured {as_of}, before the {ex} ex-date: /{f:g} ({what})")
+            continue
+        ref = conn.execute(
+            "SELECT value_num FROM estimates WHERE entity_id=? AND broker='consensus_yahoo' AND period=? "
+            "AND metric=? AND as_of<? AND value_num>0 ORDER BY as_of DESC LIMIT 1",
+            (entity_id, period, metric, ex)).fetchone()
+        if ref is None:
+            why.append(f"captured {as_of}, after the {ex} ex-date, no earlier capture to compare: "
+                       f"taken as reported, basis UNKNOWN ({what})")
+        elif value / ref[0] > f ** -0.5:
+            v /= f
+            why.append(f"captured {as_of}, after the {ex} ex-date, still on the old basis "
+                       f"({value:g} against {ref[0]:g} before it): /{f:g} ({what})")
+    if not why:
+        return value, None
+    return v, {"period": period, "metric": metric, "as_of": as_of, "raw": value,
+               "used": round(v, 4), "why": "; ".join(why)}
+
+
+def share_factor_since(entity_id: str, applied_then: list[str] | None) -> float:
+    """Per-share numbers stored by a run that had applied the actions in
+    `applied_then` (their ex dates; None = a run from before this existed)
+    are on today's basis once divided by this. For the orchestrator's
+    day-to-day comparison: yesterday's targets and consensus, on the old
+    basis, must not read as a re-strike or a -50% revision."""
+    done = set(applied_then or [])
+    k = 1.0
+    for ex, f, _ in SHARE_ACTIONS.get(entity_id) or []:
+        if ex not in done:
+            k *= f
+    return k
+
+
+def _selftest() -> None:
+    import sqlite3
+    c = sqlite3.connect(":memory:")
+    c.execute("CREATE TABLE estimates (entity_id, broker, as_of, period, metric, value_num)")
+    rows = [("2026-11-27", "FY28", "eps", 89.21), ("2026-11-27", "TTM", "eps_ttm", 62.22),
+            ("2026-11-30", "FY28", "eps", 89.13), ("2026-11-30", "TTM", "eps_ttm", 31.11),
+            ("2026-12-02", "FY28", "eps", 44.60)]
+    c.executemany("INSERT INTO estimates VALUES ('tech_mahindra','consensus_yahoo',?,?,?,?)", rows)
+    ok = 0
+    v, n = yahoo_basis(c, "tech_mahindra", "2026-11-27", "FY28", "eps", 89.21)      # before ex: by date
+    assert abs(v - 44.605) < 1e-9 and "before" in n["why"]; ok += 1
+    v, n = yahoo_basis(c, "tech_mahindra", "2026-11-30", "FY28", "eps", 89.13)      # after ex, not re-based
+    assert abs(v - 44.565) < 1e-9 and "still on the old basis" in n["why"]; ok += 1
+    # acceptance: Yahoo re-based TTM in the same capture, and FY28 two days later
+    assert yahoo_basis(c, "tech_mahindra", "2026-11-30", "TTM", "eps_ttm", 31.11) == (31.11, None); ok += 1
+    assert yahoo_basis(c, "tech_mahindra", "2026-12-02", "FY28", "eps", 44.60) == (44.60, None); ok += 1
+    # a count, an unregistered name, Yahoo's 0.0 placeholder: untouched
+    assert yahoo_basis(c, "tech_mahindra", "2026-11-27", "FY28", "n_analysts", 37.0) == (37.0, None); ok += 1
+    assert yahoo_basis(c, "infosys", "2026-11-27", "FY28", "eps", 70.0) == (70.0, None); ok += 1
+    assert yahoo_basis(c, "tech_mahindra", "2026-11-27", "FY28", "eps", 0.0) == (0.0, None); ok += 1
+    v, n = yahoo_basis(c, "tech_mahindra", "2026-12-02", "FY29", "eps", 50.0)       # nothing to compare
+    assert v == 50.0 and "UNKNOWN" in n["why"]; ok += 1
+    assert share_factor_since("tech_mahindra", None) == 2.0; ok += 1
+    assert share_factor_since("tech_mahindra", ["2026-11-30"]) == 1.0; ok += 1
+    assert share_factor_since("infosys", None) == 1.0; ok += 1
+    print(f"corporate_actions selftest: {ok} checks passed")
+
+
+if __name__ == "__main__":
+    _selftest()

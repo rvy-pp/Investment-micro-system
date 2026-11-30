@@ -1906,7 +1906,15 @@ no.
   dates and re-fetches the whole history. `book_io --fetch-anchors`
   re-checks stored entry anchors against the stored open. A split is NOT a
   `CONFIRMED_ACTIONS` entry: that list is for demergers, which Yahoo leaves
-  unadjusted. SILENT_BUGS entry 18.
+  unadjusted. SILENT_BUGS entry 18. **Yahoo's CONSENSUS does not re-base with
+  the closes** (30-Nov capture: TTM EPS halved, FY27/FY28 not), and TechM's
+  case read bear +81.9% / bull +128.9% off a halved P/E. So once the closes
+  carry a bonus or split, register it in `core/corporate_actions.SHARE_ACTIONS`:
+  every Yahoo per-share read (case brief, Analysis, IT panel, Results,
+  move_check) moves onto the closes' basis and prints a BASIS note; the brief
+  REFUSES a case build whose `per_share_basis.actions` does not list it (re-base
+  shares x f; EPS, street pins and house TPs / f); the orchestrator compares
+  day-ends across it at / f; multiple_sigma withholds a σ that steps across it.
 - **Verify a Yahoo symbol by NAME, not instrumentType.** `ZN=F` is the 10-Year
   T-Note. `ZNC=F` is a dead 2019 contract returning a frozen price. `ALA=F`
   reports `ALTSYMBOL` and is perfectly live. Resolve tickers with

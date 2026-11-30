@@ -139,6 +139,24 @@ def sigma_of(series: list[tuple[str, float]], window_weeks: int, change_weeks: i
             "last_value": w[-1][1], "sigma_level": st.pstdev(lg)}
 
 
+def share_step(ent: str, weekly: list) -> str | None:
+    """Why the history must be withheld, or None. A multiple is per-share over
+    per-share, so a bonus or split cannot move it; a weekly step of more than
+    half the factor (in logs) across a registered ex date means the source
+    re-based price and earnings on different days. Tech Mahindra's 1:1 (ex
+    30-Nov-2026): one such step is ln 2 inside a 13-week change, and the σ
+    would widen with nothing raising."""
+    sys.path.insert(0, str(REPO / "packages" / "core"))
+    from corporate_actions import share_actions
+    for ex, f, what in share_actions(ent):
+        before = [v for d, v in weekly if d < ex]
+        after = [v for d, v in weekly if d >= ex]
+        if before and after and abs(math.log(after[0] / before[-1])) > math.log(f) / 2:
+            return (f"the multiple steps {before[-1]:g} -> {after[0]:g} across the {what} (ex {ex}): the source "
+                    f"has re-based price and earnings on different days — refetch once it has caught up")
+    return None
+
+
 def sigma(ent: str, kind: str, window_weeks: int, change_weeks: int, today: dt.date | None = None) -> dict:
     """The case range's σ for one leg, from the stored history. Always returns
     a dict; `sigma` is None (and `why` says why) when it must be withheld:
@@ -155,6 +173,9 @@ def sigma(ent: str, kind: str, window_weeks: int, change_weeks: int, today: dt.d
     if age > MAX_AGE_DAYS:
         return {**base, "fetched": doc["fetched"],
                 "why": f"history fetched {doc['fetched']} ({age}d ago, over {MAX_AGE_DAYS}) — refetch"}
+    step = share_step(ent, [tuple(x) for x in doc["weekly"]])
+    if step:
+        return {**base, "fetched": doc["fetched"], "why": step}
     s = sigma_of([tuple(x) for x in doc["weekly"]], window_weeks, change_weeks)
     if s is None:
         return {**base, "fetched": doc["fetched"],
@@ -214,6 +235,20 @@ def selftest() -> None:
         assert sigma("x", "pe", 6, 2, old)["sigma"] is None; ok += 1                    # stale
         assert sigma("x", "pe", 6, 2, today + dt.timedelta(days=MAX_AGE_DAYS))["sigma"] is not None; ok += 1  # at the edge
     STORE = keep
+    # a bonus cannot move a P/E: a step across a registered ex date withholds, a smooth series passes
+    sys.path.insert(0, str(REPO / "packages" / "core"))
+    import corporate_actions as ca
+    live_actions = dict(ca.SHARE_ACTIONS)
+    try:
+        ca.SHARE_ACTIONS.clear()
+        ca.SHARE_ACTIONS["x"] = [("2026-11-30", 2.0, "1:1 bonus")]
+        smooth = [("2026-11-20", 30.0), ("2026-11-27", 31.1), ("2026-12-04", 30.6)]
+        assert share_step("x", smooth) is None; ok += 1
+        assert "steps 31.1 -> 15.6" in share_step("x", smooth[:2] + [("2026-12-04", 15.6)]); ok += 1
+        assert share_step("y", smooth[:2] + [("2026-12-04", 15.6)]) is None; ok += 1     # nothing registered
+    finally:
+        ca.SHARE_ACTIONS.clear()
+        ca.SHARE_ACTIONS.update(live_actions)
     print(f"multiple_sigma selftest: {ok} checks passed")
 
 

@@ -84,6 +84,11 @@ def _close_on(conn, ent: str, day: str):
 
 
 def _cons(conn, ent: str, fy: str, metric: str = "eps", as_of: str | None = None):
+    """(capture date, value, basis note or None). Per-share values go through
+    corporate_actions.yahoo_basis, so a capture Yahoo has not re-based for a
+    bonus or split sits on the same basis as the closes (Tech Mahindra 1:1,
+    ex 30-Nov-2026: the brief read juice +104% off a halved P/E)."""
+    from corporate_actions import yahoo_basis
     q = ("SELECT as_of, value_num FROM estimates WHERE entity_id=? AND broker='consensus_yahoo' "
          "AND period=? AND metric=?")
     args = [ent, fy, metric]
@@ -92,7 +97,10 @@ def _cons(conn, ent: str, fy: str, metric: str = "eps", as_of: str | None = None
         args.append(as_of)
     r = conn.execute(q + " ORDER BY as_of DESC LIMIT 1", args).fetchone()
     # Yahoo's exact-0.0 is a placeholder, never an estimate (results_io._usable_eps).
-    return (r["as_of"], r["value_num"]) if r and r["value_num"] and r["value_num"] > 0 else None
+    if not (r and r["value_num"] and r["value_num"] > 0):
+        return None
+    v, note = yahoo_basis(conn, ent, r["as_of"], fy, metric, r["value_num"])
+    return (r["as_of"], v, note)
 
 
 def qlabel_key(q: str) -> tuple[int, int]:
@@ -119,11 +127,15 @@ def revisions(conn, ent: str, fy: str) -> dict | None:
     if not now:
         return None
     out = {"fy": fy, "eps": round(now[1], 2), "as_of": now[0]}
+    notes = [now[2]]
     for n in (7, 30, 90):
         a = _cons(conn, ent, fy, f"eps_{n}d_ago", now[0])
         out[f"chg_{n}d_pct"] = round((now[1] / a[1] - 1) * 100, 2) if a else None
+        notes.append(a[2] if a else None)
     na = _cons(conn, ent, fy, "n_analysts", now[0])
     out["n_analysts"] = int(na[1]) if na else None
+    if any(notes):                     # rows moved onto the closes' basis, named
+        out["basis"] = [x for x in notes if x]
     return out
 
 
@@ -627,6 +639,22 @@ def _validate_ev(b: dict) -> list[str]:
     return probs
 
 
+def basis_problems(b: dict | None, ent: str) -> list[str]:
+    """A bonus or split registered in corporate_actions.SHARE_ACTIONS means the
+    closes are already on the new basis (and Yahoo's consensus is moved onto
+    it), so a build must say it was re-based too: per_share_basis.actions
+    lists the ex dates it reflects. Refused otherwise, by name. Without this a
+    build typed before the action prices the share count as juice: Tech
+    Mahindra's 1:1 bonus (ex 30-Nov-2026) read bear +81.9% / bull +128.9%
+    until its build was re-based (shares x2; eps, street_q, house_tps /2)."""
+    import corporate_actions
+    done = set((((b or {}).get("per_share_basis") or {}).get("actions")) or [])
+    return [f"build.json predates the {what} (ex {ex}), which the closes already carry: re-base it "
+            f"(shares_cr x{f:g}; quarterly eps, street_q and house_tps /{f:g}) and list {ex} in "
+            f"per_share_basis.actions"
+            for ex, f, what in corporate_actions.share_actions(ent) if ex not in done]
+
+
 def validate_build(b: dict, band: dict | None = None) -> list[str]:
     """Every problem with a build.json, named. An actual needs a source; a
     quarter label must parse; a scenario may override only quarters that exist.
@@ -996,7 +1024,7 @@ def brief(ent: str, conn=None, today: dt.date | None = None, build: dict | None 
                 band = {**band, "sigma": s["sigma"], "sigma_why": s.get("why"),
                         "sigma_meta": {k: s.get(k) for k in ("first", "last", "n_changes", "fetched", "symbol", "source")}}
             out["band"] = band
-            probs = validate_build(build, band)
+            probs = validate_build(build, band) + basis_problems(build, ent)
             if (build.get("valuation") or "pe") != valuation:
                 probs.append(f"build says valuation {build.get('valuation') or 'pe'!r} but {me['token']} "
                              f"({band_key(me['group'])}) runs on {valuation!r} (specs/book.yaml case_valuation / "
@@ -1131,6 +1159,8 @@ def render(b: dict) -> str:
         if r:
             L.append(f"        {fy} consensus {r['eps']} (n={r['n_analysts']}) · revisions "
                      f"7d {r['chg_7d_pct']:+}% · 30d {r['chg_30d_pct']:+}% · 90d {r['chg_90d_pct']:+}%")
+            for n in r.get("basis") or []:     # a bonus / split: Yahoo's row moved onto the closes' basis
+                L.append(f"BASIS   {fy} {n['metric']} {n['raw']:g} -> {n['used']:g}: {n['why']}")
     r = b.get("rerate")
     if r:
         s, e = r["rel"]["start"], r["rel"]["end"]
@@ -1806,6 +1836,19 @@ def _selftest() -> None:
             ok += 1
     finally:
         shutil.rmtree(d)
+    # a registered bonus refuses a build that was not re-based, and accepts one that says it was
+    import corporate_actions as ca
+    live_actions = dict(ca.SHARE_ACTIONS)
+    try:
+        ca.SHARE_ACTIONS.clear()
+        assert basis_problems({"shares_cr": 88.9}, "x") == []; ok += 1
+        ca.SHARE_ACTIONS["x"] = [("2026-11-30", 2.0, "1:1 bonus")]
+        pr = basis_problems({"shares_cr": 88.9}, "x")
+        assert len(pr) == 1 and "predates the 1:1 bonus (ex 2026-11-30)" in pr[0] and "x2" in pr[0], pr; ok += 1
+        assert basis_problems({"shares_cr": 177.8, "per_share_basis": {"actions": ["2026-11-30"]}}, "x") == []; ok += 1
+    finally:
+        ca.SHARE_ACTIONS.clear()
+        ca.SHARE_ACTIONS.update(live_actions)
     print(f"case_brief selftest: {ok} checks passed")
 
 

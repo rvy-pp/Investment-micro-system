@@ -114,10 +114,16 @@ def check_sector(conn, cfg, ent: str, as_of: str, days: int) -> dict:
 
 
 def _eps_at(conn, ent: str, fy: str, d: str):
-    r = conn.execute("SELECT value_num FROM estimates WHERE entity_id=? AND broker='consensus_yahoo' "
+    import analysis                                      # puts packages/core on the path
+    from corporate_actions import yahoo_basis
+    r = conn.execute("SELECT as_of, value_num FROM estimates WHERE entity_id=? AND broker='consensus_yahoo' "
                      "AND period=? AND metric='eps' AND as_of<=? ORDER BY as_of DESC LIMIT 1",
                      (ent, fy, d)).fetchone()
-    return r[0] if r and r[0] and r[0] > 0 else None    # 0.0 is Yahoo's placeholder
+    if not (r and r[1] and r[1] > 0):                    # 0.0 is Yahoo's placeholder
+        return None
+    # On the closes' basis: across a bonus (Tech Mahindra 1:1, ex 30-Nov-2026)
+    # Yahoo's re-basing would otherwise read as a -50% revision.
+    return yahoo_basis(conn, ent, r[0], fy, "eps", r[1])[0]
 
 
 def check_consensus(conn, ent: str, start: str, end: str) -> dict:

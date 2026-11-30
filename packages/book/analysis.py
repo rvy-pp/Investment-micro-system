@@ -47,6 +47,7 @@ import yaml
 REPO = pathlib.Path(__file__).resolve().parents[2]
 DB = REPO / "data" / "ims.db"
 BOOK_YAML = REPO / "specs" / "book.yaml"
+sys.path.insert(0, str(REPO / "packages" / "core"))   # corporate_actions.yahoo_basis
 
 STEPS = [("priced", "What's priced in"), ("qbuild", "Quarter build"),
          ("h2", "Later quarters vs street"), ("price", "Price, bear, confidence"),
@@ -256,11 +257,19 @@ def fy_label(d: dt.date, ahead: int = 0) -> str:
 
 
 def _consensus(conn, ent: str, fy: str):
+    """(capture date, EPS on the price store's basis, basis note or None).
+    The EPS goes through corporate_actions.yahoo_basis: after Tech Mahindra's
+    1:1 bonus (ex 30-Nov-2026) the closes were halved and Yahoo's FY28 EPS was
+    not, and this read P/E 10.2x against a sector median of 18.8x."""
+    from corporate_actions import yahoo_basis
     r = conn.execute("SELECT as_of, value_num FROM estimates WHERE entity_id=? AND "
                      "broker='consensus_yahoo' AND period=? AND metric='eps' "
                      "ORDER BY as_of DESC LIMIT 1", (ent, fy)).fetchone()
     # Yahoo's exact-0.0 is a placeholder, not an estimate (results_io._usable_eps).
-    return (r["as_of"], r["value_num"]) if r and r["value_num"] and r["value_num"] > 0 else None
+    if not (r and r["value_num"] and r["value_num"] > 0):
+        return None
+    v, note = yahoo_basis(conn, ent, r["as_of"], fy, "eps", r["value_num"])
+    return (r["as_of"], v, note)
 
 
 def _close(conn, ent: str):
@@ -299,7 +308,9 @@ def priced_auto(conn, ent: str, today: dt.date | None = None) -> dict | None:
             "pe_fy1": round(pe, 1),
             "eps_growth": round(c1[1] / c0[1] - 1, 4) if c0 else None,
             "sector_pe_median": round(med, 1) if med else None,
-            "rel_pe": round(pe / med, 2) if med else None, "n_peers": len(peer_pe)}
+            "rel_pe": round(pe / med, 2) if med else None, "n_peers": len(peer_pe),
+            # Yahoo rows moved onto the closes' basis (a bonus / split), named
+            "basis": [n for n in ((c0 or (None,) * 3)[2], c1[2]) if n] or None}
 
 
 # --------------------------------------------------------------- entries
@@ -461,8 +472,14 @@ def view(conn=None, today: dt.date | None = None, defaults: bool = True) -> dict
 # --------------------------------------------------------------- selftest
 def _selftest() -> None:
     import tempfile, os
+    import corporate_actions as ca
     ok = 0
     tmp = tempfile.NamedTemporaryFile(suffix=".db", delete=False); tmp.close()
+    # The fixture's synthetic IT names include `tech_mahindra`, whose REAL 1:1
+    # bonus (ex 30-Nov-2026) is registered: it would halve the fixture's
+    # October EPS. The registry is emptied for the fixture and restored after.
+    live_actions = dict(ca.SHARE_ACTIONS)
+    ca.SHARE_ACTIONS.clear()
     try:
         conn = connect(tmp.name)
         conn.executescript("""
@@ -490,6 +507,12 @@ def _selftest() -> None:
         # priced in: automatic for a name with consensus, None without (acceptance + rejection)
         a = priced_auto(conn, "tech_mahindra", today)
         assert a and a["pe_fy1"] == 10.0 and a["n_peers"] == 4 and a["rel_pe"] is not None; ok += 1
+        assert a["basis"] is None; ok += 1
+        # a bonus registered after the capture: the EPS moves onto the closes' basis, and says so
+        ca.SHARE_ACTIONS["tech_mahindra"] = [("2026-10-10", 2.0, "test 1:1 bonus")]
+        a = priced_auto(conn, "tech_mahindra", today)
+        assert a["pe_fy1"] == 20.0 and a["eps_fy1"] == 5.0 and len(a["basis"]) == 2 and "before" in a["basis"][1]["why"]; ok += 1
+        ca.SHARE_ACTIONS.clear()
         assert priced_auto(conn, "sail", today) is None; ok += 1
         # Yahoo's 0.0 placeholder is refused, not divided by
         conn.execute("INSERT INTO estimates VALUES ('sail','consensus_yahoo','FY28','eps','2026-10-09',0.0)")
@@ -606,6 +629,8 @@ def _selftest() -> None:
         assert len([i for i in range(len(gs)) if i == 0 or gs[i] != gs[i - 1]]) == len(set(gs)), gs; ok += 1
         conn.close()
     finally:
+        ca.SHARE_ACTIONS.clear()
+        ca.SHARE_ACTIONS.update(live_actions)
         os.unlink(tmp.name)
     print(f"analysis selftest: {ok} checks passed")
 

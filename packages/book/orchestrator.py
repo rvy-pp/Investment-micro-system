@@ -67,6 +67,7 @@ sys.path.insert(0, str(HERE.parent / "adapters"))
 import analysis  # noqa: E402
 import case_brief as cb  # noqa: E402
 import model_view  # noqa: E402
+import corporate_actions  # noqa: E402  (packages/core, on the path via analysis)
 
 REPO = analysis.REPO
 OUT = REPO / "data" / "orchestrator"
@@ -265,6 +266,12 @@ def leg_day(conn, leg: dict, as_of: str, split: dict, today: dt.date) -> dict:
                    if "rel_pct" in s else {"withheld": s.get("withheld", "no split")})
     rev = cb.revisions(conn, ent, fy1)
     rec["consensus"] = {"fy": fy1, "eps": rev["eps"], "as_of": rev["as_of"]} if rev else None
+    # The share actions (bonus / split ex dates) this record's per-share
+    # numbers already reflect: the closes, the consensus (case_brief moves
+    # Yahoo's rows onto the closes' basis) and the held targets (the build is
+    # re-based by hand, and the brief refuses one that was not). flags() reads
+    # it to put an older day-end's per-share numbers on today's basis.
+    rec["share_basis"] = [ex for ex, _, _ in corporate_actions.share_actions(ent)]
     if rec["case"]:
         b = cb.brief(ent, conn, today)
         hfy = b.get("headline_fy", fy1)
@@ -310,8 +317,19 @@ def flags(cur: dict, prev: dict | None, th: dict, as_of: str, today: dt.date) ->
         days = (dt.date.fromisoformat(np_) - today).days
         if days <= th["result_soon_days"]:
             out.append(f"prints {np_} ({days}d)" if days else f"prints TODAY ({np_})")
+    # A bonus or split between the two day-ends (Tech Mahindra 1:1, ex
+    # 30-Nov-2026): the older file's per-share numbers sit on the old basis.
+    # Unscaled, 27-Nov's held 1,870s against today's 935s read as thirteen
+    # re-strikes, and the consensus as a -50% revision. Named once, here.
+    k = corporate_actions.share_factor_since(cur.get("entity"), (prev or {}).get("share_basis")) if prev else 1.0
+    if k != 1.0:
+        acts = [f"{w} (ex {ex})" for ex, _, w in corporate_actions.share_actions(cur.get("entity"))
+                if ex not in ((prev or {}).get("share_basis") or [])]
+        out.append(f"per-share basis changed since {prev.get('_date')}: {'; '.join(acts)} - its targets and "
+                   f"consensus are compared at /{k:g}")
     if prev and prev.get("targets") is not None and cur.get("targets") is not None:
-        ch = tp_changes(tp_signature(cur["targets"]), tp_signature(prev["targets"]))
+        ch = tp_changes(tp_signature(cur["targets"]),
+                        {h: round(v / k, 2) for h, v in tp_signature(prev["targets"]).items()})
         if ch:
             a, pa = (cur.get("anchor") or {}).get("x"), (prev.get("anchor") or {}).get("x")
             ax = f"; anchor {pa:.2f}x -> {a:.2f}x" if isinstance(a, (int, float)) and isinstance(pa, (int, float)) else ""
@@ -319,6 +337,7 @@ def flags(cur: dict, prev: dict | None, th: dict, as_of: str, today: dt.date) ->
                   and not cur.get("lean_default") else "")
             out.append(f"targets RE-STRUCK since {prev.get('_date')}: {', '.join(ch)}{ax}{ln}")
     mt, pt = (cur.get("model") or {}).get("tp"), ((prev or {}).get("model") or {}).get("tp")
+    pt = pt / k if isinstance(pt, (int, float)) else pt
     if isinstance(mt, (int, float)) and isinstance(pt, (int, float)) and abs(mt / pt - 1) >= 0.005:
         # The target never moves on the price (CMP enters only today's EV and
         # the upside), so a moved target means the WORKBOOK changed: an input,
@@ -329,11 +348,11 @@ def flags(cur: dict, prev: dict | None, th: dict, as_of: str, today: dt.date) ->
         if isinstance(jb, (int, float)) and isinstance(pb, (int, float)) and abs(jb - pb) >= th["juice_flag_pp"]:
             out.append(f"base juice {pb:+.1f}% -> {jb:+.1f}% since {prev.get('_date')}")
         c, p = cur.get("consensus") or {}, prev.get("consensus") or {}
-        k = "eps" if "eps" in c else "ebitda_cr"
-        if c.get(k) and p.get(k) and c.get("fy") == p.get("fy"):
-            chg = (c[k] / p[k] - 1) * 100
+        m = "eps" if "eps" in c else "ebitda_cr"
+        if c.get(m) and p.get(m) and c.get("fy") == p.get("fy"):
+            chg = (c[m] / (p[m] / (k if m == "eps" else 1.0)) - 1) * 100   # EBITDA is Rs cr, not per share
             if abs(chg) >= th["revision_flag_pct"]:
-                out.append(f"{c['fy']} consensus {k} {chg:+.1f}% since {prev.get('_date')}")
+                out.append(f"{c['fy']} consensus {m} {chg:+.1f}% since {prev.get('_date')}")
     return out
 
 
@@ -537,6 +556,10 @@ def render_targets(legs: list[dict]) -> list[str]:
         L.append(f"  {r['token']:8} anchor {ax}; search {' | '.join(tc['terms'])}"
                  + ("  (sector day: the sweep covers it)" if tc.get("sector_day") else ""))
         L.append(f"           held: {held}")
+        for ex, f, w in corporate_actions.share_actions(r.get("entity")):
+            if ex in (r.get("share_basis") or []) and any((h.get("date") or "") < ex for h in hs):
+                L.append(f"           basis: held targets struck before the {w} (ex {ex}) are re-based /{f:g}; "
+                         f"a note quoting the pre-{ex} figure (x{f:g}) is the SAME target, not a new one")
     return L
 
 
@@ -827,6 +850,23 @@ def _selftest() -> None:
     assert fr == ["targets RE-STRUCK since 2026-10-23: A 160 -> 170; anchor 11.33x -> 11.80x; "
                   "lean -20.6% is the PM's and stays"], fr; ok += 1
     assert flags(tq, {**tp_prev, "targets": tq["targets"]}, th, "2026-10-26", t) == []; ok += 1   # held: no flag
+    # across Tech Mahindra's 1:1 bonus (ex 30-Nov-2026): the 27-Nov file holds pre-bonus targets and
+    # consensus and no share_basis; today's are halved. One BASIS line, no re-strike, no -50% revision.
+    tb = dt.date(2026, 11, 30)
+    bc = {"entity": "tech_mahindra", "pairs": ["TECHM_WPRO"], "close_date": "2026-11-30", "share_basis": ["2026-11-30"],
+          "juice": {"base": 2.05}, "consensus": {"fy": "FY28", "eps": 44.56},
+          "targets": {"houses": [{"house": "Kotak", "tp": 935.0}, {"house": "CLSA", "tp": 747.0}]}, "anchor": {"x": 20.98}}
+    bp = {"_date": "2026-11-27", "juice": {"base": 1.94}, "consensus": {"fy": "FY28", "eps": 89.21},
+          "targets": {"houses": [{"house": "Kotak", "tp": 1870.0}, {"house": "CLSA", "tp": 1494.0}]}, "anchor": {"x": 20.96}}
+    fb = flags(bc, bp, th, "2026-11-30", tb)
+    assert len(fb) == 1 and fb[0].startswith("per-share basis changed since 2026-11-27") and "/2" in fb[0], fb; ok += 1
+    # acceptance beside it: a real re-strike across the seam still flags, at today's basis
+    fb2 = flags({**bc, "targets": {"houses": [{"house": "Kotak", "tp": 960.0}, {"house": "CLSA", "tp": 747.0}]}},
+                bp, th, "2026-11-30", tb)
+    assert any("Kotak 935 -> 960" in x for x in fb2), fb2; ok += 1
+    # and once both files carry the stamp, nothing is scaled or named again
+    assert flags(bc, {**bp, "share_basis": ["2026-11-30"], "consensus": {"fy": "FY28", "eps": 44.6},
+                      "targets": bc["targets"]}, th, "2026-11-30", tb) == []; ok += 1
     # a previous day-end written before this existed carries no targets: not "every house new"
     assert flags(tq, prev, th, "2026-10-26", t) == []; ok += 1
     assert "stays" not in flags({**tq, "lean_default": True}, tp_prev, th, "2026-10-26", t)[0]; ok += 1
