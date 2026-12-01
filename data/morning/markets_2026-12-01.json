@@ -1,0 +1,255 @@
+{
+ "date": "2026-12-01",
+ "fetched_at": "2026-12-01T08:09:56",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-11-30",
+    "close": 7344.73,
+    "prev_date": "2026-11-27",
+    "chg_pct": 0.65,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-11-30",
+    "close": 24479.21,
+    "prev_date": "2026-11-27",
+    "chg_pct": 1.45,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-11-30",
+    "close": 50823.73,
+    "prev_date": "2026-11-27",
+    "chg_pct": 0.1,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-11-30",
+    "close": 9438.71,
+    "prev_date": "2026-11-27",
+    "chg_pct": 2.74,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-11-30",
+    "close": 152.55,
+    "prev_date": "2026-11-27",
+    "chg_pct": 1.37,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-11-30",
+    "close": 427.78,
+    "prev_date": "2026-11-27",
+    "chg_pct": 0.76,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-11-30",
+    "close": 365.37,
+    "prev_date": "2026-11-27",
+    "chg_pct": 3.4,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-11-30",
+    "close": 324.3,
+    "prev_date": "2026-11-27",
+    "chg_pct": 3.83,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-11-30",
+    "close": 238.35,
+    "prev_date": "2026-11-27",
+    "chg_pct": -1.44,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-11-30",
+    "close": 63.39,
+    "prev_date": "2026-11-27",
+    "chg_pct": -0.05,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "Accenture (ACN) Stock Declines While Market Improves: Some Information for Investors",
+    "publisher": "Zacks",
+    "when": "2026-11-30 21:50Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-acn-stock-declines-while-215002406.html"
+   },
+   {
+    "title": "What Does Accenture (ACN) Gain From Its New AI Engineering Deal?",
+    "publisher": "Simply Wall St.",
+    "when": "2026-11-30 17:13Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/does-accenture-acn-gain-ai-171306194.html"
+   },
+   {
+    "title": "Accenture Launches Lakehouse Lab to Support US Government Agencies; Shares Fall",
+    "publisher": "MT Newswires",
+    "when": "2026-11-30 15:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/accenture-launches-lakehouse-lab-support-150057531.html"
+   },
+   {
+    "title": "Accenture Federal Services Partners with Databricks to Launch Lakehouse Lab to Deliver Mission-ready SI Across Government",
+    "publisher": "Business Wire",
+    "when": "2026-11-30 13:25Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/accenture-federal-services-partners-databricks-132500159.html"
+   },
+   {
+    "title": "Accenture to Acquire 70% Stake in Volkswagen Group's IAV Unit",
+    "publisher": "MT Newswires",
+    "when": "2026-11-30 11:52Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/accenture-acquire-70-stake-volkswagen-115226289.html"
+   },
+   {
+    "title": "Volkswagen Group and Accenture to Form AI-Driven Engineering Joint Venture",
+    "publisher": "Business Wire",
+    "when": "2026-11-30 11:29Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/volkswagen-group-accenture-form-ai-112900690.html"
+   },
+   {
+    "title": "Beat the Market Like Zacks: McKesson, Accenture, Walmart in Focus",
+    "publisher": "Zacks",
+    "when": "2026-11-30 11:21Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/beat-market-zacks-mckesson-accenture-112100233.html"
+   },
+   {
+    "title": "Accenture Deploys AI Store Platform at Auchan Hypermarket in France",
+    "publisher": "MT Newswires",
+    "when": "2026-11-30 11:04Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/accenture-deploys-ai-store-platform-110406964.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Cognizant Technology Solutions Corporation (CTSH) Rebounds on Solid Q2 Results and Tech Services Recovery",
+    "publisher": "Insider Monkey",
+    "when": "2026-11-27 15:02Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cognizant-technology-solutions-corporation-ctsh-150229328.html"
+   },
+   {
+    "title": "HSBC Adjusts Price Target on Cognizant Technology Solutions to $80 From $75",
+    "publisher": "MT Newswires",
+    "when": "2026-11-27 15:01Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/hsbc-adjusts-price-target-cognizant-150117381.html"
+   },
+   {
+    "title": "Innodata vs. Cognizant: Which AI Services Stock Is a Better Buy?",
+    "publisher": "Zacks",
+    "when": "2026-11-26 16:23Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/innodata-vs-cognizant-ai-services-162300683.html"
+   },
+   {
+    "title": "Cognizant: 3 Key Takeaways for Long-Term Investors",
+    "publisher": "Motley Fool",
+    "when": "2026-11-26 02:03Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cognizant-3-key-takeaways-long-020352883.html"
+   },
+   {
+    "title": "S&P Global may sell parts of Capital IQ unit to Cognizant - report",
+    "publisher": "Investing.com",
+    "when": "2026-11-25 14:07Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/p-global-may-sell-parts-140744300.html"
+   },
+   {
+    "title": "Cognizant to Present at the 30th Annual UBS Global Technology and AI Conference",
+    "publisher": "PR Newswire",
+    "when": "2026-11-25 13:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-present-30th-annual-ubs-130000175.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "3 Software Stocks Riding AI Demand Beyond Nvidia Stock",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-01 02:09Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/3-software-stocks-riding-ai-020900933.html"
+   },
+   {
+    "title": "Robert Reich Blasts Trump\u2019s Nvidia Intervention as \u2018Rotten,\u2019 Says Jensen Huang Has Become \u2018Too Big to Fail\u2019 \u2014 but Elon Musk Celebrates",
+    "publisher": "Benzinga",
+    "when": "2026-12-01 01:30Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/robert-reich-blasts-trump-nvidia-013006119.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Broadcom (AVGO) is Officially the #11 Stock Among Hedge Funds",
+    "publisher": "Insider Monkey",
+    "when": "2026-11-30 22:44Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-officially-11-stock-224443401.html"
+   },
+   {
+    "title": "Broadcom Replaces Nvidia as Morgan Stanley\u2019s Top Chip Pick, Sees 61.7% Upside",
+    "publisher": "TipRanks",
+    "when": "2026-11-30 21:32Z",
+    "link": "https://finance.yahoo.com/technology/articles/broadcom-replaces-nvidia-morgan-stanley-213200980.html"
+   },
+   {
+    "title": "What Does Broadcom (AVGO) Becoming Morgan Stanley\u2019s Top Chip Pick Signal?",
+    "publisher": "Simply Wall St.",
+    "when": "2026-11-30 21:10Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/does-broadcom-avgo-becoming-morgan-211034586.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": [
+   {
+    "title": "Greg Brockman Says OpenAI\u2019s Model Gave AMD \u201ca Year\u2019s Worth\u201d of Gains in Five Months. That\u2019s a Huge Warning for Nvidia",
+    "publisher": "TIKR",
+    "when": "2026-11-30 20:02Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/greg-brockman-says-openai-model-200259950.html"
+   },
+   {
+    "title": "AMD Stock Faces New China Questions From Hunterbrook. How to Play Shares Here.",
+    "publisher": "Barchart",
+    "when": "2026-11-30 19:02Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-stock-faces-china-questions-190224904.html"
+   }
+  ]
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 26081.0,
+  "chg_pct": -0.04,
+  "stamp": "01-Dec-2026 08:09:55",
+  "expiry": "29-Dec-2026",
+  "volume": 886,
+  "nifty_close": {
+   "close": 26150.55,
+   "stamp": "30-Nov-2026 15:30"
+  },
+  "gap_pts": -69.5,
+  "gap_pct": -0.27
+ }
+}

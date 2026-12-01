@@ -1,0 +1,416 @@
+{
+ "date": "2026-12-01",
+ "generated_at": "2026-12-01T08:15:01",
+ "mail": {
+  "window": "24h to 08:02 IST",
+  "n_scanned": 122,
+  "sectors": [
+   {
+    "sector": "Non-ferrous",
+    "bullets": [
+     {
+      "text": "LME aluminium closed at $2,789/t (-1.29%) as cash-3M backwardation collapsed to ~$85/t from a $405/t peak after the Tom-Next rule change.",
+      "source": "Emkay — Base Metals Market Report: Aluminium: Easing supply tightness amid emerging supply additions",
+      "received": "11:21",
+      "detail": {
+       "summary": "Physical squeeze is easing but outright price stays weak. LME's revised Tom-Next lending rules cut nearby premiums, and new Indonesian and Middle East supply is arriving. Inventories are still drawing, so tightness has not gone.",
+       "points": [
+        "LME 3M $2,789/t, -1.29%; MCX Dec Rs303.60/kg, -2.90%",
+        "Backwardation ~$85/t vs $405/t peak; threshold cut 50% to 30% from 25-Nov",
+        "PT Hua Chin (480kt) approved as LME brand; warrants from 2-Dec",
+        "EGA Al Taweelah 61% of cells restarted; full output targeted 1Q27",
+        "Combined exchange stocks -12,886t to 324,384t; China social stocks 428kt"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Emkay sees aluminium heading to ~$3,000/t, yet non-ferrous earnings trail base case on alumina >$400/t; silver +6.3% to ~$44/oz lifted HZL, Vedanta.",
+      "source": "Emkay — Emkay Metals Weekly - Geopolitical headwinds continue to cloud metals outlook",
+      "received": "10:32",
+      "detail": {
+       "summary": "Emkay stays constructive on aluminium on tight physical availability and a structural deficit through CY28. Spot economics for non-ferrous are weaker than its base case because aluminium is lower and alumina stays high, while ferrous spot is stronger than base case.",
+       "points": [
+        "LME Al ~$2,800/t, Cu $12,200/t, Zn ~$3,650/t",
+        "Al target ~$3,000/t; deficit seen persisting through CY28",
+        "Alumina above $400/t weighs on non-ferrous margins",
+        "Silver +6.3% weekly to ~$44/oz; HZL and Vedanta outperformed",
+        "Al price -8.4% QTD; ~400kt deficit estimated for CY27-28"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "UBS expert call sees LME aluminium softer at ~$2,600/t in 2027 with a $2,400/t potential trough; copper -6% and aluminium -4% WoW.",
+      "source": "UBS — Metals and Mining Weekly / Expert Call: Gold, Copper, Aluminium, Nickel, Tungsten, Coal",
+      "received": "09:06",
+      "detail": {
+       "summary": "Expert calls point to supply-led pressure on aluminium from Indonesia and the Middle East restarts, with cost levels limiting the downside. Copper stays structurally constructive on mine supply constraints despite near-term US inventory noise.",
+       "points": [
+        "Indonesia smelter cash cost $2,000-2,200/t; $2,500/t seen as firm floor",
+        "Global capacity adds 1.9/3.1/3.3mt in 2026/27/28",
+        "~2mt of 3.6mt disrupted Middle East capacity restarted",
+        "Kamoa-Kakula 2027 guide cut ~20% to 300-350kt",
+        "UBS copper: $12,500-14,000/t supportive, $10,000/t strong support"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Steel",
+    "bullets": [
+     {
+      "text": "Nuvama: Tata Steel-APL Apollo deal under stakeholder review raises odds of revised terms; unwind unlikely; sweetened terms would be negative for Tata Steel.",
+      "source": "Nuvama — Nuvama Daily | Actionables: +RBI ease CRR, MSCI rejig, +APL Apollo/-Tata Steel",
+      "received": "09:26",
+      "detail": {
+       "summary": "Nuvama tags APL Apollo positive and Tata Steel negative on the deal rework. Formal review of feedback makes revised terms more likely, though a full unwind is still seen as unlikely. Any sweetening would cost Tata Steel.",
+       "points": [
+        "Revised terms more likely; complete unwind still unlikely",
+        "APL upside if debt stays off APL's books",
+        "APL upside if Tata buys stake in APL",
+        "APL upside if Sanjay Gupta stays a few more years",
+        "Sweetening the deal is negative for Tata Steel"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "HRC-Patra spread hit a record INR 18,694/t, up 5.5% WoW versus a 3-month average of INR 14,912/t, negative for HRC-based pipe makers.",
+      "source": "Nuvama — HRC-Patra spread hits record high of INR 18,694/tonne",
+      "received": "10:29",
+      "detail": {
+       "summary": "HRC slipped while Patra fell faster, widening the spread to its widest level in nearly five years. Nuvama flags margin pressure for HRC-based pipe makers, especially in the lower-end HRC segment.",
+       "points": [
+        "HRC -0.5% WoW to INR 64,261/t",
+        "Patra -2.7% WoW to INR 46,567/t",
+        "Spread 18,694 vs 3-month average 14,912",
+        "3 months: HRC +5%, Patra -8%",
+        "Widest spread in nearly five years"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Sebi gave Tata Steel until 8 Dec for the APL Apollo open offer; APL Apollo called a board meeting after pushback on the deal.",
+      "source": "Kotak — Basic materials - daily news and prices (+1 more in Outlook)",
+      "received": "09:17",
+      "detail": {
+       "summary": "The note carries only headlines. Tata Steel's board will weigh feedback on the APL Apollo offer, Sebi extended the open-offer deadline, and Bloomberg reports APL Apollo called a board meeting after pushback. No analyst view is given.",
+       "points": [
+        "Sebi extension for Tata Steel open offer runs to 8 Dec",
+        "Tata Steel board to weigh feedback on APL Apollo offer",
+        "APL Apollo board meeting called after pushback on Tata deal",
+        "China weekly: steel prices up on easing production, winter demand limits recovery"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Cement",
+    "bullets": [
+     {
+      "text": "Dalmia Bharat's Rs7bn buyback starts on or before 2 Dec, at up to Rs1,850/share; Morgan Stanley stays Underweight, TP Rs1,640.",
+      "source": "Morgan Stanley — PULSE: Dalmia Bharat Ltd: Announced share buyback timelines",
+      "received": "08:11",
+      "detail": {
+       "summary": "Dalmia has published the schedule for its proposed Rs7bn buyback, executed on the open market. Morgan Stanley sees the buyback as near-term support but keeps its medium-term relative Underweight. It cites limited room for cost improvement and the ramp-up of the acquired Jaypee assets as limits on margin expansion.",
+       "points": [
+        "Rs7bn buyback size",
+        "Purchases begin on or before 2 Dec 2026",
+        "Max buyback price Rs1,850/share",
+        "MS rating Underweight, PT Rs1,640",
+        "Near-term support; medium-term view unchanged"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Elara's November cement update says prices are stagnant on weak demand; Central and East saw slight hikes, South fell on rain, North stable.",
+      "source": "Elara — Elara Stinger: ... Monthly Update: Cement",
+      "received": "10:39",
+      "detail": {
+       "summary": "Elara's monthly cement update is titled 'Weak demand leads to price stagnation'. Only headline bullets are in the mail body. Muted demand raises doubts over whether price hikes can be sustained, with regional trends diverging slightly.",
+       "points": [
+        "Prices stable overall, minor divergent regional trends",
+        "Central and East India: slight price hikes",
+        "North India: stable",
+        "South India: price decline on rainfall-led demand weakness",
+        "Maharashtra and Gujarat prices flat on weak demand"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Mining",
+    "bullets": [
+     {
+      "text": "China met coal seen -8% YoY in 2027E and QHD5500 thermal at Rmb800-830/t vs Rmb860/t in 2026E, per UBS-hosted expert calls.",
+      "source": "UBS — Expert Call: Gold, Copper, Aluminium, Nickel, Tungsten, Coal / Metals and Mining Weekly (+2 more in Outlook)",
+      "received": "09:06",
+      "detail": {
+       "summary": "Two outside experts on the UBS call see China's coal market loosening in 2027E, with met coal easing more than thermal. Both expect supply growth to outrun flat-to-soft demand, with thermal staying tight but less so than in 2026.",
+       "points": [
+        "Met coal: 2027E price -8% YoY; supply +3-4%",
+        "Pig iron output seen -1% YoY in 2027E",
+        "Thermal QHD5500: Rmb800-830/t in 2027E, Rmb750-800/t in 2028E",
+        "Thermal: upside capped near Rmb1,000/t, floor c.Rmb710/t",
+        "Thermal output +2.4-2.6% YoY; demand flat"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "EMS",
+    "bullets": [
+     {
+      "text": "Polycab and Havells cut house-wire and multicore prices 3% from 27-Nov, KEI also 3%; fourth round by large players in November, driven by metal-price drop.",
+      "source": "Nomura — India Consumer Durables and EMS: USTR report flags India's PLI scheme; Cable And Wire Players Announce Fresh Price Reductions",
+      "received": "09:06",
+      "detail": {
+       "summary": "Nomura's news roundup says large cable makers are passing on lower metal costs, concentrated in low-duty house wires and multicore flexibles. Analysts quoted say November sales were hurt by dealer destocking and inventory built from costlier metal. Separately, the USTR flags India's PLI scheme for structural excess capacity.",
+       "points": [
+        "Polycab, Havells: house wires and multicore cables -3% effective 27-Nov",
+        "KEI: home wires -3% on 26-Nov",
+        "Finolex expected to issue new price list 30-Nov",
+        "Fourth round of cuts by large players in November",
+        "USTR Section 301 report says PLI incentives drive excess capacity"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Dixon: Rs11.1bn of mobile PLI overperformance still outstanding at Padget, flagged by auditor; Dixon retains only Rs3.5bn, rest owed to customer.",
+      "source": "Kotak — Kotak : LT - Life beyond INFRA; Dixon - AR Takeaways ; Mid Cap Conf - Capital markets, Chemicals",
+      "received": "08:47",
+      "detail": {
+       "summary": "Kotak's annual-report read treats the PLI receivable as the key monitorable for Dixon, with the auditor raising an Emphasis of Matter. Subsidiary profitability differs sharply, while cash conversion improved on working-capital release. Acquisition returns (Q Tech, Lightanium) remain open questions.",
+       "points": [
+        "Rs11.1bn PLI receivable at Padget; Rs3.5bn retained, balance passes to customer",
+        "FY26 EBITDA Rs18.7bn",
+        "Ismartu PAT margin 3.2% vs Padget 1.3%; minority interest +50% YoY to Rs2.1bn",
+        "Q Tech: Rs5.2bn of Rs5.5bn consideration booked as goodwill",
+        "Adjusted FCF +Rs6.6bn vs -Rs4.3bn; CCC -5 days; annual capex ~Rs12-13bn"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "Inox Wind confirmed it will miss its 75% FY27 revenue-growth target despite a 3.8 GW order book; 20% margin target retained.",
+      "source": "Kotak — Kotak Mid Cap conference takeaways",
+      "received": "13:57",
+      "detail": {
+       "summary": "Kotak's midcap conference note lists Inox Wind under 'muted outlook'. It uses the company as its example of the risk that demand is visible but commissioning is the test. The 75% target was management's earlier FY27 guide.",
+       "points": [
+        "75% FY27 revenue-growth target will be missed, confirmed by management",
+        "3.8 GW order book still in place",
+        "20% margin target retained",
+        "Kotak places it under 'muted outlook', conference page 27",
+        "Kotak frames the sector test as commissioning, not demand"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "All-India power demand +22.4% YoY in Oct-26 to 160.5 BU; 7MFY27 +11.4%; IEX DAM tariff fell to Rs3.6/kWh in November from Rs4.6.",
+      "source": "Kotak — [Kotak] Electric Utilities: Power Monthly Tracker, November 2026 (+1 more in Outlook)",
+      "received": "20:40",
+      "detail": {
+       "summary": "Kotak's monthly tracker shows October demand growth flattered by a weak base. Coal plant utilisation was 71% and coal stocks at plants were thin. Imported coal and gas prices stayed elevated, while short-term power prices eased in November.",
+       "points": [
+        "Oct-26 growth +22.4% off a -5.8% base; FY26 growth was +1.5%",
+        "West +33.2%, South +27.5% led regional demand growth",
+        "Coal PLF 71% in Oct (70% for 7MFY27); plant coal stock 6.5 days, 8.1 in Nov",
+        "Gross capacity addition 4.2 GW in Oct; all-India capacity 563.1 GW",
+        "Imported coal ~US$121/t in Oct; gas spot ~US$26.9/mmbtu in Nov"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "IT / AI-tech",
+    "bullets": [
+     {
+      "text": "Coforge holds an analyst and investor call on AI, margin and revenue plans on 9 Dec, 5:00-6:30 PM IST; registration invite received.",
+      "source": "Coforge IR — Coforge Analyst & Investor Call | 9 December 2026 | 5 PM IST",
+      "received": "20:02",
+      "detail": {
+       "summary": "The invite lists the agenda: AI-led margin levers, new AI revenue tailwinds despite engineering deflation, outcome-based contracts, and an update on the Momentuum blue FDE factory. It closes with the demand outlook and revenue and margin growth plans.",
+       "points": [
+        "9 Dec 2026, 5:00-6:30 PM IST",
+        "Agenda 1: margin building blocks, short and medium term",
+        "Agenda 2: AI Launchpad (open-weight models in client environment)",
+        "Verticals: Banking, Travel, Insurance, Healthcare",
+        "Closing item: demand outlook, revenue and margin growth plans"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "CLSA's sales desk flags signs of the GCC cycle topping out, which would give work back to IT outsourcers; also floats post-quantum crypto as IT's Y2K.",
+      "source": "CLSA — PQC=Y2K?? | Insurance Sector (New Analyst) | Autos: Growth & Margins | QC/EC/FD | Fusion Re-Rating | Defence Tour",
+      "received": "08:58",
+      "detail": {
+       "summary": "A sales-desk gist, not analyst research. It asks whether post-quantum cryptography could be a Y2K-style demand event for Indian IT, and says the GCC cycle is finally topping out. No numbers and no stock calls.",
+       "points": [
+        "GCC cycle: signs of topping out, work returns to outsourcers",
+        "PQC framed as possible Y2K moment for Indian IT",
+        "Raised as a question, no estimates",
+        "Written by sales/trading staff, not analysts"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Macro & strategy",
+    "bullets": [
+     {
+      "text": "UBS lifts FY27 GDP to 7.5% after the 7.9% Sep-quarter beat, and expects a 25bp RBI hike with a real case for 50bp.",
+      "source": "UBS — India's growth stays resilient; FY27 forecast raised to 7.5%",
+      "received": "05:28",
+      "detail": {
+       "summary": "The 7.9% September-quarter GDP beat consensus of 7.7%. UBS expects activity to soften marginally in H2 FY27 as tax relief fades and the monsoon drags. Growth, credit and broadening inflation argue for a pre-emptive 50bp hike. The risk is that 50bp pushes terminal-rate expectations to 6.5%.",
+       "points": [
+        "GDP 7.9% vs UBS 7.8% and consensus 7.7%; FY28 raised 20bp to 7.2%",
+        "Repo 5.5% after October's 25bp hike; stance now calibrated tightening",
+        "UBS base case: a further 50bp in FY27, taking repo to 6%",
+        "50bp risks terminal rate expectations moving to 6.5% from UBS's 6.0%",
+        "Net exports added 3.1ppt to growth; exports +15.3% YoY"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "JPM's Sajjid Chinoy now expects a 50bp RBI hike to 6.0% this week, with November CPI seen at 6.4%.",
+      "source": "JPM — India Daily: Siemens Energy India u/g to OW | Economics: Expect the RBI to hike rates by 50bp next week",
+      "received": "08:37",
+      "detail": {
+       "summary": "JPM has turned more hawkish as resilient growth meets rising and broader inflation. Inflation could stay near the RBI's upper tolerance limit through mid-2027. A proposed US tariff on Indian goods is an added external risk.",
+       "points": [
+        "50bp hike to 6.0% expected at this week's MPC",
+        "November CPI seen at 6.4% YoY",
+        "3Q GDP expected at 8.0% YoY",
+        "US has proposed a 25% tariff on Indian goods",
+        "Tariff could fall to 17% under a trade deal"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "October IIP surged 13.2% YoY, a three-year high versus 12.5% consensus, though CLSA still sees H2 FY27 GDP moderating.",
+      "source": "CLSA — India economics: IIP surges to 3-year high in Oct 2026 (+12 more in Outlook)",
+      "received": "02:44",
+      "detail": {
+       "summary": "Strength was broad-based, led by manufacturing and power, and supports near-term growth. CLSA still expects GDP to moderate in 2HFY27 on El Niño-led demand weakness, weak fiscal capex growth, higher inflation and an unfavourable base.",
+       "points": [
+        "Manufacturing +14.3% YoY vs 7.1% in September",
+        "Electricity generation +21% YoY, highest in about 4.5 years",
+        "Capital goods +22.5% YoY; consumer goods +15.8%",
+        "IIP +7.6% YoY in 7MFY27, strongest in three years",
+        "September IIP revised down to 6.3% from 6.7%"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Other coverage-adjacent",
+    "bullets": [
+     {
+      "text": "BofA keeps Hyundai Motor India at Buy, PO Rs2,400 against Rs1,982, saying the ~10% pullback is overdone and the recent metals correction helps margins.",
+      "source": "BofA — HYUNDAI IN: Hyundai Motor India: Lagging the rally, not the cycle & metals a tailwind too. Maintain Buy",
+      "received": "13:23",
+      "detail": {
+       "summary": "BofA reads the stock's fall from its recent high as a premature verdict on Bayon's slow start. It sees fixable causes (launch timing, Creta discounting, CNG variant due in January) and expects margins to recover from a 1H FY27 trough.",
+       "points": [
+        "PO Rs2,400 vs price Rs1,982",
+        "25%+ EPS CAGR cited",
+        "Margin bottomed ~9.5% in 1H F27; 2H recovery to 11-12%",
+        "Levers: TN plant incentives, Sep + Nov price hikes, operating leverage",
+        "Metals correction named as a tailwind"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "ICICI Securities upgrades Siemens Energy India to BUY from ADD, TP Rs3,750 (21% upside), on a ~Rs204bn order book and ~Rs3.5trn transmission capex pipeline.",
+      "source": "ICICI Securities — ICICI Securities | Morning Note 30th November'26",
+      "received": "08:40",
+      "detail": {
+       "summary": "The upgrade rests on better-than-expected profitability and order visibility, with FY27-28E EPS raised. Transmission led the quarter, and the company plans to double transformer and switchgear capacity in FY27. A read-across for the power transmission demand backdrop.",
+       "points": [
+        "Q4 revenue +30% YoY to INR34.5bn; EBITDA +72%, OPM 23.8%",
+        "Order inflow 1.9x YoY to INR45.1bn; order book ~INR204bn",
+        "Transmission capex ~INR3.5trn over 4-5 years",
+        "FY27/FY28E EPS raised 8.7%/6.8%; valued at 55x FY28E",
+        "Export share expanded to 30%"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Listed corporate capex hit Rs13.7trn trailing twelve months, 1.2x central government capex, with industrials up 27%, utilities 22% and auto 28%; energy and cement lagged.",
+      "source": "ICICI Securities — ICICI Securities | Morning Note 30th November'26 (+37 more in Outlook)",
+      "received": "08:40",
+      "detail": {
+       "summary": "The strategy note says private capex is now outrunning government capex, led by industrials, utilities and autos. It argues healthy internal funding and record-low leverage point to a coming corporate releveraging cycle. Cement is flagged as a laggard in capex growth.",
+       "points": [
+        "Capex INR13.7trn vs central government INR11.4trn",
+        "Capex-to-depreciation 2.0x; record 178 companies committing >INR10bn each",
+        "Utilities +22%, industrials +27%, auto +28%, IT +82% YoY",
+        "CFO/capex 1.4x; corporate leverage at record low",
+        "Energy and cement lagged"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   }
+  ],
+  "quiet": []
+ },
+ "global": {
+  "ai_semis": [
+   {
+    "text": "SOX rose 2.74% with Broadcom +3.83% and TSMC ADR +3.40%; Nvidia gained 1.37% and AMD 0.76% in a tech-led rebound.",
+    "source": "markets file (Yahoo closes, 30 Nov)"
+   },
+   {
+    "text": "The rally was narrow, with over 60% of S&P stocks lower; Alphabet +7.1% led, Semis +2.8%, Hardware +3.5%, Software lagged.",
+    "source": "JPM — Overnight Brief 12/1"
+   },
+   {
+    "text": "Jensen Huang faces closed-door House sessions Tuesday and public Senate Banking testimony Thursday; Nvidia rolled out new compliance measures.",
+    "source": "JPM — Overnight Brief 12/1"
+   }
+  ],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": null
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ }
+}
