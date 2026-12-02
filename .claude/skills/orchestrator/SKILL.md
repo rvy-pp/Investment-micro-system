@@ -1,6 +1,6 @@
 ---
 name: orchestrator
-description: "The day-end watch over every book leg and its case agent: load today's closes, re-mark every case's juice, flag own moves / juice moves / revisions / prints due, search mail daily for new house targets and send the leg's agent to re-strike its anchor, and on the rota's sector day (Mon cement, Tue IT, Wed steel, Thu metals & mining, Fri EMS) sweep that sector's mail and news, hand it to the case agents, run them, and report at market end. Use for the case-orchestrator scheduled task, or when asked to run the orchestrator, the day-end check, the sector review, or to have the agents check in."
+description: "The day-end watch over every book leg and its case agent: load today's closes, re-mark every case's juice, flag own moves / juice moves / revisions / prints due, search mail daily for new house targets and send the leg's agent to re-strike its anchor, and on the rota's sector day (Mon cement, Tue IT, Wed ferrous & mining, Thu non-ferrous & power, Fri EMS) sweep that sector's mail and news, hand it to the case agents, run them, and report at market end. Use for the case-orchestrator scheduled task, or when asked to run the orchestrator, the day-end check, the sector review, or to have the agents check in."
 ---
 
 # Orchestrator — the day-end watch over the case agents

@@ -1598,7 +1598,10 @@ is to dispatch the case agents.
   Only a check that finds information sends the leg's agent back to its case,
   off-rota.
 - **The rota** (`specs/book.yaml orchestrator:`): Mon cement, Tue IT (PM),
-  Wed steel (PM), Thu zinc/aluminium/mining, Fri EMS. **Every dictated group
+  Wed ferrous & mining (PM), Thu non-ferrous and power, Fri EMS. The book's
+  headings are the PM's IMS tags since 2026-12-02: STEEL + MINING became
+  FERROUS & MINING, ZINC + ALUMINIUM became NON-FERROUS (`case_bands`,
+  `case_valuation` and `case_anchor` moved with STEEL). **Every dictated group
   must sit on exactly one weekday**, and each run refuses it otherwise. A group
   added to `pairs` and missing from the rota would never be reviewed.
 - **Sector day:** `--sector today` builds the pack: the window since the

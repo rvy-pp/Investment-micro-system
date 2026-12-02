@@ -145,7 +145,10 @@ pairs:
     - {name: KPIT_TELX,     long: [KPITT],    short: [TELX],  since: "2026-11-06"}
     - {name: LTTS_TELX,     long: [LTTS],     short: [TELX]}
     - {name: MPHL_PSYS,     long: [MPHL],     short: [PSYS]}
-  STEEL:
+  # PM, 2026-12-02: "steel and mining now belong in the Ferrous & Mining tag;
+  # Aluminium and zinc now belong in Non-ferrous." STEEL and MINING were two
+  # headings until then; ZINC and ALUMINIUM likewise. Pairs and dates unchanged.
+  "FERROUS & MINING":
     - {name: JSTL_TATA,     long: [JSTL],     short: [TATA],  until: "2026-11-05"}
     # PM, 2026-10-25: "Jindal and SAIL are two different pairs with Tata steel
     # as a short for now." JINDA_SAIL (SAIL short 04-09 .. 30-09) closed 01-10
@@ -162,6 +165,7 @@ pairs:
     - {name: JINDALSTEL_JSTL, long: [JINDA],  short: [JSTL],  since: "2026-11-06"}
     - {name: SAIL_JSTL,     long: [SAIL],     short: [JSTL],  since: "2026-11-06"}
     - {name: TATA_JSTL,     long: [TATA],     short: [JSTL],  since: "2026-11-06"}
+    - {name: COAL_NMDC,     long: [COAL],     short: [NMDC]}
   EMS:
     - {name: KAYNES_DIXON,  long: [KAYNE],    short: [DIXON]}
     - {name: SYRMA_DIXON,   long: [SYRMA],    short: [DIXON]}
@@ -177,17 +181,14 @@ pairs:
     # PM, 2026-11-09: "Dalmia is not a pair". Dalmia left the book after the
     # 2026-10-23 snapshot; Ambuja's short stays on as a lone leg.
     - {name: DALBHARA_ACEM, long: [DALBHARA], short: [ACEM],  until: "2026-10-23"}
-  ZINC:
+  NON-FERROUS:
     # PM, 2026-09-23 (same instruction): the pair REVERSED on 2026-09-21 with
     # the U6 -> V6 roll — long HZ / short VEDL. The old direction VEDL_HZ
     # closed at -797.01 on the IMS's own finals (chain: -864, $67 short at
     # the 09-18 last-seen). Its realized P&L sits in N.A. from 2026-09-22.
     - {name: HZ_VEDL,       long: [HZ],       short: [VEDL]}
-  ALUMINIUM:
     - {name: HNDL_NACL,     long: [HNDL],     short: [NACL]}
     - {name: VAML_NACL,     long: [VAML],     short: [NACL]}
-  MINING:
-    - {name: COAL_NMDC,     long: [COAL],     short: [NMDC]}
 
 # analysis_exclude: dictated legs kept OFF the Book tab's Analysis sub-tab,
 # and with it off the case agents, the orchestrator and every per-stock check.
@@ -386,7 +387,7 @@ case_bands:
   CEMENT: {multiple_sigma: {window_weeks: 90, change_weeks: 13}}
   # PM, 2026-11-03, on the JSW Steel agent: "earlier method of valuation
   # aggregation and so forth" — the cement method carried to steel.
-  STEEL: {multiple_sigma: {window_weeks: 90, change_weeks: 13}}
+  "FERROUS & MINING": {multiple_sigma: {window_weeks: 90, change_weeks: 13}}
   # POWER (2026-11-09, Power Grid): P/E, the σ range on the trailing P/E from
   # screener, the same rule as IT. A regulated utility's earnings barely move
   # between scenarios; the multiple is where the range is.
@@ -398,7 +399,7 @@ case_bands:
 # sectors are P/E. The brief refuses a build whose `valuation` disagrees.
 case_valuation:
   CEMENT: ev_ebitda
-  STEEL: ev_ebitda       # PM, 2026-11-03 (JSW Steel): the cement method; steel houses value on EV/EBITDA
+  "FERROUS & MINING": ev_ebitda       # PM, 2026-11-03 (JSW Steel): the cement method; steel houses value on EV/EBITDA
 
 # case_valuation_names: a NAME that runs on another multiple than its sector,
 # by ticker token (PM, 2026-11-22, on NTPC: "Switch to EV/EBITDA"; Power Grid
@@ -427,7 +428,7 @@ case_valuation_names:
 case_anchor:
   IT: median
   CEMENT: median
-  STEEL: median          # PM, 2026-11-03: "earlier method of valuation aggregation"
+  "FERROUS & MINING": median          # PM, 2026-11-03: "earlier method of valuation aggregation"
   POWER: median          # 2026-11-09, Power Grid: the IT rule, implied P/E = TP / consensus EPS
 
 # orchestrator: the day-end watch over every dictated leg and its case agent
@@ -478,8 +479,8 @@ orchestrator:
   rota:
     Mon: [CEMENT]
     Tue: [IT LARGECAP, IT MIDCAP]
-    Wed: [STEEL]
-    Thu: [ZINC, ALUMINIUM, MINING, POWER]   # POWER is a coverage group (analysis_coverage), 2026-11-09
+    Wed: ["FERROUS & MINING"]   # steel + mining since 2026-12-02 (mining moved here from Thu)
+    Thu: [NON-FERROUS, POWER]   # POWER is a coverage group (analysis_coverage), 2026-11-09
     Fri: [EMS]
   move_flag_pp: 3.0
   juice_flag_pp: 1.0
