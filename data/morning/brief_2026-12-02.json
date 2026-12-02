@@ -1,0 +1,382 @@
+{
+ "date": "2026-12-02",
+ "generated_at": "2026-12-02T08:11:30+05:30",
+ "mail": {
+  "window": "24h to 08:10 IST",
+  "n_scanned": 133,
+  "sectors": [
+   {
+    "sector": "Non-ferrous",
+    "bullets": [
+     {
+      "text": "Kotak estimates Nifty200 Momentum 30 rebalancing outflows of $58mn Hindalco, $48mn Vedanta and $30mn NALCO, effective 30-Dec close.",
+      "source": "Kotak (Ojas Shah) — [Kotak] Nifty200 Momentum 30 Index Rebalancing Estimates",
+      "received": "14:56",
+      "detail": {
+       "summary": "Index deletions create a known passive selling overhang on three non-ferrous names into month end. NSE announces the final changes in the first half of December; these are Kotak's estimates, not confirmed. Flow is sized against average daily volume, so NALCO's 1.8x is the heaviest relative load.",
+       "points": [
+        "Hindalco: -$58mn, 1.3x ADV",
+        "Vedanta: -$48mn, 1.6x ADV",
+        "NALCO: -$30mn, 1.8x ADV",
+        "Effective at close of 30-Dec",
+        "NSE announcement due first half of December"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "LME zinc rose about 1.5% on Monday on Nyrstar Australia supply concerns while copper fell nearly 1% as the dollar hit 104.43.",
+      "source": "Emkay — Commodity Market Report: Dollar strength weighs on metals; crude slides 21% in November",
+      "received": "09:59",
+      "detail": {
+       "summary": "Zinc is the outlier in a dollar-led metals sell-off, supported by Nyrstar supply worries, which favours Hindustan Zinc over the aluminium names. Rupee strength to 92.40 trimmed MCX prices, with aluminium down about 1% and zinc up nearly 0.7%.",
+       "points": [
+        "LME zinc +~1.5%, copper -~1% on Monday",
+        "DXY high 104.43",
+        "Rupee +~60 paise to 92.40/USD",
+        "MCX aluminium -~1%, zinc +~0.7%",
+        "Nifty closed over 2% higher"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Steel",
+    "bullets": [
+     {
+      "text": "Tata Steel scrapped the Rs280bn APL Apollo asset transfer on 1-Dec; Rs2,301.40 open offer stands, maximum stake falls to 42.47% from 52.38%.",
+      "source": "BofA — APAT IN: APL Apollo Tubes: Deal reset: Tata Steel in; risks remain - UNDERPERFORM",
+      "received": "23:04",
+      "detail": {
+       "summary": "Tata Steel dropped the transfer of its tubes & color-coated businesses after shareholder feedback but keeps control ambitions via the open offer. BofA sees a near-term positive for APAT, outweighed by founder-overhang and execution risk, so it holds Underperform.",
+       "points": [
+        "Open offer for 26% at Rs2,301.40/sh unchanged, about 45% above CMP Rs1,587",
+        "TSL buys 16.47% from promoter; promoter keeps 9.91%, 36-month lock-in",
+        "Max TSL stake 42.47% vs 52.38% earlier",
+        "TSL to nominate Chairperson and CEO/MD post open offer",
+        "BofA PO unchanged at Rs1,700, Underperform"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Tata Steel: Emkay cuts TP 9.5% to Rs190 (BUY) as the lost asset-sale cushion lifts net funding; Ambit stays SELL on Rs105.5bn day-one value loss.",
+      "source": "Emkay — Tata Steel: The price of strategic ambition; BUY; Target: Rs190",
+      "received": "01:21",
+      "detail": {
+       "summary": "Both houses say the restructured deal leaves Tata Steel carrying the cost without the Rs280bn monetisation. Emkay still sees upside and trims the target for the 16.47% stake outflow; Ambit argues dilution and day-one value destruction are worse than the original plan and sees insufficient upside to turn buyer.",
+       "points": [
+        "Emkay: max outlay Rs264bn vs Rs323bn, but net outflow was ~Rs43bn under original plan",
+        "Emkay: 16.47% stake outflow Rs96.8bn, FY28E net debt Rs861bn, leverage 2.0x",
+        "Emkay: deal still implies ~25x EV/EBITDA; TP Rs190 from Rs210",
+        "Ambit: ~Rs24bn extra annual interest; FY29E EPS dilution -4.2%",
+        "Ambit: SoTP loss Rs105.5bn at Rs1,670/sh APAT, post-tax deal RoCE ~3.2%"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "APL Apollo: Elara upgrades to Accumulate from Sell, TP Rs1,803 from Rs1,413 on 28% higher FY29E EPS; BofA stays Underperform, PO Rs1,700.",
+      "source": "Elara — APL Apollo Tubes - Revised transaction allays earnings drag - Accumulate - TP INR 1,803 (+8 more in Outlook)",
+      "received": "00:28",
+      "detail": {
+       "summary": "Removing the Rs280bn acquisition erases the debt burden and extra depreciation that Elara had modelled as earnings drag, so it reverses its dilution call at an unchanged 25x multiple. BofA reads the same news as positive near term but keeps Underperform on founder stepping back and a possible future Tata combination.",
+       "points": [
+        "Elara FY29E earnings +28%; FY27E/FY28E trimmed ~2%/8%",
+        "Elara TP Rs1,803, 25.0x March 2029E P/E, 14% upside",
+        "Open offer adds to return: weighted average ~24% per Elara",
+        "Elara risk: widening primary-secondary pipe gap, management change slowdown",
+        "BofA: 21x P/E, 15x EV/EBITDA, PO Rs1,700 unchanged"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Cement",
+    "bullets": [
+     {
+      "text": "CLSA channel checks: 3Q spreads beat initial estimates as Rs50-100/t fuel cost rise is outweighed by 1-2% price hikes; top picks UltraTech, Shree, Dalmia.",
+      "source": "CLSA — India cement: Feet on the street",
+      "received": "19:22",
+      "detail": {
+       "summary": "Demand tapered in November on holidays and northern pollution curbs, but pricing and operating leverage lift 3Q profitability QoQ. Fuel prices have eased from the October peak, with most relief reaching earnings from March; FY28 demand faces a high base and state elections.",
+       "points": [
+        "Prices +1-2%; East/Central Rs7-15/bag (~4%), others Rs4-5/bag, South flat",
+        "Fuel cost +Rs50-100/t vs price rise Rs50-60/t",
+        "Petcoke US$188/t peak in Oct, spot US$171/t; imported coal US$155 to US$152/t",
+        "Cement stocks up 11-15% over past month",
+        "Industry utilisation 70%+; 3Q industry growth guided 6-8%"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Mining",
+    "bullets": [
+     {
+      "text": "Coal India November dispatch 69.2mt (+8.9% yoy), production 71.2mt (+4.7%); e-auction premium 120% on 91% allocation, FY27 YTD premium 74%.",
+      "source": "Kotak — [Kotak] Coal India | Dispatch volumes increased 8.9% yoy in November 2026; production volumes also increased 4.7% yoy",
+      "received": "15:30",
+      "detail": {
+       "summary": "Dispatch growth came off a weak base and ~11% power demand, with power-plant stocks recovering from a five-year low. High allocation and premiums mean October-November e-auction earnings likely stayed healthy, though YTD production still lags dispatch.",
+       "points": [
+        "Nov dispatch 69.2mt, +8.9% yoy, -1.6% mom",
+        "YTD dispatch 523.9mt +9.2%; production 459.4mt +1.3%",
+        "Power-plant stock 8.1 days vs 6.5 days five-year low in Oct",
+        "E-auction 120% premium; 9.62mt of 10.59mt offered allocated",
+        "Imported coal ~US$124/t in Nov"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Emkay cuts Coal India target 10.5% to Rs425 (ADD kept), EV/EBITDA to 4.5x, on holdco discount and lower subsidiary ownership post-listing.",
+      "source": "Emkay — Coal India: Production recovery gains traction; valuation headwinds persist; ADD; Target: Rs425",
+      "received": "01:38",
+      "detail": {
+       "summary": "Operations are improving but valuation is the issue: Emkay lowers its multiple because CIL's economic interest in subsidiaries falls after listings and a holdco discount persists. Upside to the new target is only 7.9% from Rs394.",
+       "points": [
+        "TP Rs425 from Rs475; upside 7.9% vs CMP Rs394",
+        "Nov production 71.2mt, FY27 run-rate 789mt vs Emkay 800mt",
+        "Offtake run-rate 815mt (+9.6% yoy); Apr-Nov output ~26mt below target",
+        "FY27 YTD offtake exceeded production by 61mt (inventory drawdown)",
+        "Thermal generation +11.6% yoy in Nov"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "NMDC November iron ore production up 20% yoy and sales up 8% per a headline in Kotak's wrap; volumes not stated in the mail.",
+      "source": "Kotak — BFSI Daily Wrap: December 2, 2026",
+      "received": "06:17",
+      "detail": {
+       "summary": "The wrap only links a CNBC-TV18 story headlined with NMDC's November production and sales growth; no tonnage appears in the body text. The linked URL slug mentions 6.01 million tonnes of production, unconfirmed in the mail itself.",
+       "points": [
+        "Production +20% yoy in November",
+        "Sales +8% yoy in November",
+        "Link slug cites 6.01 million tonnes production (not body text)",
+        "No sales tonnage stated"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "EMS",
+    "bullets": [
+     {
+      "text": "Aditya Birla Money initiates Cyient DLM at BUY, TP Rs1,000 (45x Sep'28E EPS); H1FY27 revenue +30%, order book Rs28.1bn.",
+      "source": "Aditya Birla Capital — Initiating Coverage | Cyient DLM (BUY): Qualified to Scale",
+      "received": "07:16",
+      "detail": {
+       "summary": "A new house initiating on a peer EMS name at a rich 45x forward multiple, resting on defence-led re-acceleration after the FY26 decline and margin expansion. Useful as a valuation reference for the covered EMS set, not a direct read on Dixon or Kaynes.",
+       "points": [
+        "H1FY27 revenue +30%; momentum expected in H2",
+        "Record order book Rs28.1bn, 18-24 months executable",
+        "EBITDA margin 9.3% FY27E to 11.8% FY29E",
+        "FY26-29E revenue/EBITDA/PAT CAGR 29%/36%/41%",
+        "TP Rs1,000 at 45x Sep'28E EPS"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "Nov'26 power generation rose 11.2% YoY to 149.2BU on 29.8% renewables growth, while hydro fell 23.5%; DAM price up 33% to Rs4.08.",
+      "source": "Elara — Power generation up 11.2% in Nov'26",
+      "received": "18:07",
+      "detail": {
+       "summary": "Demand is running hot and coal is carrying the base, with coal generation up 11.2% and RES up 29.8%. Spot prices are 25-33% higher YoY, which helps merchant capacity, while hydro's 23.5% drop is the drag.",
+       "points": [
+        "Generation 149.2BU, +11.2% YoY; YTD FY27 1,382BU, +11.5%",
+        "Peak demand 234.5GW on 30 Nov; high 235.6GW on 27 Nov",
+        "Coal +11.2%, nuclear +36.1%, RES +29.8%, hydro -23.5%",
+        "DAM price +33% to Rs4.08/unit; RTM +25% to Rs3.9/unit",
+        "DAM volume -15% YoY; RTM volume +34%"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "CLSA keeps NHPC at Rs117 TP, O-PF: Subansiri Lower 1.25GW of 2GW commissioned, rest by Jun'27, driving 49% regulated-equity growth.",
+      "source": "CLSA — India Power: North East Hydro power tour (NHPC, TP Rs117, HC O-PF)",
+      "received": "09:31",
+      "detail": {
+       "summary": "The site visit says NHPC's earnings step-change is visible and funded: Subansiri completes by June 2027 and a US$1.4bn Arunachal dam contract is awarded. CLSA expects regulated equity and EPS to roughly double on this.",
+       "points": [
+        "Subansiri Lower: 1.25GW of 2GW commissioned, balance by Jun 2027",
+        "Regulated equity +49% YoY; +90% over FY26-30 vs 31% past five years",
+        "Arunachal dam contract US$1.4bn; 3 more projects worth US$8.5bn by FY28",
+        "EPS to double, ROE +810bps over FY26-28",
+        "TP Rs117, rating HC O-PF"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "IT / AI-tech",
+    "bullets": [
+     {
+      "text": "Accenture buys 70% of VW's IAV; JPM stays Neutral on auto ER&D, ranking KPIT > Tata Tech > LTTS > Tata Elxsi.",
+      "source": "JPM — India Auto ER&D: Everyone wants a piece of the pie - but why?",
+      "received": "16:35",
+      "detail": {
+       "summary": "EU autos are outsourcing ER&D to cut costs, a second instance after TCS buying Porsche's MHP, which is positive for Indian ER&D providers' cost arbitrage. But the acquired bases are flat to shrinking, so JPM sees no near-term organic growth and stays Neutral on all.",
+       "points": [
+        "Accenture to acquire 70% of IAV; VW stake 50% to 30%",
+        "IAV CY24 revenue broadly flat at EUR911mn",
+        "MHP (TCS) CY25 revenue EUR742mn, down 11% YoY",
+        "Neutral on all Auto ER&D; EU auto still not out of the woods",
+        "Pecking order: KPIT > Tata Tech > LTTS > Tata Elxsi"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Mphasis is withholding variable pay for all employees on margin pressure, per Mint, flagged by Kotak's news wrap.",
+      "source": "Kotak — TECHNOLOGY NEWS WRAP DECEMBER 02, 2026",
+      "received": "05:44",
+      "detail": {
+       "summary": "The wrap carries only the headline from Livemint, with no figures: Mphasis is holding back variable pay across the company because margins are weak. It points to cost levers being pulled to defend margin, though the wrap gives no size or quarter.",
+       "points": [
+        "Headline: Mphasis employees pay the price for weak margins",
+        "Variable pay withheld for all employees, per Livemint",
+        "No quantum or quarter given in the wrap"
+       ],
+       "read": "snippet"
+      }
+     },
+     {
+      "text": "Wipro CEO says the AI drag is fading and enterprise scale-up may come in six months, per ET headline in Kotak's wrap.",
+      "source": "Kotak — TECHNOLOGY NEWS WRAP DECEMBER 02, 2026",
+      "received": "05:44",
+      "detail": {
+       "summary": "Wipro management is signalling that AI-led deflation on existing work is easing and that enterprise-scale AI projects could begin converting within six months. The wrap carries only the headline; treat it as a demand-timing comment, not guidance.",
+       "points": [
+        "Wipro CEO: AI drag is fading",
+        "Enterprise scale-up may come in six months",
+        "Same wrap: Persistent launches FDE programme with Microsoft Foundry",
+        "Same wrap: HCLTech named AWS Auto & Manufacturing Partner of Year"
+       ],
+       "read": "snippet"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Macro & strategy",
+    "bullets": [
+     {
+      "text": "Emkay sees a 50bp RBI hike this week as a distinct possibility, with 25bp the close alternative and terminal repo at 6.25%.",
+      "source": "Emkay — RBI MPC: Outsized hike in play, with communication set to be key",
+      "received": "21:13",
+      "detail": {
+       "summary": "Inflation keeps overshooting RBI projections and is broadening, so Emkay argues for front-loading, but warns a split MPC vote could tip it to 25bp. Guidance matters more than the quantum.",
+       "points": [
+        "3QFY27 CPI forecast ~6.3% vs RBI's 6%",
+        "CPI items above 6% inflation: ~30% in Oct-26 vs ~7% a year ago",
+        "Core ex-precious metals 3M/3M annualised ~5.2% vs <3% in Apr-26",
+        "Inflation seen above 6% for next three quarters",
+        "Emkay FY27 GDP growth 7.4%"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak pencils 25bp repo hikes in both December and February after the 7.9% 2QFY27 GDP print, preferring to keep room in hand.",
+      "source": "Kotak sales — GDP 7.9% print - GFCF leads the way; Fiscal under control",
+      "received": "08:39",
+      "detail": {
+       "summary": "Strong GFCF growth gives RBI room to front-load, yet Kotak expects restraint with inflation near 6% until 1QFY28 and a ~100bps real-rate target. It sits against Emkay's 50bp risk, so the vote and guidance are the swing.",
+       "points": [
+        "GDP 7.9% yoy vs Kotak 7.8%; GFCF 10.4%, exports 15%",
+        "GDP deflator 4.2% vs 2.3% in 1QFY27",
+        "Kotak FY27E GDP 7.4% (was 7.2%); FY28E 6.8%",
+        "Crude easing may allow excise-duty cut reversal in 4QFY27-1QFY28",
+        "FIIs net bought USD1.08bn; Nifty breached 26000"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "FPIs put Rs1,520bn into Indian equities in November against DII outflows of Rs578bn; Nifty +13.4%, forward P/E 19.2x.",
+      "source": "PhillipCapital — Strategy (Nov'26): Nifty's best month in over 6 years as FIIs return with record flows (+6 more in Outlook)",
+      "received": "15:50",
+      "detail": {
+       "summary": "Flows reversed from October's Rs212bn FPI outflow as the AI-stock turmoil pushed allocations towards India, but the rerating is large: forward P/E was 16.9x a month earlier. Large caps led, so crowding in financials is the risk.",
+       "points": [
+        "Nifty +13.4% mom vs FTSE EM -0.5%",
+        "Forward P/E 19.2x vs 16.9x in October",
+        "Financials +7.4% contribution; HDFC Bank +26%, SBI +21%",
+        "Midcap +9.9%, smallcap +6.5%, both lagging large caps",
+        "IT 24% below its 1-year peak"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Other coverage-adjacent",
+    "bullets": [
+     {
+      "text": "Kotak's December All-Season concentrated quant portfolio holds Hindalco, L&T, Coal India, Titan and Power Grid after Nifty's 13.4% November rally.",
+      "source": "Kotak — [Kotak] Quant Research: Low Volatility holds up as the market rallies",
+      "received": "06:42",
+      "detail": {
+       "summary": "Three covered names (Hindalco, Coal India, Power Grid) are in the model's concentrated December picks, a mild supportive factor signal. Materials stays a meaningful exposure in the Broad portfolio and Technology moves to a moderate overweight from underweight.",
+       "points": [
+        "Nifty-50 +13.4% in November",
+        "Low Volatility +11.1% Concentrated, +11.3% Broad",
+        "All-Season trailed Nifty by 7.7% (Concentrated), 6.8% (Broad)",
+        "Financials underweight; Healthcare and Materials meaningful",
+        "Technology to moderate overweight from underweight"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   }
+  ],
+  "quiet": []
+ },
+ "global": {
+  "ai_semis": [
+   {
+    "text": "US semis +4.6% and hardware +4.9% as the AI trade bounced (NVDA +2.7%), while software lagged semis by 4.2% and MSFT fell 2.4%.",
+    "source": "JPM — Overnight Brief 12/2"
+   },
+   {
+    "text": "Tone at a broker conference stayed firm: NVDA reiterated +75% FY28 sales growth and no change in customer capex, KLAC/LRCX see CY27 WFE above $200bn.",
+    "source": "BofA — ASIA Daily: US Semis no slowdown"
+   },
+   {
+    "text": "Cerebras soared more than 17% on news of a team-up with Nvidia; Nvidia also moves to mandate GPU tracking against Chinese chip smuggling.",
+    "source": "Kotak — TECHNOLOGY NEWS WRAP DECEMBER 02, 2026"
+   }
+  ],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": null
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ }
+}
