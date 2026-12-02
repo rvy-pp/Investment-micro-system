@@ -518,11 +518,29 @@ def _selftest() -> None:
         conn.execute("INSERT INTO estimates VALUES ('sail','consensus_yahoo','FY28','eps','2026-10-09',0.0)")
         assert priced_auto(conn, "sail", today) is None; ok += 1
 
+        # The pair this block works on is read from the LIVE book every run
+        # (dictation + IMS tag pairs, book_io.effective_pairs), never named
+        # here: the PM re-cuts pairs, and a hardcoded TECHM_LTM failed the
+        # day it left the book (2026-12-02). Any working one-vs-one pair will
+        # do; its two legs get fixture consensus so `priced` is automatic.
+        live_pairs = view(conn, today, defaults=False)["pairs"]
+        lp = next((x for x in live_pairs if x["direction"] in ("as_dictated", "reversed")
+                   and len(x["long"]) == 1 and len(x["short"]) == 1), None)
+        assert lp, "no one-vs-one pair on the live book to test with"
+        PN, L, S = lp["name"], lp["long"][0], lp["short"][0]
+        for e in (L, S):
+            if e in it:
+                continue
+            conn.execute("INSERT INTO entities VALUES (?, 'fx')", (e,))
+            conn.execute("INSERT INTO prices VALUES (?, '2026-10-09', 100.0)", (e,))
+            conn.execute("INSERT INTO estimates VALUES (?, 'consensus_yahoo', 'FY28', 'eps', '2026-10-09', 5.0)", (e,))
+        conn.commit()
+
         # entries: refusals each name their reason
         for bad, why in [({"entity": "nope", "step": "qbuild", "note": "x"}, "dictated legs"),
-                         ({"entity": "tech_mahindra", "step": "bogus", "note": "x"}, "step"),
-                         ({"entity": "tech_mahindra", "step": "qbuild", "note": "  "}, "note is empty"),
-                         ({"entity": "tech_mahindra", "step": "price", "note": "x",
+                         ({"entity": L, "step": "bogus", "note": "x"}, "step"),
+                         ({"entity": L, "step": "qbuild", "note": "  "}, "note is empty"),
+                         ({"entity": L, "step": "price", "note": "x",
                            "data": {"juice_pct": "4%"}}, "must be a number")]:
             try:
                 add_entry(conn, bad, today); raise AssertionError(f"accepted {bad}")
@@ -530,89 +548,96 @@ def _selftest() -> None:
                 assert why in str(e), (why, str(e)); ok += 1
 
         # latest row per step is live; history kept
-        add_entry(conn, {"entity": "tech_mahindra", "step": "price", "status": "partial",
+        add_entry(conn, {"entity": L, "step": "price", "status": "partial",
                          "note": "first view", "data": {"juice_pct": 1.0}}, today)
-        add_entry(conn, {"entity": "tech_mahindra", "step": "price", "status": "done",
+        add_entry(conn, {"entity": L, "step": "price", "status": "done",
                          "note": "revised", "data": {"juice_pct": 2.0, "juice_low": -1, "juice_high": 4}}, today)
         # defaults=False: the real case builds on disk would otherwise lend
         # their base juice to this fixture through default_lean()
         v = view(conn, today, defaults=False)
-        tm = next(s for s in v["stocks"] if s["entity"] == "tech_mahindra")
+        tm = next(s for s in v["stocks"] if s["entity"] == L)
         assert tm["juice"] == 2.0 and tm["steps"]["price"]["note"] == "revised" and len(tm["log"]) == 2; ok += 1
         assert tm["steps"]["priced"].get("auto") is True and tm["juice_source"] == "pm"; ok += 1
 
         # pair juice only when BOTH legs have juice
-        p = next(x for x in v["pairs"] if x["name"] == "TECHM_LTM")
+        p = next(x for x in v["pairs"] if x["name"] == PN)
         assert p["pair_juice"] is None and p["long_juice"] == 2.0; ok += 1
 
         # PM 2026-10-27: no lean -> the base is the default lean, labelled; a PM
         # lean always wins over a default (injected through the cache)
-        for e, val in (("ltimindtree", 6.5), ("tech_mahindra", 9.9)):
+        for e, val in ((S, 6.5), (L, 9.9)):
             _DEFAULT_LEAN[(e, today.isoformat(), id(conn))] = val
         vd = view(conn, today)
-        lt = next(s for s in vd["stocks"] if s["entity"] == "ltimindtree")
-        tm = next(s for s in vd["stocks"] if s["entity"] == "tech_mahindra")
+        lt = next(s for s in vd["stocks"] if s["entity"] == S)
+        tm = next(s for s in vd["stocks"] if s["entity"] == L)
         assert lt["juice"] == 6.5 and lt["juice_source"] == "default_base"; ok += 1
         assert tm["juice"] == 2.0 and tm["juice_source"] == "pm"; ok += 1      # the PM's lean wins
-        p = next(x for x in vd["pairs"] if x["name"] == "TECHM_LTM")
+        p = next(x for x in vd["pairs"] if x["name"] == PN)
         assert p["pair_juice"] == round(2.0 - 6.5, 2); ok += 1
-        _DEFAULT_LEAN[("ltimindtree", today.isoformat(), id(conn))] = None  # no build: still no juice
-        assert next(s for s in view(conn, today)["stocks"] if s["entity"] == "ltimindtree")["juice"] is None; ok += 1
+        _DEFAULT_LEAN[(S, today.isoformat(), id(conn))] = None  # no build: still no juice
+        assert next(s for s in view(conn, today)["stocks"] if s["entity"] == S)["juice"] is None; ok += 1
 
-        add_entry(conn, {"entity": "ltimindtree", "step": "price", "note": "short leg view",
+        add_entry(conn, {"entity": S, "step": "price", "note": "short leg view",
                          "data": {"juice_pct": -1.5}}, today)
-        p = next(x for x in view(conn, today)["pairs"] if x["name"] == "TECHM_LTM")
+        p = next(x for x in view(conn, today)["pairs"] if x["name"] == PN)
         assert p["pair_juice"] == 3.5; ok += 1     # long +2.0 minus short -1.5
 
         # an agent's re-strike logs the RANGE only, after the PM's lean: the lean
         # must survive it (it used to fall to the default base) and the range moves
-        add_entry(conn, {"entity": "ltimindtree", "step": "price", "status": "partial", "via": "agent:ltm-agent",
+        add_entry(conn, {"entity": S, "step": "price", "status": "partial", "via": "agent:ltm-agent",
                          "note": "anchor re-struck", "data": {"juice_low": -4.0, "juice_high": 1.0}}, today)
-        lt = next(s for s in view(conn, today)["stocks"] if s["entity"] == "ltimindtree")
+        lt = next(s for s in view(conn, today)["stocks"] if s["entity"] == S)
         assert lt["juice"] == -1.5 and lt["juice_source"] == "pm" and lt["juice_low"] == -4.0; ok += 1
         assert lt["steps"]["price"]["status"] == "done"; ok += 1                   # a live lean keeps the step done
-        add_entry(conn, {"entity": "ltimindtree", "step": "price", "note": "PM drops the lean",
+        add_entry(conn, {"entity": S, "step": "price", "note": "PM drops the lean",
                          "data": {"clear_lean": True}}, today)
-        lt = next(s for s in view(conn, today, defaults=False)["stocks"] if s["entity"] == "ltimindtree")
+        lt = next(s for s in view(conn, today, defaults=False)["stocks"] if s["entity"] == S)
         assert lt["juice"] is None and lt["juice_source"] is None; ok += 1         # an explicit clear clears
-        add_entry(conn, {"entity": "ltimindtree", "step": "price", "status": "partial", "via": "agent:ltm-agent",
+        add_entry(conn, {"entity": S, "step": "price", "status": "partial", "via": "agent:ltm-agent",
                          "note": "range only", "data": {"juice_low": -4.0, "juice_high": 1.0}}, today)
-        lt = next(s for s in view(conn, today, defaults=False)["stocks"] if s["entity"] == "ltimindtree")
+        lt = next(s for s in view(conn, today, defaults=False)["stocks"] if s["entity"] == S)
         assert lt["steps"]["price"]["status"] == "partial"; ok += 1                # no lean: a range stays partial
 
         # roster is the dictated legs, every one mapped, sides from the dictation
         r = roster()
         assert len(r) == expected_legs(), (len(r), expected_legs())
         assert all(x["side"] != "both" for x in r), [x["entity"] for x in r if x["side"] == "both"]
-        assert next(x for x in r if x["entity"] == "tech_mahindra")["side"] == "long"
-        assert next(x for x in r if x["entity"] == "ltimindtree")["side"] == "short"; ok += 1
-        # the HELD side wins (PM 2026-11-07): a fixture book with TECHM and
-        # LTM flipped reads them that way, says so, and reverses the pair;
-        # TCS long beside an INFO that went long breaks TCS_INFO
-        fx = {"TECHM": "S", "LTM": "L", "TCS": "L", "INFO": "L"}
-        rf = {x["entity"]: x for x in roster(sides=fx)}
-        assert rf["tech_mahindra"]["side"] == "short" and rf["tech_mahindra"]["dictated_side"] == "long"
-        assert rf["tcs"]["side"] == "long" and "dictated_side" not in rf["tcs"]
-        dp = {p["name"]: p for p in dictated_pairs(sides=fx)}
-        assert dp["TECHM_LTM"]["direction"] == "reversed" and dp["TECHM_LTM"]["long"] == ["ltimindtree"]
-        assert dp["TCS_INFO"]["direction"] == "broken" and dp["TCS_INFO"]["short"] == []; ok += 1
+        assert next(x for x in r if x["entity"] == L)["side"] == "long"
+        assert next(x for x in r if x["entity"] == S)["side"] == "short"; ok += 1
+        # the HELD side wins (PM 2026-11-07), on a fixture dictation so the
+        # test does not depend on today's pairs: A and B held the other way
+        # round reverse A_B; C long beside a D that went long breaks C_D
+        fx = {"ticker_map": {"A": "a", "B": "b", "C": "c", "D": "d"},
+              "pairs": {"G": [{"name": "A_B", "long": ["A"], "short": ["B"]},
+                              {"name": "C_D", "long": ["C"], "short": ["D"]}]}}
+        hs = {"A": "S", "B": "L", "C": "L", "D": "L"}
+        rf = {x["entity"]: x for x in roster(fx, sides=hs)}
+        assert rf["a"]["side"] == "short" and rf["a"]["dictated_side"] == "long"
+        assert rf["c"]["side"] == "long" and "dictated_side" not in rf["c"]
+        dp = {p["name"]: p for p in dictated_pairs(fx, sides=hs)}
+        assert dp["A_B"]["direction"] == "reversed" and dp["A_B"]["long"] == ["b"]
+        assert dp["C_D"]["direction"] == "broken" and dp["C_D"]["short"] == []; ok += 1
+        # Fixture configs carry their own held sides: with none, roster() and
+        # expected_legs() read the LIVE book and add its IMS tag pairs (PM
+        # 2026-11-24), so a 3-leg fixture counted 33.
+        FXS = {"A": "L", "B": "S", "C": "L"}
         # cash names off (PM 2026-10-27), Syrma kept; the count follows the exclusion
         fx = {"ticker_map": {"A": "a", "B": "b", "C": "c"},
               "pairs": {"G": [{"name": "A_B", "long": ["A"], "short": ["B"]},
                               {"name": "C_B", "long": ["C"], "short": ["B"]}]}}
-        assert [x["entity"] for x in roster(fx)] == ["a", "b", "c"] and expected_legs(fx) == 3; ok += 1
+        assert [x["entity"] for x in roster(fx, sides=FXS)] == ["a", "b", "c"] and expected_legs(fx, sides=FXS) == 3; ok += 1
         fx["analysis_exclude"] = {"C": "cash"}
-        assert [x["entity"] for x in roster(fx)] == ["a", "b"] and expected_legs(fx) == 2; ok += 1
+        assert [x["entity"] for x in roster(fx, sides=FXS)] == ["a", "b"] and expected_legs(fx, sides=FXS) == 2; ok += 1
         # a coverage name (2026-11-09): on the roster with side "coverage", no
         # pair, its own group; counted by expected_legs; never in dictated_pairs
         fx["ticker_map"]["P"] = "p"; fx["analysis_coverage"] = [{"token": "P", "group": "POWER"}]
-        rp = roster(fx)
-        assert [x["entity"] for x in rp] == ["a", "b", "p"] and expected_legs(fx) == 3
+        rp = roster(fx, sides=FXS)
+        assert [x["entity"] for x in rp] == ["a", "b", "p"] and expected_legs(fx, sides=FXS) == 3
         assert rp[-1]["side"] == "coverage" and rp[-1]["pairs"] == [] and rp[-1]["group"] == "POWER"
         assert coverage_groups(fx) == ["POWER"]
-        assert all("p" not in p["long"] + p["short"] for p in dictated_pairs(fx)); ok += 1
+        assert all("p" not in p["long"] + p["short"] for p in dictated_pairs(fx, sides=FXS)); ok += 1
         fx["analysis_coverage"] = [{"token": "C", "group": "POWER"}]           # an excluded token stays excluded
-        assert [x["entity"] for x in roster(fx)] == ["a", "b"] and expected_legs(fx) == 2; ok += 1
+        assert [x["entity"] for x in roster(fx, sides=FXS)] == ["a", "b"] and expected_legs(fx, sides=FXS) == 2; ok += 1
         live = {x["token"] for x in r}
         assert "SYRMA" in live and not live & {"DALBHARA", "LTTS"}, live; ok += 1
         # a group's rows are contiguous (2026-11-12): a lone leg appended last
