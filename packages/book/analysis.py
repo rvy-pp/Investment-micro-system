@@ -383,20 +383,76 @@ def _entries(conn, ent: str) -> list[dict]:
 # the Kelly edge note, the orchestrator). The PM's own juice_pct always wins.
 # It is computed at read time, never written: a stored default would freeze at
 # the day it was written while the base moves with the price.
-_DEFAULT_LEAN: dict = {}
+_LIVE_RANGE: dict = {}
+_PIN: dict = {}        # selftest only: (entity, iso date) -> a range, bypassing the brief
 
 
-def default_lean(conn, ent: str, today: dt.date) -> float | None:
-    key = (ent, today.isoformat(), id(conn))
-    if key not in _DEFAULT_LEAN:
+def _range_key(conn, ent: str, today: dt.date) -> tuple:
+    """Everything the brief reads, cheaply: the case files (build, valuation,
+    deals — brief.json is only written by --json, so it is excluded), the
+    stock's sigma file, specs/book.yaml (anchor, band and multiple rules), this
+    stock's LATEST CLOSE, the newest row of prices / estimates (peers) and this
+    stock's log. Any of them moving re-runs the brief.
+
+    The latest close is read as a VALUE, not a rowid (fixed 2026-12-02).
+    prices_io writes with ON CONFLICT ... DO UPDATE, so a same-day close
+    revised in place (Yahoo improving its own close on a 15:00 double-click)
+    leaves MAX(rowid) unchanged: the first key held only MAX(rowid), and the
+    range stayed on the day's FIRST close until another new row landed.
+    Estimates are insert-only, so MAX(rowid) does see every new one."""
+    d = REPO / "data" / "analysis" / "cases" / ent
+    mt = max((f.stat().st_mtime for f in d.glob("*") if f.is_file() and f.name != "brief.json"),
+             default=0.0) if d.exists() else 0.0
+    sig = REPO / "data" / "analysis" / "multiples" / f"{ent}.json"
+    files = (mt, sig.stat().st_mtime if sig.exists() else 0.0,
+             BOOK_YAML.stat().st_mtime if BOOK_YAML.exists() else 0.0)
+    q = lambda sql, *a: conn.execute(sql, a).fetchone()
+    last = q("SELECT date, close FROM prices WHERE entity_id=? ORDER BY date DESC LIMIT 1", ent)
+    return (ent, today.isoformat(), files, tuple(last) if last else None,
+            q("SELECT MAX(rowid) FROM prices")[0], q("SELECT MAX(rowid) FROM estimates")[0],
+            q("SELECT MAX(id) FROM book_analysis WHERE entity_id=?", ent)[0])
+
+
+def live_range(conn, ent: str, today: dt.date) -> dict | None:
+    """Bear / base / bull juice on the headline year AT TODAY'S PRICE, from the
+    case build (case_brief.brief), or None for a stock with no build.
+
+    PM, 2026-11-12: "update the analysis sub tab daily ... calculate the
+    upside range everyday". The pane used to print the range the agent LOGGED
+    on its last run, frozen at that day's price: Ambuja's default lean (+7.8%,
+    the live base) sat BELOW its own logged range (+10.4% to +32.1%, 30-Oct),
+    and UltraTech showed +18.6 / +35.4 against a live +7.2 / +22.5. Like the
+    default lean, the range is computed at read time and never stored; the
+    agent's logged range stays in the log beside it."""
+    if (ent, today.isoformat()) in _PIN:
+        return _PIN[(ent, today.isoformat())]
+    # ONE entry per stock, replaced when its key moves: keyed on the full
+    # key, a server running for weeks kept every superseded range.
+    key = _range_key(conn, ent, today)
+    hit = _LIVE_RANGE.get(ent)
+    if not hit or hit[0] != key:
         import case_brief as cb                       # lazy: case_brief imports this module
         v = None
         if cb.load_build(ent):
             b = cb.brief(ent, conn, today, pairs=False)
             hfy = b.get("headline_fy")
-            v = (((b.get("scenarios") or {}).get("base") or {}).get("juice") or {}).get(hfy, {}).get("juice_pct")
-        _DEFAULT_LEAN[key] = v
-    return _DEFAULT_LEAN[key]
+            sc = b.get("scenarios") or {}
+            j = {k: ((sc.get(k) or {}).get("juice") or {}).get(hfy, {}).get("juice_pct")
+                 for k in ("bear", "base", "bull")}
+            px = (b.get("priced") or {}) if b.get("multiple") == "P/E" else (b.get("ev") or {})
+            if not px.get("price_date"):      # a build-consensus P/E leg (Power Grid) has no `priced`
+                c = cb._close_on(conn, ent, today.isoformat())
+                px = {"price_date": c[0], "price": c[1]} if c else {}
+            if j["base"] is not None:
+                v = {**j, "fy": hfy, "price": px.get("price"), "price_date": px.get("price_date"),
+                     "multiple": b.get("multiple")}
+        _LIVE_RANGE[ent] = (key, v)
+    return _LIVE_RANGE[ent][1]
+
+
+def default_lean(conn, ent: str, today: dt.date) -> float | None:
+    r = live_range(conn, ent, today)
+    return r["base"] if r else None
 
 
 def view(conn=None, today: dt.date | None = None, defaults: bool = True) -> dict:
@@ -435,13 +491,19 @@ def view(conn=None, today: dt.date | None = None, defaults: bool = True) -> dict
             # Kelly. The same shape pm_lean() fixed for the number itself.
             if le and "price" in steps and steps["price"].get("status") != "done":
                 steps["price"] = {**steps["price"], "status": "done", "lean_from": le["as_of"]}
-            if juice is None and defaults:
-                juice = default_lean(conn, s["entity"], today)
-                src = "default_base" if juice is not None else None
+            live_r = live_range(conn, s["entity"], today) if defaults else None
+            if juice is None and live_r:
+                juice, src = live_r["base"], "default_base"
+            lo = pr["data"].get("juice_low") if pr else None
+            hi = pr["data"].get("juice_high") if pr else None
             stocks.append({**s, "priced_auto": auto, "steps": steps,
                            "juice": juice, "juice_source": src,
-                           "juice_low": pr["data"].get("juice_low") if pr else None,
-                           "juice_high": pr["data"].get("juice_high") if pr else None,
+                           # today's bear / bull where a build exists, else the logged range
+                           "juice_low": live_r["bear"] if live_r and live_r["bear"] is not None else lo,
+                           "juice_high": live_r["bull"] if live_r and live_r["bull"] is not None else hi,
+                           "range_live": live_r,
+                           "range_logged": ({"low": lo, "high": hi, "as_of": pr["as_of"]}
+                                            if pr and (lo is not None or hi is not None) else None),
                            "horizon": pr["data"].get("horizon") if pr else None,
                            "updated": log[-1]["as_of"] if log else None,
                            "log": list(reversed(log))})
@@ -565,17 +627,37 @@ def _selftest() -> None:
 
         # PM 2026-10-27: no lean -> the base is the default lean, labelled; a PM
         # lean always wins over a default (injected through the cache)
+        pin = lambda b, lo, hi: {"bear": lo, "base": b, "bull": hi, "fy": "FY28",
+                                 "price": 100.0, "price_date": today.isoformat(), "multiple": "P/E"}
         for e, val in ((S, 6.5), (L, 9.9)):
-            _DEFAULT_LEAN[(e, today.isoformat(), id(conn))] = val
+            _PIN[(e, today.isoformat())] = pin(val, round(val - 10, 2), round(val + 10, 2))
         vd = view(conn, today)
         lt = next(s for s in vd["stocks"] if s["entity"] == S)
         tm = next(s for s in vd["stocks"] if s["entity"] == L)
         assert lt["juice"] == 6.5 and lt["juice_source"] == "default_base"; ok += 1
         assert tm["juice"] == 2.0 and tm["juice_source"] == "pm"; ok += 1      # the PM's lean wins
+        # PM 2026-11-12: the range is TODAY's bear/bull, not the logged one;
+        # the PM's lean is never re-marked, and the logged range rides beside
+        assert (tm["juice_low"], tm["juice_high"]) == (-0.1, 19.9), (tm["juice_low"], tm["juice_high"])
+        assert tm["range_live"]["base"] == 9.9 and tm["range_logged"]["as_of"] == today.isoformat(); ok += 1
+        # rejection: with defaults off (case_brief's pair context) nothing is re-marked
+        tmo = next(s for s in view(conn, today, defaults=False)["stocks"] if s["entity"] == L)
+        assert tmo["range_live"] is None and tmo["juice_low"] == (tmo["range_logged"] or {}).get("low"); ok += 1
         p = next(x for x in vd["pairs"] if x["name"] == PN)
         assert p["pair_juice"] == round(2.0 - 6.5, 2); ok += 1
-        _DEFAULT_LEAN[(S, today.isoformat(), id(conn))] = None  # no build: still no juice
+        _PIN[(S, today.isoformat())] = None   # no build: still no juice, logged range kept
         assert next(s for s in view(conn, today)["stocks"] if s["entity"] == S)["juice"] is None; ok += 1
+
+        # the range cache (2026-12-02): a same-day close revised IN PLACE must
+        # move the key though MAX(rowid) does not (prices_io upserts), and the
+        # cache holds one entry per stock, never one per superseded key
+        k1, r1 = _range_key(conn, L, today), conn.execute("SELECT MAX(rowid) FROM prices").fetchone()[0]
+        conn.execute("UPDATE prices SET close = close + 1 WHERE entity_id=? AND date="
+                     "(SELECT MAX(date) FROM prices WHERE entity_id=?)", (L, L))
+        assert conn.execute("SELECT MAX(rowid) FROM prices").fetchone()[0] == r1
+        assert _range_key(conn, L, today) != k1; ok += 1
+        assert _range_key(conn, L, today) == _range_key(conn, L, today); ok += 1      # stable when nothing moves
+        assert _LIVE_RANGE and all(isinstance(k, str) for k in _LIVE_RANGE), list(_LIVE_RANGE)[:3]; ok += 1
 
         add_entry(conn, {"entity": S, "step": "price", "note": "short leg view",
                          "data": {"juice_pct": -1.5}}, today)
