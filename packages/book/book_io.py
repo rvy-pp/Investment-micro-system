@@ -424,6 +424,20 @@ def _tag_word(tag: str) -> str:
     return " ".join(parts[:-1]) if len(parts) > 1 and parts[-1].isdigit() else str(tag)
 
 
+def _heading_key(word: str) -> str:
+    """A tag word and a pairs heading compare on letters and digits only, any
+    case. PM, 2026-12-02: the IMS tags are written `Ferrous_Mining` and
+    `Non_ferrous` while the headings read `FERROUS & MINING` and `NON-FERROUS`;
+    an exact match missed, and a pair the PM had not dictated opened a second
+    `Ferrous_Mining` heading that no rota day reviews."""
+    return re.sub(r"[^A-Z0-9]", "", str(word).upper())
+
+
+def _heading_for(word: str, spec_pairs: dict) -> str | None:
+    k = _heading_key(word)
+    return next((g for g in (spec_pairs or {}) if _heading_key(g) == k), None) if k else None
+
+
 def tag_pairs(spec_pairs: dict, on: str | None,
               snaps: list[tuple[str, dict]]) -> tuple[list[dict], set]:
     """snaps: [(snap_date, {token: (side, tag)}), ...] ascending, the last one
@@ -470,7 +484,7 @@ def tag_pairs(spec_pairs: dict, on: str | None,
         if name in names_in_force:
             continue
         word = _tag_word(tag)
-        group = word if word in (spec_pairs or {}) else next(
+        group = _heading_for(word, spec_pairs) or next(
             (group_of[t] for t in long_ + short if t in group_of), word)
         since = snaps[-1][0]
         for d, toks in reversed(snaps):
@@ -2026,6 +2040,14 @@ def _selftest() -> None:
     assert unpaired_legs(dp, "2026-11-05", {"JSTL": "L", "TATA": "S", "APAT": "S"}) == []
 
     # IMS tag pairs what the dictation does not (PM, 2026-11-24) -------------
+    # tag word -> heading (PM 2026-12-02): `Ferrous_Mining` is FERROUS & MINING,
+    # `Non_ferrous` is NON-FERROUS; neither half-word nor IT's bare word matches
+    hd = {"FERROUS & MINING": [], "NON-FERROUS": [], "IT LARGECAP": [], "IT MIDCAP": []}
+    assert _heading_for("Ferrous_Mining", hd) == "FERROUS & MINING"
+    assert _heading_for("Non_ferrous", hd) == "NON-FERROUS"
+    assert _heading_for("FERROUS & MINING", hd) == "FERROUS & MINING"
+    assert _heading_for("FERROUS", hd) is None and _heading_for("IT", hd) is None
+    assert _heading_for("", hd) is None
     tp = {"STEEL": [{"name": "TATA_JSTL", "long": ["TATA"], "short": ["JSTL"]},
                     {"name": "JSTL_APAT", "long": ["JSTL"], "short": ["APAT"], "until": "2026-11-05"}],
           "EMS": [{"name": "KAYNES_DIXON", "long": ["KAYNE"], "short": ["DIXON"]},
