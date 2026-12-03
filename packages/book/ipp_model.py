@@ -31,6 +31,42 @@ THE DRIVER, PER BUCKET (thermal, hydro, renewables; a config may name more):
   less the three buckets - so the buckets always add back to the P&L. A
   forecast takes its trailing four quarters.
 
+THERMAL, PLANT BY PLANT (a config's `plants`; PM, 2026-12-03: "Do both, but
+show a final total"). A coal plant's PPA pays a capacity charge on
+AVAILABILITY and passes fuel through; a regulated plant earns a return on its
+equity. Neither moves with generation, so EBITDA per unit (the bucket rule)
+made thermal EBITDA swing with any PLF it was given. Each plant now earns:
+
+- contracted EBITDA = average MW x a contracted EBITDA per MW, measured as
+  (reported EBITDA - merchant MU x merchant margin) / average MW. It can only
+  be measured on a quarter whose merchant price is disclosed, or where the
+  plant sold nothing merchant (Barmer, all long-term);
+- merchant EBITDA = merchant MU x (merchant price - fuel cost per unit).
+  Merchant MU = the plant's total less its long-term generation, both
+  reported. The fuel cost per unit is the fleet's (consolidated fuel / thermal
+  generation), carried; a plant's own is not reported.
+
+Every base (PLF, merchant share, contracted per MW, revenue per unit) is the
+mean of the reported quarters from the quarter the plant's current structure
+starts (`plf_from`, `share_from`, `cpm_from`, typed on Inputs), at most the
+last four. JSW: KSK's UP tariff cut from Q2FY27, Utkal's long-term PPAs from
+Q1FY27. A plant under construction can `copy_from` a reported plant's bases.
+
+RENEWABLES ADDED, BY TECHNOLOGY (a bucket's `additions`). The operating fleet
+keeps its year-ago rules but is HELD at its last reported MW. Each fiscal
+year's plan, net of the MW already reported, goes to the technology lines by
+mix. Each line earns generation x its CONTRACT tariff x the fleet's margin
+over the last four reported quarters. Its PLF is the company's reported PLF
+for that technology a year earlier; hybrid is the mean of wind and solar. On
+the old rule every new MW earned the fleet's EBITDA per unit (Rs3.10 in Q3),
+legacy Rs4.25 group-captive contracts included, against new tariffs of
+Rs2.79-3.96.
+
+The FINAL TOTAL block at the foot of the segment sheet lists every line
+(each plant, thermal, hydro, the renewables fleet, each technology added,
+Others) and their sum. A check row shows the sum less the P&L's EBITDA plus
+other income, and it reads zero in every quarter.
+
 Consolidated: EBITDA = the buckets' EBITDA incl. other income, less
 consolidated other income (trailing four quarters). Depreciation = average
 operating MW x a rate per MW (the latest reported quarter's, carried, plus a
@@ -143,6 +179,53 @@ def crossfoot(cfg: dict, tol: float = 3.0) -> list[str]:
         for fy in b.get("plan_mw", {}):
             if not fy.startswith("FY"):
                 errs.append(f"bucket {b['key']}.plan_mw: {fy!r} is not a fiscal year")
+        ad = b.get("additions")
+        if ad:
+            techs = ad.get("techs") or []
+            tk = [t.get("key") for t in techs]
+            mix = sum(float((t.get("mix") or {}).get("value", 0)) for t in techs)
+            if not techs or abs(mix - 1.0) > 1e-6:
+                errs.append(f"bucket {b['key']}.additions: technology mixes must sum to 1.0, got {mix:.4f}")
+            for j, t in enumerate(techs):
+                if not isinstance((t.get("tariff") or {}).get("value"), (int, float)):
+                    errs.append(f"addition {t.get('key')}: no contract tariff")
+                if t.get("plf_from"):
+                    if any(x not in tk[:j] for x in t["plf_from"]):
+                        errs.append(f"addition {t['key']}.plf_from must name technologies listed before it")
+                else:
+                    hist = t.get("plf_hist") or {}
+                    if [q for q in hist if q not in acts] or not set(acts[-4:]) <= set(hist):
+                        errs.append(f"addition {t.get('key')}.plf_hist: needs every one of the last four reported "
+                                    "quarters (a forecast reads the year-ago quarter) and nothing else")
+    # thermal plants: a plant's lines cover every reported quarter; its long-term generation (where
+    # disclosed) cannot exceed its total; a copied plant names one listed before it
+    PL = cfg.get("plants") or []
+    pk = [p.get("key") for p in PL]
+    if PL:
+        if len(set(pk + keys)) != len(pk + keys):
+            errs.append(f"plant and bucket keys must be unique: {pk + keys}")
+        for j, p in enumerate(PL):
+            if p.get("copy_from"):
+                if p["copy_from"] not in [x["key"] for x in PL[:j] if not x.get("copy_from")]:
+                    errs.append(f"plant {p['key']}.copy_from must name a reported plant listed before it")
+                continue
+            for k in ("mw", "gen_mu", "revenue", "ebitda_oi"):
+                if set(p.get(k, {})) != set(acts):
+                    errs.append(f"plant {p['key']}.{k}: quarters are not the reported quarters")
+            for q, v in (p.get("gen_lt_mu") or {}).items():
+                if q not in acts:
+                    errs.append(f"plant {p['key']}.gen_lt_mu: {q} is not a reported quarter")
+                elif v > p["gen_mu"].get(q, 0) + tol:
+                    errs.append(f"plant {p['key']} {q}: long-term generation {v:,.0f} exceeds total {p['gen_mu'][q]:,.0f}")
+            for fld in ("plf_from", "share_from", "cpm_from"):
+                if fld in p and p[fld].get("value") not in qs:
+                    errs.append(f"plant {p['key']}.{fld}: {p[fld].get('value')!r} is not a model quarter")
+        mer = cfg.get("merchant") or {}
+        if not isinstance((mer.get("price_forecast") or {}).get("value"), (int, float)):
+            errs.append("merchant.price_forecast: a number (Rs/kWh) is needed when there are plants")
+        for q in (mer.get("price") or {}):
+            if q not in acts:
+                errs.append(f"merchant.price: {q} is not a reported quarter")
     for k in ("weights_mw", "weights_capex"):
         w = cfg["plans"][k]["value"]
         if len(w) != 4 or abs(sum(w) - 1.0) > 1e-6:
@@ -164,6 +247,10 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
     C, O, P = cfg["constants"], cfg["opening"], cfg["plans"]
     cs, sp = cfg["consolidated"], cfg.get("sparse") or {}
     BK = cfg["buckets"]
+    PLANTS = cfg.get("plants") or []
+    MER = cfg.get("merchant") or {}
+    ADD_B = next((b for b in BK if b.get("additions")), None)
+    ADD = ADD_B["additions"] if ADD_B else None
     typed = lambda d: {q: d[q] for q in qs if q in act and q in d}
     wb = Workbook()
     wb.remove(wb.active)
@@ -205,6 +292,7 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
     name(wb, "Qrow", f"Inputs!$D$4:${last}$4")
     name(wb, "FYrow", f"Inputs!$D$5:${last}$5")
     name(wb, "Status", f"Inputs!$D$6:${last}$6")
+    name(wb, "Qidx", f"Inputs!$D$7:${last}$7")
     inp.r = 8
     inp.row("Basis of the actuals", "", {q: cfg["basis"].get(q) for q in qs if q in act}, fmt="cr")
     for i in range(N):
@@ -248,11 +336,33 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
         k = b["key"].capitalize()
         const(f"PLF_drift_{k}", f"{b['label']}: PLF drift on the year-ago quarter (pp)", b["plf_drift"], "pct", yellow=True)
         const(f"Unit_drift_{k}", f"{b['label']}: EBITDA-per-unit drift on its basis (Rs/kWh)", b["unit_drift"], "rs", yellow=True)
+    if PLANTS:
+        inp.section("Thermal plants: the first quarter each base is measured from (where the plant's current "
+                    "structure starts; the base is the mean of the reported quarters from there, at most the last four)")
+        for p in PLANTS:
+            if p.get("copy_from"):
+                continue
+            k = p["key"].capitalize()
+            for fld, nm, what in (("plf_from", "From_PLF_", "PLF"), ("share_from", "From_Share_", "merchant share"),
+                                  ("cpm_from", "From_CPM_", "contracted EBITDA per MW")):
+                e = p.get(fld) or {"value": qs[0], "source": "no break: the last four reported quarters"}
+                const(f"{nm}{k}", f"{p['label']}: {what} measured from", {**e, "unit": "quarter"}, None, yellow=True)
+        inp.section("Merchant power")
+        const("Merch_price", "Merchant price, forecast quarters (Rs/kWh)", MER["price_forecast"], "rs", yellow=True)
+    if ADD:
+        inp.section(f"{ADD_B['label']} added from here: each technology's share of the MW still to add, and the "
+                    "contract tariff it earns")
+        for t in ADD["techs"]:
+            T = t["key"].capitalize()
+            const(f"Mix_{T}", f"{t['label']}: share of the MW still to add", t["mix"], "pct", yellow=True)
+            const(f"Tariff_{T}", f"{t['label']}: contract tariff (Rs/kWh)", t["tariff"], "rs", yellow=True)
 
     inp.section(f"Opening balance sheet, {O['as_of']} (before the first quarter)")
     const("Open_debt", "Gross debt", O["gross_debt"], "cr")
     const("Open_cash", "Cash, bank and liquid investments (the company's net-debt basis)", O["cash"], "cr")
     const("Open_NW", "Net worth attributable to owners", O["net_worth"], "cr")
+    for p in PLANTS:
+        const(f"Open_MW_{p['key'].capitalize()}", f"{p['label']}: operating capacity (MW)", p["open_mw"], "t")
     for b in BK:
         const(f"Open_MW_{b['key'].capitalize()}", f"{b['label']}: operating capacity (MW)", b["open_mw"], "t")
 
@@ -270,9 +380,15 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
         name(wb, nm_years, f"Inputs!$A${first}:$A${inp.r - 1}")
         name(wb, nm_vals, f"Inputs!$C${first}:$C${inp.r - 1}")
 
+    for p in PLANTS:
+        if p.get("plan_mw"):
+            k = p["key"].capitalize()
+            plan(f"{p['label']}: capacity ADDED per fiscal year (MW)", p["plan_mw"], f"MWYears_{k}", f"MWPlan_{k}", "t")
     for b in BK:
         k = b["key"].capitalize()
-        plan(f"{b['label']}: capacity ADDED per fiscal year (MW) - the driver", b["plan_mw"], f"MWYears_{k}", f"MWPlan_{k}", "t")
+        plan(f"{b['label']}: capacity ADDED per fiscal year (MW) - the driver"
+             + (" (all of it lands on the technology lines; the operating fleet is held)" if b.get("additions") else ""),
+             b["plan_mw"], f"MWYears_{k}", f"MWPlan_{k}", "t")
     plan("Capex plan, group (Rs crore per fiscal year)", P["capex"], "CapexYears", "CapexPlan")
     plan("Equity raised, forecast quarters only (Rs crore per fiscal year)", P["equity"], "EqYears", "EqPlan")
 
@@ -289,53 +405,214 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
         inp.r += 1
 
     # ---------------------------------------------------------------- Capacity & generation
-    SG = Sheet(wb, SEG, qs, f"{cfg['company']} - capacity, generation and EBITDA by bucket",
+    SG = Sheet(wb, SEG, qs, f"{cfg['company']} - capacity, generation and EBITDA, plant by plant",
                "Reported rows typed (the company's capacity, net generation and entity-wise revenue and EBITDA incl. "
-               "other income). Forecast: generation = average MW x hours x the year-ago PLF; EBITDA = generation x "
-               "EBITDA per unit. Yellow rows override a forecast quarter. MW, MU (million kWh), Rs/kWh, Rs crore.")
+               "other income). Thermal plants: EBITDA = average MW x contracted EBITDA per MW (paid on availability) + "
+               "merchant MU x merchant margin over fuel. Hydro and the renewables fleet: generation = average MW x hours x "
+               "the year-ago PLF, EBITDA = generation x EBITDA per unit. Renewables added from here: generation x contract "
+               "tariff x margin. The FINAL TOTAL at the bottom adds every line to the consolidated EBITDA incl. other "
+               "income. Yellow rows override a forecast quarter. MW, MU (million kWh), Rs/kWh, Rs crore.")
     SG.header()
-    refs = {}
+    refs, refs_label, TR = {}, {}, {}
+    F = lambda i, q: q not in act
+
+    def base(meas_row, from_name):
+        """The mean of a measured row over the reported quarters from the plant's `from` quarter, at most the
+        last four. SUMIFS/COUNTIFS on the MEASURED row, never the model row: a SUMIFS over its own row is a
+        circular reference even when the criteria exclude the cell. COUNTIFS counts numbers only (a blank
+        "where not disclosed" is text), so an undisclosed quarter drops out instead of reading as zero."""
+        lo = f'MAX(MATCH({from_name},Qrow,0),COUNTIF(Status,"A")-3)'
+        n = f'COUNTIFS(Status,"A",Qidx,">="&{lo},{rng(SEG, meas_row)},">-1E+99")'
+        s = f'SUMIFS({rng(SEG, meas_row)},Status,"A",Qidx,">="&{lo})'
+        return f"IF({n}=0,0,{s}/{n})"
+
+    def capacity(lab, k, r_mw_t, planned, hold=False, hold_why=""):
+        """MW added / opening / closing / average. A held line adds nothing on a forecast quarter."""
+        # a separate reported row, so the model row's SUMIFS never ranges over itself (a circular
+        # reference in Excel even when the criteria exclude the cell; genco_model's finding)
+        r_add_t = SG.row(f"{lab}: MW added, reported", "MW",
+                         lambda i, q, r: f"=IF({A(i)},{c_(i)}{r_mw_t}-"
+                         + (f"Open_MW_{k}" if i == 0 else f"{c_(i - 1)}{r_mw_t}") + ',"")', fmt="t", kind="local")
+
+        def add(i, q, r):
+            if hold or not planned:
+                return f"=IF({A(i)},{c_(i)}{r_add_t},0)"
+            plan_cell = f"IFERROR(INDEX(MWPlan_{k},MATCH({fyc(i)},MWYears_{k},0)),0)"
+            done = f'SUMIFS({rng(SEG, r_add_t)},FYrow,{fyc(i)},Status,"A")'
+            wsum = f'SUMIFS({rng("Inputs", r_wmw)},FYrow,{fyc(i)},Status,"F")'
+            return f"=IF({A(i)},{c_(i)}{r_add_t},IF({wsum}=0,0,({plan_cell}-{done})*Inputs!{c_(i)}{r_wmw}/{wsum}))"
+
+        r_add = SG.row(f"{lab}: MW added", "MW", add, fmt="t",
+                       comment=(hold_why if hold else
+                                "Forecast = (the fiscal year's plan on Inputs - the MW already reported that year) x this "
+                                "quarter's weight / the weights of the year's forecast quarters." if planned else
+                                "No plan on Inputs: nothing is added on a forecast quarter."))
+        r_open = SG.row(f"{lab}: operating capacity, opening", "MW",
+                        lambda i, q, r: f"=Open_MW_{k}" if i == 0 else f"={c_(i - 1)}{r + 1}", fmt="t")
+        r_mw = SG.row(f"{lab}: operating capacity, closing", "MW",
+                      lambda i, q, r: f"=IF({A(i)},{c_(i)}{r_mw_t},{c_(i)}{r_open}+{c_(i)}{r_add})", fmt="t", bold=True)
+        r_avg = SG.row(f"{lab}: operating capacity, average", "MW",
+                       lambda i, q, r: f"=({c_(i)}{r_open}+{c_(i)}{r_mw})/2", fmt="t")
+        return r_add_t, r_mw, r_avg
+
+    # ---- merchant power: the price, the fuel it burns, the margin between them
+    if PLANTS:
+        SG.section("Merchant power (thermal short-term sales): price, fuel cost per unit and the margin between them")
+        r_mp_t = SG.row("Merchant price, reported (blank where not disclosed)", "Rs/kWh",
+                        {q: e["value"] for q, e in (MER.get("price") or {}).items() if q in act}, fmt="rs",
+                        comment="; ".join(f"{q}: {e.get('source', '')}" for q, e in (MER.get("price") or {}).items()))
+        r_tfu_m = SG.row("Thermal fuel cost per unit, measured: consolidated fuel / thermal generation", "Rs/kWh",
+                         lambda i, q, r: None, fmt="rs")                       # filled once the P&L rows exist
+        r_mp_ov = SG.row("Merchant price override", "Rs/kWh", {}, fmt="rs", fill=F)
+        r_fu_ov = SG.row("Fuel cost per unit override", "Rs/kWh", {}, fmt="rs", fill=F)
+        r_mp = SG.row("Merchant price", "Rs/kWh",
+                      lambda i, q, r: f'=IF({A(i)},IF(ISNUMBER({c_(i)}{r_mp_t}),{c_(i)}{r_mp_t},""),'
+                                      f"IF(ISNUMBER({c_(i)}{r_mp_ov}),{c_(i)}{r_mp_ov},Merch_price))", fmt="rs", fill=F,
+                      comment="Reported quarter: the disclosed realisation, blank where none was disclosed. Forecast: "
+                              "Merch_price on Inputs, unless the override row carries a number.")
+        r_fu = SG.row("Fuel cost per unit", "Rs/kWh",
+                      lambda i, q, r: f"=IF({A(i)},{c_(i)}{r_tfu_m},IF(ISNUMBER({c_(i)}{r_fu_ov}),{c_(i)}{r_fu_ov},"
+                                      f'INDEX({rng(SEG, r_tfu_m)},COUNTIF(Status,"A"))))', fmt="rs",
+                      comment="Forecast: the latest reported quarter's, carried. The fleet average stands in for each "
+                              "plant's own, which the company does not report: it understates an imported-coal plant's "
+                              "cost (Ratnagiri) and so overstates that plant's merchant margin.")
+        r_mm = SG.row("Merchant margin over fuel", "Rs/kWh",
+                      lambda i, q, r: f'=IF(ISNUMBER({c_(i)}{r_mp}),{c_(i)}{r_mp}-{c_(i)}{r_fu},"")', fmt="rs", bold=True)
+
+    # ---- thermal, plant by plant
+    for p in PLANTS:
+        k = p["key"].capitalize()
+        lab = p["label"]
+        src = p.get("copy_from")
+        S = refs[src] if src else None
+        z = {q: 0 for q in qs if q in act}
+        lt = p["gen_mu"] if p.get("all_long_term") else (p.get("gen_lt_mu") or {})
+        SG.section(f"{lab} - reported (typed)" + (f"; {p['note']}" if p.get("note") else ""))
+        r_mw_t = SG.row(f"{lab}: operating capacity, reported (closing)", "MW", z if src else typed(p["mw"]), fmt="t")
+        r_gen_t = SG.row(f"{lab}: net generation, reported", "MU", z if src else typed(p["gen_mu"]), fmt="t")
+        r_lt_t = SG.row(f"{lab}: long-term (PPA) generation, reported"
+                        + (" (all of it: no merchant sales)" if p.get("all_long_term") else " (blank where not disclosed)"),
+                        "MU", z if src else typed(lt), fmt="t")
+        r_rev_t = SG.row(f"{lab}: revenue, reported", "Rs cr", z if src else typed(p["revenue"]))
+        r_e_t = SG.row(f"{lab}: EBITDA incl. other income, reported", "Rs cr", z if src else typed(p["ebitda_oi"]))
+        SG.section(f"{lab} - capacity")
+        r_add_t, r_mw, r_avg = capacity(lab, k, r_mw_t, bool(p.get("plan_mw")))
+        SG.section(f"{lab} - measured on reported quarters (blank where it cannot be)")
+        r_plf_m = SG.row(f"{lab}: PLF, measured", "%",
+                         lambda i, q, r: f'=IF(AND({A(i)},{c_(i)}{r_avg}>0),{c_(i)}{r_gen_t}*1000/({c_(i)}{r_avg}*{H(i)}),"")',
+                         fmt="pct")
+        r_mg_m = SG.row(f"{lab}: merchant generation, measured (total less long-term)", "MU",
+                        lambda i, q, r: f'=IF(AND({A(i)},ISNUMBER({c_(i)}{r_lt_t})),{c_(i)}{r_gen_t}-{c_(i)}{r_lt_t},"")',
+                        fmt="t")
+        r_sh_m = SG.row(f"{lab}: merchant share of generation, measured", "%",
+                        lambda i, q, r: f'=IF(AND(ISNUMBER({c_(i)}{r_mg_m}),{c_(i)}{r_gen_t}>0),'
+                                        f'{c_(i)}{r_mg_m}/{c_(i)}{r_gen_t},"")', fmt="pct")
+        r_ok = SG.row(f"{lab}: split measurable (1 = merchant volume known, and no merchant or its price known)", "1/0",
+                      lambda i, q, r: f"=IF(ISNUMBER({c_(i)}{r_mg_m}),IF({c_(i)}{r_mg_m}=0,1,"
+                                      f"IF(ISNUMBER({c_(i)}{r_mm}),1,0)),0)", fmt="t")
+        r_cpm_m = SG.row(f"{lab}: contracted EBITDA per MW, measured", "Rs cr/MW",
+                         lambda i, q, r: f"=IF(AND({c_(i)}{r_ok}=1,{c_(i)}{r_avg}>0),({c_(i)}{r_e_t}-"
+                                         f'IF({c_(i)}{r_mg_m}=0,0,{c_(i)}{r_mg_m}*{c_(i)}{r_mm}/10))/{c_(i)}{r_avg},"")',
+                         fmt="w", comment="(EBITDA incl. other income - merchant MU x merchant margin) / average MW, per "
+                                          "quarter. Measurable only where the merchant price is disclosed, or the plant "
+                                          "sold nothing merchant.")
+        r_ru_m = SG.row(f"{lab}: revenue per unit, measured", "Rs/kWh",
+                        lambda i, q, r: f'=IF(AND({A(i)},{c_(i)}{r_gen_t}>0),{c_(i)}{r_rev_t}*10/{c_(i)}{r_gen_t},"")',
+                        fmt="rs")
+        SG.section(f"{lab} - the PM's overrides (yellow; blank = the model's own number)")
+        po = p.get("plf_override")
+        r_plf_ov = SG.row(f"{lab}: PLF override", "%", {q: po["value"] for q in qs if q not in act} if po else {},
+                          fmt="pct", fill=F, comment=(po or {}).get("source"))
+        r_sh_ov = SG.row(f"{lab}: merchant share override", "%", {}, fmt="pct", fill=F)
+        r_cpm_ov = SG.row(f"{lab}: contracted EBITDA per MW override", "Rs cr/MW", {}, fmt="w", fill=F)
+        SG.section(f"{lab} - model")
+
+        def fc(i, meas, frm, ov, skey):
+            b_ = f"{c_(i)}{S[skey]}" if src else base(meas, f"{frm}{k}")
+            return f"IF(ISNUMBER({c_(i)}{ov}),{c_(i)}{ov},{b_})" if ov else b_
+
+        why_src = f" Forecast: {refs_label[src]}'s, quarter for quarter ({p.get('copy_why', '')})." if src else ""
+        r_plf = SG.row(f"{lab}: PLF", "%",
+                       lambda i, q, r: f"=IF({A(i)},IF(ISNUMBER({c_(i)}{r_plf_m}),{c_(i)}{r_plf_m},0),"
+                                       f"{fc(i, r_plf_m, 'From_PLF_', r_plf_ov, 'plf')})", fmt="pct", fill=F,
+                       comment="Reported: net generation / (average MW x hours). Forecast: the mean of the measured "
+                               "quarters from From_PLF on Inputs, unless overridden." + why_src)
+        r_gen = SG.row(f"{lab}: net generation", "MU",
+                       lambda i, q, r: f"=IF({A(i)},{c_(i)}{r_gen_t},{c_(i)}{r_avg}*{H(i)}*{c_(i)}{r_plf}/1000)",
+                       fmt="t", bold=True)
+        r_sh = SG.row(f"{lab}: merchant share of generation", "%",
+                      lambda i, q, r: f'=IF({A(i)},IF(ISNUMBER({c_(i)}{r_sh_m}),{c_(i)}{r_sh_m},""),'
+                                      f"{fc(i, r_sh_m, 'From_Share_', r_sh_ov, 'sh')})", fmt="pct", fill=F)
+        r_mg = SG.row(f"{lab}: merchant generation", "MU",
+                      lambda i, q, r: f'=IF({A(i)},IF(ISNUMBER({c_(i)}{r_mg_m}),{c_(i)}{r_mg_m},""),'
+                                      f"{c_(i)}{r_gen}*{c_(i)}{r_sh})", fmt="t")
+        r_cpm = SG.row(f"{lab}: contracted EBITDA per MW (paid on availability)", "Rs cr/MW",
+                       lambda i, q, r: f"=IF({A(i)},{c_(i)}{r_cpm_m},{fc(i, r_cpm_m, 'From_CPM_', r_cpm_ov, 'cpm')})",
+                       fmt="w", fill=F,
+                       comment="Per quarter. A capacity charge (or a regulated return) is earned on availability, so "
+                               "generation does not move it; only the merchant slice moves with output." + why_src)
+        r_ce = SG.row(f"{lab}: contracted EBITDA", "Rs cr",
+                      lambda i, q, r: f"=IF({A(i)},IF({c_(i)}{r_ok}=1,{c_(i)}{r_e_t}-IF({c_(i)}{r_mg_m}=0,0,"
+                                      f'{c_(i)}{r_mg_m}*{c_(i)}{r_mm}/10),""),{c_(i)}{r_avg}*{c_(i)}{r_cpm})')
+        r_me = SG.row(f"{lab}: merchant EBITDA", "Rs cr",
+                      lambda i, q, r: f"=IF({A(i)},IF({c_(i)}{r_ok}=1,IF({c_(i)}{r_mg_m}=0,0,"
+                                      f'{c_(i)}{r_mg_m}*{c_(i)}{r_mm}/10),""),{c_(i)}{r_mg}*{c_(i)}{r_mm}/10)',
+                      comment="Merchant MU x (merchant price - fuel cost per unit). Blank on a reported quarter whose "
+                              "merchant price was not disclosed: the plant's EBITDA is reported whole there.")
+        r_ru = SG.row(f"{lab}: revenue per unit", "Rs/kWh",
+                      lambda i, q, r: f"=IF({A(i)},{c_(i)}{r_ru_m},{fc(i, r_ru_m, 'From_Share_', None, 'ru')})", fmt="rs")
+        r_rev = SG.row(f"{lab}: revenue", "Rs cr",
+                       lambda i, q, r: f"=IF({A(i)},{c_(i)}{r_rev_t},{c_(i)}{r_gen}*{c_(i)}{r_ru}/10)")
+        r_e = SG.row(f"{lab}: EBITDA incl. other income", "Rs cr",
+                     lambda i, q, r: f"=IF({A(i)},{c_(i)}{r_e_t},{c_(i)}{r_ce}+{c_(i)}{r_me})", bold=True)
+        SG.row(f"{lab}: EBITDA per unit", "Rs/kWh",
+               lambda i, q, r: f"=IF({c_(i)}{r_gen}=0,0,{c_(i)}{r_e}*10/{c_(i)}{r_gen})", fmt="rs")
+        refs[p["key"]] = {"mw": r_mw, "avg": r_avg, "gen": r_gen, "rev": r_rev, "e": r_e, "me": r_me, "mg": r_mg,
+                          "plf": r_plf, "sh": r_sh, "cpm": r_cpm, "ru": r_ru, "label": lab}
+        refs_label[p["key"]] = lab
+
+    if PLANTS:
+        SG.section("Thermal - all plants")
+        pk = [p["key"] for p in PLANTS]
+        psum = lambda key: (lambda i, q, r: "=" + "+".join(f"N({c_(i)}{refs[x][key]})" for x in pk))
+        r_th_mw = SG.row("Thermal: operating capacity, closing", "MW", psum("mw"), fmt="t", bold=True)
+        r_th_avg = SG.row("Thermal: operating capacity, average", "MW", psum("avg"), fmt="t")
+        r_th_gen = SG.row("Thermal: net generation", "MU", psum("gen"), fmt="t", bold=True)
+        SG.row("Thermal: PLF", "%", lambda i, q, r: f"=IF({c_(i)}{r_th_avg}=0,0,{c_(i)}{r_th_gen}*1000/"
+                                                    f"({c_(i)}{r_th_avg}*{H(i)}))", fmt="pct")
+        cnt = lambda key, i: ",".join(f"{c_(i)}{refs[x][key]}" for x in pk)
+        r_th_mg = SG.row("Thermal: merchant generation (blank where a plant did not disclose it)", "MU",
+                         lambda i, q, r: f'=IF(COUNT({cnt("mg", i)})={len(pk)},SUM({cnt("mg", i)}),"")', fmt="t")
+        r_th_rev = SG.row("Thermal: revenue", "Rs cr", psum("rev"))
+        r_th_e = SG.row("Thermal: EBITDA incl. other income", "Rs cr", psum("e"), bold=True)
+        r_th_me = SG.row("Thermal: of which merchant EBITDA (blank where the price was not disclosed)", "Rs cr",
+                         lambda i, q, r: f'=IF(COUNT({cnt("me", i)})={len(pk)},SUM({cnt("me", i)}),"")')
+
     for b in BK:
         k = b["key"].capitalize()
         lab = b["label"]
+        hold = bool(b.get("additions"))
         SG.section(f"{lab} - reported (typed)")
         r_mw_t = SG.row(f"{lab}: operating capacity, reported (closing)", "MW", typed(b["mw"]), fmt="t")
         r_gen_t = SG.row(f"{lab}: net generation, reported", "MU", typed(b["gen_mu"]), fmt="t")
         r_rev_t = SG.row(f"{lab}: revenue, reported", "Rs cr", typed(b["revenue"]))
         r_e_t = SG.row(f"{lab}: EBITDA incl. other income, reported", "Rs cr", typed(b["ebitda_oi"]))
-        # a separate row, so the model row's SUMIFS never ranges over itself (a circular
-        # reference in Excel even when the criteria exclude the cell; genco_model's finding)
-        r_add_t = SG.row(f"{lab}: MW added, reported", "MW",
-                         lambda i, q, r, rt=r_mw_t, k=k: f"=IF({A(i)},{c_(i)}{rt}-"
-                         + (f"Open_MW_{k}" if i == 0 else f"{c_(i - 1)}{rt}") + ',"")', fmt="t", kind="local")
         SG.section(f"{lab} - the PM's overrides (yellow; blank = the model's own number)")
-        r_plf_ov = SG.row(f"{lab}: PLF override", "%", {}, fmt="pct", fill=lambda i, q: q not in act)
-        r_eu_ov = SG.row(f"{lab}: EBITDA per unit override", "Rs/kWh", {}, fmt="rs", fill=lambda i, q: q not in act)
-        SG.section(f"{lab} - model")
-
-        def add(i, q, r, rt=r_add_t, k=k):
-            plan_cell = f"IFERROR(INDEX(MWPlan_{k},MATCH({fyc(i)},MWYears_{k},0)),0)"
-            done = f'SUMIFS({rng(SEG, rt)},FYrow,{fyc(i)},Status,"A")'
-            wsum = f'SUMIFS({rng("Inputs", r_wmw)},FYrow,{fyc(i)},Status,"F")'
-            return f"=IF({A(i)},{c_(i)}{rt},IF({wsum}=0,0,({plan_cell}-{done})*Inputs!{c_(i)}{r_wmw}/{wsum}))"
-
-        r_add = SG.row(f"{lab}: MW added", "MW", add, fmt="t",
-                       comment="Forecast = (the fiscal year's plan on Inputs - the MW already reported that year) x this "
-                               "quarter's weight / the weights of the year's forecast quarters.")
-        r_open = SG.row(f"{lab}: operating capacity, opening", "MW",
-                        lambda i, q, r, k=k: f"=Open_MW_{k}" if i == 0 else f"={c_(i - 1)}{r + 1}", fmt="t")
-        r_mw = SG.row(f"{lab}: operating capacity, closing", "MW",
-                      lambda i, q, r, rt=r_mw_t, ro=r_open, ra=r_add: f"=IF({A(i)},{c_(i)}{rt},{c_(i)}{ro}+{c_(i)}{ra})",
-                      fmt="t", bold=True)
-        r_avg = SG.row(f"{lab}: operating capacity, average", "MW",
-                       lambda i, q, r, ro=r_open, rm=r_mw: f"=({c_(i)}{ro}+{c_(i)}{rm})/2", fmt="t")
+        r_plf_ov = SG.row(f"{lab}: PLF override", "%", {}, fmt="pct", fill=F)
+        r_eu_ov = SG.row(f"{lab}: EBITDA per unit override", "Rs/kWh", {}, fmt="rs", fill=F)
+        SG.section(f"{lab} - model" + (" (the operating fleet: held at its last reported MW; what is added from "
+                                       "here is on the technology lines below)" if hold else ""))
+        r_add_t, r_mw, r_avg = capacity(
+            lab, k, r_mw_t, True, hold=hold,
+            hold_why="Held at the last reported MW on a forecast quarter: the plan on Inputs lands on the technology "
+                     "lines below, each at its own contract tariff.")
 
         def plf(i, q, r, rg=r_gen_t, ra=r_avg, ov=r_plf_ov, k=k):
             meas = f"IF({c_(i)}{ra}=0,0,{c_(i)}{rg}*1000/({c_(i)}{ra}*{H(i)}))"
-            base = f"{c_(i - 4)}{r}" if i >= 4 else "0"
-            return f"=IF({A(i)},{meas},IF(ISNUMBER({c_(i)}{ov}),{c_(i)}{ov},{base}+PLF_drift_{k}))"
+            base_ = f"{c_(i - 4)}{r}" if i >= 4 else "0"
+            return f"=IF({A(i)},{meas},IF(ISNUMBER({c_(i)}{ov}),{c_(i)}{ov},{base_}+PLF_drift_{k}))"
 
-        r_plf = SG.row(f"{lab}: PLF", "%", plf, fmt="pct", fill=lambda i, q: q not in act,
+        r_plf = SG.row(f"{lab}: PLF", "%", plf, fmt="pct", fill=F,
                        comment="Reported quarter: net generation / (average MW x hours). Forecast: the SAME QUARTER A "
                                "YEAR EARLIER plus the drift on Inputs, unless the yellow override row carries a number.")
         r_gen = SG.row(f"{lab}: net generation", "MU",
@@ -350,13 +627,13 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
         def per_unit(i, q, r, num, rgen, drift=None, ov=None, basis=None):
             meas = f"IF({c_(i)}{rgen}=0,0,{c_(i)}{num}*10/{c_(i)}{rgen})"
             if basis == "yoy":
-                base = f"{c_(i - 4)}{r}" if i >= 4 else "0"
+                base_ = f"{c_(i - 4)}{r}" if i >= 4 else "0"
             else:
-                base = prev4(SEG, r, i) if i else "0"
-            fc = base + (f"+{drift}" if drift else "")
+                base_ = prev4(SEG, r, i) if i else "0"
+            fc_ = base_ + (f"+{drift}" if drift else "")
             if ov:
-                fc = f"IF(ISNUMBER({c_(i)}{ov}),{c_(i)}{ov},{fc})"
-            return f"=IF({A(i)},{meas},{fc})"
+                fc_ = f"IF(ISNUMBER({c_(i)}{ov}),{c_(i)}{ov},{fc_})"
+            return f"=IF({A(i)},{meas},{fc_})"
 
         r_ru = SG.row(f"{lab}: revenue per unit", "Rs/kWh",
                       lambda i, q, r, rr=r_rev_t, rg=r_gen_t, bs=rbasis: per_unit(i, q, r, rr, rg, basis=bs), fmt="rs",
@@ -365,7 +642,7 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
         r_eu = SG.row(f"{lab}: EBITDA per unit (incl. other income)", "Rs/kWh",
                       lambda i, q, r, re=r_e_t, rg=r_gen_t, k=k, ov=r_eu_ov, bs=ubasis:
                       per_unit(i, q, r, re, rg, f"Unit_drift_{k}", ov, basis=bs),
-                      fmt="rs", fill=lambda i, q: q not in act,
+                      fmt="rs", fill=F,
                       comment=f"Reported quarter: EBITDA incl. other income x 10 / generation. Forecast basis: {ubasis} "
                               f"({b.get('unit_why', '')}), plus the drift on Inputs, unless overridden.")
         r_rev = SG.row(f"{lab}: revenue", "Rs cr",
@@ -375,21 +652,112 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
                      bold=True)
         SG.row(f"{lab}: EBITDA margin", "%",
                lambda i, q, r, re=r_e, rr=r_rev: f"=IF({c_(i)}{rr}=0,0,{c_(i)}{re}/{c_(i)}{rr})", fmt="pct")
-        refs[b["key"]] = {"mw": r_mw, "avg": r_avg, "gen": r_gen, "rev": r_rev, "e": r_e, "plf": r_plf}
+        refs[b["key"]] = {"mw": r_mw, "avg": r_avg, "gen": r_gen, "rev": r_rev, "e": r_e, "plf": r_plf,
+                          "add_t": r_add_t, "rev_t": r_rev_t, "e_t": r_e_t,
+                          "label": lab + (", operating fleet" if hold else "")}
+        refs_label[b["key"]] = lab
+
+    # ---- renewables added from here, by technology, each at its contract tariff
+    TECH = []
+    if ADD:
+        RB, K = refs[ADD_B["key"]], ADD_B["key"].capitalize()
+        RL = ADD_B["label"]
+        SG.section(f"{RL} added from here, by technology: generation x contract tariff x margin")
+        r_marg = SG.row(f"{RL}: EBITDA incl. other income / revenue, last four reported quarters", "%",
+                        lambda i, q, r: (f'=IF(SUMIFS({rng(SEG, RB["rev_t"])},Status,"A",Qidx,">="&(COUNTIF(Status,"A")-3))=0,0,'
+                                         f'SUMIFS({rng(SEG, RB["e_t"])},Status,"A",Qidx,">="&(COUNTIF(Status,"A")-3))/'
+                                         f'SUMIFS({rng(SEG, RB["rev_t"])},Status,"A",Qidx,">="&(COUNTIF(Status,"A")-3)))'),
+                        fmt="pct", comment=ADD.get("margin_why", "The operating fleet's own margin, applied to the "
+                                                                 "tariff revenue of what is added."))
+        for t in ADD["techs"]:
+            T = t["key"].capitalize()
+            tl = f"{t['label']} added"
+            SG.section(f"{tl} - {t.get('note', '')}".rstrip(" -"))
+            hist = t.get("plf_hist") or {}
+            r_pt = (SG.row(f"{t['label']}: the company's reported PLF (its whole {t['label'].lower()} fleet)", "%",
+                           {q: e for q, e in hist.items() if q in act}, fmt="pct", comment=t.get("plf_source"))
+                    if hist else None)
+            r_pov = SG.row(f"{tl}: PLF override", "%", {}, fmt="pct", fill=F)
+
+            def tadd(i, q, r, T=T):
+                plan_cell = f"IFERROR(INDEX(MWPlan_{K},MATCH({fyc(i)},MWYears_{K},0)),0)"
+                done = f'SUMIFS({rng(SEG, RB["add_t"])},FYrow,{fyc(i)},Status,"A")'
+                wsum = f'SUMIFS({rng("Inputs", r_wmw)},FYrow,{fyc(i)},Status,"F")'
+                return (f"=IF({A(i)},0,IF({wsum}=0,0,MAX(0,{plan_cell}-{done})*Mix_{T}"
+                        f"*Inputs!{c_(i)}{r_wmw}/{wsum}))")
+
+            r_ta = SG.row(f"{tl}: MW added", "MW", tadd, fmt="t",
+                          comment=f"(The fiscal year's {RL.lower()} plan on Inputs - the MW reported that year) x Mix_{T} "
+                                  "x this quarter's weight / the weights of the year's forecast quarters.")
+            r_to = SG.row(f"{tl}: operating capacity, opening", "MW",
+                          lambda i, q, r: "=0" if i == 0 else f"={c_(i - 1)}{r + 1}", fmt="t")
+            r_tm = SG.row(f"{tl}: operating capacity, closing", "MW",
+                          lambda i, q, r: f"={c_(i)}{r_to}+{c_(i)}{r_ta}", fmt="t", bold=True)
+            r_tv = SG.row(f"{tl}: operating capacity, average", "MW",
+                          lambda i, q, r: f"=({c_(i)}{r_to}+{c_(i)}{r_tm})/2", fmt="t")
+            if t.get("plf_from"):
+                parts = lambda i, t=t: ",".join(f"{c_(i)}{TR[x]['plf']}" for x in t["plf_from"])
+                tplf = lambda i, q, r, parts=parts, r_pov=r_pov: (f"=IF(ISNUMBER({c_(i)}{r_pov}),{c_(i)}{r_pov},"
+                                                                   f"AVERAGE({parts(i)}))")
+                pcom = t.get("plf_why", "The mean of the component technologies' PLFs, same quarter.")
+            else:
+                tplf = lambda i, q, r, r_pt=r_pt, r_pov=r_pov: (
+                    f'=IF({A(i)},{c_(i)}{r_pt},IF(ISNUMBER({c_(i)}{r_pov}),{c_(i)}{r_pov},'
+                    + (f"{c_(i - 4)}{r}" if i >= 4 else "0") + "))")
+                pcom = ("Reported quarter: the company's PLF for its whole fleet of this technology. Forecast: the "
+                        "SAME QUARTER A YEAR EARLIER, unless overridden.")
+            r_tp = SG.row(f"{tl}: PLF", "%", tplf, fmt="pct", fill=F, comment=pcom)
+            r_tg = SG.row(f"{tl}: net generation", "MU",
+                          lambda i, q, r: f"={c_(i)}{r_tv}*{H(i)}*N({c_(i)}{r_tp})/1000", fmt="t", bold=True)
+            r_tr = SG.row(f"{tl}: revenue at Tariff_{T}", "Rs cr", lambda i, q, r: f"={c_(i)}{r_tg}*Tariff_{T}/10")
+            r_te_ = SG.row(f"{tl}: EBITDA incl. other income", "Rs cr",
+                           lambda i, q, r: f"={c_(i)}{r_tr}*{c_(i)}{r_marg}", bold=True)
+            TR[t["key"]] = {"mw": r_tm, "avg": r_tv, "gen": r_tg, "rev": r_tr, "e": r_te_, "plf": r_tp, "label": tl}
+            TECH.append(t["key"])
+        SG.section(f"{RL} - the operating fleet plus what is added")
+        rk = [ADD_B["key"]]
+        rsum = lambda key: (lambda i, q, r: "=" + "+".join([f"{c_(i)}{refs[x][key]}" for x in rk]
+                                                          + [f"{c_(i)}{TR[x][key]}" for x in TECH]))
+        # labels distinct from the fleet's own rows: every reader here finds a row by its label
+        r_re_mw = SG.row(f"{RL} in total: operating capacity, closing", "MW", rsum("mw"), fmt="t", bold=True)
+        r_re_gen = SG.row(f"{RL} in total: net generation", "MU", rsum("gen"), fmt="t", bold=True)
+        r_re_e = SG.row(f"{RL} in total: EBITDA incl. other income", "Rs cr", rsum("e"), bold=True)
 
     # Others: the plug on reported quarters, filled once the P&L rows exist
     SG.section("Others (transmission, storage, green hydrogen, unallocated, eliminations)")
-    r_orev_ov = SG.row("Others: revenue override", "Rs cr", {}, fill=lambda i, q: q not in act)
-    r_oe_ov = SG.row("Others: EBITDA incl. other income override", "Rs cr", {}, fill=lambda i, q: q not in act)
+    r_orev_ov = SG.row("Others: revenue override", "Rs cr", {}, fill=F)
+    r_oe_ov = SG.row("Others: EBITDA incl. other income override", "Rs cr", {}, fill=F)
     r_orev = SG.row("Others: revenue (reported quarter: the plug to reported revenue)", "Rs cr", lambda i, q, r: None)
     r_oe = SG.row("Others: EBITDA incl. other income (reported quarter: the plug)", "Rs cr", lambda i, q, r: None, bold=True)
+
+    # ---- the FINAL TOTAL: every line, then the sum, which is what the P&L reads
+    units = ([refs[p["key"]] for p in PLANTS] + [refs[b["key"]] for b in BK] + [TR[x] for x in TECH])
+    tsum = lambda key: (lambda i, q, r: "=" + "+".join(f"N({c_(i)}{u[key]})" for u in units))
+    SG.section("FINAL TOTAL - EBITDA incl. other income, line by line (each line links to its block above)")
+    link = lambda rr: (lambda i, q, r: f"={c_(i)}{rr}")
+    for p in PLANTS:
+        SG.row(f"   {refs[p['key']]['label']}", "Rs cr", link(refs[p["key"]]["e"]))
+    if PLANTS:
+        SG.row("Thermal", "Rs cr", link(r_th_e), bold=True)
+        SG.row("   of which merchant (blank where the price was not disclosed)", "Rs cr", link(r_th_me))
+    for b in BK:
+        if b.get("additions"):
+            SG.row(f"   {refs[b['key']]['label']}", "Rs cr", link(refs[b["key"]]["e"]))
+            for x in TECH:
+                SG.row(f"   {TR[x]['label']} from here", "Rs cr", link(TR[x]["e"]))
+            SG.row(b["label"], "Rs cr", link(r_re_e), bold=True)
+        else:
+            SG.row(b["label"], "Rs cr", link(refs[b["key"]]["e"]), bold=True)
+    SG.row("Others", "Rs cr", link(r_oe), bold=True)
+    r_te = SG.row("TOTAL: EBITDA incl. other income", "Rs cr",
+                  lambda i, q, r: tsum("e")(i, q, r) + f"+{c_(i)}{r_oe}", bold=True)
+    r_tchk = SG.row("Check: TOTAL less the P&L's EBITDA + other income (zero in every quarter)", "Rs cr",
+                    lambda i, q, r: None)                          # filled once the P&L rows exist
     SG.section("Totals")
-    tsum = lambda key: (lambda i, q, r: "=" + "+".join(f"{c_(i)}{refs[b['key']][key]}" for b in BK))
     r_tmw = SG.row("Operating capacity, closing", "MW", tsum("mw"), fmt="t", bold=True)
     r_tavg = SG.row("Operating capacity, average", "MW", tsum("avg"), fmt="t")
     r_tgen = SG.row("Net generation", "MU", tsum("gen"), fmt="t", bold=True)
     r_trev = SG.row("Revenue", "Rs cr", lambda i, q, r: tsum("rev")(i, q, r) + f"+{c_(i)}{r_orev}", bold=True)
-    r_te = SG.row("EBITDA incl. other income", "Rs cr", lambda i, q, r: tsum("e")(i, q, r) + f"+{c_(i)}{r_oe}", bold=True)
     SEGR = lambda r, i: f"'{SEG}'!{c_(i)}{r}"
 
     # ---------------------------------------------------------------- P&L
@@ -463,18 +831,24 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
                                   f"/(Inputs!{c_(i)}{r_qend}-Inputs!{c_(i)}{r_qstart}+1)"), fmt="w")
 
     # the Others plug, now that the reported P&L rows exist
+    # (and the thermal fuel cost per unit, and the final total's check against the P&L)
     for i, q in enumerate(qs):
-        bsum_rev = "+".join(f"{c_(i)}{refs[b['key']]['rev']}" for b in BK)
-        bsum_e = "+".join(f"{c_(i)}{refs[b['key']]['e']}" for b in BK)
+        bsum_rev = "+".join(f"N({c_(i)}{u['rev']})" for u in units)
+        bsum_e = "+".join(f"N({c_(i)}{u['e']})" for u in units)
         fr = (f"=IF({A(i)},'P&L'!{c_(i)}{r_sales_t}-({bsum_rev}),IF(ISNUMBER({c_(i)}{r_orev_ov}),{c_(i)}{r_orev_ov},"
               + ("0" if i == 0 else prev4(SEG, r_orev, i)) + "))")
         fe = (f"=IF({A(i)},'P&L'!{c_(i)}{r_sales_t}-'P&L'!{c_(i)}{r_fuel_t}-'P&L'!{c_(i)}{r_emp_t}-'P&L'!{c_(i)}{r_oth_t}"
               f"+'P&L'!{c_(i)}{r_oi_t}-({bsum_e}),IF(ISNUMBER({c_(i)}{r_oe_ov}),{c_(i)}{r_oe_ov},"
               + ("0" if i == 0 else prev4(SEG, r_oe, i)) + "))")
-        for rr, f, bold in ((r_orev, fr, False), (r_oe, fe, True)):
+        fills = [(r_orev, fr, False, "cr"), (r_oe, fe, True, "cr"),
+                 (r_tchk, f"={c_(i)}{r_te}-'P&L'!{c_(i)}{r_ebitda}-'P&L'!{c_(i)}{r_oi}", False, "cr")]
+        if PLANTS:
+            fills.append((r_tfu_m, f"=IF(AND({A(i)},{c_(i)}{r_th_gen}>0),'P&L'!{c_(i)}{r_fuel_t}*10/{c_(i)}{r_th_gen},\"\")",
+                          False, "rs"))
+        for rr, f, bold, fmt in fills:
             c = SG.ws.cell(rr, FIRST_COL + i, f)
             c.font = Font(name=FONT, color=GREEN, bold=bold)
-            c.number_format = FMT["cr"]
+            c.number_format = FMT[fmt]
 
     # ---------------------------------------------------------------- Cash flow
     CF = Sheet(wb, "Cash flow", qs, f"{cfg['company']} - cash, debt and net worth",
@@ -567,16 +941,36 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
     yend = lambda sheet, r, ref: f"INDEX({rng(sheet, r)},MATCH(\"Q4\"&{ref},Qrow,0))"
     sm = lambda sheet, r: (lambda L: f"=SUMIFS({rng(sheet, r)},FYrow,{L}$4)")
     arows = []
+    # the groups the final total adds: thermal (or its bucket), hydro, renewables (fleet + added), Others
+    groups = []
+    if PLANTS:
+        groups.append(("Thermal", r_th_mw, r_th_gen, r_th_e))
     for b in BK:
-        arows.append((f"{b['label']}: capacity, year end (MW)", lambda L, r=refs[b['key']]['mw']: f"={yend(SEG, r, L + '$4')}", "t"))
+        if b.get("additions"):
+            groups.append((b["label"], r_re_mw, r_re_gen, r_re_e))
+        else:
+            groups.append((b["label"], refs[b["key"]]["mw"], refs[b["key"]]["gen"], refs[b["key"]]["e"]))
+    for g, rmw, _, _ in groups:
+        arows.append((f"{g}: capacity, year end (MW)", lambda L, r=rmw: f"={yend(SEG, r, L + '$4')}", "t"))
     arows += [("Operating capacity, year end (MW)", lambda L: f"={yend(SEG, r_tmw, L + '$4')}", "t")]
-    for b in BK:
-        arows.append((f"{b['label']}: net generation (MU)", sm(SEG, refs[b['key']]['gen']), "t"))
+    for g, _, rgen, _ in groups:
+        arows.append((f"{g}: net generation (MU)", sm(SEG, rgen), "t"))
     arows += [("Net generation (MU)", sm(SEG, r_tgen), "t")]
-    for b in BK:
-        arows.append((f"{b['label']}: EBITDA incl. other income (Rs cr)", sm(SEG, refs[b['key']]['e']), "cr"))
+    for p in PLANTS:
+        arows.append((f"   {p['label']}: EBITDA incl. other income (Rs cr)", sm(SEG, refs[p['key']]['e']), "cr"))
+    if PLANTS:
+        arows.append(("   Thermal merchant EBITDA (Rs cr; blank in a year with an undisclosed price)",
+                      lambda L: f'=IF(COUNTIFS(FYrow,{L}$4)=COUNTIFS(FYrow,{L}$4,{rng(SEG, r_th_me)},">-1E+99"),'
+                                f'SUMIFS({rng(SEG, r_th_me)},FYrow,{L}$4),"")', "cr"))
+    if ADD:
+        arows.append((f"   {refs[ADD_B['key']]['label']}: EBITDA incl. other income (Rs cr)", sm(SEG, refs[ADD_B['key']]['e']), "cr"))
+        for x in TECH:
+            arows.append((f"   {TR[x]['label']} from here: EBITDA incl. other income (Rs cr)", sm(SEG, TR[x]['e']), "cr"))
+    for g, _, _, re_ in groups:
+        arows.append((f"{g}: EBITDA incl. other income (Rs cr)", sm(SEG, re_), "cr"))
     arows += [
         ("Others: EBITDA incl. other income (Rs cr)", sm(SEG, r_oe), "cr"),
+        ("TOTAL: EBITDA incl. other income (Rs cr)", sm(SEG, r_te), "cr"),
         ("Revenue from operations (Rs cr)", sm("P&L", r_rev), "cr"),
         ("EBITDA (Rs cr)", sm("P&L", r_ebitda), "cr"),
         ("Other income (Rs cr)", sm("P&L", r_oi), "cr"),
@@ -764,6 +1158,28 @@ def readme_lines(cfg, qs, n_act):
     bk = ", ".join(f"{b['label'].lower()} ({b['unit_basis']}"
                    + (f"; revenue per unit {b['rev_basis']}" if b.get("rev_basis", b["unit_basis"]) != b["unit_basis"] else "")
                    + ")" for b in cfg["buckets"])
+    plants = [p["label"] for p in cfg.get("plants") or []]
+    add_b = next((b for b in cfg["buckets"] if b.get("additions")), None)
+    extra = []
+    if plants:
+        extra += [("Thermal, plant by plant", "h"),
+                  (f"Plants: {', '.join(plants)}. Each earns a contracted EBITDA per MW (a capacity charge or a regulated "
+                   "return, paid on availability: generation does not move it) plus its merchant generation x the merchant "
+                   "margin over fuel. The merchant price is disclosed for Q2FY27 only, so the contracted base of a plant "
+                   "that sells merchant is measured on that quarter; Barmer sells nothing merchant and is measured on every "
+                   "quarter. Override per plant: PLF, merchant share, contracted EBITDA per MW. Override for the fleet: "
+                   f"merchant price and fuel cost per unit ({SEG}); Merch_price and each plant's From_ quarters (Inputs).",
+                   ""), ("", "")]
+    if add_b:
+        extra += [(f"{add_b['label']} added from here", "h"),
+                  ("The operating fleet is held at its last reported MW. The fiscal-year plan, less what is already "
+                   "reported, goes to " + ", ".join(t["label"].lower() for t in add_b["additions"]["techs"])
+                   + " by the Mix_ share on Inputs; each earns generation x its Tariff_ (Inputs) x the fleet's margin over "
+                   "the last four reported quarters, at its technology's year-ago reported PLF.", ""), ("", "")]
+    if plants or add_b:
+        extra += [("The final total", "h"),
+                  (f"The FINAL TOTAL block at the foot of {SEG} lists every line and its sum, which is what the P&L "
+                   "reads; its check row is zero in every quarter.", ""), ("", "")]
     return [
         (f"{cfg['company']} - quarterly model", "t"),
         (f"Built {cfg['built']} by packages/book/ipp_model.py from {cfg['entity']}/model_config.json. "
@@ -776,6 +1192,7 @@ def readme_lines(cfg, qs, n_act):
          "Cash flow (CFO, capex, dividends, debt as the plug, cash, net worth) -> Annual -> Valuation (EV/EBITDA "
          "on the valuation year, the houses' targets and the multiple each implies).", ""),
         ("", ""),
+        *extra,
         ("Colours", "h"),
         ("Blue = typed. Black = formula. Green = link to another sheet. Yellow = a key assumption or the PM's override. "
          "Status row: A = reported quarter, F = forecast.", ""),
@@ -934,6 +1351,30 @@ def _fixture() -> dict:
             "house_tps": [{"house": "C", "tp": 600, "date": "2026-11-02", "basis": "t"}, {"house": "A", "tp": 500},
                           {"house": "B", "tp": 540}],
             "sources": [["a", "b", "c"]]}
+
+
+def _fixture_plants() -> dict:
+    """The fixture with thermal split into plants (one with merchant sales, one regulated with none, one
+    copied expansion) and renewables additions by technology."""
+    fx = json.loads(json.dumps(_fixture()))
+    qs = ["Q1FY26", "Q2FY26", "Q3FY26", "Q4FY26"]
+    e = lambda v, s="t": {"value": v, "unit": "", "source": s}
+    z = lambda v: dict(zip(qs, v))
+    fx["buckets"] = [b for b in fx["buckets"] if b["key"] != "thermal"]
+    fx["plants"] = [
+        {"key": "alpha", "label": "Alpha", "open_mw": e(4000), "mw": z([4000] * 4), "gen_mu": z([6000, 5400, 5500, 6300]),
+         "gen_lt_mu": z([5000, 4600, 4700, 5400]), "revenue": z([2600, 2350, 2100, 2450]),
+         "ebitda_oi": z([1200, 1080, 950, 1380])},
+        {"key": "beta", "label": "Beta", "all_long_term": True, "open_mw": e(1000), "mw": z([1000] * 4),
+         "gen_mu": z([1500, 1400, 1400, 1500]), "revenue": z([600, 550, 500, 550]), "ebitda_oi": z([300, 270, 250, 320])},
+        {"key": "gamma", "label": "Gamma", "copy_from": "alpha", "open_mw": e(0), "plan_mw": {"FY27": e(600)}}]
+    fx["merchant"] = {"price": {"Q4FY26": e(6.0)}, "price_forecast": e(6.5)}
+    re_ = next(b for b in fx["buckets"] if b["key"] == "renewables")
+    re_["additions"] = {"techs": [
+        {"key": "wind", "label": "Wind", "mix": e(0.4), "tariff": e(3.5), "plf_hist": z([0.30, 0.41, 0.16, 0.16])},
+        {"key": "solar", "label": "Solar", "mix": e(0.35), "tariff": e(2.8), "plf_hist": z([0.21, 0.19, 0.20, 0.23])},
+        {"key": "hybrid", "label": "Hybrid", "mix": e(0.25), "tariff": e(3.9), "plf_from": ["wind", "solar"]}]}
+    return fx
 
 
 def selftest() -> int:
@@ -1121,6 +1562,86 @@ def selftest() -> int:
     chk("rewrite: a re-struck target (median 560) reaches the expected price through the multiple",
         round(wv.cell(model_view._val_rows(wv)["tp"], 2).value, 6),
         round(((560 * 180.0 + 64000.0) / 13000.0 * eb - 64000.0) / 180.0, 6))
+
+    # ---- plant by plant (PM, 2026-12-03: "Do both, but show a final total")
+    fp = _fixture_plants()
+    chk("plants: footed fixture accepted", crossfoot(fp), [])
+    bad = cp(fp); bad["plants"][0]["gen_lt_mu"]["Q2FY26"] = 5500
+    chk("plants: long-term generation above the total refused", len(crossfoot(bad)), 1)
+    bad = cp(fp); bad["plants"][2]["copy_from"] = "delta"
+    chk("plants: a copied plant naming no reported plant refused", len(crossfoot(bad)), 1)
+    bad = cp(fp); bad["merchant"].pop("price_forecast")
+    chk("plants: no forecast merchant price refused", len(crossfoot(bad)), 1)
+    bad = cp(fp); bad["buckets"][1]["additions"]["techs"][0]["mix"]["value"] = 0.5
+    chk("additions: mixes that do not sum to one refused", len(crossfoot(bad)), 1)
+    bad = cp(fp); bad["buckets"][1]["additions"]["techs"][0]["plf_hist"].pop("Q3FY26")
+    chk("additions: a technology with no year-ago PLF refused", len(crossfoot(bad)), 1)
+    p2, p3 = tmp / "Plants_model.xlsx", tmp / "Plants_ov_model.xlsx"
+    build(fp, p2)
+    wp = load_workbook(p2)
+    Rp = _rows(wp[SEG])
+    for lab, i, v in (("Merchant price override", 4, 7.5), ("Beta: PLF override", 4, 0.95)):
+        wp[SEG].cell(Rp[lab], FIRST_COL + i, v)
+    wp.save(p3)
+    recalc(p2.resolve()); recalc(p3.resolve())
+    dup = {sh: sorted({x for x in labs if labs.count(x) > 1})
+           for sh in (SEG, "P&L", "Cash flow", "Inputs")
+           for labs in [[c.value for c in wp[sh]["A"] if isinstance(c.value, str) and c.value.strip()]]}
+    chk("plants: no label repeats on a sheet (every reader finds a row by its label)",
+        {sh: d for sh, d in dup.items() if d and sh != "Inputs"}, {})
+    labs0 = [c.value for c in wb[SEG]["A"] if isinstance(c.value, str)]
+    chk("no label repeats on the plain fixture's sheet either", sorted({x for x in labs0 if labs0.count(x) > 1}), [])
+    chk("plants: no error cells after recalculation", (errors(p2), errors(p3)), ([], []))
+    w2, w3 = load_workbook(p2, data_only=True), load_workbook(p3, data_only=True)
+    v2 = lambda lab, i: val(w2, SEG, lab, i)
+    chk("plants: the FINAL TOTAL equals the P&L's EBITDA + other income in every quarter",
+        [round(v2("Check: TOTAL less the P&L's EBITDA + other income (zero in every quarter)", i), 6) for i in range(8)],
+        [0] * 8)
+    chk("plants: model PAT equals reported on every actual quarter",
+        [round(val(w2, "P&L", "Check: model PAT less reported (actual quarters)", i), 6) for i in range(4)], [0] * 4)
+    chk("plants: a reported plant quarter is the reported figure",
+        (v2("Alpha: EBITDA incl. other income", 3), v2("Beta: EBITDA incl. other income", 1)), (1380, 270))
+    fu = 1300 * 10 / 7800                                       # consolidated fuel / thermal generation, Q4FY26
+    chk("plants: fuel cost per unit measured on the reported quarter, carried into the forecast",
+        (round(v2("Fuel cost per unit", 3), 9), round(v2("Fuel cost per unit", 6), 9)), (round(fu, 9), round(fu, 9)))
+    cpm = (1380 - 900 * (6.0 - fu) / 10) / 4000
+    chk("plants: contracted EBITDA per MW measurable only where the merchant price is disclosed",
+        (v2("Alpha: contracted EBITDA per MW, measured", 0) in (None, ""),
+         round(v2("Alpha: contracted EBITDA per MW, measured", 3), 9)), (True, round(cpm, 9)))
+    chk("plants: forecast contracted EBITDA = average MW x that per-MW base",
+        round(v2("Alpha: contracted EBITDA", 5), 6), round(4000 * cpm, 6))
+    mg5 = v2("Alpha: merchant generation", 5)
+    chk("plants: forecast merchant EBITDA = merchant MU x (Merch_price - fuel cost per unit)",
+        round(v2("Alpha: merchant EBITDA", 5), 6), round(mg5 * (6.5 - fu) / 10, 6))
+    sh = sum(m / g for m, g in ((1000, 6000), (800, 5400), (800, 5500), (900, 6300))) / 4
+    chk("plants: forecast merchant share = the mean of the measured quarters", round(v2("Alpha: merchant share of generation", 5), 9),
+        round(sh, 9))
+    d_e = val(w3, SEG, "Alpha: EBITDA incl. other income", 4) - v2("Alpha: EBITDA incl. other income", 4)
+    chk("plants: Rs1 more on the merchant price adds exactly merchant MU x 1 / 10, contracted unmoved",
+        (round(d_e, 6), round(val(w3, SEG, "Alpha: contracted EBITDA", 4) - v2("Alpha: contracted EBITDA", 4), 9)),
+        (round(v2("Alpha: merchant generation", 4) * 1.0 / 10, 6), 0))
+    chk("plants: a PLF override moves a plant with no merchant sales not at all (paid on availability)",
+        (round(val(w3, SEG, "Beta: net generation", 4) - v2("Beta: net generation", 4), 3) > 0,
+         round(val(w3, SEG, "Beta: EBITDA incl. other income", 4) - v2("Beta: EBITDA incl. other income", 4), 9)),
+        (True, 0))
+    chk("plants: the regulated plant's base is its mean EBITDA per MW", round(v2("Beta: contracted EBITDA", 5), 6),
+        round(1000 * (300 + 270 + 250 + 320) / 4 / 1000, 6))
+    chk("plants: a copied plant is nothing until its MW arrive, then earns its source's per-MW",
+        (v2("Gamma: EBITDA incl. other income", 3),
+         round(v2("Gamma: contracted EBITDA", 4), 6)), (0, round(v2("Gamma: operating capacity, average", 4) * cpm, 6)))
+    chk("additions: the operating fleet is held (no forecast MW added)",
+        [v2("Renewables: MW added", i) for i in range(4, 8)], [0, 0, 0, 0])
+    chk("additions: a technology's FY27 MW = the plan x its mix",
+        round(sum(v2("Wind added: MW added", i) for i in range(4, 8)), 6), round(2000 * 0.4, 6))
+    chk("additions: a forecast PLF reads the technology's year-ago reported PLF (Q1FY27 -> 30%)",
+        round(v2("Wind added: PLF", 4), 9), 0.30)
+    chk("additions: hybrid PLF = the mean of wind and solar, same quarter",
+        round(v2("Hybrid added: PLF", 5), 9), round((v2("Wind added: PLF", 5) + v2("Solar added: PLF", 5)) / 2, 9))
+    marg = (900 + 1100 + 480 + 560) / (1000 + 1200 + 600 + 700)
+    chk("additions: revenue = generation x contract tariff; EBITDA = revenue x the fleet's last-four-quarter margin",
+        (round(v2("Solar added: revenue at Tariff_Solar", 6), 6), round(v2("Solar added: EBITDA incl. other income", 6), 6)),
+        (round(v2("Solar added: net generation", 6) * 2.8 / 10, 6),
+         round(v2("Solar added: net generation", 6) * 2.8 / 10 * marg, 6)))
     print(f"ipp_model selftest: {'FAILED ' + str(fails) if fails else 'all checks passed'}")
     return 1 if fails else 0
 

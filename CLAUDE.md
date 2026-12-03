@@ -4031,7 +4031,7 @@ Bloomberg's, the only consensus for this name).
 - **The valuation table:** ten post-result targets from the mailbox, Rs510
   (JPM UW) to Rs675 (I-Sec BUY), median Rs542.5 = 10.79x FY28 Bloomberg
   EBITDA. Sigma 10.7% (screener EV multiple, `multiple_sigma.SYMBOLS`).
-- **`packages/book/ipp_model.py`** (39-check selftest, Excel recalculation
+- **`packages/book/ipp_model.py`** (65-check selftest, Excel recalculation
   included) builds `JSW_Energy_model.xlsx` from `model_config.json`. An IPP is
   neither genco_model's regulated generator nor power_model's transmission
   book: earnings move with commissioned MW, PLF and earnings per unit. Per
@@ -4082,6 +4082,52 @@ Bloomberg's, the only consensus for this name).
   the group's other names (the token still counts in "JSW - UPGD ADD" and
   I-Sec's code lists), with acceptance and rejection tests, and
   `orchestrator.search_terms` drops such a token from the Outlook search.
+- **Plant by plant since 2026-12-03** (PM, after asking whether plant
+  capacities and utilisation are disclosed: *"Do both, but show a final
+  total"*). They are disclosed. The company's deck gives net generation per
+  thermal plant (total and long-term, so the merchant slice), PLF by
+  technology, and revenue and EBITDA per entity (J.P. Morgan transcribes
+  them; ten quarters). A config's `plants` replaces the thermal bucket and
+  `additions` splits a bucket's new MW by technology. The bucket rule is
+  kept for any config without them, and the old fixture still passes.
+  - **Thermal: contracted per MW plus merchant.** A PPA's capacity charge
+    and Barmer's regulated return are paid on availability, so EBITDA per
+    unit swung thermal EBITDA with any PLF. Barmer's EBITDA sits at
+    Rs158-188cr a quarter whatever it generates. Each plant now earns
+    average MW x contracted EBITDA per MW, plus merchant MU x (merchant price
+    - the fleet's fuel cost per unit). Merchant MU = total less long-term
+    generation.
+  - **Contracted per MW is measured on one quarter.** It needs that
+    quarter's merchant price, and Q2FY27 (Rs6.9, IIFL / J.P. Morgan) is the
+    only one disclosed. Barmer sells nothing merchant, so it is measured on
+    every quarter.
+  - **Each base has its own window,** typed on Inputs (`From_PLF_`,
+    `From_Share_`, `From_CPM_`). KSK's UP tariff cut runs from Q2FY27, so
+    its trailing average no longer carries the old Rs2.8-3.2 per unit.
+    Utkal's long-term PPAs run from Q1FY27. Maruti's PLF is Morgan Stanley's
+    80%: its one quarter is part-consolidated.
+  - **The KSK expansion copies KSK** (`copy_from`), because no PPA is tied.
+  - **Renewables added** go to wind / solar / hybrid by Morgan Stanley's
+    under-construction mix. Each earns its contract tariff (Rs3.57 / Rs2.79 /
+    Rs3.96) x the fleet's last-four-quarter margin (~81%), at that
+    technology's year-ago reported PLF; hybrid takes the mean of wind and
+    solar. The operating fleet is held at its last reported MW.
+  - **A FINAL TOTAL block** at the foot of the segment sheet lists every line
+    and its sum. Its check row against the P&L is zero in every quarter.
+  - **First read:**
+    - Q3FY27 EBITDA is Rs2,480cr (the PM accepted the bucket model's
+      Rs2,398cr; Morgan Stanley has Rs2,656cr).
+    - Thermal is Rs1,732cr, not Rs1,647cr: KSK's cut is fully in, but
+      merchant at Rs6.9 is Rs498cr.
+    - FY28 EBITDA is Rs13,962cr, not Rs14,296cr: Rs277cr from contract
+      tariffs, Rs57cr from thermal.
+    - Target Rs464, not Rs484. FY28 merchant EBITDA is Rs2,088cr, so Rs1/kWh
+      on the merchant price is ~Rs430cr a year.
+    - The case build, juice and lean did not move. The case asks the PM
+      which Q3 to carry.
+  - **Every row label on a sheet must be unique.** The renewables total first
+    reused the fleet's labels, and a lookup by label read the total as the
+    fleet. The selftest now checks it.
 - **Known and not fixed:** Bloomberg's FY27 leaves Rs3,046cr a quarter for H2
   against MS's Rs2,800cr, so some estimates probably predate the result. 47.6mn
   promoter warrants (Rs525) are out of the money and left out of the share
