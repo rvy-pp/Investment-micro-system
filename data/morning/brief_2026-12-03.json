@@ -1,0 +1,384 @@
+{
+ "date": "2026-12-03",
+ "generated_at": "2026-12-03T08:12:30+05:30",
+ "mail": {
+  "window": "24h to 08:10 IST",
+  "n_scanned": 98,
+  "sectors": [
+   {
+    "sector": "Steel",
+    "bullets": [
+     {
+      "text": "IIFL cuts Tata Steel TP to Rs220 from Rs250 (Buy, 35% upside): Rs21 from India multiple 7.5x to 7x, Rs9 from the revised APL deal.",
+      "source": "IIFL — [IIFL Metals] Tata Steel - Revised deal terms net negative",
+      "received": "09:01",
+      "detail": {
+       "summary": "The Rs280bn tubes and colour-coated sale to APL, which offset the cost of buying the APL stake, is cancelled. IIFL sees this as unfavourable, so it takes Tata's India multiple down and expects APL not to re-rate to pre-deal levels.",
+       "points": [
+        "TP Rs220 vs Rs250; Buy maintained",
+        "Rs21/sh from multiple cut, Rs9/sh from deal",
+        "Cancelled sale was Rs280bn, 25x FY27e EV/EBITDA",
+        "Cash outgo Rs264bn for ~42% of APL",
+        "Promoter purchase cut to ~16% from ~26%"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "ICICI Securities upgrades APL Apollo to HOLD from SELL, TP Rs1,595 vs Rs1,345, at 24x FY28E EV/EBITDA after Tata scraps the asset deal.",
+      "source": "I-Sec — APL Apollo Tubes (HOLD): Balance sheet relief; control transition the key overhang",
+      "received": "08:47",
+      "detail": {
+       "summary": "Cancelling the Rs280bn deal removes APL's need for ~Rs100bn debt and ~Rs180bn equity-linked issuance, so the feared 43% FY28E EPS dilution no longer applies. Upside is still limited by the control transition and a 24% multiple discount.",
+       "points": [
+        "TP Rs1,595 vs Rs1,345; SELL to HOLD",
+        "24% discount applied to prior valuation multiple",
+        "Open offer Rs2,301/sh gives near-term support; acceptance likely pro-rata",
+        "Tata at ~42.5% on full acceptance; promoters ~11.6%",
+        "15.5mtpa and Rs100bn EBITDA goal no longer looks feasible"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "IIFL keeps APL Apollo at SELL but lifts TP to Rs1,572 from Rs1,400 (-1% downside); open-offer arbitrage at Rs2,301 is a near-term upside risk.",
+      "source": "IIFL — [IIFL Metals] APL Apollo - Tata asset sale called off; removes leverage risk (+8 more in Outlook)",
+      "received": "08:58",
+      "detail": {
+       "summary": "The earlier TP gave a 50-50 probability to the Tata asset sale. With it cancelled, the leverage risk goes and TP rises, but IIFL still values APL at 15x FY28 EBITDA. It expects the stock to fall back to fundamentals once the open offer closes.",
+       "points": [
+        "TP Rs1,572 vs Rs1,400; SELL retained",
+        "Valued at 15x FY28 EBITDA",
+        "Open offer Rs2,301; minimum 36% acceptance ratio",
+        "Tata asset purchase would have cost Rs280bn at 25x FY27e EBITDA",
+        "APL stays net cash; correction expected post open offer"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Cement",
+    "bullets": [
+     {
+      "text": "Nomura: Nov'26 pan-India trade price fell over Rs10/bag m/m to Rs325; East -20, West -15, South -14, Central -10, North -8; exit-price view Rs340.",
+      "source": "Nomura — India Cement - Cement channel checks — Nov'26",
+      "received": "21:47",
+      "detail": {
+       "summary": "Post-festive demand has weakened on labour shortages and delayed project execution, and dealers see little room for more hikes near term. Nomura calls the rollback a setback but still expects marginally better 2HFY27 pricing and keeps UltraTech, Dalmia and Ambuja as top picks.",
+       "points": [
+        "Pan-India Rs325/bag, down over Rs10 m/m",
+        "Only Rs5-7/bag of hikes retained in 3QFY27 so far",
+        "3QFY27 petcoke USD182/t (+23% q/q); thermal coal +15% q/q",
+        "Spreads ~Rs2,376/t, down ~Rs70/t q/q",
+        "FY28 EBITDA/t seen recovering to Rs1,000-1,100"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "CLSA: 3Q cement profitability beats earlier estimates as price rises of 1-2% and operating leverage outweigh Rs50-100/t fuel cost increase; November demand tapered.",
+      "source": "CLSA India Research — Tata Steel | India Cement | India Consumer | India Economics (Feet on the street)",
+      "received": "08:58",
+      "detail": {
+       "summary": "Channel checks show November demand growth slowed on holidays and pollution curbs. Fuel is easing from the October peak and costs look contained, so CLSA sees improving earnings as the re-rating catalyst. El Nino and state-election disruptions next year are the demand risk to watch.",
+       "points": [
+        "Fuel cost increase Rs50-100/t in 3Q",
+        "Price increases of 1-2% more than offset it",
+        "Top picks UltraTech (HC-OPF), Shree (O-PF), Dalmia (O-PF)",
+        "Demand risks: El Nino, state elections in 2027"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Dalmia's DCBL commenced commercial production at its Rewa plant; NCLT approved Ramco Windfarms' merger into Ramco Cements.",
+      "source": "Kotak — Basic materials - daily news and prices",
+      "received": "09:04",
+      "detail": {
+       "summary": "The daily note carries two cement corporate-action headlines as BSE filing links, with no capacity or financial figures in the mail body. The Rewa start is a dated Dalmia capacity event. The NCLT order is a Ramco subsidiary merger.",
+       "points": [
+        "DCBL Rewa plant: commercial production begins",
+        "NCLT approves Ramco Windfarms merger into Ramco Cements",
+        "Daily Cement Pack dated 2 Dec attached"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Mining",
+    "bullets": [
+     {
+      "text": "Coal India Nov offtake +8.9% YoY to 69.2mt, production +4.7% to 71.2mt; FY27 YTD offtake +9.2% vs production +1.3%.",
+      "source": "Elara — Diet Report - Utilities - Generation growth spree continues",
+      "received": "16:27",
+      "detail": {
+       "summary": "Power demand and weak hydro are pulling coal off the mine faster than it is produced. Plant stocks are only about eight days of consumption, which keeps offtake supported near term.",
+       "points": [
+        "Nov offtake 69.2mt, +8.9% YoY; production 71.2mt, +4.7%",
+        "FY27 YTD offtake 523.9mt, +9.2%; production 459.4mt, +1.3%",
+        "Power generation +11.2% YoY to 149BU; coal-based +11%",
+        "Hydro generation -24% YoY on low reservoirs",
+        "Plant coal stocks 25.7mt, about eight days"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Coal India e-auction premiums stay at 120% in Nov; MS sees restocking and high global coal prices supporting volumes and premiums near term.",
+      "source": "Morgan Stanley — MS India Trends & Themes: India Strategy; ... Coal India; Tata Steel & more",
+      "received": "08:55",
+      "detail": {
+       "summary": "Nov offtake growth of about 9% was helped by roughly 13% thermal power demand growth and utility restocking. MS expects restocking demand and elevated global coal prices to keep both volumes and auction premiums firm in the near term.",
+       "points": [
+        "E-auction premium 120%",
+        "Offtake ~+9% YoY",
+        "Thermal power demand ~+13%",
+        "Plant inventory ~8 days vs ~6 days in Oct"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "NMDC iron ore production up over 20% in Apr-Nov FY27 while sales stay flat, per a Bigmint headline.",
+      "source": "Kotak — Basic materials - daily news and prices",
+      "received": "09:04",
+      "detail": {
+       "summary": "The mail carries only a linked headline for NMDC, with no figures beyond the production and sales direction. Output is outrunning sales, which points to inventory build.",
+       "points": [
+        "Apr-Nov FY27 production >20% YoY",
+        "Sales flat YoY"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "NHPC: Subansiri Lower provisional tariff set at 85% of that sought (Parbati 2: 75%); CLSA expects Rs4.9bn recognised in 3QFY27, keeps Rs117 TP.",
+      "source": "CLSA — NHPC (NHPC IN): Positive tariff order. . .more to come",
+      "received": "01:19",
+      "detail": {
+       "summary": "The better-than-last-time provisional order lets NHPC book more of its under-recovered tariff and may let it relax conservative accounting. CLSA sees this as one of 14 catalysts behind FY27 EPS growth of 59% and FY28 growth of 45%.",
+       "points": [
+        "85% of tariff sought vs 75% for Parbati 2",
+        "Rs9.7bn under-recovery across P2 and SL HEP through 2QFY27",
+        "Rs4.9bn tariff recognition in 3QFY27; plant availability 67.43%",
+        "Recognising 90-95% of claims could add 18-27% of 2HFY27 EPS",
+        "Rating HC O-PF, TP Rs117 reiterated"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Nov power generation +11.2% YoY to 149BU (coal +11%, renewables +30%, hydro -24%); DAM prices +33% YoY to ~Rs4.1/unit, RTM +25% to Rs3.9.",
+      "source": "Elara — Diet Report - Utilities - Generation growth spree continues",
+      "received": "16:27",
+      "detail": {
+       "summary": "Festive-season commercial and industrial demand plus weak hydro tightened supply, lifting exchange prices. Elara prefers regulated PSUs (NTPC, Power Grid) for assured returns and a strong capacity-addition pipeline.",
+       "points": [
+        "Peak demand 235.6GW; thermal 72% of generation, renewables 16%",
+        "DAM volume -15% YoY to 4,804MU; RTM +34% to 5,678MU",
+        "CIL Nov production +4.7% to 71.2mt; offtake +8.9% to 69.2mt",
+        "Plant coal stocks 25.7mt, about eight days of consumption",
+        "Prefers NTPC and Power Grid; CESC, NLC India also favoured"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Nov peak demand 2,35,562MW, +9.3% YoY; November coal generation +11.25% YoY, FY27 YTD coal generation +12.43%.",
+      "source": "Nuvama — Weekly Power Demand (+2 more in Outlook)",
+      "received": "09:33",
+      "detail": {
+       "summary": "Weekly data note giving November peak demand and coal-generation growth, with a daily demand spreadsheet attached. The mail has no estimate or rating changes.",
+       "points": [
+        "Peak demand 2,35,562MW in Nov'26",
+        "Peak demand growth +9.3% YoY",
+        "Nov coal generation +11.25% YoY",
+        "YTD coal generation +12.43% YoY"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "IT / AI-tech",
+    "bullets": [
+     {
+      "text": "BNPP: global IT deal signings corrected in November on weak Americas; Europe and government held up, and early-Nov AI token spend rose ~3%.",
+      "source": "BNPP — BNPP INDIA QUICK NOTES: Global Outlook 2027 | IT - Deal signings subdued | ...",
+      "received": "09:01",
+      "detail": {
+       "summary": "BNPP's monthly deal tracker says the November dip in global signings is an Americas problem, not a global one. It argues rising token volumes against falling token prices should lift demand for Indian IT services. Majors are expanding AI partnerships and training.",
+       "points": [
+        "Americas signings subdued in Nov; Europe resilient",
+        "Government-related contracts driving momentum",
+        "AI token spend ~+3% in early Nov (volume up, price down)",
+        "Accenture-IAV cited as a shift to AI-led joint ventures"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Accenture buys VW's IAV (auto ER&D); JPM stays Neutral on all auto ER&D names, ranking KPIT > Tata Tech > LTTS > Tata Elxsi.",
+      "source": "JPM — India Daily: HNAL - Increase PT ... ER&D: Accenture acquires IAV from VW ...",
+      "received": "09:00",
+      "detail": {
+       "summary": "JPM reads the deal as a rising trend of EU autos outsourcing ER&D, after TCS's MHP buy. It says such acquisitions do not add organic growth on the base business, and EU auto demand is still weak, so it stays Neutral on the group.",
+       "points": [
+        "IAV revenue broadly flat in CY24 at EUR911mn",
+        "TCS's MHP revenue EUR742mn in CY25, down 11% YoY",
+        "Outsourcing positive, but not organic growth short term",
+        "EU auto demand still not out of the woods",
+        "Pecking order KPIT > Tata Tech > LTTS > Tata Elxsi"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Macro & strategy",
+    "bullets": [
+     {
+      "text": "FII buying slowed to USD145mn on 1-Dec while DIIs sold USD210mn; Kotak sees Nifty momentum pausing, support at 25,800.",
+      "source": "Kotak — Autos - November Hangover, Free markets vs Regulations ; FCNR Arises ; Quant - Low Vol Holds ; CAD Firm Footings",
+      "received": "08:36",
+      "detail": {
+       "summary": "Kotak's sales desk reads the drop in FII buying and DII selling as a likely pause in the recent rally. Retail is adding index and stock futures longs and is expected to add more if markets fall. Its macro notes also see the rupee's sharp rise as brief.",
+       "points": [
+        "FII net buy USD145mn; DII net sell USD210mn (cash + futures)",
+        "Retail added USD690mn index longs, USD205mn SSF",
+        "Nifty back below 26,000; support 25,800",
+        "FY27 CAD/GDP 1.4%, BoP surplus ~USD75bn",
+        "USD-INR seen at 91-93 as RBI rebuilds reserves"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Oil jumped ~5% to ~$86 on Iran's claim that three tankers hit mines in Hormuz; a Fed hike next week is priced, gold near $3,600.",
+      "source": "Emkay — Commodity Market Report: Strong US data and Dollar surge keep gold pinned near $3,600; oil jumps on Hormuz tensions",
+      "received": "10:02",
+      "detail": {
+       "summary": "A Hormuz supply scare overrode the glut narrative, and a strong US labour print pushed up the dollar and yields. Emkay sees crude back below $80 if the risk premium fades, and notes markets are pricing three Fed hikes this cycle.",
+       "points": [
+        "Oil ~+5% on the day to ~$86, biggest in almost two months",
+        "UAE crude exports 3.15mb/d in Nov vs 3.86mb/d in Oct",
+        "Gold -12.5% since early Nov",
+        "5-year US yield +12bp; dollar +0.3%",
+        "Crude below $80 possible once premium fades"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "BNPP 2027 outlook: Fed hikes continue through 2027, gold above $5,000/oz; flags INR pressure and a possibly hawkish RBI on high energy prices.",
+      "source": "BNPP — BNPP Global Macro Outlook 2027: Resilience, with a catch (+3 more in Outlook)",
+      "received": "13:06",
+      "detail": {
+       "summary": "BNPP's 2027 outlook has global growth above trend and inflation above target, requiring further tightening. On India, elevated energy prices raise subsidy costs and the import bill, which weighs on the INR and could push the RBI to defensive rate hikes.",
+       "points": [
+        "Gold target above USD5,000/oz by end-2027",
+        "S&P 500 12-month-forward target 8,100",
+        "India: energy subsidies a fiscal risk",
+        "Weak INR feeds super-core inflation; RBI may hike"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Other coverage-adjacent",
+    "bullets": [
+     {
+      "text": "Elara upgrades APL Apollo to Accumulate, TP INR1,803, as the revised Tata transaction removes the acquisition earnings drag; L&T TP raised to INR4,772.",
+      "source": "Elara — Elara Stinger: Auto dispatches get off the high base ... APL Apollo Tubes (Accumulate 1803), Larsen & Toubro (4772)",
+      "received": "10:43",
+      "detail": {
+       "summary": "The revised APL Apollo transaction removes the acquisition burden while the open offer stays and the strategic association continues, which Elara says allays the earnings drag. It keeps L&T at Accumulate and downgrades InterGlobe to Sell.",
+       "points": [
+        "APL Apollo upgraded to Accumulate; TP INR1,803",
+        "Acquisition burden removed; open offer stays",
+        "L&T TP raised to INR4,772",
+        "Elara pegs November auto sales at 445,000 units",
+        "InterGlobe downgraded to Sell"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "November auto wholesales: TMCV +18% YoY, Royal Enfield +10%, TVS +12%, MSIL +3%; HMCL -8%, M&M tractors -8%.",
+      "source": "Kotak — Autos - November Hangover, Free markets vs Regulations ; FCNR Arises ; Quant - Low Vol Holds ; CAD Firm Footings",
+      "received": "08:36",
+      "detail": {
+       "summary": "GST-led base effects and fewer production days moderated wholesale growth, while retail grew for PVs, 2Ws and CVs as the festive season shifted into November. Tractor retail volumes fell sharply.",
+       "points": [
+        "TMCV +18% YoY; HCV trucks +19%",
+        "Royal Enfield +10%; TVS +12%; HMCL -8%",
+        "Bajaj Auto +0.4%; domestic 2W -11%, exports +14%",
+        "Ashok Leyland +2%; VECV -1%",
+        "MSIL +3% (domestic +9%, exports -23%)"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "L&T wins up to INR15,000cr GRSE order for two Navy corvettes; Adani Group FY27 capex to rise 41% to INR2.2 lakh crore.",
+      "source": "Kotak — [Kotak] Infra Daily Wrap: L&T wins mega order from GRSE for two Indian Navy corvettes (+4 more in Outlook)",
+      "received": "08:43",
+      "detail": {
+       "summary": "Headline wrap with no Kotak commentary. Capital goods and infra items cover the L&T order, Adani Group's capex plan and data-centre build-out, and Air India's capital infusion.",
+       "points": [
+        "L&T order up to INR15,000cr from GRSE",
+        "Adani Group FY27 capex +41% to INR2.2 lakh crore",
+        "Air India to get INR30,000cr from Tatas and Singapore Airlines",
+        "AI data centre cost up to INR39,000cr per 100MW"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   }
+  ],
+  "quiet": [
+   "Non-ferrous",
+   "EMS"
+  ]
+ },
+ "global": {
+  "ai_semis": [
+   {
+    "text": "CLSA forecasts 2028 wafer fab equipment spend of US$249bn (+19% YoY) on GAA and backside power; prefers TEL, Kokusai, Wonik IPS.",
+    "source": "CLSA — Semiconductors: TeK ToK: The race to rebuild logic"
+   },
+   {
+    "text": "BNPP cuts wafer-start assumptions ~10% but still sees WFE $220bn in 2027 (+40%) and $275bn in 2028; most semi-equipment TPs cut ~20%.",
+    "source": "BNPP — BNPP INDIA QUICK NOTES (European Tech Hardware 2027 outlook)"
+   },
+   {
+    "text": "China export controls on high-end robots and reported US curbs on NVIDIA Jetson point to faster China-US humanoid-robotics decoupling, per JPM.",
+    "source": "JPM — India Daily (Humanoid Robot & Physical AI newsflow)"
+   }
+  ],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": null
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ }
+}

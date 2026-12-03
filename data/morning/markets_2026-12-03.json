@@ -1,0 +1,230 @@
+{
+ "date": "2026-12-03",
+ "fetched_at": "2026-12-03T08:13:20",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-02",
+    "close": 7401.26,
+    "prev_date": "2026-12-01",
+    "chg_pct": -0.04,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-02",
+    "close": 24689.01,
+    "prev_date": "2026-12-01",
+    "chg_pct": -0.45,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-02",
+    "close": 51257.32,
+    "prev_date": "2026-12-01",
+    "chg_pct": 0.63,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-02",
+    "close": 9626.8,
+    "prev_date": "2026-12-01",
+    "chg_pct": -2.59,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-02",
+    "close": 151.72,
+    "prev_date": "2026-12-01",
+    "chg_pct": -3.16,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-02",
+    "close": 457.75,
+    "prev_date": "2026-12-01",
+    "chg_pct": -1.28,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-02",
+    "close": 370.61,
+    "prev_date": "2026-12-01",
+    "chg_pct": -2.04,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-02",
+    "close": 340.36,
+    "prev_date": "2026-12-01",
+    "chg_pct": -0.44,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-02",
+    "close": 235.43,
+    "prev_date": "2026-12-01",
+    "chg_pct": 3.41,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-02",
+    "close": 63.88,
+    "prev_date": "2026-12-01",
+    "chg_pct": 1.88,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "Accenture Federal Services and Reflection Partner to Accelerate Sovereign, Open-Weight SI Across the U.S. Federal Government",
+    "publisher": "Business Wire",
+    "when": "2026-12-03 02:13Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/accenture-federal-services-reflection-partner-125700599.html"
+   },
+   {
+    "title": "Accenture\u2019s (ACN) AI Boom Meets Insider Buying: Is Its Dividend Overlooked?",
+    "publisher": "Insider Monkey",
+    "when": "2026-12-03 01:12Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/accenture-acn-ai-boom-meets-011207073.html"
+   },
+   {
+    "title": "Corporate America Hires Accenture for AI\u2014Now It Yields 2.9% at 17x",
+    "publisher": "Investing.com",
+    "when": "2026-12-02 20:14Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/corporate-america-hires-accenture-ai-201420531.html"
+   },
+   {
+    "title": "Accenture (ACN) Shares Surge Nearly 50% in Q3 as Growing AI Services Counter \u201cAI Victim\u201d Narrative",
+    "publisher": "Insider Monkey",
+    "when": "2026-12-02 15:39Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-acn-shares-surge-nearly-153937105.html"
+   },
+   {
+    "title": "Is Cheap Accenture Stock A Real Bargain?",
+    "publisher": "Trefis",
+    "when": "2026-12-02 15:01Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cheap-accenture-stock-real-bargain-150118670.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Cognizant Completes Acquisition of Insurance Technology Provider Illumifin",
+    "publisher": "MT Newswires",
+    "when": "2026-12-02 11:48Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-completes-acquisition-insurance-technology-114833285.html"
+   },
+   {
+    "title": "Cognizant Acquires illumifin, Extending its AI Builder Strategy into Agentic Operations for Long-Term Care and Insurance Administration",
+    "publisher": "CNW Group",
+    "when": "2026-12-02 11:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-acquires-illumifin-extending-ai-110000577.html"
+   },
+   {
+    "title": "Cognizant Acquires illumifin, Extending its AI Builder Strategy into Agentic Operations for Long-Term Care and Insurance Administration",
+    "publisher": "PR Newswire",
+    "when": "2026-12-02 11:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-acquires-illumifin-extending-ai-110000467.html"
+   },
+   {
+    "title": "Cognizant Acquires illumifin, Extending its AI Builder Strategy into Agentic Operations for Long-Term Care and Insurance Administration",
+    "publisher": "PR Newswire",
+    "when": "2026-12-02 11:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-acquires-illumifin-extending-ai-110000412.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Dow Jones Futures Fall As Salesforce Leads Earnings Movers; Nvidia's Huang Faces Senate Hearing",
+    "publisher": "Investor's Business Daily",
+    "when": "2026-12-03 02:35Z",
+    "link": "https://finance.yahoo.com/m/792f8537-62d0-376c-8b8e-64abdfedf94a/dow-jones-futures-fall-as.html"
+   },
+   {
+    "title": "Asian market rebound battles into sixth day as Nvidia and Fed loom large",
+    "publisher": "Reuters",
+    "when": "2026-12-03 01:47Z",
+    "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-market-rebound-battles-sixth-014751368.html"
+   },
+   {
+    "title": "U.S. stock futures fall as Nvidia faces more scrutiny, rate hike jitters grow",
+    "publisher": "Investing.com",
+    "when": "2026-12-03 00:59Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-fall-nvidia-005906420.html"
+   },
+   {
+    "title": "Jensen Huang Makes Surprise Appearance at Nvidia Conference",
+    "publisher": "The Wall Street Journal",
+    "when": "2026-12-03 00:59Z",
+    "link": "https://finance.yahoo.com/m/8efe8fa1-cf27-31da-a4ac-9a5609cb8ec5/jensen-huang-makes-surprise.html"
+   },
+   {
+    "title": "Nvidia Is Down 35% From Its High. History Suggests a $5,000 Investment Made Now Will Be Worth This Much by 2027.",
+    "publisher": "Motley Fool",
+    "when": "2026-12-03 00:41Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-down-35-high-history-004101069.html"
+   },
+   {
+    "title": "Lutnick Says He Is Ready to Testify Publicly About Nvidia After Backlash",
+    "publisher": "The Wall Street Journal",
+    "when": "2026-12-03 00:28Z",
+    "link": "https://finance.yahoo.com/m/987cec62-96ef-30fc-a74d-4a150811c4a1/lutnick-says-he-is-ready-to.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Broadcom (AVGO) Stock Gets Fair Value Trim As AI Optimism Meets Valuation Caution",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-03 00:16Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-stock-gets-fair-001659176.html"
+   },
+   {
+    "title": "Broadcom Poised for Quarterly Beat Amid Robust AI Demand, Oppenheimer Says",
+    "publisher": "MT Newswires",
+    "when": "2026-12-02 20:43Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-poised-quarterly-beat-amid-204343383.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": []
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 25889.0,
+  "chg_pct": -0.25,
+  "stamp": "03-Dec-2026 08:12:19",
+  "expiry": "29-Dec-2026",
+  "volume": 1479,
+  "nifty_close": {
+   "close": 25670.0,
+   "stamp": "02-Dec-2026 15:30"
+  },
+  "gap_pts": 219.0,
+  "gap_pct": 0.85
+ }
+}
