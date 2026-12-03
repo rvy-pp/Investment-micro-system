@@ -4112,8 +4112,16 @@ Bloomberg's, the only consensus for this name).
     Rs3.96) x the fleet's last-four-quarter margin (~81%), at that
     technology's year-ago reported PLF; hybrid takes the mean of wind and
     solar. The operating fleet is held at its last reported MW.
-  - **A FINAL TOTAL block** at the foot of the segment sheet lists every line
-    and its sum. Its check row against the P&L is zero in every quarter.
+  - **The segment sheet has three layers** (PM, same day: *"The capacity
+    sheet is too messy. Get the summary at the top, keep the PM view and
+    each plant specs lower"*):
+    1. The SUMMARY: every line's EBITDA, the total the P&L reads, a check
+       row that is zero in every quarter, then capacity, generation and PLF
+       by group.
+    2. The PM VIEW: every override on the sheet, in one block.
+    3. The DETAIL: one outlined (collapsible) block per plant and line.
+    Readers find rows by label, so the move changed no number; JSW's and
+    Tata Power's targets rebuilt identical. The selftest checks the order.
   - **First read:**
     - Q3FY27 EBITDA is Rs2,480cr (the PM accepted the bucket model's
       Rs2,398cr; Morgan Stanley has Rs2,656cr).
