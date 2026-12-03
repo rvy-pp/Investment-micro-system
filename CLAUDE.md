@@ -4134,6 +4134,64 @@ Bloomberg's, the only consensus for this name).
   count (JPM's 1,881mn includes them). The model has no working capital (H1
   CFO was Rs570cr), so its debt runs light if that persists.
 
+### Tata Power — the fifth coverage case, plant by plant AND business by business (2026-12-03)
+
+PM: *"Lets create a tata power agent, do the valuation accumulation like jsw
+power ... Instead of segments like thermal, renweables, if available from
+presentations and models, get the plant wise plfs, margins, capacity etc,
+then a net sum."* Agent **`tpwr-agent`** (Bloomberg TPWR IN; TATA is Tata
+Steel), entity `tata_power`, coverage under POWER (`analysis_coverage`,
+`ticker_map`, `names`; the Analysis roster is 35). EV/EBITDA by name
+(`case_valuation_names: TPWR`), chosen at the build. Only ONE model was in
+Downloads: J.P. Morgan's `TTPW.NS_Equity_model.xlsx` (25-Nov). The second
+file was a re-download of Morgan Stanley's JSW Energy model.
+- **`ipp_model.py` grew `businesses`** (selftest 89 checks; JSW Energy's
+  workbook still builds cell-identical). Half of Tata Power's EBITDA has no
+  power plant. A config lists each such line with typed revenue and EBITDA
+  incl. other income and a kind: `regulated` (average regulated equity x a
+  yield per quarter; equity grows at `re_growth`), `margin` (revenue x
+  margin) or `flat` (carried). The ratio's base is `yoy`, `trailing4` or
+  `fixed` (a typed constant: Delhi, whose FY26 carries true-ups). Every line
+  has yellow override rows and joins the FINAL TOTAL, whose check row stays
+  zero. `ebitda_basis: "incl_other_income"` adds a P&L row and values on it;
+  `other_income_override` prefills the P&L's override row.
+- **The lines are the company's cluster-wise table**, from the six results
+  presentations Q1FY26-Q2FY27 (each deck's quarter and its restated year-ago
+  column), fetched off BSE through screener's document links. They add to the
+  filed P&L within Rs0.5cr in all ten quarters. Plants: Mundra with coal and
+  shipping (4,150MW), Maithon (1,050MW), and Trombay + Mumbai hydro + Jojobera
+  + Haldia (1,925MW, ONE reported line). Renewable generation is the bucket,
+  with wind, solar and FDRE/hybrid added at their tariffs. Businesses: TP
+  Solar, EPC and rooftop, Mumbai transmission, Mumbai distribution, four
+  Odisha discoms, Delhi, and three elimination lines.
+- **Generation for Mundra and the Trombay line is DERIVED** (MW x the deck's
+  PLF x hours): the company prints PLFs, not MU, for them. Maithon's is
+  reported. EBITDA is per MW (contracted), so the estimate moves revenue per
+  unit only.
+- **Which EBITDA.** The case and the workbook use the COMPANY's EBITDA, which
+  includes other income and the regulatory deferral movement (Q2FY27
+  Rs4,245cr). The filed figure in broker headlines is Rs3,667cr; Kotak and
+  BNPP print Rs3,917cr. In the config the regulatory movement sits in other
+  income, so P&L "EBITDA" is the filed figure and "EBITDA incl. other income"
+  the company's.
+- **The street is ONE house** (J.P. Morgan FY28E Rs20,022cr). Its Consensus
+  sheet is a Bloomberg pull from before FY25 closed; no mail prints annual
+  estimates. Its annual sheet also holds Rs1,252cr of regulatory deferral
+  income flat below EBITDA (its quarterly estimate has zero; H1FY27 ran
+  Rs97cr). Adding it would move the anchor from 9.39x to 8.84x and the
+  workbook target from Rs380 to about Rs346. Recorded in build.json
+  `conflicts`; a second house's annual numbers would settle it.
+- **First read, Rs326.60 (2-Dec):** eight post-result targets, Kotak 315 to
+  Elara 485, median 392.5 = 9.39x FY28 (8.34x today). Sigma 6.2%. Q3 draft
+  Rs4,341cr (6.4% under the even split of JPM's FY27E). Base +8.6%, bear
+  -1.5%, bull +19.3%; the workbook reads Rs380 (+16.5%) on its own FY28
+  EBITDA of Rs19,610cr. No lean.
+- **Outside every line:** the Kleros arbitration award (~Rs6,113cr,
+  unprovided, appeal 19-Jan-2027), minorities (Rs8,071cr), and Mundra's
+  Section 11 direction lapsing 31-Dec-2026.
+- **`move_check.SIBLINGS` gained TATA**: an all-caps "TATA POWER" or "TATA
+  MOTORS" subject line matched Tata Steel's token. Tested both ways.
+
 ## Sector positioning in the daily review — `sector_oi.py` (2026-11-20)
 
 PM: *"an analysis on each sector, looking at the OI in the daily review? Not

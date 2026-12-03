@@ -96,6 +96,27 @@ old workbook's Target_pe row off Inputs.
         --out data/analysis/cases/jsw_energy/JSW_Energy_model.xlsx --recalc
     python packages/book/ipp_model.py --selftest
 
+BUSINESSES WITHOUT A PLANT (PM, 2026-12-03, Tata Power: "Instead of segments
+like thermal, renewables ... get the plant wise plfs, margins, capacity etc,
+then a net sum"). Half of Tata Power's EBITDA is not generation: Mumbai
+transmission and distribution, the Delhi and Odisha discoms, solar EPC and
+rooftop, the cell and module plant, and the eliminations between them. A
+config may list them under `businesses`, each with its typed revenue and
+EBITDA incl. other income, and one of three kinds:
+- `regulated`: EBITDA = average regulated equity (typed; forecast grows at
+  RE_growth a year) x a yield per quarter.
+- `margin`: EBITDA = revenue x a margin.
+- `flat`: EBITDA carried on its base (eliminations, small lines).
+The ratio's base is `yoy` (the year-ago quarter), `trailing4` (the last four
+quarters' EBITDA over their driver) or `fixed` (a typed constant, for a line
+whose history carries one-offs: Delhi's FY26 regulatory true-ups). Revenue
+takes its base (`rev_basis`) x (1 + Rev_growth). Every line has yellow
+override rows. They join the plants and buckets in the FINAL TOTAL, so the
+check row still reads zero. A config without `businesses` builds exactly as
+before (selftested). `ebitda_basis: "incl_other_income"` adds a P&L row for
+EBITDA incl. other income and values on it: the company's reported EBITDA,
+which is what its entity table and the houses' forecasts add up to.
+
 The workbook is built ONCE; after that it is the working surface (type the
 new quarter into the blue rows, flip its status on Inputs). A rebuild
 overwrites the PM's yellow cells, so `--out` refuses an existing file without
@@ -107,6 +128,7 @@ import argparse
 import datetime as dt
 import json
 import pathlib
+import re
 import sys
 import tempfile
 
@@ -127,6 +149,7 @@ LINES = ("sales", "fuel", "employee", "other_exp", "depreciation", "other_income
 # reported only at balance-sheet dates: typed where known
 SPARSE = ("capex", "gross_debt", "cash", "net_worth")
 BASES = ("yoy", "trailing4")
+BIZ_KINDS = ("regulated", "margin", "flat")
 SEG = "Capacity & generation"
 
 
@@ -226,6 +249,37 @@ def crossfoot(cfg: dict, tol: float = 3.0) -> list[str]:
         for q in (mer.get("price") or {}):
             if q not in acts:
                 errs.append(f"merchant.price: {q} is not a reported quarter")
+    # businesses without a plant: lines cover every reported quarter; kind, bases and constants are known
+    BZ = cfg.get("businesses") or []
+    zk = [z.get("key") for z in BZ]
+    if BZ:
+        if len(set(zk + keys + pk)) != len(zk + keys + pk) or "others" in zk:
+            errs.append(f"business, plant and bucket keys must be unique and not 'others': {zk + keys + pk}")
+        num_ = lambda e_: isinstance((e_ or {}).get("value"), (int, float))
+        for z in BZ:
+            k_ = z.get("key") or ""
+            if not re.fullmatch(r"[a-z][a-z0-9_]*", k_):
+                errs.append(f"business key {k_!r}: lowercase letters, digits and underscores (it names workbook cells)")
+            kind = z.get("kind")
+            if kind not in BIZ_KINDS:
+                errs.append(f"business {k_}.kind: one of {BIZ_KINDS}, got {kind!r}")
+                continue
+            for f_ in ("revenue", "ebitda_oi") + (("reg_equity",) if kind == "regulated" else ()):
+                if set(z.get(f_, {})) != set(acts):
+                    errs.append(f"business {k_}.{f_}: quarters are not the reported quarters")
+            ok_b = BASES if kind == "flat" else BASES + ("fixed",)
+            if z.get("basis", "trailing4") not in ok_b:
+                errs.append(f"business {k_}.basis: one of {ok_b}, got {z.get('basis')!r}")
+            if z.get("basis") == "fixed" and not num_(z.get("ratio_fixed")):
+                errs.append(f"business {k_}: basis 'fixed' needs ratio_fixed (a number, with its source)")
+            if z.get("rev_basis", "yoy") not in BASES:
+                errs.append(f"business {k_}.rev_basis: one of {BASES}, got {z.get('rev_basis')!r}")
+            if not num_(z.get("rev_growth")):
+                errs.append(f"business {k_}.rev_growth: a number is needed")
+            if kind == "regulated" and not (num_(z.get("open_re")) and num_(z.get("re_growth"))):
+                errs.append(f"business {k_}: a regulated line needs open_re and re_growth")
+    if cfg.get("ebitda_basis") not in (None, "incl_other_income"):
+        errs.append(f"ebitda_basis: 'incl_other_income' or absent, got {cfg.get('ebitda_basis')!r}")
     for k in ("weights_mw", "weights_capex"):
         w = cfg["plans"][k]["value"]
         if len(w) != 4 or abs(sum(w) - 1.0) > 1e-6:
@@ -251,6 +305,8 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
     MER = cfg.get("merchant") or {}
     ADD_B = next((b for b in BK if b.get("additions")), None)
     ADD = ADD_B["additions"] if ADD_B else None
+    BIZ = cfg.get("businesses") or []
+    INCL_OI = cfg.get("ebitda_basis") == "incl_other_income"
     typed = lambda d: {q: d[q] for q in qs if q in act and q in d}
     wb = Workbook()
     wb.remove(wb.active)
@@ -336,6 +392,24 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
         k = b["key"].capitalize()
         const(f"PLF_drift_{k}", f"{b['label']}: PLF drift on the year-ago quarter (pp)", b["plf_drift"], "pct", yellow=True)
         const(f"Unit_drift_{k}", f"{b['label']}: EBITDA-per-unit drift on its basis (Rs/kWh)", b["unit_drift"], "rs", yellow=True)
+    if BIZ:
+        inp.section("Businesses without a plant (networks, discoms, EPC, manufacturing, eliminations): revenue "
+                    "growth on its base, the EBITDA ratio and the growth of regulated equity")
+        zero = {"value": 0.0, "unit": "", "source": "zero until there is a view"}
+        for z in BIZ:
+            k = z["key"].capitalize()
+            const(f"Rev_growth_{k}", f"{z['label']}: revenue growth on its base ({z.get('rev_basis', 'yoy')})",
+                  z["rev_growth"], "pct", yellow=True)
+            if z["kind"] != "flat":
+                what = ("EBITDA incl. other income / average regulated equity, per quarter" if z["kind"] == "regulated"
+                        else "EBITDA incl. other income / revenue")
+                if z.get("basis") == "fixed":
+                    const(f"Ratio_{k}", f"{z['label']}: {what}, forecast quarters", z["ratio_fixed"], "pct", yellow=True)
+                const(f"Ratio_drift_{k}", f"{z['label']}: drift on {what}", z.get("ratio_drift") or zero, "pct",
+                      yellow=True)
+            if z["kind"] == "regulated":
+                const(f"RE_growth_{k}", f"{z['label']}: regulated-equity growth a year, forecast quarters",
+                      z["re_growth"], "pct", yellow=True)
     if PLANTS:
         inp.section("Thermal plants: the first quarter each base is measured from (where the plant's current "
                     "structure starts; the base is the mean of the reported quarters from there, at most the last four)")
@@ -365,6 +439,9 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
         const(f"Open_MW_{p['key'].capitalize()}", f"{p['label']}: operating capacity (MW)", p["open_mw"], "t")
     for b in BK:
         const(f"Open_MW_{b['key'].capitalize()}", f"{b['label']}: operating capacity (MW)", b["open_mw"], "t")
+    for z in BIZ:
+        if z["kind"] == "regulated":
+            const(f"Open_RE_{z['key'].capitalize()}", f"{z['label']}: regulated equity", z["open_re"], "cr")
 
     def plan(title, entries, nm_years, nm_vals, fmt="cr"):
         inp.section(title)
@@ -723,16 +800,86 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
         r_re_gen = SG.row(f"{RL} in total: net generation", "MU", rsum("gen"), fmt="t", bold=True)
         r_re_e = SG.row(f"{RL} in total: EBITDA incl. other income", "Rs cr", rsum("e"), bold=True)
 
+    # ---- businesses without a plant (2026-12-03, Tata Power): networks and discoms on regulated equity,
+    # EPC and manufacturing on a margin, eliminations carried flat. Each adds a revenue and an EBITDA line
+    # to the final total. The ratio row sits directly above its EBITDA row and reads it as r + 1.
+    BR = {}
+    for z in BIZ:
+        k, lab, kind = z["key"].capitalize(), z["label"], z["kind"]
+        basis, rbasis = z.get("basis", "trailing4"), z.get("rev_basis", "yoy")
+        SG.section(f"{lab} - reported (typed)" + (f"; {z['note']}" if z.get("note") else ""))
+        z_rev_t = SG.row(f"{lab}: revenue, reported", "Rs cr", typed(z["revenue"]))
+        z_e_t = SG.row(f"{lab}: EBITDA incl. other income, reported", "Rs cr", typed(z["ebitda_oi"]))
+        z_re_t = (SG.row(f"{lab}: regulated equity, reported (closing)", "Rs cr", typed(z["reg_equity"]))
+                  if kind == "regulated" else None)
+        SG.section(f"{lab} - the PM's overrides (yellow; blank = the model's own number)")
+        z_rv_ov = SG.row(f"{lab}: revenue override", "Rs cr", {}, fill=F)
+        z_ra_ov = (SG.row(f"{lab}: " + ("yield on regulated equity override (per quarter)" if kind == "regulated"
+                                        else "EBITDA margin override"), "%", {}, fmt="pct", fill=F)
+                   if kind != "flat" else None)
+        z_e_ov = SG.row(f"{lab}: EBITDA incl. other income override", "Rs cr", {}, fill=F)
+        SG.section(f"{lab} - model")
+
+        def zrev(i, q, r, rt=z_rev_t, ov=z_rv_ov, k=k, bs=rbasis):
+            base_ = (f"{c_(i - 4)}{r}" if i >= 4 else "0") if bs == "yoy" else (prev4(SEG, r, i) if i else "0")
+            return f"=IF({A(i)},{c_(i)}{rt},IF(ISNUMBER({c_(i)}{ov}),{c_(i)}{ov},({base_})*(1+Rev_growth_{k})))"
+
+        z_rev = SG.row(f"{lab}: revenue", "Rs cr", zrev,
+                       comment=f"Forecast: {'the same quarter a year earlier' if rbasis == 'yoy' else 'the mean of the previous four quarters'}"
+                               f" x (1 + Rev_growth_{k}), unless overridden.")
+        drv = z_rev
+        if kind == "regulated":
+            z_re = SG.row(f"{lab}: regulated equity, closing", "Rs cr",
+                          lambda i, q, r, rt=z_re_t, k=k: f"=IF({A(i)},{c_(i)}{rt},"
+                          + (f"Open_RE_{k}" if i == 0 else f"{c_(i - 1)}{r}") + f"*(1+RE_growth_{k}/4))", bold=True,
+                          comment=f"Forecast: the previous quarter x (1 + RE_growth_{k} / 4).")
+            drv = SG.row(f"{lab}: regulated equity, average", "Rs cr",
+                         lambda i, q, r, re_=z_re, k=k: "=(" + (f"Open_RE_{k}" if i == 0 else f"{c_(i - 1)}{re_}")
+                         + f"+{c_(i)}{re_})/2")
+        if kind != "flat":
+            def zratio(i, q, r, et=z_e_t, dv=drv, ov=z_ra_ov, k=k, bs=basis):
+                meas = f"IF({c_(i)}{dv}=0,0,{c_(i)}{et}/{c_(i)}{dv})"
+                if bs == "fixed":
+                    base_ = f"Ratio_{k}"
+                elif bs == "yoy":
+                    base_ = f"{c_(i - 4)}{r}" if i >= 4 else "0"
+                else:                       # the last four quarters' EBITDA (the row below) over their driver
+                    lo, hi = c_(max(0, i - 4)), c_(i - 1)
+                    base_ = (f"IF(SUM({lo}{dv}:{hi}{dv})=0,0,SUM({lo}{r + 1}:{hi}{r + 1})/SUM({lo}{dv}:{hi}{dv}))"
+                             if i else "0")
+                return f"=IF({A(i)},{meas},IF(ISNUMBER({c_(i)}{ov}),{c_(i)}{ov},{base_}+Ratio_drift_{k}))"
+
+            z_ratio = SG.row(f"{lab}: " + ("yield on average regulated equity (per quarter)" if kind == "regulated"
+                                           else "EBITDA margin (incl. other income)"), "%", zratio, fmt="pct", fill=F,
+                             comment=f"Reported quarter: measured. Forecast basis: {basis}, plus Ratio_drift_{k}, "
+                                     "unless overridden." + (f" {z['basis_why']}" if z.get("basis_why") else ""))
+
+        def zebit(i, q, r, et=z_e_t, ov=z_e_ov, dv=drv, kind=kind, bs=basis):
+            if kind == "flat":
+                fc_ = (f"{c_(i - 4)}{r}" if i >= 4 else "0") if bs == "yoy" else (prev4(SEG, r, i) if i else "0")
+            else:
+                fc_ = f"{c_(i)}{dv}*{c_(i)}{r - 1}"
+            return f"=IF({A(i)},{c_(i)}{et},IF(ISNUMBER({c_(i)}{ov}),{c_(i)}{ov},{fc_}))"
+
+        z_e = SG.row(f"{lab}: EBITDA incl. other income", "Rs cr", zebit, bold=True,
+                     comment=("Forecast: carried on its base (" + basis + "), unless overridden." if kind == "flat" else
+                              "Forecast: " + ("average regulated equity" if kind == "regulated" else "revenue")
+                              + " x the ratio in the row above, unless overridden."))
+        BR[z["key"]] = {"rev": z_rev, "e": z_e, "label": lab}
+        refs_label[z["key"]] = lab
+
     # Others: the plug on reported quarters, filled once the P&L rows exist
-    SG.section("Others (transmission, storage, green hydrogen, unallocated, eliminations)")
+    SG.section(cfg.get("others_label", "Others (transmission, storage, green hydrogen, unallocated, eliminations)"))
     r_orev_ov = SG.row("Others: revenue override", "Rs cr", {}, fill=F)
     r_oe_ov = SG.row("Others: EBITDA incl. other income override", "Rs cr", {}, fill=F)
     r_orev = SG.row("Others: revenue (reported quarter: the plug to reported revenue)", "Rs cr", lambda i, q, r: None)
     r_oe = SG.row("Others: EBITDA incl. other income (reported quarter: the plug)", "Rs cr", lambda i, q, r: None, bold=True)
 
     # ---- the FINAL TOTAL: every line, then the sum, which is what the P&L reads
-    units = ([refs[p["key"]] for p in PLANTS] + [refs[b["key"]] for b in BK] + [TR[x] for x in TECH])
-    tsum = lambda key: (lambda i, q, r: "=" + "+".join(f"N({c_(i)}{u[key]})" for u in units))
+    units = ([refs[p["key"]] for p in PLANTS] + [refs[b["key"]] for b in BK] + [TR[x] for x in TECH]
+             + [BR[z["key"]] for z in BIZ])
+    # a business has revenue and EBITDA but no MW or generation: it joins only the sums it has a row for
+    tsum = lambda key: (lambda i, q, r: "=" + "+".join(f"N({c_(i)}{u[key]})" for u in units if key in u))
     SG.section("FINAL TOTAL - EBITDA incl. other income, line by line (each line links to its block above)")
     link = lambda rr: (lambda i, q, r: f"={c_(i)}{rr}")
     for p in PLANTS:
@@ -748,6 +895,18 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
             SG.row(b["label"], "Rs cr", link(r_re_e), bold=True)
         else:
             SG.row(b["label"], "Rs cr", link(refs[b["key"]]["e"]), bold=True)
+    done_groups = []
+    for z in BIZ:
+        g = z.get("group")
+        if not g:
+            SG.row(BR[z["key"]]["label"], "Rs cr", link(BR[z["key"]]["e"]), bold=True)
+        elif g not in done_groups:
+            done_groups.append(g)
+            members = [x for x in BIZ if x.get("group") == g]
+            for x in members:
+                SG.row(f"   {BR[x['key']]['label']}", "Rs cr", link(BR[x["key"]]["e"]))
+            SG.row(g, "Rs cr", lambda i, q, r, m=members: "=" + "+".join(f"{c_(i)}{BR[x['key']]['e']}" for x in m),
+                   bold=True)
     SG.row("Others", "Rs cr", link(r_oe), bold=True)
     r_te = SG.row("TOTAL: EBITDA incl. other income", "Rs cr",
                   lambda i, q, r: tsum("e")(i, q, r) + f"+{c_(i)}{r_oe}", bold=True)
@@ -779,7 +938,10 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
     r_mi_t = PL.row("Minority interest, reported", "Rs cr", typed(cs["minority"]))
     r_pat_t = PL.row("PAT attributable to owners, reported", "Rs cr", typed(cs["pat"]))
     PL.section("The PM's overrides (yellow; blank = the model's own number)")
-    r_oi_ov = PL.row("Other income override", "Rs cr", {}, fill=lambda i, q: q not in act)
+    oio = cfg.get("other_income_override")
+    r_oi_ov = PL.row("Other income override", "Rs cr",
+                     {q: oio["value"] for q in qs if q not in act} if oio else {},
+                     fill=lambda i, q: q not in act, comment=(oio or {}).get("source"))
     PL.ws.cell(PL.r, 1, "Capacity is overridden on Inputs (the fiscal-year plan); PLF and EBITDA per unit on "
                         f"'{SEG}'.").font = Font(name=FONT, size=8, italic=True, color="595959")
     PL.r += 1
@@ -797,6 +959,14 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
     PL.row("EBITDA margin", "%", lambda i, q, r: f"=IF({c_(i)}{r_rev}=0,0,{c_(i)}{r_ebitda}/{c_(i)}{r_rev})", fmt="pct")
     PL.row("EBITDA growth, year on year", "%",
            lambda i, q, r: None if i < 4 else f"={c_(i)}{r_ebitda}/{c_(i - 4)}{r_ebitda}-1", fmt="pct")
+    # the EBITDA the Valuation sheet and the street check read: before other income unless the config says
+    # the company's own measure includes it (Tata Power: its entity table, and the houses' forecasts, do)
+    r_val = r_ebitda
+    if INCL_OI:
+        r_val = PL.row("EBITDA incl. other income (the company's reported EBITDA)", "Rs cr",
+                       lambda i, q, r: f"={c_(i)}{r_ebitda}+{c_(i)}{r_oi}", bold=True,
+                       comment="EBITDA + other income: the FINAL TOTAL of the plants and businesses. The Valuation "
+                               "sheet reads this row.")
     r_depr = PL.row("Depreciation x 4 / average operating MW", "Rs cr/MW",
                     lambda i, q, r: f"=IF({A(i)},{c_(i)}{r_dep_t}*4/{SEGR(r_tavg, i)},"
                                     + ("0" if i == 0 else f"{c_(i - 1)}{r}+Dep_drift") + ")", fmt="w",
@@ -968,6 +1138,8 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
             arows.append((f"   {TR[x]['label']} from here: EBITDA incl. other income (Rs cr)", sm(SEG, TR[x]['e']), "cr"))
     for g, _, _, re_ in groups:
         arows.append((f"{g}: EBITDA incl. other income (Rs cr)", sm(SEG, re_), "cr"))
+    for z in BIZ:
+        arows.append((f"   {BR[z['key']]['label']}: EBITDA incl. other income (Rs cr)", sm(SEG, BR[z['key']]['e']), "cr"))
     arows += [
         ("Others: EBITDA incl. other income (Rs cr)", sm(SEG, r_oe), "cr"),
         ("TOTAL: EBITDA incl. other income (Rs cr)", sm(SEG, r_te), "cr"),
@@ -985,6 +1157,8 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
         ("Net debt / EBITDA", lambda L: f"={yend('Cash flow', r_nd, L + '$4')}/SUMIFS({rng('P&L', r_ebitda)},FYrow,{L}$4)", "x2"),
         ("Net worth, year end (Rs cr)", lambda L: f"={yend('Cash flow', r_nw, L + '$4')}", "cr"),
     ]
+    if INCL_OI:
+        arows.append(("EBITDA incl. other income, the company's reported EBITDA (Rs cr)", sm("P&L", r_val), "cr"))
     for k, (lab, fn, fmt) in enumerate(arows):
         r = 6 + k
         an.cell(r, 1, lab).font = Font(name=FONT)
@@ -1031,9 +1205,10 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
     fy_list = [fy for fy in ("FY27", "FY28", "FY29") if fy in {fy_of(q) for q in qs}]
     vrows = [
         ("Valuation basis", "EV/EBITDA", None, "inp", "Read by the Analysis card (model_view)."),                       # 4
-        ("Valuation year", vfy, None, "inp", "Sum of that year's four quarters of EBITDA (before other income)."),      # 5
+        ("Valuation year", vfy, None, "inp", "Sum of that year's four quarters of EBITDA ("
+         + ("INCLUDING other income: the company's reported EBITDA" if INCL_OI else "before other income") + ")."),  # 5
         ("Quarters in the valuation year", "=COUNTIFS(FYrow,B5)", None, "f", "Must read 4."),                           # 6
-        ("EBITDA, valuation year (Rs cr)", f"=SUMIFS({rng('P&L', r_ebitda)},FYrow,B5)", "cr", "f", "The model's."),    # 7
+        ("EBITDA, valuation year (Rs cr)", f"=SUMIFS({rng('P&L', r_val)},FYrow,B5)", "cr", "f", "The model's."),       # 7
         ("Net debt as of (quarter)", nd_asof, None, "inp",
          "The case build's date (build.json net_debt_asof)." if evi["net_debt"] else
          "A model quarter: the last reported one by default."),                                                        # 8
@@ -1072,7 +1247,7 @@ def build(cfg: dict, out: pathlib.Path, case: dict | None = None) -> dict:
             c.fill = YELLOW
         if note:
             va.cell(r, 5, note).font = Font(name=FONT, size=8, italic=True, color="595959")
-    for blk, (key, unit, fmt, rowref) in enumerate((("ebitda_cr", "Rs cr", "cr", r_ebitda), ("eps", "Rs", "rs", r_eps))):
+    for blk, (key, unit, fmt, rowref) in enumerate((("ebitda_cr", "Rs cr", "cr", r_val), ("eps", "Rs", "rs", r_eps))):
         word = "EPS" if key == "eps" else "EBITDA"
         t0 = stb + blk * (len(fy_list) + 2)
         for j, h in enumerate((f"Street check: consensus {word} (type in) against the model", "Street", "Model",
@@ -1176,7 +1351,21 @@ def readme_lines(cfg, qs, n_act):
                    "reported, goes to " + ", ".join(t["label"].lower() for t in add_b["additions"]["techs"])
                    + " by the Mix_ share on Inputs; each earns generation x its Tariff_ (Inputs) x the fleet's margin over "
                    "the last four reported quarters, at its technology's year-ago reported PLF.", ""), ("", "")]
-    if plants or add_b:
+    biz = cfg.get("businesses") or []
+    if biz:
+        kinds = {"regulated": "average regulated equity x a yield per quarter", "margin": "revenue x a margin",
+                 "flat": "carried on its base"}
+        extra += [("Businesses without a plant", "h"),
+                  ("Networks, discoms, EPC, manufacturing and eliminations, each on its own block: "
+                   + "; ".join(f"{z['label']} ({kinds[z['kind']]}, {z.get('basis', 'trailing4')})" for z in biz)
+                   + ". Revenue takes its base x (1 + Rev_growth) on Inputs; regulated equity grows at RE_growth a "
+                   "year. Override per line: revenue, the ratio, or EBITDA outright.", ""), ("", "")]
+    if cfg.get("ebitda_basis") == "incl_other_income":
+        extra += [("Which EBITDA", "h"),
+                  ("The Valuation sheet and the street check read EBITDA INCLUDING other income (P&L, 'EBITDA incl. "
+                   "other income'): the company's reported EBITDA, which the plant and business lines add up to.", ""),
+                  ("", "")]
+    if plants or add_b or biz:
         extra += [("The final total", "h"),
                   (f"The FINAL TOTAL block at the foot of {SEG} lists every line and its sum, which is what the P&L "
                    "reads; its check row is zero in every quarter.", ""), ("", "")]
@@ -1377,6 +1566,34 @@ def _fixture_plants() -> dict:
     return fx
 
 
+OI_ROW = "EBITDA incl. other income (the company's reported EBITDA)"
+
+
+def bz_qs() -> list:
+    return quarters("Q1FY26", "Q4FY27")
+
+
+def _biz_fixture() -> dict:
+    """The fixture plus three businesses, one of each kind, valued on EBITDA incl. other income."""
+    fx = _fixture()
+    qs = ["Q1FY26", "Q2FY26", "Q3FY26", "Q4FY26"]
+    z = lambda v: dict(zip(qs, v))
+    e = lambda v, s="t": {"value": v, "unit": "", "source": s}
+    fx["businesses"] = [
+        {"key": "wires", "label": "Wires", "group": "Networks", "kind": "regulated", "basis": "trailing4",
+         "rev_basis": "yoy", "rev_growth": e(0.05), "re_growth": e(0.08), "open_re": e(990),
+         "revenue": z([100, 104, 102, 106]), "ebitda_oi": z([50, 52, 51, 53]),
+         "reg_equity": z([1000, 1010, 1020, 1030])},
+        {"key": "panels", "label": "Panels", "group": "Networks", "kind": "margin", "basis": "fixed",
+         "ratio_fixed": e(0.12), "rev_basis": "yoy", "rev_growth": e(0.10),
+         "revenue": z([400, 420, 380, 440]), "ebitda_oi": z([40, 50, 30, 60])},
+        {"key": "elims", "label": "Elims", "kind": "flat", "basis": "yoy", "rev_basis": "yoy", "rev_growth": e(0.0),
+         "revenue": z([-200, -210, -190, -220]), "ebitda_oi": z([-20, -22, -18, -25])}]
+    fx["ebitda_basis"] = "incl_other_income"
+    fx["other_income_override"] = e(222.0, "fixture")
+    return fx
+
+
 def selftest() -> int:
     fails = 0
 
@@ -1476,6 +1693,47 @@ def selftest() -> int:
          "AVERAGE(" in ru_f), (True, True))
     bad = cp(fx); bad["buckets"][2]["rev_basis"] = "median"
     chk("an unknown revenue-per-unit basis refused", len(crossfoot(bad)), 1)
+
+    # ---- businesses without a plant (2026-12-03): acceptance, rejection, and the layout untouched without them
+    bz = _biz_fixture()
+    chk("a config with businesses accepted", crossfoot(bz), [])
+    bad = cp(bz); bad["businesses"][0]["kind"] = "annuity"
+    chk("an unknown business kind refused", len(crossfoot(bad)), 1)
+    bad = cp(bz); del bad["businesses"][0]["reg_equity"]["Q2FY26"]
+    chk("a regulated line missing a quarter of regulated equity refused", len(crossfoot(bad)), 1)
+    bad = cp(bz); del bad["businesses"][1]["ratio_fixed"]
+    chk("a fixed ratio with no number refused", len(crossfoot(bad)), 1)
+    bad = cp(bz); bad["businesses"][2]["key"] = "T&D elim"
+    chk("a business key that cannot name a cell refused", len(crossfoot(bad)), 1)
+    bad = cp(bz); bad["businesses"][2]["key"] = "hydro"
+    chk("a business key that repeats a bucket's refused", len(crossfoot(bad)), 1)
+    bad = cp(bz); bad["ebitda_basis"] = "adjusted"
+    chk("an unknown ebitda_basis refused", len(crossfoot(bad)), 1)
+    pz = tmp / "Biz_model.xlsx"
+    build(bz, pz)
+    wz = load_workbook(pz)
+    sz, pl_z = wz[SEG], wz["P&L"]
+    Rz = _rows(sz)
+    chk("each business has its model rows, and the regulated one its regulated equity",
+        all(x in Rz for x in ("Wires: regulated equity, average", "Wires: yield on average regulated equity (per quarter)",
+                              "Wires: EBITDA incl. other income", "Panels: EBITDA margin (incl. other income)",
+                              "Elims: EBITDA incl. other income")), True)
+    chk("a flat line has no ratio row", any(str(k_).startswith("Elims: EBITDA margin") for k_ in Rz), False)
+    f_reg = sz.cell(Rz["Wires: EBITDA incl. other income"], FIRST_COL + 5).value
+    chk("a regulated forecast is average regulated equity x the yield in the row above",
+        f"{Rz['Wires: regulated equity, average']}*" in f_reg and f"{Rz['Wires: EBITDA incl. other income'] - 1}" in f_reg)
+    f_flat = sz.cell(Rz["Elims: EBITDA incl. other income"], FIRST_COL + 6).value
+    chk("a flat yoy forecast reads the same quarter a year earlier (Q3FY27 -> column F)",
+        f",F{Rz['Elims: EBITDA incl. other income']}))" in f_flat, True)
+    chk("the business constants are workbook names",
+        all(n in wz.defined_names for n in ("Rev_growth_Wires", "RE_growth_Wires", "Open_RE_Wires", "Ratio_Panels",
+                                            "Ratio_drift_Panels", "Rev_growth_Elims")), True)
+    chk("ebitda_basis incl_other_income adds the P&L row the Valuation sheet reads",
+        (f"${_rows(pl_z)[OI_ROW]}:" in str(wz["Valuation"].cell(7, 2).value)), True)
+    chk("without the flag there is no such row (a P&L layout the live workbooks rely on)",
+        any("incl. other income (the company" in str(k_) for k_ in _rows(wb["P&L"])), False)
+    chk("a prefilled other-income override lands on forecast quarters only",
+        [pl_z.cell(_rows(pl_z)["Other income override"], FIRST_COL + i).value for i in (3, 4, 7)], [None, 222.0, 222.0])
 
     try:
         fx2 = cp(fx); fx2["buckets"][1]["plf_drift"]["value"] = 0.05            # +5pp hydro PLF
@@ -1642,6 +1900,35 @@ def selftest() -> int:
         (round(v2("Solar added: revenue at Tariff_Solar", 6), 6), round(v2("Solar added: EBITDA incl. other income", 6), 6)),
         (round(v2("Solar added: net generation", 6) * 2.8 / 10, 6),
          round(v2("Solar added: net generation", 6) * 2.8 / 10 * marg, 6)))
+    # ---- businesses, in numbers
+    wzz = load_workbook(pz)                 # the PM's override, typed into the yellow row
+    wzz[SEG].cell(Rz["Panels: EBITDA incl. other income override"], FIRST_COL + 7).value = 99
+    wzz.save(pz)
+    recalc(pz.resolve())
+    chk("businesses: no error cells after recalculation", errors(pz), [])
+    vz = load_workbook(pz, data_only=True)
+    chk("businesses: every line still adds back to EBITDA + other income in every quarter",
+        [round(val(vz, "P&L", "Check: buckets' EBITDA incl. other income less (EBITDA + other income)", i), 6)
+         for i in range(8)], [0] * 8)
+    chk("businesses: model PAT equals reported on every actual quarter",
+        [round(val(vz, "P&L", "Check: model PAT less reported (actual quarters)", i), 6) for i in range(4)], [0] * 4)
+    re4 = 1030 * (1 + 0.08 / 4)
+    want_reg = (1030 + re4) / 2 * (50 + 52 + 51 + 53) / (995 + 1005 + 1015 + 1025)
+    chk("regulated: Q1FY27 EBITDA = average regulated equity x the trailing-four yield",
+        round(val(vz, SEG, "Wires: EBITDA incl. other income", 4), 4), round(want_reg, 4))
+    chk("margin, fixed: Q1FY27 = the year-ago revenue x (1 + growth) x the typed margin",
+        (round(val(vz, SEG, "Panels: revenue", 4), 4), round(val(vz, SEG, "Panels: EBITDA incl. other income", 4), 4)),
+        (440.0, 52.8))
+    chk("flat, yoy: Q1FY27 and Q2FY27 carry the year-ago quarters",
+        [val(vz, SEG, "Elims: EBITDA incl. other income", i) for i in (4, 5)], [-20, -22])
+    chk("an EBITDA override wins over the ratio",
+        val(vz, SEG, "Panels: EBITDA incl. other income", 7), 99.0)
+    fy_ = [i for i in range(8) if fy_of(bz_qs()[i]) == bz.get("valuation_fy", "FY28")]
+    want_val = sum(val(vz, "P&L", "EBITDA", i) + val(vz, "P&L", "Other income", i) for i in fy_)
+    chk("the Valuation sheet's EBITDA is EBITDA + other income for the valuation year",
+        round(vz["Valuation"].cell(7, 2).value - want_val, 6), 0)
+    chk("forecast other income is the prefilled override", val(vz, "P&L", "Other income", 5), 222.0)
+
     print(f"ipp_model selftest: {'FAILED ' + str(fails) if fails else 'all checks passed'}")
     return 1 if fails else 0
 

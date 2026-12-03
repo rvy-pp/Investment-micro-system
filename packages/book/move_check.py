@@ -82,7 +82,13 @@ LTM_METRIC = re.compile(r"\bLTM\s+(?:TCV|revenues?|EBITDA|EBIT|PAT|basis|deal\s+
 # sibling's name follows it. Such a token is also kept out of the orchestrator's
 # Outlook search terms (orchestrator.search_terms), where the name and symbol do
 # the work.
-SIBLINGS = {"JSW": r"\s*(?:Steel|Infra(?:structure)?|Dulux|Cement|Paints?|Ispat|MG|Holdings|Group|Sports|Motors?)\b"}
+# TATA is Tata Steel's token (TATA IN). 2026-12-03, Tata Power became a coverage
+# name (TPWR): an all-caps "TATA POWER" or "TATA MOTORS" subject line would have
+# read as Tata Steel news. Names are matched case-insensitively and whole ("Tata
+# Steel"), so only the bare capital token needs the guard.
+SIBLINGS = {"JSW": r"\s*(?:Steel|Infra(?:structure)?|Dulux|Cement|Paints?|Ispat|MG|Holdings|Group|Sports|Motors?)\b",
+            "TATA": r"\s*(?:POWER|MOTORS|CONSUMER|ELXSI|COMM(?:UNICATIONS)?|CHEMICALS?|TECH(?:NOLOGIES)?|CAPITAL|"
+                    r"INVESTMENT|PROJECTS|CONSULTANCY|SONS|GROUP)\b"}
 
 
 # ------------------------------------------------------------------ aliases
@@ -421,6 +427,12 @@ def _selftest() -> None:
     assert not any(mentions(s, js) for s in ("JSW Steel raises HRC prices", "JSW Infrastructure: Sub-par cargo",
                                              "JSW Dulux", "JSWSTEEL")), "a sibling's news is not JSW Energy's"; ok += 1
 
+    ts = patterns("tata_steel", "TATA", "Tata Steel", "TATASTEEL")          # the same guard for the Tata group
+    assert all(mentions(x, ts) for x in ("TATA IN: 2Q beat", "TATA STEEL raises prices", "Tata Steel Europe")); ok += 1
+    assert not any(mentions(x, ts) for x in ("TATA POWER Q2FY27 update", "TATA MOTORS: JLR",
+                                             "Tata Power: coal cushions")), "a sibling's news is not Tata Steel's"; ok += 1
+    tp = patterns("tata_power", "TPWR", "Tata Power", "TATAPOWER")
+    assert mentions("TPWR IN: Tata Power Company Ltd: 2QFY27", tp) and not mentions("Tata Steel 2Q", tp); ok += 1
     # windows: a brief dated the window START is excluded, the END included
     root = pathlib.Path(tempfile.mkdtemp())
     (root / "data" / "morning").mkdir(parents=True)

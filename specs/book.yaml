@@ -76,6 +76,9 @@ ticker_map:
   # coverage, 2026-11-25 (PM: "jsw energy agent: valuation table, model").
   # Bloomberg JSW IN, so the token is JSW. JSW Steel is JSTL; never alias them.
   JSW: jsw_energy
+  # coverage, 2026-12-03 (PM: "Lets create a tata power agent"). Bloomberg TPWR IN.
+  # TATA is Tata Steel; never alias them.
+  TPWR: tata_power
   # IT
   TCS: tcs
   INFO: infosys
@@ -221,6 +224,7 @@ analysis_coverage:
   # OI page and rota sector (Thursday), so no new group needs its own rota day.
   - {token: INXW, group: POWER}
   - {token: JSW, group: POWER}    # 2026-11-25, JSW Energy
+  - {token: TPWR, group: POWER}   # 2026-12-03, Tata Power
 
 # names: what the dashboard prints for each ticker token. The pair line is
 # built from these as Long_Short (PM, 06-09-2026: "Coforge_Persistent").
@@ -234,6 +238,7 @@ names:
   NTPC: NTPC
   INXW: Inox Wind
   JSW: JSW Energy
+  TPWR: Tata Power
   TCS: TCS
   INFO: Infosys
   WPRO: Wipro
@@ -415,6 +420,12 @@ case_valuation_names:
   # Morgan Stanley's segment multiples) and net debt is ~40% of EV and rising,
   # so P/E would mostly read the capitalised-interest cycle. One line to flip.
   JSW: ev_ebitda
+  # 2026-12-03, Tata Power: chosen at the build, the PM did not name a multiple
+  # ("do the valuation accumulation like jsw power"). The houses value it by parts
+  # (EV/EBITDA on renewables and Mundra, P/B on the regulated book), net debt is
+  # ~38% of EV, and a P/E would mix a 20x regulated book with a capex-heavy
+  # renewables arm. One line to flip.
+  TPWR: ev_ebitda
 
 # case_anchor: which statistic of the houses' implied multiples a sector's
 # base anchors on (PM, 2026-10-27: "make all IT and cement as median",
