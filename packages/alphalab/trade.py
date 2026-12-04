@@ -54,6 +54,18 @@ def lever_codes(weights):
     found by shape, weighted above 0 only (2026-12-04)."""
     return [f for f, w in weights.items() if w and w > 0 and
             (f == CONSENSUS or (f.startswith("FLOW_") and f.endswith("SENTIMENT")))]
+# Moved only when the two levers cannot take a leg where the book has it,
+# and only for that leg (PM, 2026-12-04: "why cant you short tata? Change
+# other factors"). Tata on 4-Dec had sentiment 1 and gap 4, so the levers
+# bottomed at 3.14 against the 2.8 short line; events (weight 20, Tata at 5)
+# is the third typed factor every layout carries.
+EXTRA_LEVERS = ("CAT_EVENT_DRIVEN",)
+
+
+def extra_codes(weights):
+    return [f for f in EXTRA_LEVERS if weights.get(f)]
+
+
 VAL = "SECTOR_VALUATION"
 VMIN, VMAX = 1.0, 5.0
 EPS_LINE = 1e-4                   # stay this far inside a pool line
@@ -197,7 +209,7 @@ def load_state(folder, capitals=None):
                 stocks[t["ticker"]] = {"t": t["ticker"], "s": t["score"],
                                        "bl": bool(t["blocked_long"]), "bs": bool(t["blocked_short"]),
                                        "lev": {}}
-            levs = lever_codes(fw)
+            levs = lever_codes(fw) + extra_codes(fw)
             for c in d["cells"]:
                 if c["date"] != date or c["ticker"] not in stocks or c["factor"] not in levs:
                     continue
@@ -260,10 +272,11 @@ def find_ticker(sectors, name):
     return hits[0]
 
 
-def lever_room(sec, x):
-    """(lowest, highest) final score reachable by moving only the levers."""
+def lever_room(sec, x, extra=False):
+    """(lowest, highest) final score reachable by moving only the levers
+    (plus EXTRA_LEVERS when extra)."""
     lo = hi = x["s"]
-    for f in lever_codes(sec["weights"]):
+    for f in lever_codes(sec["weights"]) + (extra_codes(sec["weights"]) if extra else []):
         wf = sec["weights"].get(f, 0)
         v = x["lev"].get(f)
         if not wf or v is None:
@@ -273,23 +286,27 @@ def lever_room(sec, x):
     return lo, hi
 
 
-def lever_cells(sec, x, new_score):
-    """Move both levers by the same points; clip at 1..5, rest to the other."""
+def lever_cells(sec, x, new_score, extra=False):
+    """Move both levers by the same points; clip at 1..5, rest to the other.
+    With extra, whatever the two levers cannot reach goes to EXTRA_LEVERS."""
     need = new_score - x["s"]
-    fs = [f for f in lever_codes(sec["weights"]) if x["lev"].get(f) is not None]
+    prim = [f for f in lever_codes(sec["weights"]) if x["lev"].get(f) is not None]
+    ext = [f for f in extra_codes(sec["weights"]) if x["lev"].get(f) is not None] if extra else []
+    fs = prim + ext
     vals = {f: x["lev"][f] for f in fs}
-    for _ in range(3):
-        if abs(need) < 1e-9:
-            break
-        free = [f for f in fs if (need > 0 and vals[f] < VMAX - 1e-9) or (need < 0 and vals[f] > VMIN + 1e-9)]
-        if not free:
-            break
-        wsum = sum(sec["weights"][f] for f in free)
-        dv = need * 100 / wsum
-        for f in free:
-            nv = min(VMAX, max(VMIN, vals[f] + dv))
-            need -= sec["weights"][f] * (nv - vals[f]) / 100
-            vals[f] = nv
+    for group in (prim, ext):
+        for _ in range(3):
+            if abs(need) < 1e-9:
+                break
+            free = [f for f in group if (need > 0 and vals[f] < VMAX - 1e-9) or (need < 0 and vals[f] > VMIN + 1e-9)]
+            if not free:
+                break
+            wsum = sum(sec["weights"][f] for f in free)
+            dv = need * 100 / wsum
+            for f in free:
+                nv = min(VMAX, max(VMIN, vals[f] + dv))
+                need -= sec["weights"][f] * (nv - vals[f]) / 100
+                vals[f] = nv
     vals = {f: round(v, 4) for f, v in vals.items()}
     achieved = round(x["s"] + sum(sec["weights"][f] * (vals[f] - x["lev"][f]) / 100 for f in fs), 4)
     return {f: v for f, v in vals.items() if abs(v - x["lev"][f]) > 1e-9}, achieved
@@ -439,7 +456,20 @@ def fit_sector(sec, targets):
     L = sum(v for v in tg.values() if v > 0)
     S = -sum(v for v in tg.values() if v < 0)
     plan = {"sector": code, "targets": tg, "stock_cells": {}, "sector_cells": {},
-            "new_scores": {}, "net_before": sec["net"], "capital_before": sec["capital"]}
+            "new_scores": {}, "net_before": sec["net"], "capital_before": sec["capital"], "extra": []}
+
+    def room(t, need_lo=None, need_hi=None):
+        """Lever room; falls back to EXTRA_LEVERS when the two levers cannot
+        reach [need_lo, need_hi] (either end may be None)."""
+        lo, hi = lever_room(sec, stocks[t])
+        ok = (need_lo is None or hi >= need_lo - 1e-12) and (need_hi is None or lo <= need_hi + 1e-12)
+        if not ok and extra_codes(sec["weights"]):
+            lo2, hi2 = lever_room(sec, stocks[t], extra=True)
+            if (lo2, hi2) != (lo, hi):
+                plan["extra"].append(t)
+                return lo2, hi2
+        return lo, hi
+
     if L == 0 and S == 0:
         sides = {}
         plan.update(net=0, raw_net=0.0, capital=0.0)
@@ -465,13 +495,14 @@ def fit_sector(sec, targets):
             x = stocks[t]
             if (side > 0 and x.get("bl")) or (side < 0 and x.get("bs")):
                 raise SystemExit(f"{t}: AlphaLab blocks it on that side today - it cannot be sized there")
-            lo, hi = lever_room(sec, x)
             if side > 0:
+                lo, hi = room(t, need_lo=LONG_LINE + EPS_LINE)
                 lo = max(lo, LONG_LINE + EPS_LINE)
                 if hi < lo - 1e-12:     # equal is fine: a name with no lever room keeps its score
                     raise SystemExit(f"{t}: its levers cannot lift it above {LONG_LINE} (best {hi:.4f})")
                 blo, bhi = base(lo), base(hi)
             else:
+                lo, hi = room(t, need_hi=SHORT_LINE - EPS_LINE)
                 hi = min(hi, SHORT_LINE - EPS_LINE)
                 if hi < lo - 1e-12:
                     raise SystemExit(f"{t}: its levers cannot take it below {SHORT_LINE} (best {lo:.4f})")
@@ -493,7 +524,7 @@ def fit_sector(sec, targets):
         if blocked or SHORT_LINE <= x["s"] <= LONG_LINE:
             continue
         want = LONG_LINE - NEUTRAL_PAD if x["s"] > LONG_LINE else SHORT_LINE + NEUTRAL_PAD
-        lo, hi = lever_room(sec, x)
+        lo, hi = room(t, need_lo=want, need_hi=want)
         if not lo <= want <= hi:
             raise SystemExit(f"{t}: its levers cannot bring it into the neutral zone to size it at 0")
         targets_s[t] = want
@@ -501,7 +532,7 @@ def fit_sector(sec, targets):
     for t, x in stocks.items():
         y = dict(x)
         if t in targets_s and abs(targets_s[t] - x["s"]) > 1e-9:
-            cells, ach = lever_cells(sec, x, targets_s[t])
+            cells, ach = lever_cells(sec, x, targets_s[t], extra=t in plan["extra"])
             if cells:
                 plan["stock_cells"][t] = cells
                 y["lev"] = dict(x["lev"], **cells)
@@ -594,6 +625,9 @@ def book_report(plans, before, after, binfo, ainfo, targets, opts, date, snap):
             s0, s1 = pl["sector_score"]
             out.append(f"    sector score {s0} -> {s1}: " +
                        ", ".join(f"{f} -> {v:g}" for f, v in pl["sector_cells"].items()))
+        for t in pl.get("extra", []):
+            out.append(f"    NOTE {t}: sentiment and consensus could not reach the book's side; "
+                       f"{', '.join(EXTRA_LEVERS)} moves too")
         for t in sorted(pl["targets"], key=lambda t: -pl["targets"][t]):
             tg = pl["targets"][t] * k
             a = after[t][1] * k
@@ -841,6 +875,19 @@ def selftest():
     check("unreachable leg refused", "cannot take it below" in pl["IT"].get("error", ""))
     check("a refused sector writes nothing", not book_payload(pl, "2026-12-04", "x") or
           all(p_["sector"] != "IT" for p_ in book_payload(pl, "2026-12-04", "x")))
+    # ... and with an events factor in the sector, that same leg gets there through it (Tata, 4-Dec)
+    fx4 = fixture()
+    fx4["IT"]["weights"]["CAT_EVENT_DRIVEN"] = 20
+    for x in fx4["IT"]["stocks"]:
+        x["lev"]["CAT_EVENT_DRIVEN"] = 5 if x["t"] == "TCS IN Equity" else 3
+    pl, bef, aft, *_ = fit_book(fx4, dict(book, **{"TCS IN Equity": -1.0}))
+    check("an unreachable leg is reached through CAT_EVENT_DRIVEN", not pl["IT"].get("error") and aft["TCS IN Equity"][1] < 0)
+    check("... the extra lever moves on that leg only",
+          pl["IT"]["extra"] == ["TCS IN Equity"] and
+          all("CAT_EVENT_DRIVEN" not in c for t, c in pl["IT"]["stock_cells"].items() if t != "TCS IN Equity"))
+    check("... and only after both levers are at their floor",
+          pl["IT"]["stock_cells"]["TCS IN Equity"].get("FLOW_PM_SENTIMENT") == 1 and
+          pl["IT"]["stock_cells"]["TCS IN Equity"].get("EXP_CONSENSUS_GAP") == 1)
     fx2 = fixture()
     for x in fx2["IT"]["stocks"]:
         x["lev"] = {"FLOW_PM_SENTIMENT": 3, "EXP_CONSENSUS_GAP": 3}

@@ -8,7 +8,7 @@ description: Change a stock's position on the AlphaLab portfolio page by changin
 The portfolio page builds positions from AlphaLab's saved scores (guide
 `reference/shared/construction.md`). This skill solves the inverse: which
 scores make the page show the trade. `packages/alphalab/trade.py` rebuilds
-the page and does the arithmetic (selftest 61 checks); the agent reads and
+the page and does the arithmetic (selftest 64 checks); the agent reads and
 writes AlphaLab. The rules are guide **1.27.0**: if `alphalab_guide` reports
 another version, re-read `construction.md` and check `trade.py`'s rules still
 match before saving anything.
@@ -51,8 +51,9 @@ move, and the report proves it ("largest move on any OTHER name").
    - `<CODE>__company.json`: `alphalab_get_scores(sector, start=end=<date>,
      dates=[<date>], intervals=false, factors=[<that sector's levers>],
      include=["cells","totals"])`. The levers are the weighted
-     `FLOW_*SENTIMENT` code plus `EXP_CONSENSUS_GAP`; asking for a factor the
-     sector lacks returns "Unknown factor". `dates` must be given:
+     `FLOW_*SENTIMENT` code plus `EXP_CONSENSUS_GAP`, plus `CAT_EVENT_DRIVEN`
+     where the sector weights it (the fallback lever, below); asking for a
+     factor the sector lacks returns "Unknown factor". `dates` must be given:
      `intervals=false` with no `dates` returns nothing.
    - `<CODE>__sector.json`: the same with `basis="SECTOR"` and no factors.
    All seven are needed: the portfolio's 10% net cap uses every sector's net.
@@ -108,11 +109,17 @@ name may change side here.
   because their MV is premium, not exposure; the report lists them. IMS
   tokens that differ from AlphaLab's go through `ALIASES` (JINDA, KPITT, COFOR,
   KAYNE). A book leg not on the page refuses the whole fit.
-- **Refusals.** A sector the levers cannot reach is REFUSED and left as it is;
-  the other sectors still fit. On 3-Dec, FERROUS_MINING was refused: the book is
-  short Tata, and Tata's sentiment and consensus bottom out at a 3.14 final
-  score, above the 2.8 short line. Say so. Never reach it through other
-  factors without the PM's word.
+- **The events fallback (PM, 2026-12-04: "Change other factors").** When
+  sentiment and consensus cannot take a leg to the book's side, that leg ALSO
+  moves `CAT_EVENT_DRIVEN`, only after both levers are at their limit, and no
+  other leg's events cell moves. The report prints a NOTE per such leg.
+  3-Dec: the book is short Tata, and its levers bottom at a 3.14 final score
+  against the 2.8 short line. The fit puts consensus 4 -> 1 and events
+  5 -> 2.84, which gives a final score of 2.71 and a 1.39 short against the
+  book's 1.34.
+- **Refusals.** A sector that still cannot be reached is REFUSED and left as it
+  is; the other sectors still fit. Say so. Never go past the events fallback
+  into other factors without the PM's word.
 - **Saving.** On the PM's yes, save `plan_BOOK_<date>.json` sector by sector,
   as in step 5: company cells, then sector cells with basis SECTOR. Then verify
   (step 6) and give the PM the FIXED sector shares the report prints.
