@@ -913,7 +913,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--state", help="folder of raw get_scores responses")
     ap.add_argument("--trade", nargs=2, metavar=("NAME", "PCT_NAV"))
-    ap.add_argument("--reason", default=None, help="the PM's words, saved as the reason")
+    ap.add_argument("--reason", default=None, help="the PM's own words; otherwise the reason is saved blank")
     ap.add_argument("--positions", action="store_true", help="print today's positions from the state")
     ap.add_argument("--set-capital", help="'IT LARGECAP=15.873,POWER=14.286' after the PM set the page")
     ap.add_argument("--book", metavar="SNAP_DATE",
@@ -945,7 +945,9 @@ def main():
         targets, opts = book_targets(sectors, a.book)
         plans, bef, aft, bi, ai, _ = fit_book(sectors, targets)
         print(book_report(plans, bef, aft, bi, ai, targets, opts, date, a.book))
-        reason = a.reason or f"/trade --book: page fitted to the IMS snapshot of {a.book} (PM {date})"
+        # blank unless the PM gives one (PM 2026-12-04: "leave the reason blank"); an empty
+        # string CLEARS the old reason on save, while leaving the key out keeps it
+        reason = a.reason or ""
         path = os.path.join(a.state, "..", f"plan_BOOK_{a.book}.json")
         json.dump(book_payload(plans, date, reason), open(path, "w", encoding="utf-8"), indent=1)
         print(f"\nsave payload: {os.path.normpath(path)}")
@@ -953,7 +955,9 @@ def main():
     if a.trade:
         plan, bef, aft, bi, ai = solve(sectors, a.trade[0], float(a.trade[1]))
         print(report(plan, bef, aft, bi, ai, date))
-        reason = a.reason or f"/trade: {plan['ticker'].split()[0]} {float(a.trade[1]):+g}% NAV (PM {date})"
+        # blank unless the PM gives one (PM 2026-12-04: "leave the reason blank"); an empty
+        # string CLEARS the old reason on save, while leaving the key out keeps it
+        reason = a.reason or ""
         pay = save_payload(plan, date, reason)
         path = os.path.join(a.state, "..", f"plan_{plan['ticker'].split()[0]}.json")
         json.dump(pay, open(path, "w", encoding="utf-8"), indent=1)

@@ -64,7 +64,7 @@ move, and the report proves it ("largest move on any OTHER name").
    when absent). If the page's gross was set differently, ask the PM for it
    and record it with `--set-capital` before solving.
 4. **Solve:** `python packages/alphalab/trade.py --state <folder> --trade TCS 1
-   --reason "<the PM's words>"`. Show the PM the report as it prints:
+   [--reason "<the PM's own words>"]`. Show the PM the report as it prints:
    - the step it rounded to;
    - the score and sector-factor changes;
    - the sector gross to set;
@@ -77,8 +77,11 @@ move, and the report proves it ("largest move on any OTHER name").
    answer; never work around it with other factors.
 5. **Save only on the PM's yes**, from `data/alphalab/trade/<date>/plan_<TOKEN>.json`:
    `company_cells` → `alphalab_save_scores(sector, cells, skill_version)`;
-   `sector_cells` → a second call with `basis="SECTOR"`. Every cell carries
-   the reason. Save on today only, which leaves history untouched.
+   `sector_cells` → a second call with `basis="SECTOR"`. Reasons are saved
+   BLANK unless the PM gives their own words (PM 2026-12-04: "leave the reason
+   blank"). Never write tool text ("/trade", "fit") or an invented rationale:
+   these values are chosen to produce a size, not researched. `reason: ""`
+   clears an old reason; leaving the key out keeps it. Save on today only, which leaves history untouched.
 6. **Verify:** re-read both responses into the state folder (overwrite) and
    run `--positions`. The traded name must show the planned size and every
    other name must be unchanged. A final score that differs from the plan's
