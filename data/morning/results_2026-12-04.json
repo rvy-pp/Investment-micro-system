@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-04",
+ "session": true,
+ "generated_at": "2026-12-04T08:21:08",
+ "source": "NSE event calendar (date) + NSE result-filing times, last 4 session prints (timing)",
+ "n_coverage": 93,
+ "groups": {},
+ "rows": [],
+ "next": {
+  "date": "2026-12-07",
+  "groups": {},
+  "rows": []
+ },
+ "ahead": [],
+ "errors": [
+  "NSE event calendar fetch failed (HTTP Error 403: Forbidden)"
+ ],
+ "n_extended": 46
+}

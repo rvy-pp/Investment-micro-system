@@ -1,0 +1,421 @@
+{
+ "date": "2026-12-04",
+ "generated_at": "2026-12-04T08:13:13",
+ "mail": {
+  "window": "24h to 08:05 IST",
+  "n_scanned": 96,
+  "sectors": [
+   {
+    "sector": "Non-ferrous",
+    "bullets": [
+     {
+      "text": "LME zinc and nickel fell while aluminium edged up 0.10%; zinc stocks rose to 249,624 tonnes, Emkay flags profit booking at higher levels.",
+      "source": "Emkay — Commodity Market Report: Gold and silver rebound on soft ADP; oil climbs on Hormuz risk",
+      "received": "09:58",
+      "detail": {
+       "summary": "Base metals closed mixed on 2-Dec with copper strongest. Aluminium gained modestly, zinc and nickel saw profit booking, and a firm dollar plus rising inventories remain headwinds.",
+       "points": [
+        "LME aluminium +0.10%, MCX aluminium +0.90%",
+        "Zinc stocks edged higher to 249,624 tonnes",
+        "US Dollar Index around 105",
+        "LME nickel and zinc declined"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "EU extends CBAM to 417 products from 2028, bringing aluminium goods into focus.",
+      "source": "Kotak — Basic materials - daily news and prices",
+      "received": "09:07",
+      "detail": {
+       "summary": "Headline-only news list; the mail carries links, not analysis.",
+       "points": [
+        "EU CBAM extended to 417 products from 2028",
+        "Tsingshan to sell 80% of Weda Bay Aluminium stake to Xinfa"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Steel",
+    "bullets": [
+     {
+      "text": "Tata Steel-APL Apollo deal: Sebi was comfortable with the proposed transaction, per Business Standard headline.",
+      "source": "Kotak — Basic materials - daily news and prices",
+      "received": "09:07"
+     },
+     {
+      "text": "India HRC and CRC prices declined week-on-week on sluggish demand with buyers cautious, per BigMint headline.",
+      "source": "Kotak — Basic materials - daily news and prices",
+      "received": "09:07"
+     }
+    ]
+   },
+   {
+    "sector": "Cement",
+    "bullets": [
+     {
+      "text": "Nomura: Nov trade prices fell >INR10/bag m-m to INR325 pan-India; East -20, West -15, South -14, Central -10, North -8; only INR5-7 of hikes retained.",
+      "source": "Nomura — India Cement - Channel checks — Nov'26",
+      "received": "10:19",
+      "detail": {
+       "summary": "Post-festive demand has weakened on labour shortages and delayed project execution, so the Oct hikes are largely rolled back. Dealers see limited scope for further hikes near term, though seasonal recovery could help from Dec.",
+       "points": [
+        "Pan-India trade price INR325/bag, down over INR10 m-m",
+        "East ~INR20 lower, West ~INR15, South ~INR14",
+        "Hyderabad back to Sep levels, Oct hikes wiped out",
+        "Rajasthan dealers: UltraTech narrowing OPC-PPC price gap",
+        "Only INR5-7/bag (+2-3% q-q) hikes retained in 3QFY27F"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Nomura: 3QFY27 pet coke up 23% q-q to USD182/t, thermal coal +15%; spreads average ~INR2,376/t, down ~INR70/t q-q.",
+      "source": "Nomura — India Cement - Channel checks — Nov'26",
+      "received": "10:19",
+      "detail": {
+       "summary": "Cost pressure rose after the West Asia escalation and weak demand limits pricing power, so margins depend on holding prices. Fuel costs take 60-90 days to reach the P&L, favouring companies with longer inventory cycles.",
+       "points": [
+        "Imported fuel cost +13% q-q, over 30% above 4QFY26",
+        "60-day lagged spread +INR57/t q-q",
+        "90-day lagged spread +INR160/t q-q",
+        "Diesel stable q-q"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Nomura stays positive: expects ~INR340/bag exit price, FY28 EBITDA/t INR1,000-1,100; top picks UltraTech, Dalmia Bharat, Ambuja.",
+      "source": "Nomura — India Cement - Channel checks — Nov'26",
+      "received": "10:19",
+      "detail": {
+       "summary": "The rollback is called a setback, but cost escalation should keep the industry pushing hikes, with prices improving marginally in 2HFY27F versus 1HFY27. FY28 is seen as a rebound year.",
+       "points": [
+        "1HFY27 trade prices -3-4% y-y, realisations only ~-1%",
+        "Imported fuel +~40% y-y, operating cost/t only ~+1%",
+        "Exit price ~INR340/bag"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Mining",
+    "bullets": [
+     {
+      "text": "Coal India November production up 4.7% YoY, offtake up 8.9% YoY; power generation rose 11.2% YoY.",
+      "source": "Elara — Elara Stinger: NITI Aayog bats for updated beneficiary database... - Diet Report: Utilities",
+      "received": "09:41",
+      "detail": {
+       "summary": "Elara's utilities diet report leads with strong November generation and firmer exchange prices. Regulated firms, renewables and hydro are called attractive.",
+       "points": [
+        "Coal India production +4.7% YoY",
+        "Coal India offtake +8.9% YoY",
+        "Power generation +11.2% YoY in November"
+       ],
+       "read": "snippet"
+      }
+     },
+     {
+      "text": "LME copper rose 0.80% to $12,357.50/MT and MCX copper 1.80% to Rs1,184.90/kg; combined copper stocks up 1,229 tonnes to 1.20mn.",
+      "source": "Emkay — Commodity Market Report: Gold and silver rebound on soft ADP; oil climbs on Hormuz risk",
+      "received": "09:58",
+      "detail": {
+       "summary": "Copper was the strongest base metal on 2-Dec despite inventory builds; LME 3-month extended toward $12,550/MT in Asian trade.",
+       "points": [
+        "LME copper $12,357.50/MT, +0.80%",
+        "MCX copper Rs1,184.90/kg, +1.80%",
+        "Stocks +1,229 tonnes to 1.20mn tonnes"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "EMS",
+    "bullets": [
+     {
+      "text": "Nomura prefers Avalon (~35% FY28F revenue growth on industrial EMS wins) over Dixon; domestic smartphone demand seen -20%/-8% in FY27/28F.",
+      "source": "Nomura — Consumer durables, EMS, and digital commerce - Premiumization, RM tailwinds to drive recovery",
+      "received": "22:56",
+      "detail": {
+       "summary": "Industrial EMS (data centers, semis, HVDC) keeps strong traction while consumer EMS stays weak, partly offset by ~USD20bn of government schemes. Dixon is supported by exports, customer wins and Vivo integration.",
+       "points": [
+        "Avalon: ~35% y-y revenue growth FY28F",
+        "Domestic smartphones: -20% FY27F, -8% FY28F y-y",
+        "Dixon display assembly margin tailwind visible from 2HFY28F",
+        "Govt schemes ~USD20bn: MPMS, ISM 2.0, ECMS",
+        "Both Avalon and Dixon rated Buy"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Voltas to raise room AC prices 6-8% from January 1, saying compressors, controllers and electronic components stay significantly elevated.",
+      "source": "Nomura — India Consumer Durables and EMS: Voltas to hike AC prices by 6-8% from January 1...",
+      "received": "09:15",
+      "detail": {
+       "summary": "Voltas told partners that although some raw materials have softened from peak, key components remain costly. Separately, consumer electronics makers are stripping specs as component costs squeeze margins.",
+       "points": [
+        "Voltas AC price hike 6-8% effective January 1",
+        "Memory prices up five to five-and-a-half times in a year",
+        "Spec cuts lower smartphone manufacturing cost 10-15% (Counterpoint)",
+        "Read-across to Amber/PGEL AC component cost pressure"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Nomura keeps FY27F AC industry volume growth at ~25% y-y, normalizing to ~15% in FY28F, with competition elevated and QCO favouring local sourcing.",
+      "source": "Nomura — Consumer durables, EMS, and digital commerce - Premiumization, RM tailwinds to drive recovery",
+      "received": "22:56",
+      "detail": {
+       "summary": "Falling commodity costs and lagged price hikes should help margins, but competitive intensity stays high. A stronger summer is an upside risk to volumes.",
+       "points": [
+        "AC volume growth ~25% y-y FY27F, ~15% FY28F",
+        "Copper/aluminium down ~10% q-q",
+        "QCO implementation favours brands with local sourcing"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "NHPC Subansiri interim tariff at 85% of AFC splits houses: Kotak SELL FV Rs75, BofA Underperform PO Rs75, CLSA Buy TP Rs117.",
+      "source": "Kotak — [Kotak] NHPC (CMP: Rs79, FV: Rs75, SELL): Collections to commence; tariff finalization still distant; BofA — NHPC IN: Interim ruling out; uncertainty remains; CLSA — NHPC (Buy) - Positive tariff order... more to come",
+      "received": "07:56",
+      "detail": {
+       "summary": "All three read the same CERC interim order (85% of annual fixed charge versus 90% sought) but disagree on the final-tariff risk. Kotak and BofA see the pending prudence check as an overhang; CLSA sees a positive order with more catalysts to come.",
+       "points": [
+        "Kotak: NHPC to collect ~Rs20 bn cash, COD to August 2026",
+        "Kotak: AFC Rs31 bn each FY27/28; refund if final >10% lower",
+        "BofA: 85% recovery could compress net RoE to ~10%",
+        "BofA: 1.7x 2Y fwd P/B vs ~11% FY27-29E RoE",
+        "CLSA: Rs4.9bn tariff recognition in 3QFY27; Parbati 2 final order 4QFY27"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Nuvama: November power demand +10.70% YoY, December MTD +9.78%; IEX November average price Rs4.09/kWh, +33.8% YoY.",
+      "source": "Nuvama — Daily Power Demand (+1 more in Outlook: Elara Diet Report: Utilities)",
+      "received": "09:13",
+      "detail": {
+       "summary": "Nuvama's daily demand file runs to 1 December and shows demand and exchange prices both accelerating, while December coal generation growth is slower than November's.",
+       "points": [
+        "YTD power demand +11.60% YoY",
+        "November coal generation +11.25%; December MTD +3.74%",
+        "Nov'26 peak demand 2,35,562MW, +9.3% YoY",
+        "Dec'26 peak 2,34,218MW, -2.9% YoY",
+        "IEX Nov evening (17:00-23:00) Rs6.74/kWh, +32.7% YoY"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "IIFL: Haryana puts Eleven Power's parallel distribution licence on hold; UP privatisation likely on hold until early CY27, limiting Tata Power, Adani Energy.",
+      "source": "IIFL — Sales: Energy Transition – Distribution privatisation setback (+1 more in Outlook)",
+      "received": "09:23",
+      "detail": {
+       "summary": "Political resistance, including employee protests, could delay distribution privatisation across states. IIFL says states may favour listing DISCOMs while keeping control, which narrows expansion room for private distributors.",
+       "points": [
+        "Haryana licence on hold despite 2.41GW unmet connection demand",
+        "UP privatisation likely on hold until early CY27 elections",
+        "Names affected: Tata Power (BUY), CESC (BUY), Adani Energy Solutions, Torrent"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "IT / AI-tech",
+    "bullets": [
+     {
+      "text": "Kotak raises Cyient FV to Rs1,550 from Rs1,350, stays ADD, and lifts FY28-29E DET EPS 4-7% on the US$145mn telecom deal.",
+      "source": "Kotak — [Kotak] Cyient (CMP: Rs1,320, FV: Rs1,550, ADD): Well-positioned for accelerated growth",
+      "received": "07:04",
+      "detail": {
+       "summary": "Kotak sees order intake accelerating as large deals convert, with the 7-year European telecom win improving FY2028 visibility. The fresh FV rolls forward and values DET at 14X Dec 2028E against 13X earlier.",
+       "points": [
+        "FV Rs1,550 vs Rs1,350; ADD maintained",
+        "Deal TCV US$145mn over 7 years, European telecom",
+        "Deal adds 2.6% to FY2028 revenue growth",
+        "FY2028 organic growth 10.2% c/c; DET EBIT margin 14.2%",
+        "Order intake +12.3% yoy in 1HFY27"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "JPM stays Overweight Cyient, PT Rs1,300; the US$145mn telecom deal could add ~4% to FY28 DET growth versus its 4.5% organic estimate.",
+      "source": "JPM — Hi Rajvaibhav, Cyient: A $145mn large deal win; can add 4% to FY28 growth",
+      "received": "08:37",
+      "detail": {
+       "summary": "JPM reads the win as proof the large-deal go-to-market refresh is working, moving the mix from project to annuity work. It assumes the deal is net new, so it sees upside risk to its FY28 estimate; continued execution is the re-rating trigger.",
+       "points": [
+        "PT Rs1,300 (Dec-27); DET valued at 15x P/E",
+        "Deal US$145mn TCV over 5 years, plus 2-year option",
+        "Ramp starts Mar '27; ~US$30mn, ~4% to FY28 growth",
+        "Second large deal in four months; EUR50mn framework in 2Q",
+        "FY28 organic CC revenue growth estimate 4.5%"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Jio Platforms and Accenture form an enterprise-autonomy JV, each committing US$240mn initially; Senthil Ramani named CEO.",
+      "source": "UBS — UBS INDIA - QUANT PLAYBOOK - Macro factors - 64% mkt variance, USDINR @47%, Style Factor Statistics ... (Media News)",
+      "received": "09:00",
+      "detail": {
+       "summary": "A one-line media item in UBS's India sales commentary; the mail gives no analysis of the JV's effect on Indian IT services. The same mail records the Nifty IT index down about 2% on Wednesday.",
+       "points": [
+        "Initial capital US$240mn from each partner",
+        "JV to offer autonomy solutions globally",
+        "Senthil Ramani appointed CEO",
+        "IT sector -2% on Wednesday; Nifty -0.9%"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Macro & strategy",
+    "bullets": [
+     {
+      "text": "BNPP's base case for today's RBI MPC is a +25bps hike with hawkish tone (50%); OIS prices ~45bps.",
+      "source": "BNPP — India Macro - What to look for in the RBI MPC tomorrow?",
+      "received": "13:03",
+      "detail": {
+       "summary": "The desk sees the question as how much, not whether, the MPC hikes. Tightening is needed but need not be front-loaded as CPI is only marginally above the band, USDINR is off its highs and Brent is below $100.",
+       "points": [
+        "+25bps hawkish 50%; +50bps hawkish 24%; +50bps neutral 25%; no action 1%",
+        "OIS prices ~45bps tomorrow, ~75bps over next year",
+        "USDINR ~93.00; 5y OIS ~10bps below pre-April MPC",
+        "Watch hike size, dissent, inflation forecasts, INR liquidity measures"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "November services PMI rose to 56 from 55.8, a five-month high; composite PMI 56.6 vs 56.2.",
+      "source": "PhillipCapital — Services and Composite PMI- November'26",
+      "received": "10:57",
+      "detail": {
+       "summary": "Activity and new orders both expanded faster, with export demand recovering. Input cost pressure was muted and selling-price increases mild, while business optimism hit a six-month high.",
+       "points": [
+        "Services PMI 56 vs 55.8 in October",
+        "Composite PMI 56.6 vs 56.2",
+        "Input prices rose at much the same pace as October",
+        "Optimism at six-month peak"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Nifty fell 0.86% to 25,670 on 2-Dec as FIIs bought net US$139mn and DIIs US$244mn (SEBI provisional).",
+      "source": "MS — India Trends & Themes: India Back on Investors' Radar; NSE India OW on Strong Volumes; Gujarat Energy Long-Term Outlook & more...",
+      "received": "09:03",
+      "detail": {
+       "summary": "MS economists argue India's outlook is improving in absolute and relative terms, easing earlier worries on tariffs, oil, AI and the rupee. The same mail carries the flows table and an NSE upgrade.",
+       "points": [
+        "Sensex -1.01% to 83,631 on 2-Dec",
+        "FII net MTD US$149mn; YTD -US$13,521mn",
+        "DII net YTD US$69,543mn",
+        "NSE target raised 20% to Rs2,785; OW"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Other coverage-adjacent",
+    "bullets": [
+     {
+      "text": "Morgan Stanley resumes Reliance at OW with Rs1,706 target and adds it to its India focus list, calling a returns breakout.",
+      "source": "Morgan Stanley — INSIGHT: Reliance Industries: The Breakout; Resume at OW",
+      "received": "02:26",
+      "detail": {
+       "summary": "MS argues returns break out of a decade-long channel as consumer verticals consume less capital and the energy vertical benefits from tighter global fuel markets. Retail weakness is seen as already priced.",
+       "points": [
+        "Post-tax ROCE 11.6% in F29, first double-digit in a decade",
+        "Earnings CAGR 18% over F26-F29",
+        "Oil-to-chemicals EBITDA reset to US$9bn from US$7-7.5bn",
+        "FCF turns marginally positive; ~50% of US$16bn capital allocation to energy & compute"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Jio Platforms initiated: CLSA O-PF Rs1,750 (15x EV/EBITDA), BofA Buy Rs1,725, MS OW Rs1,700, JPM OW Rs1,610, vs Rs1,403 price.",
+      "source": "BofA — JPL IN: Jio Platforms: Compounding from position of strength; initiate with Buy (+CLSA, MS, JPM initiations in Outlook)",
+      "received": "03:44",
+      "detail": {
+       "summary": "All four back Jio's mobile and broadband leadership and rising FCF; they differ on method and multiple. BofA uses a DCF, CLSA 15x EV/EBITDA, and MS a probability-weighted scenario set at a premium to Bharti.",
+       "points": [
+        "BofA Rs1,725 DCF; 13x FY29 EBITDA; tariff hike est. May-27",
+        "CLSA 15x EV/EBITDA; 17% EBITDA CAGR, 6% FCF yield",
+        "MS 13.5x/11.8x EV/EBITDA F28/F29, 15%/12% premium to Bharti",
+        "JPM Mar-28 target; 4th tariff round 1Q28"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Nuvama upgrades IGL (TP Rs187), MGL (Rs1,339) and GEL (Rs294) to BUY; IGL top pick after 42% five-year fall.",
+      "source": "Nuvama — CGD sector upgrade following huge fall: 1) APM hit now small 2) Compelling TCO vs EVs ... (+4 more in Outlook)",
+      "received": "10:47",
+      "detail": {
+       "summary": "Nuvama says the market prices a cyclical margin dip as structural demand weakness. It sees the APM de-allocation hit as small, CNG cost of ownership below EV and ICE, and a coming LNG and oil price decline boosting margins.",
+       "points": [
+        "Nil APM allocation costs ~Rs2/kg, ~2% of CNG price",
+        "CGD 1Y forward EV/EBITDA down 27-61% since APM cut",
+        "Reverse DCF prices 10Y EPS CAGR 6%/1%/1% vs Nuvama 11%/9%/7%",
+        "TP upside IGL 28%, MGL 25%, GEL 22%"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   }
+  ],
+  "quiet": []
+ },
+ "global": {
+  "ai_semis": [
+   {
+    "text": "GS initiates 15 Taiwan semis, Buy GUC, Alchip, Faraday on ASIC trend; sees custom ASICs ~60% of accelerator units by 2028E.",
+    "source": "GS — [GS Daily] Japan Conference takeaways // ... Taiwan Semi Beyond Moore's Wall, 15x initiations ..."
+   },
+   {
+    "text": "GS models WFE growth 40%/40%/30% for 2026-28E; upgrades Micron and MKS to Buy, downgrades onsemi to Sell and NXP to Neutral.",
+    "source": "GS — [GS Daily] ... US Semi 2027 Outlook: Datacenter WFE momentum and analog"
+   },
+   {
+    "text": "GS attributes US overnight rotation, cyber security +11% and semis +4% with Mag7 and software lower, to market focus on AI threat to encryption.",
+    "source": "GS — [GS Daily] Japan Conference takeaways // ... (US Overnight)"
+   }
+  ],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": null
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ }
+}
