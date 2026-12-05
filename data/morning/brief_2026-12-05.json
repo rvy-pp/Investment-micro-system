@@ -1,0 +1,359 @@
+{
+ "date": "2026-12-05",
+ "generated_at": "2026-12-05T08:13:08",
+ "mail": {
+  "window": "24h to 08:10 IST",
+  "n_scanned": 71,
+  "sectors": [
+   {
+    "sector": "Non-ferrous",
+    "bullets": [
+     {
+      "text": "Japan Q1 2027 aluminium premium offers opened down up to 24% from the previous quarter, a negative read for Hindalco/NALCO premium realisation.",
+      "source": "Kotak - Basic materials - daily news and prices",
+      "received": "09:10",
+      "detail": {
+       "summary": "Kotak's daily links a trade report that Q1 2027 Japan aluminium premium talks have begun with offers sharply lower quarter-on-quarter. The note carries headlines only, so the size of the cut is the ceiling of offers, not a settled price.",
+       "points": [
+        "Japan Q1 2027 premium offers down up to 24% QoQ",
+        "Talks only begun; settlement not yet known",
+        "Headline link only, no price level in mail"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Indonesia's aluminium exports rose 31% in October on new smelters, adding supply to the seaborne market.",
+      "source": "Kotak - Basic materials - daily news and prices",
+      "received": "09:10",
+      "detail": {
+       "summary": "The daily links an alcircle report that Indonesian aluminium exports jumped in October as new smelters and supply shifts reshaped trade. Mail gives only the headline growth rate, with no tonnage or price implication stated.",
+       "points": [
+        "Indonesia aluminium exports +31% in October",
+        "Driver: new smelters and supply shifts",
+        "No tonnage or price impact stated"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "HZL raised its zinc benchmark price, holding its lead amid mixed LME trends.",
+      "source": "Kotak - Basic materials - daily news and prices (+2 more in Outlook)",
+      "received": "09:10",
+      "detail": {
+       "summary": "The daily links a Bigmint report that Hindustan Zinc lifted its domestic zinc benchmark while LME direction was mixed. The mail carries the headline only, with no new price level or size of the increase.",
+       "points": [
+        "HZL raises domestic zinc benchmark",
+        "LME trends mixed",
+        "No price level given in mail"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Steel",
+    "bullets": [
+     {
+      "text": "HRC Rs63.5K/t, ~8% above import parity incl. safeguard duty; MS says spot spreads near peak, stock calls to turn on volume growth.",
+      "source": "Morgan Stanley - PULSE: India Materials: India Steel Tracker",
+      "received": "10:51",
+      "detail": {
+       "summary": "MS argues domestic HRC's premium to import parity caps further price upside, and the safeguard duty extension is already priced in. With Chinese prices range-bound, spreads are likely peaking, so differentiation should come from volume growth.",
+       "points": [
+        "HRC Rs63.5K/t, +10% since end-July; rebar Rs48.9K/t",
+        "HRC premium to import parity ~8% (was ~9%)",
+        "Australian HCC US$254/t, +18% since end-July",
+        "China CFR iron ore ~US$93/t, +2% WoW",
+        "Spreads ~1% down WoW, ~49% above mid-December lows"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Tata Steel-SAIL JV forms coal exchange subsidiary, per BSE filing flagged in Kotak's daily.",
+      "source": "Kotak - Basic materials - daily news and prices",
+      "received": "09:10",
+      "detail": {
+       "summary": "Kotak's daily lists the Tata Steel-SAIL JV forming a coal exchange subsidiary as a BSE filing headline. The mail carries no terms, size or financial impact, so the read is limited to the headline.",
+       "points": [
+        "Subsidiary formed by Tata Steel-SAIL JV",
+        "Source is a BSE filing link",
+        "No deal terms or financials in the mail"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Cement",
+    "bullets": [
+     {
+      "text": "Nov'26 hikes of Rs10-20/bag largely failed to stick; Avendus sees no Dec hike, recovery from mid-Dec, real pricing only from Jan'27.",
+      "source": "Avendus Spark - Analyst Webinar on NSE, Dec 8 @11am | Small Cap Conf - 10 Dec, Platina BKC | Cement Price Update",
+      "received": "09:11",
+      "detail": {
+       "summary": "Avendus channel checks show November demand stayed weak on labour return delays, slow government projects and rain, so announced hikes did not hold. Recovery is expected to be gradual, with price improvement only after Pongal/Makar Sankranti. Fuel inflation outruns price gains, capping upgrades.",
+       "points": [
+        "Nov hikes of Rs10-20/bag announced or expected, mostly not sustained",
+        "Q3 cement prices up 2-3% qoq vs spot fuel up 5-15%",
+        "Little scope for earnings upgrade",
+        "East recovery mid-Dec on sand; South on government projects",
+        "Fresh Dec hikes unlikely; meaningful improvement from Jan'27"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Mining",
+    "bullets": [
+     {
+      "text": "LME copper at $12,357.50/t on 3-Dec, down from ~$14,850 in August; Emkay sees $12,800-13,000 year-end, a 2.4-4% annual return.",
+      "source": "Emkay - Base Metals Market Report: Copper: Global fundamentals, physical trade flows, pricing and 2027 outlook",
+      "received": "15:15",
+      "detail": {
+       "summary": "Emkay frames copper as range-bound after a sharp November correction, with the 9-Dec Fed decision and China data as the near-term triggers. Physical tightness in China (low SHFE stocks, high Yangshan premium) contrasts with US-heavy inventories.",
+       "points": [
+        "LME 3M closed November ~$12,173/t; $12,357.50 on 3-Dec",
+        "Fed decision 9-Dec; hawkish outcome a risk for copper",
+        "COMEX 734,804t, LME 352,375t, SHFE 35,477t",
+        "China Oct refined imports -7.68% yoy to 260,400t",
+        "Yangshan premium ~$405/t on 2-Dec"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "IIFL: NMDC derated ~44% over FY16-26 while sector P/E held ~15.7x; next leg volume-led, but FY27-29 capacity adds may cap spreads.",
+      "source": "IIFL - IIFL's decadal profit pool report - Takeaways for Metals & Mining sector",
+      "received": "15:18",
+      "detail": {
+       "summary": "IIFL argues the metals & mining rerating was earnings-led off a trough FY16 base, not multiple-led. It expects volume growth from domestic steel demand next, with large capacity additions and a China slowdown as the main risks to spreads.",
+       "points": [
+        "Sector PAT US$13.9bn (6.6% share) in FY26 vs -US$3.7bn in FY16",
+        "Top 10 names ~82% of sector PAT",
+        "P/E of profit-makers ~15.7x vs 14.8x in FY16",
+        "Lloyds Metals and Jindal Steel gained share on expansion"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "EMS",
+    "bullets": [
+     {
+      "text": "Nomura's FY28 EMS outlook prefers Avalon (highest industrial EMS exposure) over Dixon, with consumer EMS demand seen weak and ~USD20bn of schemes driving exports.",
+      "source": "Nomura - India Consumer Durables and EMS: Outlook 2027: Premiumisation, RM to drive recovery",
+      "received": "09:18",
+      "detail": {
+       "summary": "Nomura splits EMS in two: industrial EMS keeps strong traction on global data centre, semiconductor and HVDC spend plus India sourcing, while consumer EMS stays weak. Government schemes partly offset the consumer weakness. That split drives the preference for Avalon, then Dixon.",
+       "points": [
+        "Prefers Avalon: highest industrial EMS exposure, then Dixon",
+        "Industrial EMS drivers: data centres, semiconductors, HVDC, India sourcing",
+        "Consumer EMS (mobile, laptop) demand expected to remain weak",
+        "~USD20bn policies: MPMS, ISM 2.0, ECMS to lift exports and backward integration",
+        "Durables: price hikes stabilise, margins may revive in FY28F"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "IEX Nov'26 volume +20.8% YoY (RTM +39.3%, TAM +187.8%) while DAM fell 14.8%; Nuvama expects mid-teens growth ahead, market coupling overhang remains.",
+      "source": "Nuvama - Nuvama Daily | RBI | Actionables: +IDFC, +Indigo | Other Updates: Fortis, IEX",
+      "received": "09:09",
+      "detail": {
+       "summary": "Nuvama sees IEX volume growth range-bound in the mid-teens over the medium term, with delayed market coupling still an overhang. It upgraded the stock to HOLD after a severe price correction.",
+       "points": [
+        "Nov'26 overall volume +20.8% YoY incl electricity and REC",
+        "RTM +39.3% YoY, TAM +187.8% YoY",
+        "DAM volumes -14.8% in Nov'26",
+        "Medium-term growth seen in mid-teens",
+        "Market coupling implementation seems delayed"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "NTPC awarded EPC contracts for a 3,300 MWh battery storage project at Khavda solar plant, Gujarat; Adani Green arms signed agreements to sell 10,258 MWh.",
+      "source": "Kotak - [Kotak] ESG: Weekly Wrap | December 4, 2026",
+      "received": "16:09",
+      "detail": {
+       "summary": "Kotak's weekly ESG wrap lists domestic clean-power news flow as storage and grid flexibility gain prominence. It also flags the Centre urging states to sign pending clean-power contracts.",
+       "points": [
+        "NTPC: 3,300 MWh BESS EPC awards at Khavda, Gujarat",
+        "Adani Green arms: agreements to sell 10,258 MWh",
+        "Centre urges states to sign 41 GW clean-power contracts",
+        "Power demand cited to grow 8% in 2026"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "IT / AI-tech",
+    "bullets": [
+     {
+      "text": "Coforge holds an Analyst & Investor Call on 9 Dec, 5:00-6:30 PM IST, covering AI-led margin plan, revenue tailwinds and outcome-based contracts.",
+      "source": "Coforge IR - Coforge Analyst & Investor Call | 9 December 2026 | 5 PM IST",
+      "received": "12:33",
+      "detail": {
+       "summary": "Management concedes AI is deflationary, mainly for engineering effort, and will argue new demand pools offset it. The agenda promises building blocks for continued margin expansion plus an updated revenue and margin growth plan.",
+       "points": [
+        "9 Dec 2026, 5:00-6:30 PM IST",
+        "Margin plan: AI-led delivery, productivity, outcome-linked deals",
+        "Revenue: owned intelligence, agents as customers, vertical AI programmes",
+        "Coforge AI Launchpad for open-weight models inside client environment",
+        "Momentuum blue FDE factory update; demand outlook"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Macro & strategy",
+    "bullets": [
+     {
+      "text": "RBI hiked repo 50bps to 6.0% (5-1 vote, stance unchanged at calibrated tightening); Kotak expects a further 25-50bps over February and April policies.",
+      "source": "Kotak - [Kotak] RBI policy: Hawkish policy | another 25-50 bps hikes likely",
+      "received": "12:01",
+      "detail": {
+       "summary": "Kotak reads the outsized hike as pre-emptive: inflation is above 6% while growth is strong, and the Governor kept forward guidance open. It sees real rates needing to turn positive, so the cycle is not finished.",
+       "points": [
+        "Hike was 50bps vs 25bps expected; SDF 5.75%, MSF 6.25%",
+        "FY27 GDP forecast 7.5% (from 7.1%); CPI 5.3% (from 5.2%)",
+        "Kotak sees inflation ~6% until April-May 2027",
+        "Real rate target 125-150bps positive; liquidity to stay tight",
+        "Next policy February 3-5, 2027"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "November FPI equity inflow was a record Rs1,564.9bn, 53% into Financials, while FPIs sold Capital Goods (Rs67.5bn) and Metals (Rs41.8bn).",
+      "source": "PhillipCapital - Strategy: FPI Tracker (Nov'26) - FYTD flows turn positive",
+      "received": "15:21",
+      "detail": {
+       "summary": "Record inflows reversed Financials' roughly Rs2tn of outflows since 2024 and turned FYTD FPI flows positive. Money rotated out of Capital Goods and IT relative weights into banks; Metals saw continued selling.",
+       "points": [
+        "FYTD FPI equity flows now +Rs47.4bn vs Rs348.4bn outflow in October",
+        "Financials Rs833.2bn; Auto Rs133.7bn; Consumer Services Rs130.0bn",
+        "Metals & Mining 6M outflow Rs14,128cr, 3M Rs11,779cr",
+        "Capital Goods at lowest relative weight since October'25",
+        "FPI equity AUC Rs73.9tn, +13.3% mom"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Nifty IV fell to 14.9 from 16 before policy; 26,328 closing high is the triple-top hurdle, 25,400 near-term support, and Nuvama is short Metals.",
+      "source": "Nuvama - IVs not factoring policy related volatility: Nuvama Deriv Highlights (+15 more in Outlook)",
+      "received": "09:11",
+      "detail": {
+       "summary": "Nuvama sees a healthy pause in the index, with surging retail single-stock futures OI capping upside, and flags implied vols as not pricing RBI-driven volatility. Trend resumes if the short-term support holds.",
+       "points": [
+        "Medium-term base shifts to 25,000-24,700 if 25,400 breaks",
+        "Options range: Nifty 25,500-26,000, NSEBANK 63,000-64,000",
+        "Retail net SSF OI +8k to 2.88mn; FII +26k to 0.91mn",
+        "FII index futures long/short ratio 28% vs 29%",
+        "Long Tech, large-cap Banks; short NBFCs, New Age, Telecom, Metals"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Other coverage-adjacent",
+    "bullets": [
+     {
+      "text": "Morgan Stanley initiates Jio Platforms at OW, PT Rs1,700, and resumes Reliance at OW, PT Rs1,706, on 18% earnings CAGR F26-29.",
+      "source": "Morgan Stanley - MS India Trends & Themes: Jio Platforms Initiate OW; Reliance Resume OW & more...",
+      "received": "09:08",
+      "detail": {
+       "summary": "MS sees Jio's wireless growth, share gains and improving cash flows supporting a premium EBITDA multiple on EV/FCF. For Reliance, refining upgrades, chemicals recovery and digital cash flows drive outperformance, with retail weakness largely priced in.",
+       "points": [
+        "Jio: OW, PT Rs1,700, 13% revenue CAGR F26-29",
+        "Jio FCF margin doubling to 32%, ROCE to 17%",
+        "RIL: OW, PT Rs1,706, 18% earnings CAGR F26-29",
+        "RIL FCF turns marginally positive for first time in a decade",
+        "Jio risks: competition, regulation, satellite broadband"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak initiates Adani Enterprises at ADD, FV Rs2,850; airports ~50% of value, implied at 21x Dec-28E EV/EBITDA after adjustments against 17x for GMR Airports.",
+      "source": "Kotak - Kotak :ADANI ENT - Initiate with add",
+      "received": "08:38",
+      "detail": {
+       "summary": "Kotak's SoTP rests on established businesses (airports, roads, ANIL, mining) providing over 80% of value, with data centers 12% and incubation businesses 6%. It expects capex to scale 1.5x over FY26-30E with leverage held near 4.1x.",
+       "points": [
+        "Mkt cap Rs3,521bn; FV Rs2,850, rating ADD",
+        "29x airports DCF EV/EBITDA; 25x real-estate adjusted; 21x after legal cases",
+        "32% EBITDA CAGR expected FY26-29E",
+        "Nil value for aluminium, defence, BESS, green hydrogen",
+        "Risks: low non-aero royalties, untested data centers, solar spread"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Brent briefly fell below $90 in November; WTI -18.34% to $86.37 and MCX crude -22.40% to Rs8,006/bbl as the war premium unwound.",
+      "source": "Emkay - Energy Market Report: Crude's war premium unwinds—supply takes center stage (+2 more in Outlook)",
+      "received": "15:19",
+      "detail": {
+       "summary": "Emkay says crude snapped a five-month winning streak as Iran strike risk faded and Gulf supply recovered, shifting focus to ample supply. OPEC+ deferred two contentious decisions, while the US SPR sits at a record low.",
+       "points": [
+        "Gulf oil flows 75-85% of pre-war in Nov vs 80-90% in Oct",
+        "Balance threshold is 60-70% of pre-war flows",
+        "US SPR at 270.458mn barrels, record low since 1982",
+        "OPEC+ deferred two decisions; Iraq disputes its capacity baseline"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   }
+  ],
+  "quiet": []
+ },
+ "global": {
+  "ai_semis": [
+   {
+    "text": "CLSA's Kestel cites analysis that market-implied ratings of AI-build payers sit about five notches below agency ratings; SoftBank CDS above 500bps versus BB+ rating.",
+    "source": "CLSA - Bits & pieces (Cracks in the AIBStablishment)"
+   },
+   {
+    "text": "CLSA initiates Anthropic at HLD; webinar Mon 7 Dec, 8am IST.",
+    "source": "CLSA - Nifty: Cappock | JPL Initiation | BOB Rerating Ahead"
+   },
+   {
+    "text": "Gartner estimate cited by CLSA: over $3.5 trillion of AI infrastructure spending could be exposed to impairment by end-2030.",
+    "source": "CLSA - Bits & pieces (Cracks in the AIBStablishment)"
+   }
+  ],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": null
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ }
+}
