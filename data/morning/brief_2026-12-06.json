@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T08:15:00",
+  "mail": {
+    "window": "24h to 08:08 IST",
+    "n_scanned": 5,
+    "sectors": [
+      {
+        "sector": "Macro & strategy",
+        "bullets": [
+          {
+            "text": "I-Sec sets a Dec-27 Nifty target of 28,500 at 18.5x, about 11% upside; bull case 30,600 at 20x after RBI's 50bp hike to 6%.",
+            "source": "I-Sec - [Strategy - Year ahead 2027]: 'Bull market optimism' ahoy! … beware of 'rising tide' effect on stocks",
+            "received": "13:26",
+            "detail": {
+              "summary": "I-Sec argues the base case is modest because the Nifty already trades near 19x forward after a 16% rally from the October lows, and a rising rate cycle caps multiples. It sees India as the anti-AI trade within EM, and warns that small and mid caps with weak fundamentals rise fastest in a bull market.",
+              "points": [
+                "Dec-27 target 28,500 at 18.5x; ~11% upside",
+                "Bull case 30,600 at 20x; 19% upside",
+                "Nifty EPS ~15% CAGR FY26-29E",
+                "RBI repo +50bps to 6%; FY27 GDP 7.5%, CPI 5.3%",
+                "INR seen stable near ~93 in 2027; USTR proposes 25% tariff"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Other coverage-adjacent",
+        "bullets": [
+          {
+            "text": "Voltas to raise room AC prices 6-8% from 1 January; Kotak's appliance raw-material indices are up 15-45% yoy.",
+            "source": "Kotak - India durables/electricals: Weekly wrap on news flow, weather patterns, and valuations",
+            "received": "14:41",
+            "detail": {
+              "summary": "Kotak's weekly durables wrap is a news and price round-up, not a call. Input costs rose again in the week, and the listed news items show makers passing cost on (Voltas) and shifting to plainer models as costs squeeze margins.",
+              "points": [
+                "LME copper +5% wow, +7% yoy (Rs/t)",
+                "LME aluminium +3% wow, +4% yoy (Rs/t)",
+                "Domestic HRC -1% wow, +35% yoy",
+                "RAC / washer / fridge / fan RM indices +15-45% yoy",
+                "Week: RR Kabel -9.4%, Crompton -8.8%; Crompton CFO resigns"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      }
+    ],
+    "quiet": [
+      "Non-ferrous",
+      "Steel",
+      "Cement",
+      "Mining",
+      "EMS",
+      "Power",
+      "IT / AI-tech"
+    ]
+  },
+  "global": {
+    "ai_semis": [
+      {
+        "text": "I-Sec says the AI infrastructure rally has likely topped out; a disorderly reversal is its key risk to global equities, India included.",
+        "source": "I-Sec - [Strategy - Year ahead 2027]: 'Bull market optimism' ahoy!"
+      }
+    ],
+    "bellwethers": [
+      {
+        "name": "Accenture",
+        "reason": null
+      },
+      {
+        "name": "Cognizant",
+        "reason": null
+      }
+    ]
+  }
+}
