@@ -1,0 +1,418 @@
+{
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T08:40:00+05:30",
+  "mail": {
+    "window": "24h to 08:06 IST",
+    "n_scanned": 59,
+    "sectors": [
+      {
+        "sector": "Non-ferrous",
+        "bullets": [
+          {
+            "text": "Morgan Stanley flags aluminium balance may shift to surplus in 2027, favouring Hindalco on Novelis recovery, downstream expansion and resource integration.",
+            "source": "Morgan Stanley - [MS] India Materials 2027 Outlook: Time for Domestic Materials?",
+            "received": "07:51",
+            "detail": {
+              "summary": "MS warns a potential move to global aluminium surplus could weigh on prices, so it favours businesses with earnings drivers beyond metal prices. Hindalco fits that test through Novelis, downstream and integration; delayed supply additions are the main risk to the call.",
+              "points": [
+                "Aluminium market may swing to surplus next year",
+                "Hindalco: Novelis recovery, downstream, resource integration",
+                "Risk: delayed aluminium supply additions",
+                "Risk: stronger Chinese stimulus or supply discipline"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Nomura: LME aluminium up 3% w-w to USD2,966/t on tight inventories from disrupted Middle-Eastern shipments; SHFE CNY22,410/t; copper steady at USD12,373/t.",
+            "source": "Nomura - India steel - Steel weekly trends (week ended 04 Dec 2026)",
+            "received": "01:21",
+            "detail": {
+              "summary": "Aluminium firmed on tight inventories caused by disrupted Middle-Eastern shipments, even as some supply recovered. Copper was flat on the week.",
+              "points": [
+                "LME aluminium spot USD2,966/t, +3% w-w",
+                "SHFE aluminium CNY22,410/t, +3% w-w",
+                "Copper USD12,373/t, stable w-w"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Steel",
+        "bullets": [
+          {
+            "text": "Nomura: India HRC eased INR350/t w-w to INR63,450/t; Dec-26 spot margin ~INR36,187/t, up ~INR2,160/t q-q; Buy kept on Tata, JSW, Jindal Steel.",
+            "source": "Nomura - India steel - Steel weekly trends (week ended 04 Dec 2026)",
+            "received": "01:21",
+            "detail": {
+              "summary": "Nomura stays positive on Indian steel because 2HFY27 should benefit from price hikes already implemented, which it sees as more than enough to absorb raw-material inflation. Rebar fell faster than HRC, flipping the flat-long spread in favour of flat products.",
+              "points": [
+                "HRC INR63,450/t, down INR350/t w-w",
+                "Rebar INR62,500/t, down INR1,500/t w-w",
+                "Flat-long spread +INR2,450/t",
+                "Coking coal USD252/t, ~3% above 2QFY27 average",
+                "Nov-26 consumption +7.8% y-y; imports +72.5% y-y"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Morgan Stanley's 2027 outlook says steel spreads are peaking, shifting focus to volume growth; prefers JSW Steel and Jindal Steel for capacity-led volumes.",
+            "source": "Morgan Stanley - [MS] India Materials 2027 Outlook: Time for Domestic Materials?",
+            "received": "07:51",
+            "detail": {
+              "summary": "MS argues limited room for further spread expansion makes volume growth the key steel driver in 2027. It therefore favours capacity-adding names, and favours cement over globally linked metals as domestic demand holds up.",
+              "points": [
+                "Steel spreads peaking (23 Nov note)",
+                "Prefers JSW Steel & Jindal Steel for capacity-led volume",
+                "Metals & mining -9% over three months; cement flat",
+                "Sensex up ~9% over three months"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Cement",
+        "bullets": [
+          {
+            "text": "Emkay: nearly half of Sep/Oct hikes rolled back after 15-Nov on soft demand, yet net prices stay ~2% (Rs125-140/t) above 2QFY27; ~Rs10/bag hike attempted wef 10-Dec.",
+            "source": "Emkay - Cement: Price dilution on soft demand in Nov; remain positive on set-up",
+            "received": "07:27",
+            "detail": {
+              "summary": "November demand slowed on labour shortages and water scarcity, and prices gave back part of the Sep/Oct hikes. Emkay expects prices to hold for the rest of 3Q as labour returns and peak construction season starts. It still sees industry EBITDA/t rising qoq in 3QFY27 and prefers UltraTech.",
+              "points": [
+                "Rs5-10/bag of Sep/Oct hikes reversed after 15-Nov",
+                "Net prices up ~2% (Rs125-140/t) in 3QFY27TD vs 2Q",
+                "Pet coke ~$175/t vs $190/t Oct peak; coal $146/t",
+                "Fuel cost benefit accrues only from 1QFY28",
+                "Industry EBITDA/t seen +Rs100-150 qoq in 3QFY27"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Emkay keeps UltraTech BUY, TP Rs13,200 (11% upside from Rs11,869); Shree ADD Rs27,500; Ambuja ADD Rs400; Dalmia ADD Rs1,850.",
+            "source": "Emkay - Cement: Price dilution on soft demand in Nov; remain positive on set-up",
+            "received": "07:27",
+            "detail": {
+              "summary": "The ratings table keeps the large-cap set on positive ratings and shows upside across coverage, with Dalmia the widest at 28%. Emkay expects cement stocks to stay rangebound, as the price rollback has partly eroded the recent rally, though the 3Q margin trajectory is upward.",
+              "points": [
+                "UltraTech BUY, TP Rs13,200, upside 11%",
+                "Shree ADD, TP Rs27,500, upside 14%",
+                "Ambuja ADD, TP Rs400, upside 9%",
+                "Dalmia ADD, TP Rs1,850, upside 28%",
+                "UltraTech FY28E EV/EBITDA 14.6x; Shree 14.1x"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Morgan Stanley favours cement in 2027 and keeps UltraTech its preferred direct exposure; Grasim is Top Pick; cement stocks flat over 3 months vs -9% for metals & mining.",
+            "source": "Morgan Stanley - [MS] India Materials 2027 Outlook: Time for Domestic Materials?",
+            "received": "07:51",
+            "detail": {
+              "summary": "Morgan Stanley sees resilient demand supporting pricing and margin recovery, with cement its preferred route into India's domestic recovery. Earnings upgrades could come if demand absorbs capacity additions and fuel costs ease. UltraTech is favoured for execution, market-share gains and cost savings.",
+              "points": [
+                "Cement flat over 3 months vs -9% metals & mining",
+                "Sensex up ~9% over the same three months",
+                "Grasim Top Pick: UltraTech exposure plus paints",
+                "UltraTech preferred direct cement exposure",
+                "Risks: weak rural incomes, prolonged Middle East conflict"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Mining",
+        "bullets": [
+          {
+            "text": "JPM cuts 2027 benchmark iron ore fines forecast 2% to US$97/t, 4Q26 US$92/t; spot ~US$90/t CFR as Simandou ramps.",
+            "source": "JPM - Iron ore: Prices test cost support; Simandou ramps up amid muted global steel demand",
+            "received": "23:33",
+            "detail": {
+              "summary": "JPM sees iron ore testing marginal-cost support, with the Guinea ramp and weak Chinese demand limiting any restocking bounce. Freight and unit costs at multi-year highs squeeze miners, and curtailments are underway, but long-term price is held at US$90/t.",
+              "points": [
+                "Guinea imports ~31Mtpa in Oct vs ~16Mtpa in June",
+                "Simandou modelled 62Mt in 2027, 104Mt in 2028",
+                "China port stocks ~156Mt vs ~130Mt seasonal",
+                "WA-China freight ~US$16/t; FOB ~US$75/t",
+                "Vale: ~160Mt global supply underwater"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Morgan Stanley likes Coal India for earnings upgrade potential but flags holding-company discount risk from subsidiary listings.",
+            "source": "Morgan Stanley - [MS] India Materials 2027 Outlook: Time for Domestic Materials?",
+            "received": "07:51",
+            "detail": {
+              "summary": "MS stays constructive on coal fundamentals and names CIL as its metals & mining pick on upgrade potential. The offset is that planned subsidiary listings could bring a holding-company discount into CIL's valuation.",
+              "points": [
+                "CIL: earnings upgrade potential",
+                "Subsidiary listings raise holdco discount risk",
+                "Coal fundamentals remain supportive"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Nomura: NMDC raised lump ore INR150/t to INR5,400/t effective Sep-26; fines steady at INR4,500/t; global 62% Fe at USD88/t, CY26 low.",
+            "source": "Nomura - India steel - Steel weekly trends (week ended 04 Dec 2026)",
+            "received": "01:21",
+            "detail": {
+              "summary": "Domestic ore pricing moved up for lumps while seaborne ore weakened to its lowest level this year, widening the gap between administered and global prices. Nomura's note is steel-focused and gives no view on NMDC, which it does not rate.",
+              "points": [
+                "NMDC lumps INR5,400/t, +INR150/t",
+                "NMDC fines unchanged at INR4,500/t",
+                "Iron ore 62% Fe CFR China USD88/t",
+                "Lowest level of CY26 YTD"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "EMS",
+        "bullets": [
+          {
+            "text": "Emkay: Dixon BUY, TP Rs16,400 (28.3% upside from Rs12,785), unchanged; targets ~60mn smartphone volumes in FY28 and ~70mn in FY29.",
+            "source": "Emkay - Dixon Technologies: Strategic focus on capability growth and value addition; BUY; Target: Rs16,400",
+            "received": "23:31",
+            "detail": {
+              "summary": "After a management meet, Emkay says Dixon's growth rests on the Vivo JV, exports and a new Indian brand. Backward integration is expected to lift margins, and laptops are set to become the second-largest segment. Memory prices at 35-40% of BOM are the main risk.",
+              "points": [
+                "FY28 smartphone volume ~60mn: Vivo JV ~20mn, new brand 6-8mn",
+                "Exports ~8mn FY28, ~16mn FY29",
+                "Memory 35-40% of BOM vs 12-13% a year ago",
+                "Backward integration 40-45% of BOM, ~100-120bps margin by FY29",
+                "Laptops ~1.8-2mn FY28, 3.5-4mn FY29; EBITDA FY28E Rs43,864mn"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Emkay EMS Pulse: holds estimates after RBI's 50bps hike; favours Syrma SGS and Dixon, while smartphone replacement cycles stretch past 36 months.",
+            "source": "Emkay - EMS Pulse: Week of 30 Nov-6 Dec",
+            "received": "07:41",
+            "detail": {
+              "summary": "Emkay argues demand is inversely tied to financing costs but is cushioned by low ticket sizes, rising exports and stretched replacement cycles. EMS balance sheets are strong, and easing commodity prices should reach input costs in 3Q/4QFY27. It therefore makes no estimate cuts, while watching downstream signals.",
+              "points": [
+                "RBI rate hike of 50bps",
+                "Smartphone replacement >36 months (Jul-26) vs 18-24 earlier",
+                "Interest coverage 9.7 in 2QFY27 vs 8.6 a year ago",
+                "EMS D/E <0.1x, ND/EBITDA <1x",
+                "Zetwerk buys OGO Energy India for Rs80mn"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Power",
+        "bullets": [
+          {
+            "text": "Morgan Stanley names Adani Power among its Asia power picks, favouring dependable generation as global power consumption growth runs about 3x faster than the prior decade outside China.",
+            "source": "Morgan Stanley - Power: Changing Face",
+            "received": "06:59",
+            "detail": {
+              "summary": "Morgan Stanley argues electrification, AI and energy-security tightness will keep global power tight beyond expectations, as industrial and household demand join AI. It favours dependable generation companies. Adani Power is the only Indian name in the list of picks.",
+              "points": [
+                "Consumption growth ~3x faster than the past decade ex-China",
+                "Asia picks: Gulf Development, Keppel, Adani Power, Yangtze Power",
+                "Europe picks: EDP, RWE",
+                "Theme progression: clean power 2023 to Powering Everything 2026"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "IT / AI-tech",
+        "bullets": [
+          {
+            "text": "Infosys CTO says AI code keep ratio rose to ~76% from ~50% a year ago; no second deflation round imminent; Kotak keeps ADD, FV Rs1,225.",
+            "source": "Kotak - [Kotak] Infosys (CMP: Rs1,171, FV: Rs1,225, ADD): AI impact contained; new value pools emerging",
+            "received": "07:52",
+            "detail": {
+              "summary": "Kotak's call with Infosys' CTO argues AI is shrinking effort in existing services but opening new revenue pools. End-to-end delivery gains are smaller than coding metrics suggest, and deflation is concentrated in BPM, infrastructure and testing. Kotak expects AI to turn neutral to net positive by FY2030.",
+              "points": [
+                "Keep ratio ~76% vs ~50% a year ago, ~10k programmers",
+                "Frontier model share in Infosys harness ~50% from 80%",
+                "Plans ~6k frontier engineers over next few years",
+                "Kotak AI deflation 3-3.5% over FY2027-29E",
+                "BPM, infra, testing see greater deflation"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Kotak keeps IT Neutral; top picks TechM, Coforge, Persistent; TCS preferred incumbent; FVs rolled to Dec-2028 EPS, USD/INR cut to 94.4/95.8/98.",
+            "source": "Kotak - [Kotak] IT Services: Relief valves for a battered sector",
+            "received": "07:31",
+            "detail": {
+              "summary": "Kotak sees only temporary relief: most companies have repriced over half their book for AI productivity, so another large reset is unlikely soon, but model improvements keep the medium-term risk alive. Large caps are a multiple call; challengers can compound earnings without a rerating.",
+              "points": [
+                "Net AI deflation 3-3.5% of growth FY2027-29E, highest in FY2027",
+                "USD/INR 94.4/95.8/98 for FY27/28/29E vs 95.4/97/99 earlier",
+                "Reverse DCF caps tier-1 multiples at ~17-18x",
+                "GCC carve-outs ease a ~1.5% growth headwind",
+                "Confirmed GCC transfers: ~13k employees to vendors"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Kotak expects cyber services demand to accelerate; Persistent and Coforge benefit most among mid-tier, Mphasis interesting on BFS exposure; HCLT and Wipro lead tier-1.",
+            "source": "Kotak - [Kotak] IT Services: Can cyber provide a breather for Indian IT?",
+            "received": "07:46",
+            "detail": {
+              "summary": "Kotak argues AI-driven cyber threats make remediation urgent and could pull legacy modernization forward, offsetting some base-business deflation. Consulting-led firms win the first leg of demand, while Indian IT gains from custom-application remediation. Enterprises may fund this through cost take-out, which is a headwind for incumbents.",
+              "points": [
+                "Accenture and Deloitte hold 31.3% of security services",
+                "TCS, Wipro, TechM, HCLT, Cognizant together just 5.5%",
+                "LTM best placed among mid-tier on partnerships, needs execution",
+                "BofA added 1,000 consultants; Fiserv incremental US$100mn cyber spend",
+                "HSBC reportedly paused non-mandatory tech work to year-end"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Macro & strategy",
+        "bullets": [
+          {
+            "text": "UBS: RBI hiked repo 50bp to 6% (5-1 vote); terminal rate now 6.25-6.50%, expects one more 25bp hike; USD/INR year-end 95/98 for FY27/28.",
+            "source": "UBS - India \"RBI hikes repo rate by 50bps; prioritises inflation control\"",
+            "received": "04:56",
+            "detail": {
+              "summary": "UBS reads the outsized hike as RBI front-loading tightening while growth is robust and the rupee has rebounded. Inflation risk is broad-based, so it shifts terminal expectations higher, though the larger move gives RBI room to pause at the February meeting.",
+              "points": [
+                "FY27 GDP forecast 7.5% (+40bp); CPI 5.3% (+10bp)",
+                "Core inflation FY27 cut 10bp to 4.3%",
+                "Dec CPI likely 6.3-6.4% YoY",
+                "Stance kept at calibrated tightening, no forward guidance",
+                "EM strategist USD/INR 95/98 from 96/100"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "CLSA calls the 50bp RBI hike to 6% (5-1 vote) likely the last of the cycle unless crude holds above US$100/bbl.",
+            "source": "CLSA - India economics: RBI frontloads; further hikes unlikely",
+            "received": "20:50",
+            "detail": {
+              "summary": "CLSA had expected 25bp but says the 50bp move matches its Delhi macro-tour checks. With inflation projections now in line with its own forecasts and a growth slowdown expected in 2HFY27/1HFY28, it sees little room for another hike.",
+              "points": [
+                "MPC inflation path 6.3%/6.1%/5.8% for 3Q/4Q FY27/1QFY28",
+                "FY27 growth raised to 7.5% from 7.2%",
+                "Return to 4% inflation target likely only in FY29",
+                "Gold loans not systemic: 75-80% held by banks",
+                "Dissent: one for 25bp hike, one for neutral stance"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "JPM: November payrolls disappointed but labor market healthy, leaving FOMC comfortable with a 25bp hike next week; 10Y UST 5.01%, Brent $91.63.",
+            "source": "JPM - JPM overnight Brief! 12/7 - Payrolls trend looks softer than before, but the labor market is still healthy. AI Intensifying competition (+4 more in Outlook)",
+            "received": "06:04",
+            "detail": {
+              "summary": "JPM says the soft payroll print does not change near-term trends, as labor income keeps strengthening and the FOMC is focused on inflation. Hedge fund positioning is light, so JPM's positioning team sees a higher market as the pain trade if the Fed is no more hawkish than feared.",
+              "points": [
+                "Nominal labor income tracking +5.2%ar in 4Q",
+                "Global stocks -0.9%, Japan -2.7%, US shares -1.4%",
+                "US HF positioning at 13th percentile, EMEA 8th since 2015",
+                "HFs sold Tech by -1.4z via semis and hardware shorts"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Other coverage-adjacent",
+        "bullets": [
+          {
+            "text": "Kotak downgrades Maruti to REDUCE (from ADD), FV Rs13,750; raises FY27 domestic PV wholesale growth to 17-18% yoy; M&M BUY, FV Rs4,125.",
+            "source": "Kotak - [Kotak] Automobiles & Components: PV demand remains firm; commodity headwinds recede",
+            "received": "07:07",
+            "detail": {
+              "summary": "Kotak lifts its PV volume view on GST 2.0 and OEM restocking of lean channel inventory, but argues Maruti already prices in the small-car recovery. Commodity pressure is easing from the peak, so margin pressure should fade from 4QFY27.",
+              "points": [
+                "FY27E PV wholesale growth 17-18% vs 15-16% earlier",
+                "Growth to moderate to 6% CAGR from FY2028E",
+                "MSIL FY27-29E EBITDA raised 4-5%",
+                "HMIL REDUCE FV Rs1,950; TMPV SELL FV Rs250",
+                "SUV mix to exceed 59% by FY2029E from 56.6%"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Morgan Stanley names Reliance top pick (resume at OW): 11.6% post-tax ROCE in F29, 18% EPS CAGR F26-29, O2C EBITDA reset to US$9bn.",
+            "source": "Morgan Stanley - Reliance: The Breakout Charts",
+            "received": "13:36",
+            "detail": {
+              "summary": "Morgan Stanley sees a breakout in Reliance's returns, earnings growth, FCF and capital allocation after nearly a decade, as its fourth monetisation cycle plays out. The bear case is retail challenges; the bull case is the pivot to an energy upcycle.",
+              "points": [
+                "ROCE 11.6% in F29, first double-digit in a decade",
+                "Earnings CAGR 18% F26-F29 after three years of downgrades",
+                "O2C EBITDA to US$9bn from US$7-7.5bn",
+                "FCF marginally positive for first time in a decade",
+                "~50% of US$16bn capital allocation pivots to energy and compute"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "BofA initiates Jio Platforms at Buy, forecasting 13% connectivity revenue CAGR over FY26-29 on subscriber growth and ARPU improvement.",
+            "source": "BofA - BofA ASIA Daily: Cybersecurity EXPERT CALL Today 3pm hkt + Memory 2027 YA: no downturn till 2030 + TSMC Arizona Groundbreaking + FlowShow (+1 more in Outlook)",
+            "received": "06:03",
+            "detail": {
+              "summary": "BofA argues Jio is competitively positioned with the number one position in mobile, fixed broadband and FWA, backed by low competition and stable regulation. It sees upside beyond telecom in cloud and AI, with enterprise and cloud as key drivers of the digital business inflexion.",
+              "points": [
+                "Initiate with Buy",
+                "No 1 in mobile, fixed broadband and FWA",
+                "Connectivity FY26-29 revenue CAGR of 13%",
+                "Cloud and AI expand addressable market beyond telco"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      }
+    ],
+    "quiet": []
+  },
+  "global": {
+    "ai_semis": [
+      {
+        "text": "JPM: WSJ report that OpenAI's Nov ARR of $50B is flat vs Q3 and ~20% below internal targets triggered a global tech selloff; KOSPI halted.",
+        "source": "JPM - JPM overnight Brief! 12/7 - Payrolls trend looks softer than before, but the labor market is still healthy. AI Intensifying competition"
+      },
+      {
+        "text": "BofA keeps 2027 memory view: DRAM ASP +32% YoY, only -9% in 2028, with another super-cycle assumed for 2029-30.",
+        "source": "BofA - BofA ASIA Daily: Cybersecurity EXPERT CALL Today 3pm hkt + Memory 2027 YA: no downturn till 2030 + TSMC Arizona Groundbreaking + FlowShow"
+      },
+      {
+        "text": "CLSA favours inspection and metrology (Lasertec, Park Systems): process control grew 16% CAGR 2019-25 vs 14% for wafer equipment.",
+        "source": "CLSA - CLSA: Semiconductors: TeK ToK: More than meets the eye"
+      }
+    ],
+    "bellwethers": [
+      {"name": "Accenture", "reason": null},
+      {"name": "Cognizant", "reason": null}
+    ]
+  }
+}

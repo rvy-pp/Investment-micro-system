@@ -1,0 +1,255 @@
+{
+ "date": "2026-12-07",
+ "fetched_at": "2026-12-07T08:09:44",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-04",
+    "close": 7297.07,
+    "prev_date": "2026-12-03",
+    "chg_pct": -1.47,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-04",
+    "close": 24186.78,
+    "prev_date": "2026-12-03",
+    "chg_pct": -2.37,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-04",
+    "close": 50760.79,
+    "prev_date": "2026-12-03",
+    "chg_pct": -0.77,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-04",
+    "close": 9362.48,
+    "prev_date": "2026-12-03",
+    "chg_pct": -6.4,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-04",
+    "close": 138.81,
+    "prev_date": "2026-12-03",
+    "chg_pct": -7.81,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-04",
+    "close": 451.14,
+    "prev_date": "2026-12-03",
+    "chg_pct": -8.01,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-04",
+    "close": 358.41,
+    "prev_date": "2026-12-03",
+    "chg_pct": -4.69,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-04",
+    "close": 317.18,
+    "prev_date": "2026-12-03",
+    "chg_pct": -7.82,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-04",
+    "close": 256.63,
+    "prev_date": "2026-12-03",
+    "chg_pct": 2.78,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-04",
+    "close": 66.02,
+    "prev_date": "2026-12-03",
+    "chg_pct": 2.04,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "What Does Accenture (ACN) Mean By A $480 Million AI Venture?",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-04 17:14Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/does-accenture-acn-mean-480-171413319.html"
+   },
+   {
+    "title": "Why Did Accenture Stock Jump?",
+    "publisher": "Trefis",
+    "when": "2026-12-04 15:08Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/why-did-accenture-stock-jump-150841392.html"
+   },
+   {
+    "title": "Accenture and India\u2019s Jio to set up $480m enterprise autonomy venture",
+    "publisher": "Investment Monitor",
+    "when": "2026-12-04 12:16Z",
+    "link": "https://finance.yahoo.com/technology/articles/accenture-india-jio-set-480m-121643314.html"
+   },
+   {
+    "title": "Jefferies Adjusts Price Target on Accenture to $240 From $220",
+    "publisher": "MT Newswires",
+    "when": "2026-12-04 11:12Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/jefferies-adjusts-price-target-accenture-111256171.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Tyro Selects Cognizant to Unify Data Platform and Deploy Agentic AI to Transform the Merchant Experience",
+    "publisher": "PR Newswire",
+    "when": "2026-12-06 21:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/tyro-selects-cognizant-unify-data-210000175.html"
+   },
+   {
+    "title": "Tyro Selects Cognizant to Unify Data Platform and Deploy Agentic AI to Transform the Merchant Experience",
+    "publisher": "PR Newswire",
+    "when": "2026-12-06 21:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/tyro-selects-cognizant-unify-data-210000921.html"
+   },
+   {
+    "title": "EXCLUSIVE: Will AI Kill Entry-Level Jobs? Google and Cognizant Make Their Case as Experts Warn of a Hiring Shake-Up",
+    "publisher": "Benzinga",
+    "when": "2026-12-03 19:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/exclusive-ai-kill-entry-level-190005793.html"
+   },
+   {
+    "title": "Clinical Trial Data Cloud Global Market Report 2026 Forecasts Growth from $3.82 Billion (2025) to $7.59 Billion by 2030, Profiling Oracle, IQVIA, Veeva, ICON, Cognizant & Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-03 14:29Z",
+    "link": "https://finance.yahoo.com/healthcare/articles/clinical-trial-data-cloud-global-142900929.html"
+   },
+   {
+    "title": "Cognizant (CTSH) Stock May Be 43% Undervalued On Its AI Insurance Deal",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-03 11:08Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cognizant-ctsh-stock-may-43-110820829.html"
+   },
+   {
+    "title": "Cognizant Technology Solutions (CTSH) Following Illumifin Deal Is The Stock Still Undervalued",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-03 05:13Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cognizant-technology-solutions-ctsh-following-051300607.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Dow Jones Futures Fall As 23-Hour Stock Market Trading Begins; Nvidia In Focus",
+    "publisher": "Investor's Business Daily",
+    "when": "2026-12-07 02:25Z",
+    "link": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures-fall-as.html"
+   },
+   {
+    "title": "Taiwan Stocks Tumble 5% as Nvidia Reviews Chip Shipments",
+    "publisher": "Bloomberg",
+    "when": "2026-12-07 01:31Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/taiwan-stocks-tumble-5-nvidia-013108846.html"
+   },
+   {
+    "title": "Asia shares edge down, with wary eye on Nvidia",
+    "publisher": "Reuters",
+    "when": "2026-12-07 01:12Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/asia-shares-edge-down-wary-011220118.html"
+   },
+   {
+    "title": "U.S. stock index futures fall as markets weigh rate hike risks, Nvidia relief",
+    "publisher": "Investing.com",
+    "when": "2026-12-07 00:30Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/u-stock-index-futures-rise-003006114.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Why Are Broadcom (AVGO) Shares Falling On AI Demand And Regulatory Worries?",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-06 23:13Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/why-broadcom-avgo-shares-falling-231315731.html"
+   },
+   {
+    "title": "Broadcom's $115B AI promise faces its biggest test yet",
+    "publisher": "TheStreet",
+    "when": "2026-12-06 21:33Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/broadcoms-115b-ai-promise-faces-213300203.html"
+   },
+   {
+    "title": "Fed Interest Rates, Home Sales, Broadcom, Costco, Toll Brothers, Lululemon, and More to Watch This Week",
+    "publisher": "Barrons.com",
+    "when": "2026-12-06 19:00Z",
+    "link": "https://finance.yahoo.com/m/0e571dc3-4ef0-373a-bc48-cb115d67ccae/fed-interest-rates%2C-home.html"
+   },
+   {
+    "title": "Broadcom Inc. (AVGO): Custom AI Chips Are Booming, but the Stock Isn\u2019t",
+    "publisher": "Insider Monkey",
+    "when": "2026-12-06 15:52Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-inc-avgo-custom-ai-155213328.html"
+   },
+   {
+    "title": "Not Good: TSMC\u2019s C.C. Wei Told Broadcom\u2019s Hock Tan He Has \u201cOther Good Friends.\u201d Broadcom Needs More Wafers",
+    "publisher": "TIKR",
+    "when": "2026-12-06 14:17Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/not-good-tsmc-c-c-141709435.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": [
+   {
+    "title": "$1,000 in AMD 10 Years Ago Is Worth $52,889 Today. $1,000 in the S&P 500? Just $3,329",
+    "publisher": "TIKR",
+    "when": "2026-12-07 00:50Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/1-000-amd-10-years-005016960.html"
+   },
+   {
+    "title": "AMD and Nvidia Are 2 of the Leading AI Chip Companies. Here\u2019s the One I\u2019d Invest in Today",
+    "publisher": "Motley Fool",
+    "when": "2026-12-05 23:15Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/amd-nvidia-2-leading-ai-231502511.html"
+   }
+  ]
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 25850.0,
+  "chg_pct": -0.14,
+  "stamp": "07-Dec-2026 08:09:45",
+  "expiry": "29-Dec-2026",
+  "volume": 1120,
+  "nifty_close": {
+   "close": 25698.9,
+   "stamp": "04-Dec-2026 15:30"
+  },
+  "gap_pts": 151.1,
+  "gap_pct": 0.59
+ }
+}
