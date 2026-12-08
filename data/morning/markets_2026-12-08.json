@@ -1,0 +1,242 @@
+{
+ "date": "2026-12-08",
+ "fetched_at": "2026-12-08T08:08:35",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-07",
+    "close": 7222.54,
+    "prev_date": "2026-12-04",
+    "chg_pct": -1.02,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-07",
+    "close": 23826.04,
+    "prev_date": "2026-12-04",
+    "chg_pct": -1.49,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-07",
+    "close": 50420.61,
+    "prev_date": "2026-12-04",
+    "chg_pct": -0.67,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-07",
+    "close": 8991.85,
+    "prev_date": "2026-12-04",
+    "chg_pct": -3.96,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-07",
+    "close": 130.87,
+    "prev_date": "2026-12-04",
+    "chg_pct": -5.72,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-07",
+    "close": 428.69,
+    "prev_date": "2026-12-04",
+    "chg_pct": -4.98,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-07",
+    "close": 340.8,
+    "prev_date": "2026-12-04",
+    "chg_pct": -4.91,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-07",
+    "close": 310.22,
+    "prev_date": "2026-12-04",
+    "chg_pct": -2.19,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-07",
+    "close": 247.95,
+    "prev_date": "2026-12-04",
+    "chg_pct": -3.38,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-07",
+    "close": 63.88,
+    "prev_date": "2026-12-04",
+    "chg_pct": -3.24,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "Accenture vs. Microsoft: Which Stock Is a Better Buy for 2027?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-07 22:41Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-vs-microsoft-stock-better-224132074.html"
+   },
+   {
+    "title": "Here's Why Accenture (ACN) Fell More Than Broader Market",
+    "publisher": "Zacks",
+    "when": "2026-12-07 21:50Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/heres-why-accenture-acn-fell-215001973.html"
+   },
+   {
+    "title": "An office romance cost Accenture\u2019s Americas CEO his job\u2014and millions in stock awards",
+    "publisher": "Fortune",
+    "when": "2026-12-07 19:59Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/office-romance-cost-accenture-americas-195954039.html"
+   },
+   {
+    "title": "Will CEO Firing Change Accenture Stock Narrative",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-07 18:10Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/ceo-firing-change-accenture-stock-181015767.html"
+   },
+   {
+    "title": "How Much Upside Is Left In Accenture Stock?",
+    "publisher": "Trefis",
+    "when": "2026-12-07 16:52Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/much-upside-left-accenture-stock-165229073.html"
+   },
+   {
+    "title": "Accenture fires top exec over undisclosed relationship with employee",
+    "publisher": "Fox Business",
+    "when": "2026-12-07 16:05Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-fires-top-exec-over-160553971.html"
+   },
+   {
+    "title": "Accenture terminates Americas CEO over employee relationship",
+    "publisher": "Yahoo Finance",
+    "when": "2026-12-07 15:06Z",
+    "link": "https://finance.yahoo.com/markets/stocks/article/accenture-terminates-americas-ceo-over-employee-relationship-150603688.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Cognizant Technology Solutions Insider Sold Shares Worth $500,725, According to a Recent SEC Filing",
+    "publisher": "MT Newswires",
+    "when": "2026-12-07 21:14Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cognizant-technology-solutions-insider-sold-211451692.html"
+   },
+   {
+    "title": "Cognizant Wins 3-Year Deal to Build AI Platform for Tyro",
+    "publisher": "MT Newswires",
+    "when": "2026-12-07 10:01Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-wins-3-deal-build-100144853.html"
+   },
+   {
+    "title": "Tyro Selects Cognizant to Unify Data Platform and Deploy Agentic AI to Transform the Merchant Experience",
+    "publisher": "PR Newswire",
+    "when": "2026-12-06 21:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/tyro-selects-cognizant-unify-data-210000175.html"
+   },
+   {
+    "title": "Tyro Selects Cognizant to Unify Data Platform and Deploy Agentic AI to Transform the Merchant Experience",
+    "publisher": "PR Newswire",
+    "when": "2026-12-06 21:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/tyro-selects-cognizant-unify-data-210000921.html"
+   },
+   {
+    "title": "EXCLUSIVE: Will AI Kill Entry-Level Jobs? Google and Cognizant Make Their Case as Experts Warn of a Hiring Shake-Up",
+    "publisher": "Benzinga",
+    "when": "2026-12-03 19:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/exclusive-ai-kill-entry-level-190005793.html"
+   },
+   {
+    "title": "Clinical Trial Data Cloud Global Market Report 2026 Forecasts Growth from $3.82 Billion (2025) to $7.59 Billion by 2030, Profiling Oracle, IQVIA, Veeva, ICON, Cognizant & Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-03 14:29Z",
+    "link": "https://finance.yahoo.com/healthcare/articles/clinical-trial-data-cloud-global-142900929.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Dow Jones Futures: Nasdaq Nears Bearish Signal; Tesla, Nvidia, Anthropic, CrowdStrike Lead Big Losers",
+    "publisher": "Investor's Business Daily",
+    "when": "2026-12-08 02:34Z",
+    "link": "https://finance.yahoo.com/m/0e6c2df4-708f-335d-98a2-48117c99fe09/dow-jones-futures%3A-nasdaq.html"
+   },
+   {
+    "title": "Prediction: A $5,000 Investment in Nvidia Stock Today Will Be Worth This Much by 2030, According to a Wall Street Analyst",
+    "publisher": "Motley Fool",
+    "when": "2026-12-08 01:20Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/prediction-5-000-investment-nvidia-012002461.html"
+   },
+   {
+    "title": "Nvidia Blocked Some Super Micro Sales Over End-User Concerns",
+    "publisher": "MT Newswires",
+    "when": "2026-12-08 00:57Z",
+    "link": "https://finance.yahoo.com/technology/articles/nvidia-blocked-super-micro-sales-005704989.html"
+   },
+   {
+    "title": "Jensen Huang\u2019s Nvidia Stake Has Lost $81 Billion Since October. He Hasn\u2019t Sold a Share on the Market Since March",
+    "publisher": "TIKR",
+    "when": "2026-12-08 00:50Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/jensen-huang-nvidia-stake-lost-005016748.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Not Nvidia. Not Broadcom. This Is the Artificial Intelligence (AI) Chip Stock Wall Street Is Underestimating for 2027.",
+    "publisher": "Motley Fool",
+    "when": "2026-12-07 22:20Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/not-nvidia-not-broadcom-artificial-222002792.html"
+   },
+   {
+    "title": "Key earnings reports to watch this week: Broadcom, Adobe and more",
+    "publisher": "Investing.com",
+    "when": "2026-12-07 21:22Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/key-earnings-reports-watch-week-212238792.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": []
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 26029.5,
+  "chg_pct": 0.1,
+  "stamp": "08-Dec-2026 08:08:36",
+  "expiry": "29-Dec-2026",
+  "volume": 968,
+  "nifty_close": {
+   "close": 25921.2,
+   "stamp": "07-Dec-2026 15:30"
+  },
+  "gap_pts": 108.3,
+  "gap_pct": 0.42
+ }
+}
