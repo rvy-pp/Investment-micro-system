@@ -1,0 +1,380 @@
+{
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T08:40:00+05:30",
+  "mail": {
+    "window": "24h to 07:57 IST",
+    "n_scanned": 105,
+    "sectors": [
+      {
+        "sector": "Non-ferrous",
+        "bullets": [
+          {
+            "text": "LME 3M fell on Monday: zinc -2.4%, copper -2.1%, aluminium -1.7%; early Tuesday trade showed short-covering.",
+            "source": "Emkay - Daily Commodity Market Report: Risk-off selling stalls gold near $3,790 ahead of Fed; base metals and oil decline",
+            "received": "10:48",
+            "detail": {
+              "summary": "Base metals sold off on Monday as the AI-led equity unwind forced cross-asset de-risking ahead of the 9-Dec FOMC, where a 25bps hike is priced. Early Tuesday trade shows short-covering. Copper support comes from tight concentrate supply.",
+              "points": [
+                "LME 3M: zinc -2.40%, copper -2.10%, nickel -1.90%",
+                "Aluminium -1.70%, lead -0.80%",
+                "LME aluminium stocks -429MT to 296,082MT",
+                "LME zinc stocks +275MT to 241,443MT",
+                "Dollar Index ~104.66; FOMC 9-Dec"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Aluminium -6% MoM while alumina +2% MoM; copper -14% MoM despite +2% WoW.",
+            "source": "UBS (sales) - UBS INDIA - RELIANCE RATING DOWNGRADE ... Durables expert pulse I Steel prices",
+            "received": "10:13",
+            "detail": {
+              "summary": "UBS's weekly metals line pairs aluminium weakness with firmer alumina, so the month's move is a cost-and-price squeeze rather than a pure price fall. Copper's weekly bounce sits inside a sharp monthly decline.",
+              "points": [
+                "Aluminium -6% MoM",
+                "Alumina +2% MoM",
+                "Copper +2% WoW, -14% MoM",
+                "UBS sales note, not research"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "NALCO targets alumina export gains as Middle East demand recovers (Reuters, 7-Dec); headline only, no volumes.",
+            "source": "Kotak - Basic materials - daily news and prices",
+            "received": "09:08",
+            "detail": {
+              "summary": "Kotak's daily news list carries a Reuters item that NALCO is aiming to lift alumina exports as Middle East demand recovers. Only the headline is in the mail, so volumes and timing are not stated.",
+              "points": [
+                "Reuters, dated 7-Dec-2026",
+                "Export push into Middle East alumina",
+                "No volume or price figure in the mail",
+                "Glencore trims copper outlook, eyes 2027 rebound"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Steel",
+        "bullets": [
+          {
+            "text": "Indian HRC now at a 4% premium to Chinese landed cost, vs ~4% discount in Sep; China Nov exports 10.7MMT, +7% yoy.",
+            "source": "Avendus Spark - Chinese Nov'26 Steel Exports: Remains elevated at 10.7MMT, +7% yoy; 11MCY26 exports at 106MMT vs 108/98MMT last year/3Y avg",
+            "received": "12:30",
+            "detail": {
+              "summary": "Chinese exports stay above 10MMT for a seventh straight month, with CY26 heading to about 116MMT, as domestic production cuts are offset by weak demand. Imports are falling, but Indian HRC has moved from discount to premium against Chinese landed cost.",
+              "points": [
+                "Nov exports 10.7MMT vs 10.0MMT last year",
+                "11MCY26 exports 106MMT vs 108MMT in 11MCY25",
+                "CY26E exports ~116MMT",
+                "Indian HRC discount was ~12% in Jul, ~4% in Sep",
+                "YTD imports 4.9MMT, -11% yoy"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "India rebar -6% MoM, HRC -1% MoM; domestic HRC at a 3% premium to Chinese import parity in November after safeguard duties.",
+            "source": "UBS (sales) - UBS INDIA - RELIANCE RATING DOWNGRADE ... Durables expert pulse I Steel prices",
+            "received": "10:13",
+            "detail": {
+              "summary": "UBS's weekly says Indian steel prices softened, with long products weaker than flats, but the safeguard duty has reversed the year-long discount to Chinese imports. In bulks, coking coal fell while iron ore held flat.",
+              "points": [
+                "Rebar -6% MoM, HRC -1% MoM",
+                "HRC at 3% premium to China in Nov",
+                "Chinese HRC flat MoM, rebar -2%",
+                "Coking coal -4% MoM, iron ore flat",
+                "UBS sales note, not research"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "SAIL crude steel output +3% to 13 MT in April-November FY27 (Economic Times headline).",
+            "source": "Kotak - Basic materials - daily news and prices",
+            "received": "09:08",
+            "detail": {
+              "summary": "Kotak's news list carries an ET item on SAIL's cumulative crude steel production for eight months of FY27. Only the headline is in the mail, so the monthly run-rate and saleable steel are not given.",
+              "points": [
+                "Apr-Nov FY27 crude steel 13 MT",
+                "+3% yoy",
+                "Headline only, no monthly split",
+                "Crude output, not saleable steel sales"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Mining",
+        "bullets": [
+          {
+            "text": "NMDC holds lump ore at Rs5,400/t from 8-Dec, unchanged.",
+            "source": "Kotak - Basic materials - daily news and prices",
+            "received": "09:08",
+            "detail": {
+              "summary": "NMDC kept its lump ore price unchanged from 8-Dec, per a BSE filing flagged in Kotak's daily news list. The mail does not state the fines price or the basis of the Rs5,400 figure.",
+              "points": [
+                "Lump ore Rs5,400/t effective 8-Dec",
+                "Price retained, no hike or cut",
+                "Source is a BSE filing link",
+                "Fines price not stated in the mail"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Newcastle coal $158/t, +2% WoW and +12% MoM; Richards Bay $129/t; Indonesian 6,322 kcal $136/t, +8% MoM.",
+            "source": "Avendus Spark - Weekly Update on Commodity Prices - For the week ended 07th December, 2026",
+            "received": "10:06",
+            "detail": {
+              "summary": "Avendus's weekly table shows seaborne thermal coal firming sharply over the month, with Newcastle leading. Only the opening summary and the coal and Brent rows of the table were read.",
+              "points": [
+                "Newcastle $158/t, +2% WoW, +12% 1M",
+                "Richards Bay $129/t, +1% WoW, +2% 1M",
+                "Indonesian 6,322 kcal $136/t, +8% 1M",
+                "Brent $92/bbl, -4% WoW"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "EMS",
+        "bullets": [
+          {
+            "text": "JPM: Syrma exports +95% YY in 2Q, FY27 export guide raised to >41%; Dixon's Motorola export orders ramp from 4Q27.",
+            "source": "JPM - India EMS: Export growth momentum continues, outlook is strong",
+            "received": "20:29",
+            "detail": {
+              "summary": "JPM argues exports are the next growth frontier for EMS, since most players are under-indexed on exports (low-single-digit to 25% share). Global supply-chain diversification favours India. It names Dixon the main beneficiary, helped by the new mobile manufacturing scheme (MPMS).",
+              "points": [
+                "Syrma exports +95% YY in 2Q vs +62% in 1Q",
+                "Syrma FY27 export guide >41%, from 25-33%",
+                "Avalon exports +35% YY vs +47%; Cyient DLM +37% vs +40%",
+                "Dixon: 15-20mn export volumes, Rs180-200bn over two years",
+                "Preference: Dixon > Amber > Kaynes > Syrma > Avalon"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "CLSA keeps Amber O-PF, TP to Rs7,900 from Rs7,750; values IL JIN at Rs130bn (46x FY28 PE), residual at ~33-34x.",
+            "source": "CLSA - Amber (AMBER IN): Unlocking the electronics story",
+            "received": "13:06",
+            "detail": {
+              "summary": "The proposed IL JIN listing gives pure-play exposure to electronics components and the ECMS scheme, and sets an independent value for Amber's electronics arm. CLSA sees PCBs driving IL JIN's growth, but ROCE depends on government subsidies. The TP rise reflects a small estimate change from the DRHP and RAC price hikes.",
+              "points": [
+                "IL JIN Ebitda 2.5x/3.3x over FY26-29CL",
+                "PCB revenue 5x in three years (CLSA estimate)",
+                "FY27-29CL PAT changed -1% to +5%",
+                "Residual durables, mobility and smartphone ~33x FY28CL PE",
+                "ROCE recovery hinges on subsidy receipts"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "UBS expert call: RAC volumes seen growing 17-20% CAGR, industry margins at mid-to-high single digits; read-across to Amber.",
+            "source": "UBS (sales) - UBS INDIA - RELIANCE RATING DOWNGRADE ... Durables expert pulse",
+            "received": "10:13",
+            "detail": {
+              "summary": "A senior durables executive expects strong room AC volume growth and a favourable CY27 summer. Commodity price corrections could help sequential margins from next quarter, but high-cost inventory and hedging partly offset that. Competition caps pricing power and keeps promotions elevated.",
+              "points": [
+                "RAC industry volumes +17-20% CAGR over next few years",
+                "Industry EBITDA margin seen mid-to-high single digits",
+                "Commodity correction may lift margins from coming quarter",
+                "LG and Blue Star best placed; Lloyd losing share",
+                "Sales commentary, not UBS Research"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "IT / AI-tech",
+        "bullets": [
+          {
+            "text": "Kotak: AI deflation of 3-3.5% a year on revenue growth over FY27-29E; stays Neutral, top picks TechM, Coforge, Persistent.",
+            "source": "Kotak (sales) - Kotak : INITIATE ADD - ADE, POONAWALA, JIO PLAT ... IT - Relief Valve",
+            "received": "09:26",
+            "detail": {
+              "summary": "Kotak's view on AI deflation is unchanged, with the hit highest in FY27 and receding by FY29. Productivity-based repricing is already in most books, and GCC insourcing is a smaller headwind than feared. EPS is trimmed slightly for rupee strength, while the rollover lifts fair values slightly.",
+              "points": [
+                "3-3.5% annual revenue growth drag, FY27-29E",
+                "More than 50% of book renegotiated on productivity pricing",
+                "~13k employees moving from captives to vendors",
+                "Also picks Indegene, Sagility; TCS preferred incumbent",
+                "Neutral retained; EPS cut marginally for INR"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "TechM AI Day: BNPP holds TP INR960 (close 963.05), sees revenue growth from FY28; FY27 15% EBIT margin target kept.",
+            "source": "BNPP - BNPP INDIA QUICK NOTES: TECHM - AI day takeaways | FORH | JPL | Asia tech | IT services - Outlook 2027",
+            "received": "08:54",
+            "detail": {
+              "summary": "Project Helix succeeds Fortius as TechM moves from margin repair to growth. AI is still compressing revenue in ADMS and BPS, but management is embedding AI across all service lines and BNPP expects revenue growth to start in FY28. BofA's sales note separately says recent INR appreciation reduces the cushion on the margin target.",
+              "points": [
+                "TP INR960 vs INR963.05 close on 7 Dec",
+                "FY27 targets: 15% EBIT margin, 30% ROC",
+                "91% of associates already AI-enabled",
+                "Near-term AI demand compression persists in ADMS and BPS",
+                "BofA: guidance retained, INR leaves less cushion"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "TECHM +5.4% to a record INR963.05 on cash-led buying, OI -2%; TELX +6.9% with OI +15.5%, back above its 200-day average.",
+            "source": "Kotak (sales) - Kotak : INITIATE ADD ... IT - Relief Valve, Unusual F&O Activity section (+5 more in Outlook)",
+            "received": "09:26",
+            "detail": {
+              "summary": "Kotak's unusual F&O section shows the IT rally broadening into engineering names, which it attributes to anti-AI rotation. TechM's move is cash-market driven with flat futures OI, while TELX saw fresh long additions and a technical breakout.",
+              "points": [
+                "TECHM 963.05, +5.4%, OI -2% (-$6mn)",
+                "TECHM delivery 5.3mn shares ($53mn), markup 286%",
+                "TELX 4071, +6.9%, OI +15.5% (+$12mn)",
+                "TELX delivery 0.5mn shares ($20mn), markup 582%",
+                "TELX back above 200-day moving average"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Macro & strategy",
+        "bullets": [
+          {
+            "text": "Nuvama 2027: earnings growth to slow to sub-10% from 25% in H1FY27; energy to OW, BFSI to UW, stays UW metals, autos, industrials.",
+            "source": "Nuvama - Nuvama Daily | Actionable : Strategy Outlook 2027",
+            "received": "09:02",
+            "detail": {
+              "summary": "Nuvama argues an AI stock slump leads to capex cuts and a global risk-off that India's macro should cushion. It sees valuations near peak versus rates and GDP, so no 2013/2023-style breakout. It calls a flip from inflation to disinflation and a shift in style and market-cap bias.",
+              "points": [
+                "Earnings growth sub-10% YoY vs 25% in H1FY27",
+                "Energy to OW (add OMCs, CGDs); power to neutral",
+                "BFSI to UW (NBFCs, PSU banks); pharma to neutral",
+                "UW on industrials, autos, metals as expensive",
+                "Style shift: growth to dividend yield, SMIDs to largecaps"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "CLSA: India real GVA growth hit a 9-month high of 9.1% YoY in Oct-26; still expects sub-7% for 3QFY27.",
+            "source": "CLSA - India Economy Tracker: Great start to 3QFY27",
+            "received": "12:24",
+            "detail": {
+              "summary": "CLSA's tracker shows industry and services lifting growth while farm weakened further. Spending was uneven: investment growth at a 3-year high, consumption at a 2-year low. Despite the strong start, CLSA expects momentum to fade through the quarter.",
+              "points": [
+                "9.1% YoY in Oct-26 vs 8% in Sep-26 and Oct-25",
+                "Investment growth at a 3-year high",
+                "Consumption growth at a 2-year low",
+                "Farm sector weakened further",
+                "3QFY27 forecast: sub-7%"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "BofA expects Nov CPI at 6.1% YoY, above RBI's band for a second month, and a further 50bp RBI hike.",
+            "source": "BofA (sales) - BofA India Insight - Tech Mahindra | India Economic Watch (+5 more in Outlook)",
+            "received": "08:38",
+            "detail": {
+              "summary": "BofA's sales note expects food inflation to rise on broad-based non-perishables despite easing vegetable prices, while core eases on lower gold prices. It frames persistent inflation risk as the reason for further tightening.",
+              "points": [
+                "Headline CPI 6.1% YoY in November",
+                "Food inflation 8.8% YoY",
+                "Core CPI 4.4% YoY on lower gold",
+                "Second consecutive month above RBI tolerance band",
+                "Expects additional 50bp RBI hike"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Other coverage-adjacent",
+        "bullets": [
+          {
+            "text": "Bharat Forge-led consortium (BEML, Data Patterns) is L1 on the Rs150bn AMCA prototype; BofA BUY PO Rs2,300, Kotak SELL FV Rs1,650.",
+            "source": "BofA - BHFC IN: Bharat Forge: AMCA win: A ticket to India's fighter jet, strategic win - BUY",
+            "received": "11:00",
+            "detail": {
+              "summary": "BofA calls the win a validation of Bharat Forge as a platform integrator, but expects thin prototype margins and an aggressive L1 bid. The real prize is series production of 120-130 jets. JPM sales says the bid was roughly half the highest and calls it a likely re-rating event for BHFC, Data Patterns and BEML.",
+              "points": [
+                "Consortium split: Bharat Forge 50%, BEML 30%, Data Patterns 20%",
+                "5 flying prototypes; first flight 30 months after contract",
+                "Revenue to Bharat Forge ~Rs75bn, mostly FY31 onwards",
+                "Stock at 40x FY28 PE, 22x FY28 EV/EBITDA",
+                "Kotak CMP Rs1,967 vs SELL FV Rs1,650"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "UBS downgrades Reliance to Neutral from Buy, PT cut to Rs1,530 from Rs1,790; expects Retail margin to compress.",
+            "source": "UBS (sales) - UBS INDIA - RELIANCE RATING DOWNGRADE I BLUE STONE CEO Call today ...",
+            "received": "10:13",
+            "detail": {
+              "summary": "UBS sees Reliance's next leg of value creation resting on Retail, New Energy and Jio cash flow, with growth now priced in. It expects Retail margin to compress, refining margins to moderate and New Energy assumptions pushed out after execution delays. Risk-reward looks balanced at current levels.",
+              "points": [
+                "Rating Buy to Neutral; PT Rs1,790 to Rs1,530",
+                "Retail EBITDA margin 7.3% FY25 to 6.5% FY27E",
+                "New Energy assumptions pushed out",
+                "Sales commentary, not UBS Research"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Morgan Stanley upgrades GAIL to OW, PT Rs255 (~30% upside); sees ROCE up 370bps+ from F26 to ~12% by F29.",
+            "source": "Morgan Stanley - GAIL: Charts That Made us Bullish (+4 more in Outlook)",
+            "received": "07:13",
+            "detail": {
+              "summary": "MS argues GAIL is monetising US$8bn of investment over the past decade, with several underappreciated ROCE levers. It expects tight power and fuel markets plus a US gas glut to widen oil-to-gas differentials. Europe gas storage is around 70% full and MS expects LNG prices to fall in 2027.",
+              "points": [
+                "Upgrade to OW; PT Rs255, ~30% upside",
+                "ROCE +370bps+ from F26 to ~12% in F29e",
+                "EBITDA to double by F30",
+                "Europe gas inventories ~70% full",
+                "LNG prices seen declining in 2027"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      }
+    ],
+    "quiet": ["Cement", "Power"]
+  },
+  "global": {
+    "ai_semis": [
+      {
+        "text": "8-Dec: SOX -0.65%, Nvidia -0.77%, AMD -2.27%, TSMC ADR -0.93%, Broadcom +0.59%.",
+        "source": "markets file"
+      },
+      {
+        "text": "JPM: Asian hardware consensus already assumes a 2027 earnings peak and a 20-30% fall in 2028, yet channel checks show no customer cutting orders.",
+        "source": "JPM (sales) - KTAs from our call on the math behind AI Compute with Gokul Hariharan"
+      },
+      {
+        "text": "BNPP's Silicon Valley semis bus tour: near-term demand strong, visibility into 2028 lower, scale-up networking the next growth vector.",
+        "source": "BNPP - BNPP INDIA QUICK NOTES: ... Semis bus tour - Findings"
+      }
+    ],
+    "bellwethers": [
+      {"name": "Accenture", "reason": null},
+      {"name": "Cognizant", "reason": null}
+    ]
+  }
+}

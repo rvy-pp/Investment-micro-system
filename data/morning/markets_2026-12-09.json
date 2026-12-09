@@ -1,0 +1,225 @@
+{
+ "date": "2026-12-09",
+ "fetched_at": "2026-12-09T08:15:27",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-08",
+    "close": 7257.08,
+    "prev_date": "2026-12-07",
+    "chg_pct": 0.48,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-08",
+    "close": 24026.11,
+    "prev_date": "2026-12-07",
+    "chg_pct": 0.84,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-08",
+    "close": 50738.8,
+    "prev_date": "2026-12-07",
+    "chg_pct": 0.63,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-08",
+    "close": 8933.82,
+    "prev_date": "2026-12-07",
+    "chg_pct": -0.65,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-08",
+    "close": 129.86,
+    "prev_date": "2026-12-07",
+    "chg_pct": -0.77,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-08",
+    "close": 418.96,
+    "prev_date": "2026-12-07",
+    "chg_pct": -2.27,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-08",
+    "close": 337.64,
+    "prev_date": "2026-12-07",
+    "chg_pct": -0.93,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-08",
+    "close": 312.04,
+    "prev_date": "2026-12-07",
+    "chg_pct": 0.59,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-08",
+    "close": 251.95,
+    "prev_date": "2026-12-07",
+    "chg_pct": 1.61,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-08",
+    "close": 64.3,
+    "prev_date": "2026-12-07",
+    "chg_pct": 0.66,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "What Just Happened To Accenture Stock At $248?",
+    "publisher": "Trefis",
+    "when": "2026-12-08 15:59Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/just-happened-accenture-stock-248-155917003.html"
+   },
+   {
+    "title": "Accenture vs. Oracle: Which Stock Is a Better Buy for 2027?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-08 15:42Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-vs-oracle-stock-better-154254737.html"
+   },
+   {
+    "title": "Citizen Services AI Market Forecast to Grow from $13.3 Billion (2024) to $102.3 Billion by 2030, Profiling Accenture, IBM, Microsoft, Nvidia, ServiceNow & 70 Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-08 14:40Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/citizen-services-ai-market-forecast-144000500.html"
+   },
+   {
+    "title": "AI in Healthcare Market Forecast to Grow from $66.6 Billion (2025) to $534.5 Billion by 2032, Profiling Accenture, Advantech, aetherAI, Aignostics & Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-08 14:34Z",
+    "link": "https://finance.yahoo.com/healthcare/articles/ai-healthcare-market-forecast-grow-143400814.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Daiwa Securities Adjusts Cognizant Technology Solutions Price Target to $70 From $60",
+    "publisher": "MT Newswires",
+    "when": "2026-12-08 14:20Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/daiwa-securities-adjusts-cognizant-technology-142024426.html"
+   },
+   {
+    "title": "AI for Physical Environments Puts an Additional $1 Trillion of U.S. Work Within Reach of AI, New Cognizant Research Finds",
+    "publisher": "PR Newswire",
+    "when": "2026-12-08 11:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/ai-physical-environments-puts-additional-110000937.html"
+   },
+   {
+    "title": "AI for Physical Environments Puts an Additional $1 Trillion of U.S. Work Within Reach of AI, New Cognizant Research Finds",
+    "publisher": "PR Newswire",
+    "when": "2026-12-08 11:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/ai-physical-environments-puts-additional-110000177.html"
+   },
+   {
+    "title": "AI for Physical Environments Puts an Additional $1 Trillion of U.S. Work Within Reach of AI, New Cognizant Research Finds",
+    "publisher": "CNW Group",
+    "when": "2026-12-08 11:00Z",
+    "link": "https://finance.yahoo.com/news/ai-physical-environments-puts-additional-110000405.html"
+   },
+   {
+    "title": "Cognizant Technology Solutions Insider Sold Shares Worth $500,725, According to a Recent SEC Filing",
+    "publisher": "MT Newswires",
+    "when": "2026-12-07 21:14Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cognizant-technology-solutions-insider-sold-211451692.html"
+   },
+   {
+    "title": "Cognizant Wins 3-Year Deal to Build AI Platform for Tyro",
+    "publisher": "MT Newswires",
+    "when": "2026-12-07 10:01Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-wins-3-deal-build-100144853.html"
+   },
+   {
+    "title": "Tyro Selects Cognizant to Unify Data Platform and Deploy Agentic AI to Transform the Merchant Experience",
+    "publisher": "PR Newswire",
+    "when": "2026-12-06 21:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/tyro-selects-cognizant-unify-data-210000175.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Asian shares dip on tech losses as Nvidia, Fed jitters weigh",
+    "publisher": "Reuters",
+    "when": "2026-12-09 02:29Z",
+    "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-dip-tech-losses-022918521.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Can Adobe or Broadcom Stock Rebound as Q4 Earnings Approach?",
+    "publisher": "Zacks",
+    "when": "2026-12-08 21:30Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/adobe-broadcom-stock-rebound-q4-213000861.html"
+   },
+   {
+    "title": "Industrial Power over Ethernet Market Forecast to Grow from $4.1 Billion (2025) to $8.2 Billion by 2032, Profiling Cisco, Broadcom, Microchip, Texas Instruments & Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-08 21:02Z",
+    "link": "https://finance.yahoo.com/technology/articles/industrial-power-over-ethernet-market-210200478.html"
+   },
+   {
+    "title": "Broadcom vs. Marvell Technology: Which Stock Is a Better Buy for 2027?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-08 19:41Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-vs-marvell-technology-stock-194101491.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": [
+   {
+    "title": "AMD Announces Executive Appointments and Leadership Transitions to Support Next Phase of Growth",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-08 21:05Z",
+    "link": "https://finance.yahoo.com/technology/articles/amd-announces-executive-appointments-leadership-210500799.html"
+   }
+  ]
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 26081.0,
+  "chg_pct": 0.29,
+  "stamp": "09-Dec-2026 08:14:35",
+  "expiry": "29-Dec-2026",
+  "volume": 563,
+  "nifty_close": {
+   "close": 25935.350000000002,
+   "stamp": "08-Dec-2026 15:30"
+  },
+  "gap_pts": 145.6,
+  "gap_pct": 0.56
+ }
+}
