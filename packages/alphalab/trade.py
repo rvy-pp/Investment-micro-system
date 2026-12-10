@@ -63,6 +63,9 @@ def lever_codes(weights):
 # bottomed at 3.14 against the 2.8 short line; events (weight 20, Tata at 5)
 # is the third typed factor every layout carries.
 EXTRA_LEVERS = ("CAT_EVENT_DRIVEN",)
+# sectors whose side RATIOS (not only a leg's side) may move EXTRA_LEVERS too: PM
+# 2026-12-10, after NON_FERROUS (consensus gap its only lever) refused every book fit
+RATIO_EVENTS = {"NON_FERROUS"}
 
 
 def extra_codes(weights):
@@ -493,24 +496,35 @@ def fit_sector(sec, targets):
             inv = lambda b_: LONG_LINE - 1 + math.exp(b_)
         else:
             inv = lambda b_: SHORT_LINE + 1 - math.exp(b_)
-        lam_lo, lam_hi = 0.0, float("inf")
-        for t in p:
+        def lam_range(ratio_extra):
+          lam_lo, lam_hi = 0.0, float("inf")
+          for t in p:
             x = stocks[t]
             if (side > 0 and x.get("bl")) or (side < 0 and x.get("bs")):
                 raise SystemExit(f"{t}: AlphaLab blocks it on that side today - it cannot be sized there")
             if side > 0:
-                lo, hi = room(t, need_lo=LONG_LINE + EPS_LINE)
+                lo, hi = (lever_room(sec, x, extra=True) if ratio_extra
+                          else room(t, need_lo=LONG_LINE + EPS_LINE))
                 lo = max(lo, LONG_LINE + EPS_LINE)
                 if hi < lo - 1e-12:     # equal is fine: a name with no lever room keeps its score
                     raise SystemExit(f"{t}: its levers cannot lift it above {LONG_LINE} (best {hi:.4f})")
                 blo, bhi = base(lo), base(hi)
             else:
-                lo, hi = room(t, need_hi=SHORT_LINE - EPS_LINE)
+                lo, hi = (lever_room(sec, x, extra=True) if ratio_extra
+                          else room(t, need_hi=SHORT_LINE - EPS_LINE))
                 hi = min(hi, SHORT_LINE - EPS_LINE)
                 if hi < lo - 1e-12:
                     raise SystemExit(f"{t}: its levers cannot take it below {SHORT_LINE} (best {lo:.4f})")
                 blo, bhi = base(hi), base(lo)
             lam_lo, lam_hi = max(lam_lo, blo / p[t]), min(lam_hi, bhi / p[t])
+          return lam_lo, lam_hi
+        lam_lo, lam_hi = lam_range(False)
+        if lam_lo > lam_hi * (1 + 1e-9) and code in RATIO_EVENTS and extra_codes(sec["weights"]):
+            # PM 2026-12-10 ("Yes, allow it"): NON_FERROUS has no sentiment factor, so its
+            # side ratios may also move CAT_EVENT_DRIVEN. lever_cells still spends the
+            # consensus gap first; a leg whose events cell moves gets a NOTE.
+            lam_lo, lam_hi = lam_range(True)
+            plan["extra"] += [t for t in p if t not in plan["extra"]]
         if lam_lo > lam_hi * (1 + 1e-9):
             raise SystemExit(f"{code}: no sentiment / consensus values give the {'long' if side > 0 else 'short'} "
                              "side those ratios (the levers are at their limits)")
@@ -542,6 +556,8 @@ def fit_sector(sec, targets):
             y["s"] = ach
             plan["new_scores"][t] = (x["s"], ach)
         after.append(y)
+    # a NOTE only where an events cell actually moved (a RATIO_EVENTS side marks every leg)
+    plan["extra"] = [t for t in plan["extra"] if any(f in EXTRA_LEVERS for f in plan["stock_cells"].get(t, {}))]
     new_sec = dict(sec, stocks=after, capital=plan["capital"], net=plan["net"])
     if plan["net"] != sec["net"] and plan["capital"] > 0:
         cells, ss = sector_cells(sec, plan["net"])
@@ -993,6 +1009,31 @@ def selftest():
     check("... fails a saved cell that does not read back", not verify_book(after5, tg5, bad5, ex5)[0])
     okv, lines = verify_book(after5, dict(tg5, **{"TCS IN Equity": -2.0}))
     check("... without an expectation, fails a leg on the wrong side", not okv and any("WRONG SIDE" in x for x in lines))
+    # RATIO_EVENTS: a NON_FERROUS long side whose ratios the consensus gap cannot reach
+    nf = {"code": "NON_FERROUS", "capital": 100.0, "net": -10, "sector_score": 2.3625, "valuation": 3.45,
+          "weights": {"EXP_CONSENSUS_GAP": 14.424, "CAT_EVENT_DRIVEN": 5.667},
+          "sector_weights": {}, "sector_values": {},
+          "stocks": [{"t": "HNDL IN Equity", "s": 3.4005, "lev": {"EXP_CONSENSUS_GAP": 1, "CAT_EVENT_DRIVEN": 4}},
+                     {"t": "HZ IN Equity", "s": 3.3449, "lev": {"EXP_CONSENSUS_GAP": 5, "CAT_EVENT_DRIVEN": 5}},
+                     {"t": "NACL IN Equity", "s": 2.6959, "lev": {"EXP_CONSENSUS_GAP": 2.7027, "CAT_EVENT_DRIVEN": 2}},
+                     {"t": "VEDL IN Equity", "s": 2.6216, "lev": {"EXP_CONSENSUS_GAP": 1, "CAT_EVENT_DRIVEN": 2}}]}
+    nft = {"HNDL IN Equity": 3.83, "HZ IN Equity": 2.97, "NACL IN Equity": -3.42, "VEDL IN Equity": -4.12}
+    pl, _, aft, *_ = fit_book({"NON_FERROUS": nf}, nft)
+    p_ = pl["NON_FERROUS"]
+    # the RATIOS inside each side, not the sizes: the net's rounding (-5.1% -> -10) moves
+    # every size in a one-sector fixture (a first draft tested sizes and failed on it)
+    r_ = lambda d, a_, b_: d[a_] / d[b_]
+    pg = {t: v[1] for t, v in aft.items()}
+    check("NON_FERROUS ratios are reached through CAT_EVENT_DRIVEN", not p_.get("error") and
+          abs(r_(pg, "HNDL IN Equity", "HZ IN Equity") / r_(nft, "HNDL IN Equity", "HZ IN Equity") - 1) < 1e-3 and
+          abs(r_(pg, "VEDL IN Equity", "NACL IN Equity") / r_(nft, "VEDL IN Equity", "NACL IN Equity") - 1) < 1e-3)
+    check("... the consensus gap is spent before events on every leg",
+          all(c.get("EXP_CONSENSUS_GAP", nf_l["lev"]["EXP_CONSENSUS_GAP"]) in (VMIN, VMAX) or "CAT_EVENT_DRIVEN" not in c
+              for nf_l in nf["stocks"] for c in [p_["stock_cells"].get(nf_l["t"], {})]))
+    check("... and a NOTE names only legs whose events cell moved",
+          all("CAT_EVENT_DRIVEN" in p_["stock_cells"][t] for t in p_["extra"]))
+    nf2 = dict(nf, code="OTHER")
+    check("... a sector not in RATIO_EVENTS still refuses", fit_book({"OTHER": nf2}, nft)[0]["OTHER"].get("error"))
     print(f"\n{ok[0]} passed, {ok[1]} failed")
     return ok[1] == 0
 

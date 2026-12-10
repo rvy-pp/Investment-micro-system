@@ -120,6 +120,13 @@ name may change side here.
   against the 2.8 short line. The fit puts consensus 4 -> 1 and events
   5 -> 2.84, which gives a final score of 2.71 and a 1.39 short against the
   book's 1.34.
+- **NON_FERROUS ratios (PM, 2026-12-10: "Yes, allow it").** NON_FERROUS has no
+  sentiment factor, and its consensus gap alone could not give the book's long-side
+  ratio (HZ at 5, HNDL at 1), so every fit refused it. For sectors in
+  `RATIO_EVENTS` (NON_FERROUS only), a side whose ratios the levers cannot
+  reach may also move `CAT_EVENT_DRIVEN`. The consensus gap is still spent first,
+  and a NOTE names each leg whose events cell moved. 9-Dec book: HNDL events
+  4 -> 3.25; a mean miss of 0.05 over all seven sectors. Other sectors are unchanged.
 - **Refusals.** A sector that still cannot be reached is REFUSED and left as it
   is; the other sectors still fit. Say so. Never go past the events fallback
   into other factors without the PM's word.
