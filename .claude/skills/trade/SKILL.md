@@ -9,7 +9,7 @@ The portfolio page builds positions from AlphaLab's saved scores (guide
 `reference/shared/construction.md`). This skill solves the inverse: which
 scores make the page show the trade. `packages/alphalab/trade.py` rebuilds
 the page and does the arithmetic (selftest 64 checks); the agent reads and
-writes AlphaLab. The rules are guide **1.27.0**: if `alphalab_guide` reports
+writes AlphaLab. The rules are guide **1.34.0** (checked 2026-12-10 against 1.27.0: same construction, only new run settings whose defaults change nothing): if `alphalab_guide` reports
 another version, re-read `construction.md` and check `trade.py`'s rules still
 match before saving anything.
 
@@ -126,6 +126,39 @@ name may change side here.
 - **Saving.** On the PM's yes, save `plan_BOOK_<date>.json` sector by sector,
   as in step 5: company cells, then sector cells with basis SECTOR. Then verify
   (step 6) and give the PM the FIXED sector shares the report prints.
+
+## The nightly sync: `book-to-alphalab` (PM, 2026-12-10)
+
+PM: *"make a schedule, such that the scores in alphalabs reflect the positions
+on the actual book ... follow that logic, but for all companies and sectors"*.
+The Claude Desktop task **`book-to-alphalab`** runs `--book` for TODAY's
+snapshot at 23:00 on weekdays, after `daily-review-book` (21:00) has loaded
+it, and SAVES without asking: the PM's request is the standing yes for this
+task only. The procedure lives in the task's prompt and follows steps 1-2,
+`--book`, step 5 and step 6 above, plus:
+- **No snapshot for today: nothing is read or saved.** An older snapshot is
+  never fitted under today's date.
+- **The guide version must equal `trade.py`'s `GUIDE_VERSION`**, or nothing is
+  saved. An unattended run cannot re-check the construction rules.
+- **Reasons are always `""`** (PM, same day: *"dont put any reason
+  anywhere"*). The run never passes `--reason`.
+- A whole-book refusal (a book leg not on the page) saves nothing. A refused
+  sector is left as it is and named. Only the `--book` levers move: sentiment,
+  consensus gap, the events fallback, and the sector factors.
+- **The proof is `--verify-book`.** `--book` writes `expect_BOOK_<snap>.json`
+  beside the plan: the page it expects, % NAV at 100% gross, for every name in
+  every fitted sector. After the save, the run re-reads the 14 responses into
+  `state_after/` and runs:
+
+      python packages/alphalab/trade.py --state <date>/state_after --verify-book <snap> --plan <date>/plan_BOOK_<snap>.json
+
+  It fails when a saved cell does not read back, or when a fitted name lands
+  more than 0.05% of NAV (at 100% gross) off the fit's expectation. The miss
+  against the BOOK is printed and never gated, because it is the sector
+  net's rounding to a step.
+- **Gross is still the PM's.** Scores set ratios and nets. The FIXED sector
+  shares the report prints are set by hand on the page, so the run reports
+  them and records nothing in `capital.json`.
 
 ## Not handled (refuse, say why)
 

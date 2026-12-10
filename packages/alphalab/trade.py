@@ -39,7 +39,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 CAPITAL_FILE = os.path.join(REPO, "data", "alphalab", "trade", "capital.json")
 
-GUIDE_VERSION = "1.27.0"          # the construction rules below are this version's
+GUIDE_VERSION = "1.34.0"          # the construction rules below are this version's
+# 1.27.0 -> 1.34.0 (checked 2026-12-10): lines, funding gap, base weights, net bands, gate and
+# the 10% cap are unchanged; the additions (Max borrow, Max per stock, SCHEDULE shares, Rank /
+# Top-bottom weights) are run settings whose defaults change nothing on the page
 LONG_LINE, SHORT_LINE, FUND_GAP = 3.3, 2.8, 0.8
 NETS = (-20, -10, 0, 10, 20)
 NET_CAP = 0.10                    # portfolio |net| / gross
@@ -654,6 +657,77 @@ def book_report(plans, before, after, binfo, ainfo, targets, opts, date, snap):
     return "\n".join(out)
 
 
+VERIFY_TOL = 0.05                 # % of NAV at 100% gross, page vs what the fit expected
+
+
+def verify_book(sectors, targets, payload=None, expect=None):
+    """After a save: rebuild the page from the RE-READ scores, each sector at
+    the book's gross (as fit_book sizes it), and check (1) every saved cell
+    reads back, (2) every leg lands where the fit said it would (`expect`,
+    written by --book, % NAV at 100% gross) within VERIFY_TOL. Without
+    `expect`, (2) is only "every book leg is on its book side". The miss
+    against the BOOK is printed, never gated: it is the sector net's
+    rounding to a step, which the fit chose knowingly (a first draft gated
+    it at 0.5 and failed its own fixture on that rounding alone). Added
+    2026-12-10 for the unattended nightly sync (book-to-alphalab): a save
+    nobody is watching needs a check that can fail. Returns (ok, lines)."""
+    out, bad = [], []
+    secs = {}
+    for code, sec in sectors.items():
+        names = {x["t"] for x in sec["stocks"]}
+        cap = sum(abs(v) for t, v in targets.items() if t in names)
+        secs[code] = dict(sec, capital=cap)
+    for blk in payload or []:
+        sec = secs.get(blk["sector"])
+        if sec is None:
+            bad.append(f"{blk['sector']}: in the plan but not re-read")
+            continue
+        lev = {x["t"]: x["lev"] for x in sec["stocks"]}
+        for c in blk["company_cells"]:
+            got = lev.get(c["ticker"], {}).get(c["factor"])
+            if got is None or abs(got - c["value"]) > 1e-3:
+                bad.append(f"{blk['sector']} {c['ticker']} {c['factor']}: saved {c['value']}, reads {got}")
+        for c in blk["sector_cells"]:
+            got = sec["sector_values"].get(c["factor"])
+            if got is None or abs(got - c["value"]) > 1e-3:
+                bad.append(f"{blk['sector']} SECTOR {c['factor']}: saved {c['value']}, reads {got}")
+    pos, info = positions(secs)
+    gross = sum(abs(v) for v in targets.values()) or 1.0
+    k = 100 / gross
+    miss = []
+    names = sorted(set(targets) | set(expect or {}) | {t for t, (c, v) in pos.items() if v},
+                   key=lambda t: -targets.get(t, 0.0))
+    for t in names:
+        tg = targets.get(t, 0.0) * k
+        a = pos.get(t, (None, 0.0))[1] * k
+        miss.append(abs(a - tg))
+        flag = ""
+        if expect is not None and t not in expect:
+            flag = "  (refused sector: not checked)"
+        elif expect is not None:
+            e = expect[t]
+            if abs(a - e) > VERIFY_TOL:
+                flag = f"  NOT AS PLANNED (expected {e:+.2f})"
+                bad.append(f"{t}: page {a:+.2f}, the fit expected {e:+.2f}")
+        elif tg != 0 and (a == 0 or (a > 0) != (tg > 0)):
+            flag = "  WRONG SIDE"
+            bad.append(f"{t}: book {tg:+.2f}, page {a:+.2f} (wrong side)")
+        out.append(f"  {t:22s} book {tg:+6.2f}  page {a:+6.2f}  miss {a - tg:+5.2f}{flag}")
+    out.append(f"  miss vs book: mean {sum(miss) / max(len(miss), 1):.3f}, worst {max(miss or [0]):.3f} "
+               f"(% NAV at 100% gross); portfolio |net|/gross {info['ratio'] * 100:.2f}%")
+    out.append("VERIFY OK" if not bad else "VERIFY FAILED:\n  " + "\n  ".join(bad))
+    return not bad, out
+
+
+def book_expect(after, targets, plans):
+    """The page the fit expects, % NAV at 100% gross, for verify_book: every
+    name of every FITTED sector, zeros included. A refused sector is left
+    out: its sizes are today's, at today's gross, not the book's."""
+    k = 100 / (sum(abs(v) for v in targets.values()) or 1.0)
+    ok = {c for c, pl in plans.items() if not pl.get("error")}
+    return {t: round(v * k, 6) for t, (c, v) in after.items() if c in ok}
+
+
 def book_payload(plans, date, reason):
     return [{"sector": code,
              "company_cells": [{"ticker": t, "factor": f, "date": date, "value": v, "reason": reason}
@@ -905,6 +979,20 @@ def selftest():
     check("... and a current net of +10", pl["PW"]["net"] == 10)
     check("JINDA resolves through ALIASES",
           find_ticker({"F": {"stocks": [{"t": "JINDALST IN Equity"}]}}, "JINDA") == ("F", "JINDALST IN Equity"))
+    # verify_book: acceptance on a fitted sector, rejection of a lost save and a wrong expectation
+    fx5 = {"IT": fixture()["IT"]}
+    tg5 = {"TCS IN Equity": 2.0, "LTM IN Equity": 1.0, "TECHM IN Equity": 0.6,
+           "WPRO IN Equity": -0.5, "HCLT IN Equity": -1.4, "INFO IN Equity": -1.5}
+    pl5, _, aft5, _, _, after5 = fit_book(fx5, tg5)
+    pay5 = book_payload(pl5, "2026-12-10", "")
+    ex5 = book_expect(aft5, tg5, pl5)
+    check("verify_book passes the sector it just fitted", verify_book(after5, tg5, pay5, ex5)[0])
+    check("... and fails it against the UNSAVED scores", not verify_book(fx5, tg5, None, ex5)[0])
+    bad5 = json.loads(json.dumps(pay5))
+    bad5[0]["company_cells"][0]["value"] += 0.5
+    check("... fails a saved cell that does not read back", not verify_book(after5, tg5, bad5, ex5)[0])
+    okv, lines = verify_book(after5, dict(tg5, **{"TCS IN Equity": -2.0}))
+    check("... without an expectation, fails a leg on the wrong side", not okv and any("WRONG SIDE" in x for x in lines))
     print(f"\n{ok[0]} passed, {ok[1]} failed")
     return ok[1] == 0
 
@@ -918,6 +1006,10 @@ def main():
     ap.add_argument("--set-capital", help="'IT LARGECAP=15.873,POWER=14.286' after the PM set the page")
     ap.add_argument("--book", metavar="SNAP_DATE",
                     help="fit every sector to that stored IMS snapshot (e.g. 2026-12-03)")
+    ap.add_argument("--verify-book", metavar="SNAP_DATE",
+                    help="after saving: check the re-read --state against that snapshot")
+    ap.add_argument("--plan", help="with --verify-book: the plan_BOOK file that was saved "
+                                   "(its expect_BOOK twin, written by --book, is read beside it)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -941,6 +1033,17 @@ def main():
             print(f"{pos[t][0]:16s} {t:22s} {pos[t][1]:+7.2f}")
         print(f"net/gross {info['ratio'] * 100:.2f}%  nets {info['nets']}")
         return
+    if a.verify_book:
+        targets, _ = book_targets(sectors, a.verify_book)
+        pay = json.load(open(a.plan, encoding="utf-8")) if a.plan else None
+        exp = None
+        if a.plan:
+            ep = a.plan.replace("plan_BOOK_", "expect_BOOK_")
+            exp = json.load(open(ep, encoding="utf-8")) if os.path.exists(ep) else None
+        ok, lines = verify_book(sectors, targets, pay, exp)
+        print(f"/trade --verify-book {a.verify_book} (scores dated {date})")
+        print("\n".join(lines))
+        sys.exit(0 if ok else 1)
     if a.book:
         targets, opts = book_targets(sectors, a.book)
         plans, bef, aft, bi, ai, _ = fit_book(sectors, targets)
@@ -950,6 +1053,8 @@ def main():
         reason = a.reason or ""
         path = os.path.join(a.state, "..", f"plan_BOOK_{a.book}.json")
         json.dump(book_payload(plans, date, reason), open(path, "w", encoding="utf-8"), indent=1)
+        json.dump(book_expect(aft, targets, plans), open(path.replace("plan_BOOK_", "expect_BOOK_"), "w",
+                                                  encoding="utf-8"), indent=1)
         print(f"\nsave payload: {os.path.normpath(path)}")
         return
     if a.trade:
