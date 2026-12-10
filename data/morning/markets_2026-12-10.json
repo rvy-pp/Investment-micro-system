@@ -1,0 +1,273 @@
+{
+ "date": "2026-12-10",
+ "fetched_at": "2026-12-10T08:09:07",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-09",
+    "close": 7258.07,
+    "prev_date": "2026-12-08",
+    "chg_pct": 0.01,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-09",
+    "close": 24063.38,
+    "prev_date": "2026-12-08",
+    "chg_pct": 0.16,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-09",
+    "close": 50735.17,
+    "prev_date": "2026-12-08",
+    "chg_pct": -0.01,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-09",
+    "close": 9228.14,
+    "prev_date": "2026-12-08",
+    "chg_pct": 3.29,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-09",
+    "close": 132.82,
+    "prev_date": "2026-12-08",
+    "chg_pct": 2.28,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-09",
+    "close": 437.85,
+    "prev_date": "2026-12-08",
+    "chg_pct": 4.51,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-09",
+    "close": 341.43,
+    "prev_date": "2026-12-08",
+    "chg_pct": 1.12,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-09",
+    "close": 316.37,
+    "prev_date": "2026-12-08",
+    "chg_pct": 1.39,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-09",
+    "close": 243.7,
+    "prev_date": "2026-12-08",
+    "chg_pct": -3.27,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-09",
+    "close": 63.59,
+    "prev_date": "2026-12-08",
+    "chg_pct": -1.1,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "AI Engineering Market Forecast to Grow from $18.9 Billion (2025) to $140.1 Billion by 2032, Profiling Amazon Web Services, IBM, NVIDIA, Intel, Accenture & 5 Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-09 15:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/ai-engineering-market-forecast-grow-150000005.html"
+   },
+   {
+    "title": "Was There Any Sign Accenture Stock Would Run?",
+    "publisher": "Trefis",
+    "when": "2026-12-09 14:21Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/sign-accenture-stock-run-142100550.html"
+   },
+   {
+    "title": "Is Accenture (ACN) Undervalued As Leadership Changes And The Share Price Jumps?",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-09 14:13Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-acn-undervalued-leadership-changes-141357284.html"
+   },
+   {
+    "title": "Stellantis Transforms Global HR with Workday and Accenture",
+    "publisher": "PR Newswire",
+    "when": "2026-12-09 14:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/stellantis-transforms-global-hr-workday-140000978.html"
+   },
+   {
+    "title": "Accenture Didn\u2019t Flinch in Firing Its Americas CEO. He Forfeits Nearly $14 Million.",
+    "publisher": "The Wall Street Journal",
+    "when": "2026-12-09 03:00Z",
+    "link": "https://finance.yahoo.com/m/70d173dd-9342-300f-bf5c-cf92218d9e42/accenture-didn%E2%80%99t-flinch-in.html"
+   },
+   {
+    "title": "Dear Accenture Stock Fans, Mark Your Calendars for December 17",
+    "publisher": "Barchart",
+    "when": "2026-12-08 21:32Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/dear-accenture-stock-fans-mark-213226966.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Daiwa Securities Adjusts Cognizant Technology Solutions Price Target to $70 From $60",
+    "publisher": "MT Newswires",
+    "when": "2026-12-08 14:20Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/daiwa-securities-adjusts-cognizant-technology-142024426.html"
+   },
+   {
+    "title": "AI for Physical Environments Puts an Additional $1 Trillion of U.S. Work Within Reach of AI, New Cognizant Research Finds",
+    "publisher": "PR Newswire",
+    "when": "2026-12-08 11:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/ai-physical-environments-puts-additional-110000937.html"
+   },
+   {
+    "title": "AI for Physical Environments Puts an Additional $1 Trillion of U.S. Work Within Reach of AI, New Cognizant Research Finds",
+    "publisher": "PR Newswire",
+    "when": "2026-12-08 11:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/ai-physical-environments-puts-additional-110000177.html"
+   },
+   {
+    "title": "AI for Physical Environments Puts an Additional $1 Trillion of U.S. Work Within Reach of AI, New Cognizant Research Finds",
+    "publisher": "CNW Group",
+    "when": "2026-12-08 11:00Z",
+    "link": "https://finance.yahoo.com/news/ai-physical-environments-puts-additional-110000405.html"
+   },
+   {
+    "title": "Cognizant Technology Solutions Insider Sold Shares Worth $500,725, According to a Recent SEC Filing",
+    "publisher": "MT Newswires",
+    "when": "2026-12-07 21:14Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cognizant-technology-solutions-insider-sold-211451692.html"
+   },
+   {
+    "title": "Cognizant Wins 3-Year Deal to Build AI Platform for Tyro",
+    "publisher": "MT Newswires",
+    "when": "2026-12-07 10:01Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-wins-3-deal-build-100144853.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Dow Jones Futures Fall; Nvidia Files 10-Q, Broadcom Earnings Strong After Stocks Erase Fed Losses",
+    "publisher": "Investor's Business Daily",
+    "when": "2026-12-10 02:29Z",
+    "link": "https://finance.yahoo.com/m/e3fd8bc8-e33d-354f-938b-0eb574867919/dow-jones-futures-fall%3B.html"
+   },
+   {
+    "title": "Nvidia Cuts Jensen Huang\u2019s Pay to $1 and Discloses New Legal Challenges",
+    "publisher": "The Wall Street Journal",
+    "when": "2026-12-10 02:20Z",
+    "link": "https://finance.yahoo.com/m/9114e35f-8f37-3482-ba8b-9bec788bfd19/nvidia-cuts-jensen-huang%E2%80%99s.html"
+   },
+   {
+    "title": "Asia markets stage relief rally as Fed hikes, Nvidia files 10-Q",
+    "publisher": "Reuters",
+    "when": "2026-12-10 01:26Z",
+    "link": "https://finance.yahoo.com/markets/world-indices/articles/asia-markets-stage-relief-rally-012629538.html"
+   },
+   {
+    "title": "Stocks to Watch Recap: Nvidia, ASML, Broadcom",
+    "publisher": "The Wall Street Journal",
+    "when": "2026-12-10 00:51Z",
+    "link": "https://finance.yahoo.com/m/ee34bfca-993c-3bc7-8b46-f4a66dfc89f2/stocks-to-watch-recap%3A.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Dow Jones Futures Fall; Nvidia Files 10-Q, Broadcom Earnings Strong After Stocks Erase Fed Losses",
+    "publisher": "Investor's Business Daily",
+    "when": "2026-12-10 02:29Z",
+    "link": "https://finance.yahoo.com/m/e3fd8bc8-e33d-354f-938b-0eb574867919/dow-jones-futures-fall%3B.html"
+   },
+   {
+    "title": "Broadcom Q4 Earnings Call Highlights",
+    "publisher": "MarketBeat",
+    "when": "2026-12-10 01:13Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-q4-earnings-call-highlights-011307424.html"
+   },
+   {
+    "title": "Stocks to Watch Recap: Nvidia, ASML, Broadcom",
+    "publisher": "The Wall Street Journal",
+    "when": "2026-12-10 00:51Z",
+    "link": "https://finance.yahoo.com/m/ee34bfca-993c-3bc7-8b46-f4a66dfc89f2/stocks-to-watch-recap%3A.html"
+   },
+   {
+    "title": "Broadcom Inc (AVGO) Q4 2026 Earnings Call Highlights: Record $35. ...",
+    "publisher": "GuruFocus.com",
+    "when": "2026-12-10 00:20Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-inc-avgo-q4-2026-002025492.html"
+   },
+   {
+    "title": "What Is Broadcom (AVGO) Telling Investors With Its AI Infrastructure Push?",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-10 00:15Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-telling-investors-ai-001558709.html"
+   },
+   {
+    "title": "AVGO Stock Gains After-Hours: Broadcom Tops Q4 Estimates As AI Silicon Surge Fuels Record Quarter",
+    "publisher": "Stocktwits",
+    "when": "2026-12-10 00:05Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/avgo-stock-gains-hours-broadcom-000552205.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": [
+   {
+    "title": "Nvidia, AMD or Broadcom: The One AI Chip Stock I\u2019d Own Through 2027",
+    "publisher": "TIKR",
+    "when": "2026-12-09 19:23Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-amd-broadcom-one-ai-192358299.html"
+   },
+   {
+    "title": "AMD Stocks Rise 1.55% After Papermaster Promotion Reshapes AI and Data Center Leadership",
+    "publisher": "GuruFocus.com",
+    "when": "2026-12-09 19:20Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-stocks-rise-1-55-192027263.html"
+   }
+  ]
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 25927.5,
+  "chg_pct": -0.3,
+  "stamp": "10-Dec-2026 08:07:15",
+  "expiry": "29-Dec-2026",
+  "volume": 1595,
+  "nifty_close": {
+   "close": 25963.350000000002,
+   "stamp": "09-Dec-2026 15:30"
+  },
+  "gap_pts": -35.9,
+  "gap_pct": -0.14
+ }
+}

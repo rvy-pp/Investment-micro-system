@@ -1,0 +1,334 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T08:20:00+05:30",
+  "mail": {
+    "window": "24h to 08:10 IST",
+    "n_scanned": 79,
+    "sectors": [
+      {
+        "sector": "Non-ferrous",
+        "bullets": [
+          {
+            "text": "LME aluminium $2,820.50/t (+0.7%), copper $12,166.50 (+0.6%), zinc $3,462.50 (-0.2%); China Jan-Nov aluminium exports +16.7% YoY.",
+            "source": "Emkay - Daily Commodity Market Report: Fed guidance in focus as gold stalls, oil holds near $82/bbl",
+            "received": "10:34",
+            "detail": {
+              "summary": "Base metals were mixed on Tuesday, with aluminium and copper leading gains on LME and MCX and nickel the laggard. Aluminium exchange stocks fell while copper stocks rose, and China's trade data points to ample aluminium exports and firmer refined copper imports.",
+              "points": [
+                "LME aluminium $2,820.50/t, +0.70%",
+                "LME zinc $3,462.50/t, -0.20%",
+                "Aluminium stocks (LME/CME/MCX/SHFE) -635t to 295,446t",
+                "China Nov refined copper imports +11% mom to 503,000t",
+                "China Jan-Nov aluminium exports 6.524mnt, +16.7% YoY"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Vedanta has moved the Supreme Court over curtailed bauxite supplies to its Lanjigarh alumina refinery.",
+            "source": "Kotak - Basic materials - daily news and prices",
+            "received": "09:07",
+            "detail": {
+              "summary": "The Kotak daily lists Vedanta's Supreme Court petition over curtailed bauxite supply to Lanjigarh as a news headline. The mail gives the headline only, with no volumes or financial impact.",
+              "points": [
+                "Vedanta approached the Supreme Court",
+                "Bauxite supply to the Lanjigarh refinery is curtailed",
+                "Headline only, no impact quantified"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Steel",
+        "bullets": [
+          {
+            "text": "GoI OFS in SAIL on Dec 10-11: up to 7% at Rs148 floor, 8.8% below market; MS stays Underweight, PT Rs140.",
+            "source": "Morgan Stanley - PULSE: Steel Authority of India Limited: OFS Announced - GoI to Sell Shareholding of up to 7%",
+            "received": "21:54",
+            "detail": {
+              "summary": "The government will sell 144.6mn shares (~3.5%) with an equal oversubscription option, on December 10 and 11. MS sees the floor price, well below market, as an overhang and expects near-term volatility.",
+              "points": [
+                "Base 144.6mn shares, ~3.5% of equity",
+                "Oversubscription option for another 144.6mn shares",
+                "Floor Rs148, 8.8% discount to market",
+                "Full deal at floor raises up to Rs42.8bn",
+                "MS: Underweight, PT Rs140; GoI holds 65.0%"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "JSW Steel's November output rose 16% to 24.40 lakh tonnes; China's November iron ore imports fell YoY for a third straight month.",
+            "source": "Kotak - Basic materials - daily news and prices",
+            "received": "09:07",
+            "detail": {
+              "summary": "The Kotak daily news list carries headlines only, no analysis. Steel items include JSW Steel's November output, China's iron ore import decline, and Andhra's permission for AM/NS's iron ore slurry pipeline to cross waterbodies.",
+              "points": [
+                "JSW Steel Nov output +16% to 24.40 lakh tonnes",
+                "China Nov iron ore imports down YoY, third month",
+                "Andhra permits AM/NS iron ore slurry pipeline crossings",
+                "Tata Steel fined GBP750k over Port Talbot gas exposure"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Cement",
+        "bullets": [
+          {
+            "text": "PhillipCapital technical: long UltraTech / short Shree ratio up 3.5% since the 18-Nov call; stop moved to breakeven, target +10% (0.5445).",
+            "source": "PhillipCapital - Ratio up by 3.5%... Move SL to BREAKEVEN... Long-Short Pair Trade BUY ULTRATECH SELL SHREE CEMENT (18 Nov)",
+            "received": "11:19",
+            "detail": {
+              "summary": "The pair trade was initiated on weekly-chart and ratio-chart technicals and is delta neutral. The ratio has risen 3.5% since entry, so the stop is lifted from the original -3.5% level to breakeven.",
+              "points": [
+                "Entry ratio 0.49499 on 18-Nov (UltraTech 12313, Shree 24875)",
+                "Target +10%: ratio 0.54449",
+                "Original stop -3.5%: 0.47767, on daily close basis",
+                "Stop now moved to breakeven",
+                "Position sized delta neutral: 1 lot each"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "EMS",
+        "bullets": [
+          {
+            "text": "CLSA raises Amber TP to Rs7,900 from Rs7,750, keeps O-PF; sees PCB revenue 5x in 3 years on the IL JIN listing.",
+            "source": "CLSA - Webinars: JPL Initiation | AMBER: Value Unlocking | STARHEAL | MAXF | India Deals brief",
+            "received": "08:55",
+            "detail": {
+              "summary": "CLSA argues the proposed IL JIN listing would give investors a pure-play electronics platform and unlock value in Amber. The main risk flagged is that IL JIN's ROCE still leans heavily on government subsidies.",
+              "points": [
+                "TP raised to Rs7,900 from Rs7,750",
+                "Rating maintained at O-PF",
+                "PCB revenue seen growing 5x over 3 years",
+                "Ebitda seen at 3.3x FY26 levels by FY29",
+                "ROCE still heavily dependent on government subsidies"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Power",
+        "bullets": [
+          {
+            "text": "CLSA: Rs314bn Leh EHVAC project (replacing stalled HVDC) goes to Power Grid under regulated tariff, adding 14% to its c.Rs2.2trn backlog.",
+            "source": "CLSA - Power Grid (PWGR IB): HVDC to EHVAC",
+            "received": "07:45",
+            "detail": {
+              "summary": "India shifted a stalled US$3.2bn Leh line from HVDC to EHVAC because global vendors could not deliver the right product at the right price. Power Grid gets its largest regulated project, which also unlocks 7.5GW of solar connectivity.",
+              "points": [
+                "Rs314bn regulated capex, 1.2x 2Q RTM backlog",
+                "Phase I Rs252bn, 48 months; Phase II Rs62bn, 60 months",
+                "Adds 14% to c.Rs2.20trn 1HFY27 backlog",
+                "3.75GW EHVAC replaces 5GW HVDC; 7.5GW solar connectivity",
+                "Sustaining 50%+ bid share and BESS scale-up key to premium valuation"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Dec MTD power demand +7.81% YoY (to 7 Dec), coal generation +7.22%; peak demand -0.6% YoY; IEX Dec average Rs4.98/kWh, +27.2% YoY.",
+            "source": "Nuvama - Daily Power Demand | data to 7 Dec",
+            "received": "09:46",
+            "detail": {
+              "summary": "Nuvama's daily power data through 7 December shows demand and coal generation growing at a healthy pace. Spot power prices are sharply higher year on year, including the evening peak block.",
+              "points": [
+                "YTD demand +11.50% YoY; YTD coal generation +12.28%",
+                "Dec peak demand 2,39,746, -0.6% YoY",
+                "IEX Dec average Rs4.98/kWh, +27.2% YoY",
+                "IEX 17:00-23:00 average Rs7.07/kWh, +25.2% YoY"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "IT / AI-tech",
+        "bullets": [
+          {
+            "text": "Emkay downgrades Coforge to ADD from Buy, lifts TP 14% to Rs2,400 (28x Dec-28E EPS); only 5.4% upside after 23%/61% 3M/6M rally.",
+            "source": "Emkay - Coforge: Steady execution; valuation limits upside; ADD; Target: Rs2,400",
+            "received": "01:07",
+            "detail": {
+              "summary": "After Coforge's AI analyst call, Emkay stays constructive on medium-term growth but cuts its stance because the share price has run ahead. Target multiple goes to 28x from 26x and the TP rolls to Dec-28E EPS.",
+              "points": [
+                "TP Rs2,400 vs Rs2,100; CMP Rs2,276",
+                "Stock +23% in 3M, +61% in 6M",
+                "FY27 EBIT margin guide 16%, exit 17%; FY28 17%",
+                "FY28E EPS Rs73.5, 30.9x P/E",
+                "Net headcount may fall in 3Q while revenue grows"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Kotak keeps Coforge BUY, FV Rs2,450; sees 17% FY28 EBIT margin from AI efficiencies, utilisation and G&A.",
+            "source": "Kotak - [Kotak] Coforge (CMP: Rs2,278, FV: Rs2,450, BUY): Building for the agentic enterprise",
+            "received": "07:39",
+            "detail": {
+              "summary": "Kotak takes the AI analyst meeting as supportive of near-term growth and margin delivery despite furlough drag this quarter. Management has several identified levers to lift margin from 16% in FY27 to 17% in FY28, assuming no INR appreciation.",
+              "points": [
+                "FY27 EBIT margin 16%, exit-quarter 17%",
+                "Utilisation can flex to 86-87% from 82.4% (150bps)",
+                "AI efficiencies in fixed-price deals ~100bps",
+                "Outcome-based contracts 6-7% of revenue, 8-10ppt higher profitability",
+                "Margin guide assumes USD/INR 94.5"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "CLSA reiterates O-PF on Coforge; flags open-weight sovereign AI (20x cheaper tokens) as potentially the biggest 2027 growth driver.",
+            "source": "CLSA - Coforge (COFORGE IN): Creating strong AI growth narrative (+1 more in Outlook: Morgan Stanley - Coforge Ltd: Strong Near Term + Good Playbook for Longer Term)",
+            "received": "06:51",
+            "detail": {
+              "summary": "CLSA sees Encora revenue synergies and AI initiatives as the next earnings catalysts. Management reiterated robust 3Q revenue growth, strong deal wins and a sharp rise in revenue per employee, helped by a probable headcount decline.",
+              "points": [
+                "FY27 EBIT margin 16% intact, 17% exit rate",
+                "Open-weight models 20x lower cost per token than frontier",
+                "US$1tn incremental SI opportunity over 2026-30, per Google Cloud",
+                "Morgan Stanley: Overweight, PT Rs2,300, 150+ agents in production"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Macro & strategy",
+        "bullets": [
+          {
+            "text": "Kotak's Nifty50 March'27 rebalance estimate: Divi's Labs in ($740mn inflow, 8.6x ADV), TVS Motor ($471mn); Tata Motors PV and HDFC Life lead deletions.",
+            "source": "Kotak - [Kotak] Nifty50 March'27 Rebalance Estimates",
+            "received": "15:13",
+            "detail": {
+              "summary": "Kotak's derivatives desk previews the semi-annual Nifty50 reconstitution. The cut-off is end-January, the announcement is expected late February, and changes take effect at end-March. Divi's Labs is called almost certain to enter; TVS Motor is the next strong contender.",
+              "points": [
+                "Divi's Labs: +$740mn, 8.6x ADV",
+                "TVS Motor: +$471mn, 15.1x ADV",
+                "Tata Motors PV: -$251mn, 10.6x ADV",
+                "HDFC Life: -$287mn, 20.4x ADV"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Kotak expects a range-bound Indian market for weeks, with oil and the AI trade the swing factors; no meaningful correction seen.",
+            "source": "Kotak - [Kotak] Strategy: Oil and AI to hold sway on the Indian market",
+            "received": "07:27",
+            "detail": {
+              "summary": "The November re-rating has cut valuation comfort. Without a durable end to the Iran-US war or a clearer AI outlook, the market stays in a band. Kotak still calls valuations reasonable and earnings resilient, which rules out a meaningful correction.",
+              "points": [
+                "Oil expected to fall sharply once inventories normalise and war premium fades",
+                "Higher rates, high food prices and low crop output are headwinds to consumption",
+                "100-125 bps of rate hikes do not alter EMIs meaningfully",
+                "Market already prices in a crude fall and consumption margin rebound"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Fed hiked 25bp with a hawkish dot plot pointing to more 2027 hikes; CLSA adds one hike but calls market pricing too aggressive.",
+            "source": "CLSA - CLSA: Macropulse - FOMC policy decision (more in Outlook)",
+            "received": "03:37",
+            "detail": {
+              "summary": "The FOMC delivered the widely expected 25bp hike, but the dot plot was the hawkish surprise, signalling further hikes in 2027. CLSA raised its own forecast by one hike while arguing that market pricing runs ahead of what is likely.",
+              "points": [
+                "25bp hike, in line with expectations",
+                "Dot plot hawkish, implies further 2027 hikes",
+                "CLSA adds one more hike to its forecast",
+                "CLSA: market pricing of hikes too aggressive"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Other coverage-adjacent",
+        "bullets": [
+          {
+            "text": "JSW Infra's Ramayapatnam win splits the brokers: Kotak keeps REDUCE with FV Rs330 (CMP Rs349), Emkay keeps ADD and raises TP to Rs400 from Rs375.",
+            "source": "Kotak - [Kotak] JSW Infrastructure (CMP: Rs349, FV: Rs330, REDUCE): Ramayapatnam; Emkay - JSW Infrastructure: Ramayapatnam port",
+            "received": "00:23",
+            "detail": {
+              "summary": "Kotak argues the port is largely built, so the state takes a high revenue share and 12% equity, leaving value retention limited. It expects single-digit returns until FY2032 and sees the stock at a material premium to APSEZ.",
+              "points": [
+                "Kotak: 1.3X EV/investment vs 1.5X earlier; FV unchanged Rs330",
+                "Rs15bn upfront premium; Rs75bn payout by FY2029",
+                "Revenue share 10% vs ~3% at Keni and Krishnapatnam",
+                "Phase A capacity 34mn ton; eventual 138mn ton",
+                "Emkay TP Rs400 is a roll-forward, up 7%"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "IIFL upgrades UPL to ADD from REDUCE, TP Rs585, as scrapping the reorganisation and further subsidiary listings removes the structural discount.",
+            "source": "IIFL - IIFL: UPL Upgrade to ADD - Structural discount recedes | Star Health | Fortis",
+            "received": "09:08",
+            "detail": {
+              "summary": "The upgrade rests on a receding structural discount, not on a cyclical recovery. Demand, working capital and El Nino remain risks.",
+              "points": [
+                "TP Rs585; rating moves from REDUCE to ADD",
+                "PE investors take ~30% nominal capital haircut",
+                "Management expects ~10% EPS accretion after the transaction",
+                "Risks: weak demand, elevated working capital, El Nino"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Emkay reiterates BUY on Elecon, TP Rs600 (34% upside) after a plant visit; management targets Rs50bn revenue by FY30.",
+            "source": "Emkay - Elecon Engineering: Gearing up for multi-year growth cycle; BUY; Target: Rs600 (+5 more in Outlook)",
+            "received": "22:43",
+            "detail": {
+              "summary": "The visit reinforced the long-term growth case, resting on precision manufacturing, a diversified customer base and a healthy pipeline. Marine defence gearboxes and data-centre gearboxes are the new opportunities. Emkay expects 23% EPS CAGR over FY26-29.",
+              "points": [
+                "Backlog Rs10.6bn could exceed Rs30bn if marine orders land",
+                "P17B Frigate and NGC: ~Rs10bn potential order each",
+                "Data-centre gearboxes: ~Rs2bn addressable opportunity by FY30",
+                "Capex ~Rs1.6bn in FY27 and ~Rs1.8bn in FY28",
+                "MHE division ~20% revenue CAGR over FY26-29"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      }
+    ],
+    "quiet": ["Mining"]
+  },
+  "global": {
+    "ai_semis": [
+      {
+        "text": "SOX closed +3.29% with AMD +4.5% and Nvidia +2.3%; Broadcom's Q4 earnings came in strong after the close.",
+        "source": "markets file; Investor's Business Daily headline"
+      },
+      {
+        "text": "SEMI expects global semiconductor equipment sales to reach US$279bn in 2028; memory prices keep rising and Intel sees the 2027 PC market down 10%.",
+        "source": "BOCI - BOCI TMT Daily (10 Dec)"
+      },
+      {
+        "text": "OpenRouter open-source model share overtook closed models in coding as Chinese models gain; OpenAI and Anthropic cut prices in response.",
+        "source": "BOCI - BOCI TMT Daily (10 Dec)"
+      }
+    ],
+    "bellwethers": [
+      {"name": "Accenture", "reason": null},
+      {"name": "Cognizant", "reason": null}
+    ]
+  }
+}
