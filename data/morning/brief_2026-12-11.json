@@ -1,0 +1,289 @@
+{
+ "date": "2026-12-11",
+ "generated_at": "2026-12-11T08:12:03",
+ "mail": {
+  "window": "24h to 08:04 IST",
+  "n_scanned": 98,
+  "sectors": [
+   {
+    "sector": "Non-ferrous",
+    "bullets": [
+     {
+      "text": "Morgan Stanley turns constructive on copper after positioning hits lowest since Jan 2024; sees zinc tight in 1H, aluminium in surplus in 2027.",
+      "source": "Morgan Stanley - [MS] Commodities Outlook & Price Deck",
+      "received": "08:15",
+      "detail": {
+       "summary": "MS argues the metals sell-off (rates, USD, softer AI sentiment) has flushed positioning to neutral while supply keeps disappointing in copper and zinc. Copper pullback is a buying opportunity despite looser 2027 on lower US imports; aluminium shifts to surplus on Indonesia and Middle East supply.",
+       "points": [
+        "Copper positioning lowest since Jan 2024",
+        "Zinc to stay tight in 1H27",
+        "Aluminium surplus in 2027 (Indonesia, Middle East)",
+        "Iron ore challenging; met coal balance loosens",
+        "Risk: hikes ending on growth breakdown hurts industrial metals"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "LME zinc jumped 2.48% to $3,548/t and copper 1.57% to $12,357/t on Wednesday, but both gave back over 1.5% after the 25bps Fed hike.",
+      "source": "Emkay - Daily Commodity Market Report",
+      "received": "10:28",
+      "detail": {
+       "summary": "Base metals rallied broadly on Wednesday with aluminium the lone laggard, but gains reversed on hawkish Fed signalling. Copper slipped below $12,100 and zinc below $3,500 at the time of writing.",
+       "points": [
+        "Zinc +2.48% $3,548; copper +1.57% $12,357",
+        "Lead $1,908; nickel $15,313; aluminium -0.27% $2,813",
+        "MCX zinc Rs356/kg, copper Rs1,176.25/kg",
+        "Fed hiked 25bps to 4.00-4.25%, 12-0"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Steel",
+    "bullets": [
+     {
+      "text": "SAIL OFS: govt sells 3.5% + 3.5% greenshoe (~Rs42.8bn) at Rs148 floor, 8.8% below close; UBS calls it technically negative near term.",
+      "source": "ICICI Securities / UBS - ISEC OFS Launch SAIL; UBS India",
+      "received": "08:56",
+      "detail": {
+       "summary": "Government of India launched a secondary-only OFS in SAIL at a steep discount to the 9 Dec close. UBS sees near-term supply pressure, citing precedent of immediate weakness, but flags upside risk to earnings from strong H1 margins and Q3 margin guidance.",
+       "points": [
+        "Floor Rs148 vs Rs162.25 close, 8.78% discount",
+        "Base 3.5% (144.6mn shares), Rs21.4bn",
+        "Greenshoe another 3.5%, total up to Rs42.8bn (~$463mn)",
+        "Govt stake 65% to 61.5% / 58%",
+        "UBS values SAIL at 6.0x FY28E EV/EBITDA"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Cement",
+    "bullets": [
+     {
+      "text": "JK Cement management targets 13-14% volume growth (Anuj Khandelwal, CNBC-TV18 interview).",
+      "source": "Kotak - Basic materials - daily news and prices",
+      "received": "09:01"
+     }
+    ]
+   },
+   {
+    "sector": "Mining",
+    "bullets": [
+     {
+      "text": "Morgan Stanley sees iron ore fundamentals challenging, met coal balance loosening, thermal coal with some Q1 upside before seasonal weakness from Q2.",
+      "source": "Morgan Stanley - [MS] Commodities Outlook & Price Deck",
+      "received": "08:15",
+      "detail": {
+       "summary": "MS commodities team published its 1Q27 price deck (9 Dec). Positioning has been liquidated to neutral across many metals on rising rates, a stronger USD and softer AI sentiment. It sees iron ore and met coal softer, while thermal coal may still see some Q1 upside.",
+       "points": [
+        "Iron ore: fundamentals challenging; freight correction would bring downside",
+        "Met coal balance loosens ahead",
+        "Thermal coal: Q1 upside possible, seasonal factors weigh from Q2",
+        "Aluminium moves into surplus in 2027; zinc tight in 1H",
+        "Copper pullback a buying opportunity, positioning lowest since Jan 2024"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "EMS",
+    "bullets": [
+     {
+      "text": "Smartphone volumes seen -17% in 2026, TVs -10%, laptops -4-5% as memory chip prices rise over 5x; recovery unlikely before 2028.",
+      "source": "Nomura - India Consumer Durables and EMS: Electronics sales set for the decade's worst slump on chip costs",
+      "received": "09:41",
+      "detail": {
+       "summary": "Nomura's morning note cites IDC and Counterpoint: AI-driven memory demand is forcing record price hikes, hitting entry-level devices hardest. Foxconn is also reported exploring India server manufacturing, and HPE is doubling locally made server lines.",
+       "points": [
+        "Smartphones -17% YoY, TVs -10%, laptops -4-5% in 2026",
+        "Memory chip prices up more than 5x this year",
+        "Phone prices +25-30%, TVs +12%, laptops +15%",
+        "Counterpoint: 2-3 more 15-20% price hikes next year",
+        "HPE doubling India-made servers; Foxconn server plans unannounced"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "Power Grid O-PF, TP Rs315: Leh EHVAC shift from HVDC revives stalled US$3.2bn project, adding 14% to US$23bn backlog on regulated tariffs.",
+      "source": "CLSA - Power Grid - HVDC to e-HVAC",
+      "received": "08:50",
+      "detail": {
+       "summary": "CLSA says India moved a US$3.2bn line to Make-in-India EHVAC after global HVDC vendors could not offer the right product and price. The stalled project can now proceed, expanding PWGR's regulated-return backlog.",
+       "points": [
+        "US$3.2bn line moved from HVDC to EHVAC",
+        "Adds 14% to US$23bn backlog",
+        "Regulated tariffs; multiple Indian vendors",
+        "Unlocks 7.5GW solar potential via Leh project",
+        "Rating O-PF, TP Rs315"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "IT / AI-tech",
+    "bullets": [
+     {
+      "text": "CLSA downgrades TCS, Infosys, HCL and TechM to U-PF and Persistent to HLD on valuation, with no estimate or TP changes; Coforge stays top pick.",
+      "source": "CLSA - India IT: 2027 outlook: Silver lining fades",
+      "received": "07:11",
+      "detail": {
+       "summary": "CLSA expects 2027 to stay challenging as AI deflation persists and the tech value chain gets more competitive. Large caps look expensive, so it prefers faster-growing mid-caps. Estimates and target prices are unchanged.",
+       "points": [
+        "TCS, INFY, HCL, TechM cut from HLD to U-PF",
+        "Persistent cut from HC O-PF to HLD",
+        "Nifty IT at 18x; TCS/INFY 10-15% above intrinsic value",
+        "Upside only in Coforge (HC O-PF) and HEXT (O-PF)",
+        "BFSI bright spot; telco/retail capex weak"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "JPM keeps Coforge Overweight at Rs2,150 TP after AI Day; management reiterates 16%/17% FY27/28 EBIT margin guide and robust 3QFY27 growth.",
+      "source": "JPM - Coforge: AI Day takeaways: New AI demand pools emerge from agentic workflows",
+      "received": "19:39",
+      "detail": {
+       "summary": "JPM says Coforge's AI Day framed five new AI demand pools from agentic workflows and positioned AI execution as a new services opportunity. Management expects strong 3Q growth and deal signings despite furloughs, with net headcount declining.",
+       "points": [
+        "Price Rs2,235 vs Sep-27 TP Rs2,150; Overweight",
+        "Eight large deal wins in the preceding quarter",
+        "FY27/28 EBIT margin 16%/17%; 17% exit in 4QFY27",
+        "Mobiuus sovereign-AI platform at 20+ enterprise clients",
+        "Vertical AI addressable market $150bn in 2026"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "JPM raises Persistent TP to Rs6,900 from Rs6,400, Overweight; Nagarro acquisition lifts FY28-29E EPS 2-8%, target P/E trimmed to 29x.",
+      "source": "JPM - Persistent Systems: Execution machine needs to keep on running",
+      "received": "00:09",
+      "detail": {
+       "summary": "JPM bakes the Nagarro deal into estimates from FY28, which it calls EPS accretive in year one even after amortisation, debt cost and QIP dilution. It cuts the target multiple for lower long-term growth on a larger combined business and rolls the TP forward to Mar-28.",
+       "points": [
+        "TP Rs6,900 (Mar-28) vs Rs6,400; price Rs6,292.50",
+        "FY28-29E EPS up 2-8%; FY27 cut on FX and dilution",
+        "Target P/E 29x from 30x",
+        "Nagarro and PSYS share only 10 of 200 $1mn+ accounts",
+        "Aim: lift Nagarro margins to PSYS's 19% EBITDA"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Macro & strategy",
+    "bullets": [
+     {
+      "text": "Fed hiked 25bps to 4.00-4.25% with dots showing 50bps more in 2027; softer yields cushioned gold, crude stuck near $82.",
+      "source": "Emkay - Daily Commodity Market Report: Softer yields cushion gold after 25bps Fed hike; crude trapped near $82",
+      "received": "10:28",
+      "detail": {
+       "summary": "Base metals rallied on Wednesday with zinc leading, but the gains tapered sharply as LME copper and zinc 3M slid more than 1.5% at the time of writing. The Fed's unanimous hike carried a hawkish statement; US CPI is the next catalyst.",
+       "points": [
+        "Zinc $3,548/mt, copper $12,357, lead $1,908, aluminium $2,813",
+        "Copper below $12,100, zinc below $3,500 later",
+        "Fed vote 12-0, 25bps to 4.00-4.25%",
+        "MCX zinc Rs356/kg, copper Rs1,176.25/kg"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Sensex rebalance on 18-Dec: Kotak sees passive outflow of $330mn from Trent (11.3 days ADV), inflow $405mn into SHFL, UltraTech +$10mn.",
+      "source": "Kotak - [Kotak] Sensex Rebal Updated Estimated Passive Flows (more in Outlook)",
+      "received": "12:26",
+      "detail": {
+       "summary": "Kotak updates estimated passive flows for the 18-Dec Sensex rebalancing beyond the announced SHFL inclusion and Trent deletion. Marginal weight-ups in BAF, SUNP, UTCEM and TTAN, and weight cuts in Bharti and M&M.",
+       "points": [
+        "TRENT -$330mn, 11.26 days ADV",
+        "SHFL +$405mn, 7.11 days ADV",
+        "UTCEM +$10mn; NTPC, PWGR, TATA -$1mn each",
+        "HDFCB -$7mn, ICICIBC -$9mn, RELIANCE -$8mn"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Other coverage-adjacent",
+    "bullets": [
+     {
+      "text": "PhillipCapital: a steady copper rise expands wire margins via inventory gains, while sharp moves either way contract them, evidenced by Havells.",
+      "source": "PhillipCapital - When copper calls the shots: Wires: A steady climb rewards; a sharp swing either side hurts",
+      "received": "12:14",
+      "detail": {
+       "summary": "Wire margins respond to the speed of copper moves, not just direction. Steady rises give inventory gains; rapid rises, and falls via dealer destocking and costly inventory liquidation, compress margins. Overlapping external events make the effect hard to isolate.",
+       "points": [
+        "Havells 1QFY23: Cu -4.72%, C&W EBIT margin down 830bps YoY to 7.3%",
+        "2QFY23: Cu -18.38%, margins compressed on inventory liquidation",
+        "Normalised C&W margin 10-11%"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Avendus initiates Zetwerk at BUY, TP Rs253 on 35x Sept-28 PE; manufacturing EBIT margin seen rising from 4.1% to 7.5% by FY29E.",
+      "source": "Avendus - Initiating Coverage: Zetwerk Manufacturing Businesses (Rating: BUY, TP: Rs. 253) (more in Outlook)",
+      "received": "06:48",
+      "detail": {
+       "summary": "Avendus sees strong Energy segment visibility, with US transformers delivered in about 2 years against a market lead time near 4 years, plus defence and railway orders in precision/EMS. It forecasts FY29E PAT of Rs13.5bn.",
+       "points": [
+        "Manufacturing revenue CAGR 33% FY26-29E",
+        "Energy ~70% of manufacturing revenue; order inflow ~40% growth",
+        "Precision/EMS revenue +48% FY26-29E",
+        "Revenue/EBITDA +27%/+68% FY26-29E"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   }
+  ],
+  "quiet": []
+ },
+ "global": {
+  "ai_semis": [
+   {
+    "text": "TSMC November revenue NT$562bn, +64% YoY and -4% MoM on AI/HPC demand; GS stays Buy.",
+    "source": "GS Daily - TSMC Nov revenues +64% on AI HPC demand"
+   },
+   {
+    "text": "AI funding worries weighed on US tape: Nscale paused its $45bn Anthropic-linked West Virginia data-centre hub citing a financing gap; Blue Owl halted a Stack APAC sale.",
+    "source": "GS Daily - US overnight / GS Sales Note"
+   },
+   {
+    "text": "Broadcom pared gains after a strong beat and FY27 guidance raise as all US sectors fell over 1%, first time since April 2025.",
+    "source": "GS Daily - US overnight"
+   }
+  ],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": null
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ }
+}
