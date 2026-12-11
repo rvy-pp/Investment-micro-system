@@ -107,6 +107,13 @@ STEPS = [
     # second morning double-click is for.
     ("flow series",       ["packages/adapters/flow_series.py", "--load"],     False),
     ("market regime",     ["packages/score/regime.py", "--persist"],          False),
+    # Power tab tracking (2026-12-11, PM: "track all three"): Nuvama's daily
+    # power file out of Outlook (demand + IEX; CUMULATIVE from Apr-22, so a
+    # morning before the ~09:15 IST mail just re-loads yesterday's and loses
+    # nothing) and the FBIL 10Y par yield over the last 30 days. Own table
+    # power_series, never `prices`. Not in SKIP_IF_DONE: a later double-click
+    # is what picks up the morning's mail.
+    ("power watch",       ["packages/adapters/power_watch.py", "--all"],      False),
     # Flows F2 (2026-09-04): the full F&O universe's OI/volume + cash
     # deliveries, sector-mapped — feeds the Flows tab's bubble tape and
     # review/sector_flows.py. --map is one request (roster + N500 industries,

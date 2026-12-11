@@ -665,6 +665,122 @@ def clear_override(override_id: int) -> None:
     conn.commit()
     conn.close()
 
+def power_watch() -> dict:
+    """The Power tab's three tracked series: demand, IEX price, India 10Y.
+
+    PM 2026-12-10 / 11: "2 major things we track: india interest rates and
+    power demand", then, after IEX was tested, "track all three". Reads
+    `power_series` (packages/adapters/power_watch.py), never `prices`.
+
+    TRACKED, NOT SIZED. The sensitivity test (weekly, Apr-23..Dec-26, the 12
+    power names on Nifty + each factor) found nothing usable: demand and the
+    10Y add <=4% R2 over Nifty; IEX moves every name the same way but JSW
+    Energy, the merchant earner, not at all. So no beta is served, and the
+    note says so on every render.
+
+    YoY IS MEASURED 364 DAYS BACK, not one calendar year: same weekday, so a
+    Sunday is never set against a Monday (demand runs ~6% lower on Sundays).
+    """
+    conn = connect()
+    try:
+        have = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' "
+                            "AND name='power_series'").fetchone()
+        if not have:
+            return {"state": "no_data", "note": "power_series not created yet: "
+                    "run packages/adapters/power_watch.py --all"}
+        raw = {}
+        for r in conn.execute("SELECT series_id, date, value, source FROM power_series "
+                              "ORDER BY series_id, date"):
+            raw.setdefault(r["series_id"], []).append((r["date"], r["value"], r["source"]))
+    finally:
+        conn.close()
+    if not raw:
+        return {"state": "no_data", "note": "power_series is empty"}
+
+    D = _dt.date.fromisoformat
+
+    def avg(series: dict, end: "_dt.date", n: int):
+        vals = [series.get((end - _dt.timedelta(days=k)).isoformat()) for k in range(n)]
+        vals = [v for v in vals if v is not None]
+        return sum(vals) / len(vals) if len(vals) >= max(1, n - 1) else None
+
+    def daily(sid):
+        return {d: v for d, v, _ in raw.get(sid, [])}
+
+    START = "2023-04-01"                      # first date with a year-ago for demand
+    energy, iex, peak, y10 = (daily("demand_energy_mu"), daily("iex_dam_rs_kwh"),
+                              daily("demand_peak_mw"), daily("india_10y_par"))
+    dem = {"d7": [], "d28": []}
+    iexs = {"now": [], "ago": []}
+    for d in sorted(energy):
+        if d < START:
+            continue
+        t, a = D(d), D(d) - _dt.timedelta(days=364)
+        for key, n in (("d7", 7), ("d28", 28)):
+            x, y = avg(energy, t, n), avg(energy, a, n)
+            if x is not None and y:
+                dem[key].append({"d": d, "v": round((x / y - 1) * 100, 2)})
+        x, y = avg(iex, t, 7), avg(iex, a, 7)
+        if x is not None:
+            iexs["now"].append({"d": d, "v": round(x, 3)})
+        if y is not None:
+            iexs["ago"].append({"d": d, "v": round(y, 3)})
+    rates = [{"d": d, "v": round(v, 3)} for d, v in sorted(y10.items()) if d >= "2023-01-01"]
+
+    def row(label, unit, series_pts, fmt_dp, src, kind="level"):
+        if not series_pts:
+            return {"label": label, "unit": unit, "last": None}
+        last = series_pts[-1]
+        idx = {p["d"]: p["v"] for p in series_pts}
+
+        def back(days):
+            t = D(last["d"]) - _dt.timedelta(days=days)
+            # nearest earlier print within a week: the 10Y before the first
+            # daily top-up is WEEKLY (power_watch.load_fbil), so 6 days missed
+            for k in range(8):
+                v = idx.get((t - _dt.timedelta(days=k)).isoformat())
+                if v is not None:
+                    return v
+            return None
+        out = {"label": label, "unit": unit, "last": last["v"], "date": last["d"],
+               "source": src, "dp": fmt_dp, "kind": kind}
+        for key, days in (("w1", 7), ("w4", 28), ("y1", 364)):
+            b = back(days)
+            out[key] = None if b is None else round(last["v"] - b, 3)
+        return out
+
+    peak_pts = [{"d": d, "v": v} for d, v in sorted(peak.items())]
+    rows = [
+        row("Demand growth, 7d avg energy met, YoY", "%", dem["d7"], 1, "nuvama", "pp"),
+        row("Demand growth, 28d avg, YoY", "%", dem["d28"], 1, "nuvama", "pp"),
+        row("Peak demand met (daily max)", "MW", peak_pts, 0, "nuvama"),
+        row("IEX day-ahead, 7d avg", "Rs/kWh", iexs["now"], 2, "nuvama"),
+        row("India 10Y G-sec par yield (FBIL)", "%", rates, 2, "fbil", "bp"),
+    ]
+    today = _dt.date.today()
+    stale = []
+    for r in rows:
+        if r.get("date") and (today - D(r["date"])).days > 5:
+            stale.append(f"{r['label']}: last {r['date']}")
+    return {
+        "state": "live",
+        "rows": rows,
+        "demand": dem, "iex": iexs, "rates": rates,
+        "stale": stale,
+        "note": ("Tracked, not sized. A weekly test of the 12 power names against "
+                 "these three factors (Apr-2023 to Dec-2026, net of the Nifty) found "
+                 "no usable sensitivity: demand and the 10Y explain at most 4% of "
+                 "weekly moves, and IEX moves every name the same way except JSW "
+                 "Energy, the clearest merchant earner. Read them as context."),
+        "sources": {
+            "nuvama": "Nuvama daily power file (Grid-India energy met, peak, IEX "
+                      "DAM), arrives ~09:15 IST, data to T-2",
+            "fbil": "FBIL G-sec par yield, tenor 10, semi-annual; published each "
+                    "business day",
+        },
+    }
+
+
 def cement_watch() -> dict:
     """IndiaMART day-to-day cement ask move, for the Overview banner.
 
@@ -949,6 +1065,9 @@ SECTORS = [
         # group is written. Do NOT give `power` a peer group to make the tab
         # look finished — that is the day the model exists, not before.
         "peer_groups": [],
+        # Demand, IEX day-ahead and the India 10Y, tracked daily (PM
+        # 2026-12-11). Display only, from power_series; see power_watch().
+        "power_watch": True,
         # The fuel complex, as context. Seaborne thermal coal is the input
         # that reaches the imported-coal plants (Mundra x2, Ratnagiri); the
         # Coal India realisation series are the domestic linkage price; brent
@@ -1288,6 +1407,8 @@ def sector_detail(sector_id: str, est_date: str | None = None) -> dict:
             "price_chart": price_chart,
             # cement_watch() opens its own connection, hence after conn.close()
             "watch": cement_watch() if spec.get("watch") else None,
+            # demand / IEX / India 10Y (PM 2026-12-11); its own table, own conn
+            "power_watch": power_watch() if spec.get("power_watch") else None,
             # consensus_panel() likewise
             "estimates": (consensus_panel(spec["id"], est_date)
                           if spec.get("estimates") else None),

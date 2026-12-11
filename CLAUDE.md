@@ -4200,6 +4200,44 @@ file was a re-download of Morgan Stanley's JSW Energy model.
 - **`move_check.SIBLINGS` gained TATA**: an all-caps "TATA POWER" or "TATA
   MOTORS" subject line matched Tata Steel's token. Tested both ways.
 
+### Demand, IEX and the India 10Y — tracked on the Power tab (2026-12-11)
+
+PM: *"2 major things we track: india interest rates and power demand. You
+will find mahir mudra from nuvama's excel for the daily demand. fetch rates
+from a single source"*, then, after the test below, *"Yes, track all three"*.
+`packages/adapters/power_watch.py` (selftest 12) writes **`power_series`**
+(its own table, never `prices`); `engine.power_watch()` rides
+`/api/sector?id=power` as `power_watch`, so the vault copy needed no new
+route; app.html draws a table (last, 1w, 4w, 1y) and three charts with a
+6M/1Y/2Y/ALL picker above the coal chart. refresh.py step `power watch`.
+- **Demand and IEX** come from Mahir Moondra's Nuvama "Daily Power Demand"
+  mail (and "Weekly Power Demand"), attachment "Power demand Supply ...
+  Final.xlsx", saved through Outlook COM by reusing `outlook_pack.PS` with
+  this mail's subject, prefix and file name substituted (a guard refuses if
+  those markers move). **The file is cumulative from 2022-04-01**, so a run
+  before the ~09:15 IST mail just reloads yesterday's and loses nothing; no
+  in-process retry. It lands in `data/staging/power/`, which git ignores:
+  broker content, public remote. Data runs to T-2. Sheet `Daily`, dates
+  across columns; **"Energy Met (MU)" appears twice and the second is a
+  #REF! growth row**, so the parser takes the FIRST occurrence (the first
+  analysis read demand growth of −1,537% off the second).
+- **The 10Y is FBIL's par yield, tenor 10, semi-annual** (RBI's benchmark
+  administrator, no login). investing.com 403s, worldgovernmentbonds refuses
+  a non-browser origin, FRED is monthly. **FBIL's public date list lags about
+  a week** (on 11-Dec it ended at 04-Dec while 07..10-Dec downloaded), so the
+  daily top-up PROBES every weekday of the last 30 days; an unlisted day that
+  answers HTTP 500 is "not out yet", never a failure. History before
+  2026-11-11 is WEEKLY (`--fbil --since 2023-01-01 --weekly`), one print per
+  ISO week; the chart reads the same and it spared ~1,000 requests.
+- **YoY is 364 days back**, so a Sunday is never set against a Monday.
+- **Tracked, not sized.** Weekly returns of the 12 power names (8 utilities
+  plus Inox Wind, Suzlon, Waaree, Premier), Apr-23..Dec-26, on Nifty + the
+  change in each factor, HAC t: demand and the 10Y add at most 4% of R² over
+  Nifty; IEX moves all 12 the same way (t ~2 on NHPC, Tata Power, NTPC,
+  Waaree, +0.5–0.9% per +10% IEX) but JSW Energy, the merchant earner, not at
+  all, so it reads as sector sentiment. No beta is served and the page says so.
+  The test scripts were scratch and are not in the repo.
+
 ## Sector positioning in the daily review — `sector_oi.py` (2026-11-20)
 
 PM: *"an analysis on each sector, looking at the OI in the daily review? Not

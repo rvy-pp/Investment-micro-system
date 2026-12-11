@@ -2821,6 +2821,114 @@ async function drawCementAsks(availW, H){
     + 'no history before capture began and none can be backfilled.</p>';
 }
 
+/* ------- the Power tab's tracked series: demand, IEX, India 10Y -------
+   PM 2026-12-10/11: "2 major things we track: india interest rates and power
+   demand", then "track all three" once IEX was tested. Payload is
+   engine.power_watch(), riding /api/sector?id=power, so the vault copy needed
+   no new route. TRACKED, NOT SIZED: the sensitivity test found nothing to size
+   on, and the note under the table says so on every render. Three charts with
+   one span picker, because the three read together (a demand slowdown, the
+   exchange price, the discount rate). */
+let PW_DATA = null, PW_SPAN = '2y';
+const PW_SPANS = [['6m', 183], ['1y', 365], ['2y', 730], ['all', 0]];
+
+function powerWatchHtml(pw){
+  if (!pw) return '';
+  if (pw.state !== 'live')
+    return `<p class="note hint" style="color:var(--warn)">Power tracking unavailable: ${esc(pw.note || pw.state)}</p>`;
+  PW_DATA = pw;
+  const sgn = (v, dp) => (v >= 0 ? '+' : '') + v.toFixed(dp);
+  const chg = (r, v) => {
+    if (v == null) return '<td class="n flat">—</td>';
+    // demand rows are already %: their change is in pp; the 10Y's in bp
+    const txt = r.kind === 'bp' ? sgn(v * 100, 0) + 'bp'
+              : r.kind === 'pp' ? sgn(v, 1) + 'pp'
+              : (r.unit === 'MW' ? (v >= 0 ? '+' : '') + fmtNum(v) : sgn(v, r.dp));
+    const col = v > 0 ? 'var(--up)' : v < 0 ? 'var(--down)' : 'var(--faint)';
+    return `<td class="n" style="color:${col}">${esc(txt)}</td>`;
+  };
+  const rows = pw.rows.map(r => r.last == null
+    ? `<tr><td>${esc(r.label)}</td><td class="n flat" colspan="6">no data</td></tr>`
+    : `<tr><td>${esc(r.label)}</td>
+        <td class="n"><b>${r.unit === 'MW' ? fmtNum(r.last) : r.last.toFixed(r.dp)}</b>
+          <span class="flat">${r.unit === '%' ? '%' : ' ' + esc(r.unit)}</span></td>
+        ${chg(r, r.w1)}${chg(r, r.w4)}${chg(r, r.y1)}
+        <td class="k">${esc(r.date)}</td><td class="k flat">${esc(r.source)}</td></tr>`).join('');
+  const stale = (pw.stale || []).length
+    ? `<p class="note" style="color:var(--warn)">⚠ stale: ${pw.stale.map(esc).join(' · ')}</p>` : '';
+  const spans = PW_SPANS.map(([k]) =>
+    `<button class="btab${k === PW_SPAN ? ' on' : ''}" data-pwspan="${k}">${k.toUpperCase()}</button>`).join('');
+  return `<h2>Power demand, IEX price and the India 10Y</h2>
+    ${stale}
+    <div class="scroll"><table><thead><tr><th>series</th><th class="n">last</th>
+      <th class="n">1w</th><th class="n">4w</th><th class="n">1y</th><th>as of</th><th>source</th>
+    </tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="note">${esc(pw.note)}</p>
+    <p class="note hint">Demand and IEX: ${esc(pw.sources.nuvama)}. 10Y: ${esc(pw.sources.fbil)}.
+      Year-on-year is set 364 days back, so a Sunday is never compared with a Monday.</p>
+    <div class="btabs" style="margin:6px 0">${spans}</div>
+    <div id="pw-box"></div>`;
+}
+
+function drawPowerWatch(){
+  const box = document.getElementById('pw-box');
+  if (!box || !PW_DATA) return;
+  const pw = PW_DATA;
+  const days = (PW_SPANS.find(s => s[0] === PW_SPAN) || [0, 0])[1];
+  const all = pw.demand.d7.map(p => p.d).concat(pw.rates.map(p => p.d)).sort();
+  const end = all[all.length - 1];
+  const from = days ? new Date(Date.parse(end) - days * 864e5).toISOString().slice(0, 10) : '0000';
+  const cut = pts => pts.filter(p => p.d >= from);
+  const availW = Math.max(560, (document.getElementById('s-sector').clientWidth || 900) - 8);
+  const H = 240;
+
+  const one = (id, title, unit, series, fmtV, zero) => {
+    series = series.filter(s => s.pts.length > 1);
+    if (!series.length) return `<h3>${esc(title)}</h3><div class="hint">no data in this span</div>`;
+    const ds = [...new Set(series.flatMap(s => s.pts.map(p => p.d)))].sort();
+    let lo = Infinity, hi = -Infinity;
+    for (const s of series) for (const p of s.pts){ if (p.v < lo) lo = p.v; if (p.v > hi) hi = p.v; }
+    if (zero){ lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+    const step = niceCeil((hi - lo || 1) / 4);
+    const yLo = Math.floor(lo / step) * step, yHi = Math.ceil(hi / step) * step;
+    const ticks = [];
+    for (let v = yLo; v <= yHi + 1e-9; v += step) ticks.push(+v.toFixed(6));
+    const xDom = [Date.parse(ds[0]), Date.parse(ds[ds.length - 1])];
+    const every = Math.max(1, Math.ceil(ds.length / 6));
+    const xTicks = ds.filter((_, i) => i % every === 0);
+    return '<div class="lgd">' + series.map(s =>
+        '<span><i style="border-top-color:' + inkOf(s.slot) + '"></i>' + esc(s.label) + '</span>').join('')
+      + '</div>' + lineChart({id: id, w: availW, h: H, series: series, yLo: yLo, yHi: yHi,
+        ticks: ticks, fmtY: v => (Math.abs(step) < 1 ? v.toFixed(step < 0.1 ? 2 : 1) : String(Math.round(v))),
+        fmtV: fmtV, xDom: xDom, xTicks: xTicks, allDates: ds, axisLabel: esc(title) + ' · ' + esc(unit)});
+  };
+
+  box.innerHTML =
+      one('pwdem', 'Power demand growth, energy met YoY', '%', [
+        {label: '7-day avg', slot: 1, pts: cut(pw.demand.d7)},
+        {label: '28-day avg', slot: 2, pts: cut(pw.demand.d28)}],
+        v => (v >= 0 ? '+' : '') + v.toFixed(1) + '%', true)
+    + one('pwiex', 'IEX day-ahead price, 7-day avg', 'Rs/kWh', [
+        {label: 'this year', slot: 1, pts: cut(pw.iex.now)},
+        // not dashed: a dash means PROJECTED in lineChart, and this is observed
+        {label: 'same dates a year earlier', slot: 4, pts: cut(pw.iex.ago)}],
+        v => '₹' + v.toFixed(2))
+    + one('pwy10', 'India 10Y G-sec par yield (FBIL)', '% semi-annual', [
+        {label: '10Y', slot: 3, pts: cut(pw.rates)}],
+        v => v.toFixed(2) + '%');
+  for (const id of ['pwdem', 'pwiex', 'pwy10']) wireChart(id);
+}
+
+// Wired once per loadSector, outside drawPowerWatch, which redraws on every click.
+function wirePowerSpans(){
+  for (const b of document.querySelectorAll('[data-pwspan]'))
+    b.addEventListener('click', () => {
+      PW_SPAN = b.dataset.pwspan;
+      for (const o of document.querySelectorAll('[data-pwspan]')) o.classList.toggle('on', o === b);
+      drawPowerWatch();
+    });
+}
+
 let PAIR_RO = null, PAIR_W = 0, PAIR_BUSY = false, PAIR_FIX = 0;
 
 function pairWidth(){
@@ -6475,9 +6583,12 @@ async function loadSector(){
       </ol>
     </details>`;
 
+  PW_DATA = null;   // a sector without the block must not keep Power's
+  const powerHtml = powerWatchHtml(d.power_watch);
   $('#s-sector').innerHTML = `
     ${buildNote}
     ${estHtml}
+    ${powerHtml}
     ${chartHtml}
     ${watchHtml}
     <h2>${esc(d.label)} inputs · ${d.n_priced}/${d.n_total} priced</h2>
@@ -6494,6 +6605,7 @@ async function loadSector(){
   // After insertion — the hover layer needs the SVG in the DOM. (`unc` above
   // was also built-but-never-rendered until the chart landed here.)
   if (chartHtml) wireChart('sectorpx');
+  if (PW_DATA){ drawPowerWatch(); wirePowerSpans(); }
   if (ESTV) wireEstScatter();
   // The history picker: a changed date refetches the whole sector view with
   // est_date, so table, scatter, BBG re-mark and drift all replay together.

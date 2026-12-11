@@ -778,6 +778,20 @@ CREATE INDEX IF NOT EXISTS idx_concall_entity
 -- Flows never sets direction and never enters scoring — this table is read
 -- by the API for display and by the review layer later, nothing else.
 -- ---------------------------------------------------------------------------
+-- Power tab tracking (2026-12-11): demand, IEX day-ahead, India 10Y. Display
+-- only, never `prices`. Also created on connect by adapters/power_watch.py
+-- (its DDL is the one in force; keep the two identical).
+CREATE TABLE IF NOT EXISTS power_series (
+    series_id    TEXT NOT NULL,   -- demand_energy_mu | demand_peak_mw | iex_dam_rs_kwh | india_10y_par
+    date         TEXT NOT NULL,   -- the day the value describes
+    value        REAL NOT NULL,
+    source       TEXT NOT NULL,   -- 'nuvama' | 'fbil'
+    source_note  TEXT NOT NULL CHECK (length(trim(source_note)) > 0),
+    captured_at  TEXT NOT NULL,
+    PRIMARY KEY (series_id, date),
+    CHECK (date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')
+) STRICT;
+
 CREATE TABLE IF NOT EXISTS flow_series (
     series_id    TEXT NOT NULL,             -- 'sp500'|'sox'|'igv'|'gold'|'ust10y'
     date         TEXT NOT NULL,             -- US trading day
