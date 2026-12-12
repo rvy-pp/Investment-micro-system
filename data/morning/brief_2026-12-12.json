@@ -1,0 +1,449 @@
+{
+ "date": "2026-12-12",
+ "generated_at": "2026-12-12T08:11:11",
+ "mail": {
+  "window": "24h to 08:07 IST",
+  "n_scanned": 69,
+  "sectors": [
+   {
+    "sector": "Non-ferrous",
+    "bullets": [
+     {
+      "text": "Vedanta to invest Rs80,000cr in Rajasthan to double Hindustan Zinc capacity, per press report carried in Kotak's daily.",
+      "source": "Kotak — Basic materials - daily news and prices",
+      "received": "08:53",
+      "detail": {
+       "summary": "Kotak's daily links an Economic Times report that Vedanta will put Rs80,000cr into Rajasthan to double Hindustan Zinc capacity. The mail carries the headline only, with no timeline, funding split or Kotak view.",
+       "points": [
+        "Rs80,000cr Rajasthan investment",
+        "Aim: double Hindustan Zinc capacity",
+        "Headline link only; no phasing or funding detail",
+        "No Kotak commentary in the mail"
+       ],
+       "read": "snippet"
+      }
+     },
+     {
+      "text": "LME zinc fell 2.58% to $3,457/t, aluminium 2.06% to $2,755/t and copper 1.95% to $12,115.50/t on Thursday; Al backwardation ~$200/t.",
+      "source": "Emkay — Daily Commodity Market Report: Gold extends weakness as Fed signals more hikes in 2027, copper and zinc slide",
+      "received": "10:34",
+      "detail": {
+       "summary": "Broad LME selling on a stronger dollar after the Fed's 25bps hike and signal of 50bps more in 2027. Zinc led the decline. Aluminium sits in steep backwardation, signalling tight prompt supply, while exchange inventories fell a net 9,224t.",
+       "points": [
+        "Zinc -2.58%, $3,457/t",
+        "Aluminium -2.06%, $2,755/t; backwardation ~$200/t",
+        "Copper -1.95%, $12,115.50/t; called most vulnerable",
+        "MCX zinc Rs352.10 (-1.12%), aluminium Rs299.55 (-0.86%)",
+        "Global inventories -9,224t; aluminium +261t"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak estimates VEDL could drop from Large Cap to Mid Cap in AMFI's January reclassification, with a cut-off at December end.",
+      "source": "Kotak — [Kotak] AMFI Categorization Changes Estimates",
+      "received": "15:09",
+      "detail": {
+       "summary": "Kotak derivatives estimates the half-yearly AMFI recategorisation due around the first week of January. VEDL is listed among possible Large-to-Mid downgrades. Estimates can shift because the cut-off date is December end.",
+       "points": [
+        "VEDL: Large Cap to Mid Cap, possible downgrade",
+        "AMFI update expected first week of January",
+        "Top 100 by six-month average market cap are Large Cap",
+        "Cut-off at December end, so estimates can change"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Steel",
+    "bullets": [
+     {
+      "text": "Kotak upgrades Tata Steel to BUY from ADD at unchanged FV Rs200; sees 3QFY27E margins up Rs2,500-3,500/t qoq, pecking order SAIL>TATA>JINDAL>JSTL.",
+      "source": "Kotak — [Kotak] Metals & Mining: Steel margins set for a strong 2H in FY2027E",
+      "received": "09:19",
+      "detail": {
+       "summary": "Front-ended Aug-Oct price hikes lift 3QFY27 margins, and easing coking coal plus a lagged price realisation keep 4QFY27 on an uptrend. Kotak raises steel EBITDA estimates and sees the group above consensus. The recent correction and underperformance make Tata's risk-reward attractive.",
+       "points": [
+        "EBITDA estimates +2-4% on average; now 5-6% above consensus for FY27/28E",
+        "Tata at 5.8x FY28E EV/EBITDA",
+        "Domestic HRC/rebar prices +12% qoq in 3QFY27; rebar off 6-7% from October peak",
+        "HRC at ~6-7% premium to import parity, implying marginal price correction",
+        "Spot HCC down 10% from September peak; NMDC FY27-28E EBITDA cut 2-7.5%"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "SAIL OFS (Govt, 3.5% plus 3.5% greenshoe) was 6.74x subscribed on Day 1 at Rs148 floor; Govt to exercise the full greenshoe.",
+      "source": "UBS — UBS INDIA - SAIL GoI Divestment; Kotak — Basic materials - daily news and prices",
+      "received": "09:15",
+      "detail": {
+       "summary": "UBS calls the OFS technically negative near term given the material discount and potential for substantial share supply. It argues that strong H1 margins and Q3 margin guidance point to upside to its earnings estimates. Kotak's daily notes the Day 1 subscription and the full greenshoe exercise.",
+       "points": [
+        "Floor Rs148, 8.8% below the 9 Dec close",
+        "Up to 7% stake: 3.5% base plus 3.5% greenshoe",
+        "Day 1 subscription 6.74x; full greenshoe to be exercised",
+        "UBS keeps Sell, PT Rs170 unchanged",
+        "Fresh shorts built in SAIL futures on Thursday"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "MS: Indian HRC at Rs62.8K/t (-1% WoW, +9% since end-July), ~8% above import parity; spot spreads seen peaking, limiting further upside.",
+      "source": "Morgan Stanley — PULSE: India Materials: India Steel Tracker",
+      "received": "11:10",
+      "detail": {
+       "summary": "Supply should pick up as production recovers after seasonal shutdowns and new capacity ramps, easing tightness. With Chinese steel prices expected range-bound and the safeguard duty extension already priced in, MS thinks spreads are near their peak. It expects stock performance to differentiate on volume growth.",
+       "points": [
+        "Secondary rebar Rs50.4K/t, +4% WoW and +15% since end-July",
+        "China CFR iron ore ~US$91/t, -2% WoW",
+        "Australian HCC steady at US$255/t, +18% since end-July",
+        "Spreads -1% WoW, ~46% above mid-December lows",
+        "Steel stocks +5% YTD MCAP-weighted vs Sensex -2%"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Cement",
+    "bullets": [
+     {
+      "text": "Shree Cement to invest Rs10,000cr in Rajasthan over three years, per press report in Kotak's daily.",
+      "source": "Kotak — Basic materials - daily news and prices",
+      "received": "08:53",
+      "detail": {
+       "summary": "Kotak's daily links an Economic Times report that Shree Cement will pump Rs10,000cr into Rajasthan over three years. The mail carries only the headline, with no capacity, product or funding detail.",
+       "points": [
+        "Rs10,000cr capex, Rajasthan",
+        "Spread over three years",
+        "Headline link only; no capacity or funding detail"
+       ],
+       "read": "snippet"
+      }
+     },
+     {
+      "text": "Kotak estimates Ambuja (ACEM) could be downgraded from Large Cap to Mid Cap in AMFI's January reclassification.",
+      "source": "Kotak — [Kotak] AMFI Categorization Changes Estimates",
+      "received": "15:09",
+      "detail": {
+       "summary": "Kotak derivatives lists ACEM among possible Large-to-Mid Cap downgrades in the half-yearly AMFI review due around the first week of January. The mail notes the list can change as the cut-off date is December end.",
+       "points": [
+        "ACEM: Large Cap to Mid Cap, possible downgrade",
+        "AMFI update expected first week of January",
+        "Cut-off at December end, so estimates can change"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak estimates Dalmia Bharat (DALBHARA) could be downgraded from Mid Cap to Small Cap in AMFI's January reclassification.",
+      "source": "Kotak — [Kotak] AMFI Categorization Changes Estimates",
+      "received": "15:09",
+      "detail": {
+       "summary": "Kotak derivatives lists DALBHARA among 14 possible Mid-to-Small Cap downgrades in the half-yearly AMFI review. The classification update is expected around the first week of January, and the list can shift with the December-end cut-off.",
+       "points": [
+        "DALBHARA: Mid Cap to Small Cap, possible downgrade",
+        "Mid Cap is rank 101-250 by six-month average market cap",
+        "AMFI update expected first week of January"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Mining",
+    "bullets": [
+     {
+      "text": "Kotak cuts NMDC EBITDA 2-7.5% for FY27-28E on lower iron ore price assumptions; Simandou ramp-up (~23mt YTD CY26) pressures prices.",
+      "source": "Kotak — [Kotak] Metals & Mining: Steel margins set for a strong 2H in FY2027E",
+      "received": "09:19",
+      "detail": {
+       "summary": "In its steel note Kotak cuts NMDC EBITDA estimates on lower iron ore price assumptions. It expects iron ore to stay under pressure from the Simandou ramp-up amid weak Chinese demand. Chinese blast furnace utilisation is ~89% in October and ~86% in November.",
+       "points": [
+        "NMDC EBITDA cut 2-7.5% for FY2027-28E",
+        "Driver: lower iron ore price assumptions",
+        "Simandou ~23mt YTD CY26 keeps ore under pressure",
+        "China BF utilisation ~89% Oct, ~86% Nov 2026"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Coal India bags a Rs80bn solar project with battery storage, per Elara's Stinger.",
+      "source": "Elara — Elara Stinger: India powers global medical AI innovation, but foreign firms reap IP gains - Initiating Coverage: Ather Energy (Buy INR 2,450)",
+      "received": "10:45"
+     },
+     {
+      "text": "Coal India signed a pact with Canada's Kinterra to explore nickel mine investment, per press reports.",
+      "source": "Kotak — Basic materials - daily news and prices",
+      "received": "08:53"
+     }
+    ]
+   },
+   {
+    "sector": "EMS",
+    "bullets": [
+     {
+      "text": "Kaynes Technology fell 8% in the week to 10-Dec, among the largest losers on Kotak's covered-stock list.",
+      "source": "Kotak — [Kotak] Strategy - Friday Flash: Higher rates cap gains",
+      "received": "13:42",
+      "detail": {
+       "summary": "Kotak's weekly flash shows global equities weak on Fed tightening signals and AI-buildout worries. Kaynes was one of the three largest losers among covered stocks. Other losers were Berger Paints and IGI, both -8%.",
+       "points": [
+        "Kaynes -8% for the week ending 10-Dec",
+        "Largest gainers: Ola Electric +17%, KPIT +13%",
+        "FPI outflow US$273mn, DII inflow US$2bn for the week"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Dixon was listed among Thursday's fresh shorts in futures, alongside SAIL, Reliance and Mphasis.",
+      "source": "UBS — UBS INDIA - China produces 1/3 of everything I ... SAIL GoI Divestment I ... MEESHO/MPHASIS Bocks",
+      "received": "09:15",
+      "detail": {
+       "summary": "UBS sales commentary on derivatives lists Dixon in fresh shorts on a day Nifty fell 0.9%. This is a positioning data point from a sales desk, not research.",
+       "points": [
+        "Fresh shorts: SAIL, RELIANCE, DIXON, MOTHERSO, MPHL",
+        "Nifty 25,719, -0.9%"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "54% of mainline smartphone retailers report a post-Diwali sales dip on repeated price hikes, though 67% report higher ASPs (Counterpoint).",
+      "source": "Nomura — India Consumer Durables and EMS: Ashwini Vaishnaw shows what India has mastered (+2 more in Outlook)",
+      "received": "09:21",
+      "detail": {
+       "summary": "A Counterpoint survey finds half of retailers had lower festive volumes than a year ago because of multiple price hikes. ASPs still rose, and interest held across premium and entry or mid-range models. The same mail notes Foxconn is considering AI server production in India and Adani-Jabil are working on data-centre equipment.",
+       "points": [
+        "54% of retailers saw a post-festival sales dip",
+        "67% report higher ASPs than last year",
+        "60% saw more premium enquiries; 61% more entry and mid-range",
+        "Foxconn AI servers under consideration; Adani-Jabil AI hardware"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "Adani subsidiaries signed 25-year PPAs with Powerpulse Trading at Rs2.70/kWh for solar and Rs3.80/kWh for wind.",
+      "source": "CLSA — CLSA India Research - India IT (Morning Headlines)",
+      "received": "08:51",
+      "detail": {
+       "summary": "CLSA's headlines attribute the PPAs to Adani Energy step-down subsidiaries. UBS media news tags the same item as Adani Green, so the entity needs checking. Powerpulse Trading is the counterparty for both.",
+       "points": [
+        "Solar Rs2.70/kWh, wind Rs3.80/kWh",
+        "Tenor 25 years; counterparty Powerpulse Trading Solutions",
+        "UBS tags it ADANIGR; CLSA says Adani Energy"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Nuvama: India BESS pipeline to grow 13x to 198GWh, with Waaree and Premier among the day's gainers.",
+      "source": "Nuvama — Nuvama Daily | ... Sector Updates: AMC Monthy; New Energy || Bulk/ Block Deals",
+      "received": "09:15",
+      "detail": {
+       "summary": "After a call with S&P Global's Gauri Jauhar, Nuvama sees government support driving storage growth. It notes India's green stocks outperformed despite weak returns.",
+       "points": [
+        "BESS pipeline 13x to 198GWh",
+        "FY27 BESS allocation up 10x to INR10bn; VGF covers 92GWh",
+        "Standalone BESS tariff -86% over 2022-25",
+        "Gainers: RIL, Waaree, Premier, SWSOLAR"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "IT / AI-tech",
+    "bullets": [
+     {
+      "text": "CLSA downgrades TCS, Infosys, HCL Tech and TechM from Hold to Underperform, and Persistent from OPF to Hold, with no estimate or TP changes.",
+      "source": "CLSA — CLSA India Research - India IT (also IT HAMMER, CLSA sales)",
+      "received": "08:51",
+      "detail": {
+       "summary": "CLSA's Sumeet Jain argues the recent IT rally is narrative-driven, not fundamentals-driven. He expects 1-2 years of revenue deflation in the legacy business of large IT companies. Estimates and TPs are unchanged, so the downgrades rest on stretched valuations.",
+       "points": [
+        "TCS, INFO, HCLT, TECHM: Hold to Underperform",
+        "PSYS: High-conviction Outperform to Hold",
+        "Coforge stays High-conviction Outperform; Hexaware stays Outperform",
+        "Sees downside risk to his and consensus estimates"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "JPM raises Persistent PT to INR6,900 from 6,400 (OW), baking in Nagarro for 2-8% FY28-29 EPS upgrades, with target PE cut to 29x.",
+      "source": "JPM — India Daily: Persistent Systems: Execution machine needs to keep on running - Bake in Nagarro acquisition",
+      "received": "08:34",
+      "detail": {
+       "summary": "JPM now includes the Nagarro acquisition in estimates from FY28. The deal is EPS-accretive from year one even after amortisation, debt cost and QIP dilution. The PE falls to 29x from 30x because long-term growth is lower on a larger combined business, and the PT rolls forward to Mar'28.",
+       "points": [
+        "EPS upgrades 2-8% over FY28-29E",
+        "PT INR6,900 from INR6,400; OW kept",
+        "Target PE 29x from 30x",
+        "Includes QIP dilution, finance cost, spot FX"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Mphasis block: BCP Topco sold 22.6mn shares at Rs2,450.1, about $599m, and the stock was flagged as a fresh short in futures.",
+      "source": "UBS — UBS INDIA - ... MEESHO/MPHASIS Bocks ... (+2 more in Outlook)",
+      "received": "09:15",
+      "detail": {
+       "summary": "The largest block on Thursday was Mphasis at about $599m, with the seller BCP Topco IX. Mutual funds, insurers and foreign banks took the stock. UBS derivatives commentary lists MPHL among fresh shorts, while INFO and TECHM saw long unwinding.",
+       "points": [
+        "BCP Topco IX sold 22.6mn at Rs2,450.1",
+        "Buyers: ICICI Pru MF 2.7mn, BNP Arbitrage 2.3mn, SocGen 2.1mn",
+        "MPHL under fresh shorts; INFO, TECHM long unwinding",
+        "Nifty IT -2% on Thursday"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Macro & strategy",
+    "bullets": [
+     {
+      "text": "IT services +7% and metals -0.7% in the week to 10-Dec; Nifty flat, FPIs sold US$273mn as higher rates capped gains.",
+      "source": "Kotak — [Kotak] Strategy - Friday Flash: Higher rates cap gains",
+      "received": "13:42",
+      "detail": {
+       "summary": "Global equities weakened as the Fed signalled further tightening and AI-buildout worries grew. India was flat in USD and INR terms. Crude moderation and an anti-AI-driven IT rally supported the market, while DIIs absorbed FPI selling.",
+       "points": [
+        "IT services +7%, PSU banks +4%, pharma +1.1%",
+        "Realty -2.2%, infrastructure -1.7%, metals -0.7%",
+        "FPI equity outflow US$273mn; DII inflow US$2bn",
+        "Midcap-100 +0.2%, Smallcap-100 +0.4% (INR)"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "BofA stays risk-off: its global breadth buy signal needs Nifty below 24k, and it flags US$100bn stock outflows as the low.",
+      "source": "BofA — Michael Hartnett's The Flow Show: Off Cloud 9",
+      "received": "13:50",
+      "detail": {
+       "summary": "Hartnett is long US$ and long curve flatteners, and says hard-landing risk is underpriced. He stays risk-off until positioning turns bearish, profits disappoint and policy panics. The breadth rule sits at 64% oversold against an 88% trigger.",
+       "points": [
+        "Breadth 64% oversold vs 88% buy trigger; needs Nifty <24k",
+        "54 central bank hikes since May'26, 24 more on tap",
+        "Active equity outflow US$38.0bn, biggest since Dec'25",
+        "Watch claims >240k, IG CDX >80bps, SPX <6.8k"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Corporate capex up 41% YoY in 2QFY27 to 17.5% of GDP, but CLSA calls it price-led and urges caution.",
+      "source": "CLSA — CLSA: India Capex Tracker: Private capex surged in 1HFY27 (+6 more in Outlook)",
+      "received": "13:48",
+      "detail": {
+       "summary": "India's investment-to-GDP hit a 15-year high of 37.1% in 2QFY27, driven by corporate capex. Much of the nominal surge reflects commodity prices, with real investment growth only modest. Government capex is weak, and CLSA wants more data before taking a firm view.",
+       "points": [
+        "Nominal investment +19.7% YoY; real +10.4% in 1HFY27",
+        "Private capex +22.2% YoY in 1H; government +6.2%",
+        "350 BSE500 non-financials' capex +20.7% in 1HFY27",
+        "Corporate share of investment 48% in 1HFY27"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Other coverage-adjacent",
+    "bullets": [
+     {
+      "text": "PV discounts up 40bps QoQ in Q4 yet 80-100bps lower YoY; M&M's 1.5% hike from January and SUV pipeline make it BofA's top pick.",
+      "source": "BofA — Autos - India: PVs: Discounts rise, M&M stands out on pricing discipline & product cycle",
+      "received": "19:59",
+      "detail": {
+       "summary": "Year-end discounts rose, with Hyundai most aggressive and mid-size SUVs the most competitive segment. Discounts offset the recent price hikes, so BofA sees limited Q3 margin recovery, with commodity relief likely from Q4. M&M shows the most pricing discipline.",
+       "points": [
+        "Hyundai promotions +60-70bps QoQ; Maruti +50-60bps",
+        "Mid-size SUV discounts ~2-3% of ASP",
+        "Channel inventory under 3 weeks",
+        "Top picks: M&M, then Hyundai"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Reliance settles the KG-D6 dispute for US$1.8bn (~Rs12/share), payable half in December and half in April; MS stays Overweight, target Rs1,706.",
+      "source": "Morgan Stanley — PULSE: Reliance Industries: The US$1.8bn Settlement",
+      "received": "20:54",
+      "detail": {
+       "summary": "Reliance pays US$1.8bn to discharge the long-running government gas dispute over its 66.67% KG-D6 stake, in line with earlier disclosures. MS sees upside from bigger crude sourcing discounts and lower windfall taxes.",
+       "points": [
+        "US$1.8bn, ~Rs12/share, for 66.67% KG-D6 stake",
+        "About US$0.9bn each in Dec 2026 and Apr 2027",
+        "MS Overweight, price target Rs1,706"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak upgrades Carborundum Universal to ADD from SELL, FV Rs1,210 on 32X, after a US$140mn SiC wafer investment with Infineon technology.",
+      "source": "Kotak — [Kotak] Carborundum Universal (CMP: Rs1,089, FV: Rs1,210, ADD): Entering the big league (+3 more in Outlook)",
+      "received": "16:45",
+      "detail": {
+       "summary": "CUMI will build an SiC wafer substrate facility with Infineon's Cold Split technology and Infineon as anchor customer. Kotak values the venture at Rs23bn and lifts the FV multiple to 32X from 30X, rolling to Dec-2028E EPS. Existing estimates are unchanged.",
+       "points": [
+        "US$140mn investment over five years",
+        "Potential US$70-100mn wafer sales, US$200-250mn device sales",
+        "30% central plus up to 15% state capex subsidy",
+        "FV Rs1,210 vs CMP Rs1,089; rating ADD from SELL"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   }
+  ],
+  "quiet": []
+ },
+ "global": {
+  "ai_semis": [
+   {
+    "text": "BofA credit: AI credit investors firmly risk-off; unsecured neocloud HY market effectively closed at ~15-16% yields, hyperscaler capex not slowing.",
+    "source": "BofA — AI CREDIT UPDATE TAKES: WHAT ARE EQUITY INVESTORS MISSING?"
+   },
+   {
+    "text": "US indices fell about 3% and Nikkei -2.9% on AI financing-cost and Fed tightening fears; UBS says memory and HBM pricing key to Asia tech.",
+    "source": "UBS — UBS INDIA - ... AXJ QUANT PULSE ..."
+   },
+   {
+    "text": "Carborundum Universal plans a $141mn SiC wafer plant with Infineon; Adani Group may enter semiconductors.",
+    "source": "Kotak — [Kotak] Infra Daily Wrap"
+   }
+  ],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": null
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ },
+ "note": "Weekend mail-only run: no morning_markets.py; the window covers Friday 11-Dec mail."
+}
