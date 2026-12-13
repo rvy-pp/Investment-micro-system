@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-13",
+ "generated_at": "2026-12-13T08:15:00",
+ "mail": {
+  "window": "24h to 08:07 IST",
+  "n_scanned": 2,
+  "sectors": [
+   {
+    "sector": "Mining",
+    "bullets": [
+     {
+      "text": "Coal India won a Rs80bn order for a 975MW solar-plus-battery project in Rajasthan, per Kotak's ESG wrap of press reports.",
+      "source": "Kotak — [Kotak] ESG: Weekly Wrap | December 12, 2026",
+      "received": "17:33",
+      "detail": {
+       "summary": "Kotak's weekly ESG wrap links an ET Energy report that Coal India bagged a Rs8,000cr order for a 975MW solar project with battery storage in Rajasthan. Headline only; no tariff, timeline or Kotak view.",
+       "points": [
+        "Rs8,000cr (Rs80bn) order",
+        "975MW solar with battery storage, Rajasthan",
+        "Press-report link only, no Kotak commentary"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "Government approved a Rs31,428cr scheme to integrate 7.5GW of renewable power in Leh, adding to the transmission pipeline.",
+      "source": "Kotak — [Kotak] ESG: Weekly Wrap | December 12, 2026",
+      "received": "17:33",
+      "detail": {
+       "summary": "The wrap cites an ET report of a Rs31,428cr government-approved scheme to evacuate 7.5GW of renewables from Leh, which Kotak frames as reinforcing the focus on transmission. No award mode or executing agency is named in the mail.",
+       "points": [
+        "Rs31,428cr (Rs314.3bn) scheme",
+        "7.5GW renewable integration, Leh",
+        "Executing agency not named in the mail",
+        "Also: NTPC CO2-injection borewell, waste-to-hydrogen tie-up"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   }
+  ],
+  "quiet": [
+   "Non-ferrous",
+   "Steel",
+   "Cement",
+   "EMS",
+   "IT / AI-tech",
+   "Macro & strategy",
+   "Other coverage-adjacent"
+  ]
+ },
+ "global": {
+  "ai_semis": [],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": null
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ },
+ "note": "Weekend mail-only run: no morning_markets.py; Sunday window holds 2 mails (Kotak ESG weekly wrap, a Zoom notice)."
+}
