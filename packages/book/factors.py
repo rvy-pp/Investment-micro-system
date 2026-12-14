@@ -315,14 +315,24 @@ def _context(conn) -> dict:
 
 
 def _grid(ctx, eids, upto):
-    """The legs' real sessions up to `upto` — nothing after it is visible, so a
-    past snapshot is measured as it could have been on its own day. Bars are
-    trimmed to ~5 years first: the grid only needs LOOKBACK + MOM_LONG."""
+    """The legs' real sessions up to `upto` - nothing after it is visible, so a
+    past snapshot is measured as it could have been on its own day.
+
+    Computed ONCE per distinct leg set over the whole history and then cut at
+    `upto` (2026-12-14, the Book tab was slow: 132 grid builds were 9s of the
+    pane's 23s). The cut is exact, not an approximation: basket_index's two
+    filters (phantom session, listed-member quorum) each judge a date from
+    that date's prints alone, so no later date can add or remove an earlier
+    session."""
     import var
-    lo = (_date(upto) - _td(1900)).isoformat()
-    b = {e: {d: v for d, v in ctx["bars"][e].items() if lo <= d <= upto} for e in eids}
-    v = {e: {d: x for d, x in ctx["vols"][e].items() if lo <= d <= upto} for e in eids}
-    return var.session_grid(b, v)
+    key = frozenset(eids)
+    memo = ctx.setdefault("_grid", {})
+    if key not in memo:
+        memo[key] = var.session_grid({e: ctx["bars"][e] for e in eids},
+                                     {e: ctx["vols"][e] for e in eids})
+    g = memo[key]
+    import bisect
+    return g[:bisect.bisect_right(g, upto)]
 
 
 def _date(s):
@@ -358,6 +368,16 @@ def _fr(ctx, dates):
 
 
 def measure(ctx, snap: str, upto: str, full: bool = True) -> dict:
+    if not full:
+        # history() and attribution() both need every snapshot's headline read
+        memo = ctx.setdefault("_measure", {})
+        if (snap, upto) not in memo:
+            memo[(snap, upto)] = _measure(ctx, snap, upto, False)
+        return memo[(snap, upto)]
+    return _measure(ctx, snap, upto, True)
+
+
+def _measure(ctx, snap: str, upto: str, full: bool = True) -> dict:
     """The factor read of one snapshot's book on prices up to `upto`.
     full=False skips the per-leg and per-sector tables (the history needs
     only the headline numbers)."""

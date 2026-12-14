@@ -87,12 +87,32 @@ _BOOK_ROOTS = (REPO / "specs", REPO / "data" / "book", REPO / "data" / "analysis
 def book_inputs_stamp() -> str:
     h = _hashlib.blake2b(digest_size=16)
     h.update(_dt.date.today().isoformat().encode())
-    for p in (DB, DB.with_name(DB.name + "-wal")):
-        try:
-            st = p.stat()
-            h.update(f"{p.name}|{st.st_mtime_ns}|{st.st_size}\n".encode())
-        except OSError:
-            pass
+    # The DB by mtime and size; the WAL by SIZE and HEADER only, never mtime.
+    # Corrected 2026-12-14 (PM: "loading the book tab is taking too long"):
+    # SQLite touches ims.db-wal's mtime whenever the last connection closes,
+    # even after a pure read (measured: four GETs to /api/overview, /api/oi,
+    # /api/sector, /api/morning moved it, the DB untouched). So every click
+    # anywhere on the page invalidated the whole Book cache, the next Book
+    # request recomputed ~11s cold, and the minute-warmer re-ran everything in
+    # a thread that held the GIL against live requests. A real write grows the
+    # WAL (size) or checkpoints it (the DB's own mtime moves), and a WAL reset
+    # rewrites its header salts, so content changes are still caught.
+    try:
+        st = DB.stat()
+        h.update(f"{DB.name}|{st.st_mtime_ns}|{st.st_size}\n".encode())
+    except OSError:
+        pass
+    # A MISSING WAL and an EMPTY one are the same state: SQLite deletes the
+    # file when the last connection closes and recreates it (size 0) on the
+    # next open, so existence flips with every request on its own.
+    wal = DB.with_name(DB.name + "-wal")
+    try:
+        with open(wal, "rb") as fh:
+            head = fh.read(32)
+        size = wal.stat().st_size
+    except OSError:
+        head, size = b"", 0
+    h.update(f"wal|{size}|".encode() + head + b"\n")
     for root in _BOOK_ROOTS:
         for dp, dn, fn in _os.walk(root):
             dn.sort()
@@ -105,15 +125,28 @@ def book_inputs_stamp() -> str:
     return h.hexdigest()
 
 
+_BOOK_LOCKS: dict = {}
+_BOOK_LOCKS_GUARD = __import__("threading").Lock()
+
+
 def _book_memo(key, compute):
+    """One computation per key at a time (2026-12-14): a click that lands
+    while the warmer is mid-compute waits for that result instead of starting
+    a second copy of it beside the first."""
     stamp = book_inputs_stamp()
     hit = _BOOK_MEMO.get(key)
     if hit is not None and hit[0] == stamp:
         return hit[1]
-    val = compute()
-    if not (isinstance(val, dict) and val.get("error")):
-        _BOOK_MEMO[key] = (stamp, val)
-    return val
+    with _BOOK_LOCKS_GUARD:
+        lock = _BOOK_LOCKS.setdefault(key, __import__("threading").Lock())
+    with lock:
+        hit = _BOOK_MEMO.get(key)
+        if hit is not None and hit[0] == stamp:
+            return hit[1]
+        val = compute()
+        if not (isinstance(val, dict) and val.get("error")):
+            _BOOK_MEMO[key] = (stamp, val)
+        return val
 
 
 def book_warm() -> None:

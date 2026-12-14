@@ -312,6 +312,19 @@ snapshot replays), Kelly, grading and sector_rel on every visit and parsed
   recomputes on the next request (~2.7s), then caches again.
   **A new input that lives outside those roots must be added to
   `_BOOK_ROOTS`**, or the tab will serve a stale answer and nothing will raise.
+  **The stamp reads the WAL by size and header, never its mtime, and a
+  missing WAL counts as an empty one** (2026-12-14, PM: *"loading the book
+  tab is taking too long"*). SQLite deletes `ims.db-wal` when the last
+  connection closes and recreates it on the next open, so every read
+  anywhere on the page changed the stamp. Each Book click then recomputed
+  ~11s, and the minute-warmer re-ran ~25s (the Factors pane was 23s of it)
+  holding the GIL against live requests. A real write still moves the stamp
+  (tested both ways). `_book_memo` also holds a lock per key, so a click
+  during a warm waits for that result rather than computing a second copy.
+  The Factors pane itself went 23s -> ~6s with output byte-identical: one
+  session grid per leg set, cut at each date, and the per-snapshot reads
+  shared between history and attribution. Book tab after the fix: ~110ms,
+  each sub-tab's data ~70ms.
 
 Same day: *"remove the OI positioning from all sector tabs and just keep it in
 the flows tab, make a sub tab called OI, the global flows in the second tab
