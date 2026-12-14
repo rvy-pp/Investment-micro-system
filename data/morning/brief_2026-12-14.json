@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T08:25:00+05:30",
+  "mail": {
+    "window": "24h to 08:10 IST",
+    "n_scanned": 45,
+    "sectors": [
+      {"sector": "Non-ferrous", "bullets": [
+        {"text": "Nifty200 Momentum 30 deletions: NALCO -$30mn (1.8x ADV), Vedanta -$50mn (1.6x), Hindalco -$61mn (1.3x), staggered over 30-Dec, 6-Jan and 13-Jan closes.",
+         "source": "Kotak - [Kotak] Nifty200 Momentum 30 Index Rebalancing", "received": "16:45",
+         "detail": {"summary": "NSE is moving to a staggered implementation, so the passive selling in all three names is spread over three closes five trading days apart, not one day. NALCO is the heaviest relative to liquidity. The mail says changes are broadly in line with earlier estimates.",
+                    "points": ["NALCO: -$30mn est flow, 1.8x ADV", "Vedanta: -$50mn, 1.6x ADV", "Hindalco: -$61mn, 1.3x ADV", "Tranches: 30-Dec, 6-Jan, 13-Jan close", "20 replacements in the index this time"], "read": "body"}}
+      ]},
+      {"sector": "Steel", "bullets": [
+        {"text": "Nifty200 Momentum 30 deletions: Tata Steel -$56mn (1.2x ADV) and SAIL -$19mn (0.7x), staggered over 30-Dec, 6-Jan and 13-Jan closes.",
+         "source": "Kotak - [Kotak] Nifty200 Momentum 30 Index Rebalancing", "received": "16:45",
+         "detail": {"summary": "Both steel names are index deletions, so passive selling is estimated across three closes five trading days apart. Tata Steel is the larger flow in dollars, but both are small against daily volume. JSW Steel, Jindal Steel and APL Apollo are not in the table.",
+                    "points": ["Tata Steel: -$56mn est flow, 1.2x ADV", "SAIL: -$19mn, 0.7x ADV", "Tranches: 30-Dec, 6-Jan, 13-Jan close", "JSW Steel, Jindal Steel, APL Apollo not listed"], "read": "body"}}
+      ]},
+      {"sector": "EMS", "bullets": [
+        {"text": "Voltas takes 6-8% RAC price hikes from January against 20-22% commodity inflation; margins subdued in 3Q, recovering through 4Q (Amber/PGEL read-across).",
+         "source": "CLSA - CLSA: Voltas (VOLT IS): Margin recovery likely by end 4Q", "received": "00:09",
+         "detail": {"summary": "Management briefing says elevated commodity costs persist until April because of existing inventory, so margins stay under pressure near term. Primary demand is healthy, with secondary sales expected to pick up from December led by south India. Relevant read-across for Amber and PGEL room-AC volumes and pricing.",
+                    "points": ["Price hikes 6-8% from Jan-27 vs 20-22% commodity inflation", "Costs stay high until April; correction reflected after", "Primary volumes strong in Oct/Nov; secondary pickup from December", "Premium:economy mix 50:50", "Voltas Beko EBITDA breakeven targeted FY28"], "read": "body"}},
+        {"text": "I-Sec lifts Voltas TP to Rs1,300 from Rs1,160 (ADD); 17.3% FY27 YTD RAC share, +130bps YoY, 410bps ahead of the next rival.",
+         "source": "ICICI Securities - Voltas (ADD): Strengthening market leadership through technology, scale and premiumisation", "received": "07:57",
+         "detail": {"summary": "Voltas is consolidating RAC leadership through distribution, in-house technology and Chennai backward integration, with RAC penetration at only 8-10%. Near-term profitability stays exposed to commodity inflation and pricing actions. TP is DCF-based, implying 45x FY28E EPS.",
+                    "points": ["TP Rs1,300 vs Rs1,160; 45x FY28E EPS", "Revenue CAGR 16.4%, PAT CAGR 54.2% over FY26-28E", "Chennai and Pantnagar each ~1.5mn units RAC capacity", "29,000+ outlets; 62+ competing brands", "VoltBek EBITDA profitability expected by end FY28"], "read": "body"}},
+        {"text": "54% of surveyed retailers saw weaker post-festive smartphone sales; TLC NAND spot ~15% off peak, LPDDR4 flat at ~$1.71/GB.",
+         "source": "Emkay - EMS Pulse: Week of 7-13 Dec-26", "received": "07:36",
+         "detail": {"summary": "Emkay reads weak smartphone demand as purchase deferment rather than destruction, expecting brands to clear channel inventory and cut costs. Memory prices are stabilising after the upcycle, which could ease handset affordability. Also flags Foxconn's AI server push in India and the Centum-Rafael 70:30 JV.",
+                    "points": ["54% of retailers saw lower post-festive sales (Counterpoint)", "LPDDR4 contract ~$1.71/GB, largely flat", "TLC NAND spot ~15% below peak", "DDR5 spot moderating from October peak", "Foxconn reiterates India AI server expansion"], "read": "body"}}
+      ]},
+      {"sector": "IT / AI-tech", "bullets": [
+        {"text": "CLSA: cheap cache-hit tokens deflate AI revenue, yet industry ARR can still double in 2027 even with a 50% token-price cut.",
+         "source": "CLSA - CLSA: Global Technology: AI: 2027 outlook", "received": "04:34",
+         "detail": {"summary": "Agentic AI is flooding the system with cheap cache-hit tokens, which are deflationary to revenue. CLSA still argues the demand vector has transformed and that new use cases could lift token demand further. Token price deflation matters for services firms pricing AI-led work.",
+                    "points": ["Cache-hit tokens need 1/25th the compute of input tokens", "4x token rise may need only 3x compute", "2027 ARR doubling easy with 50% token price cut", "Gemini may be at US$30bn ARR (initial estimate)"], "read": "body"}},
+        {"text": "Same model across eight coding harnesses: top scores converge but per-task token cost varies nearly 3x, so agent tooling sets AI-coding economics.",
+         "source": "GS - Asia Internet and Consumer | Harness, HF Leverage, Nov Online Tracker", "received": "06:29",
+         "detail": {"summary": "MiniMax's paper ran one checkpoint on 230 tasks across eight mainstream harnesses. Output quality is similar at the top, but cost per task is not. For IT services, the efficiency of the agent stack, more than the model, drives the economics of AI-led delivery.",
+                    "points": ["8 coding harnesses, 230 tasks, same M4 checkpoint", "Top-tier scores converge across harnesses", "Per-task token cost varies nearly 3x", "Cost gap comes from harness design, not model"], "read": "body"}}
+      ]},
+      {"sector": "Macro & strategy", "bullets": [
+        {"text": "CLSA Bull-Bear Index at 98.8% bullish, first extreme reading since Oct-2024; Nifty at 19x forward, 16.3% above its 20-year average.",
+         "source": "CLSA - CLSA: India strategy: Weekly wrap", "received": "06:25",
+         "detail": {"summary": "Sentiment jumped from 77.5% to 98.8% in a week while FIIs kept buying and the rupee led EM. The Nifty trades at 19x forward, a 16.3% premium to its 20-year average. An extreme sentiment reading with a stretched valuation argues for caution on adding gross.",
+                    "points": ["Bull-Bear Index 98.8% vs 77.5% a week earlier", "FII buying US$0.5bn; 2026 outflows now US$12.4bn", "Nifty 19x 12m forward PE, 16.3% over 20-year average", "Bond-earnings yield gap 2.0ppts vs c.0.9ppts average", "S&P 500 fell 3.2% WoW after the Fed hike"], "read": "body"}},
+        {"text": "Fed 2027 dots split 9-8 between two and three more hikes; JPM expects January and March hikes, Brent down 6.1% to $84.72.",
+         "source": "JPM - JPM Overnight Brief! 12/14 - High Touch flows turned more active (TMT better to sell), retail buying hits 2 year low", "received": "05:12",
+         "detail": {"summary": "A hawkish dot plot, with core CPI still at 3.0% annualised, keeps rates risk live for global equities. Positioning has de-risked in Nasdaq and crude, so a bounce in either is possible. Brent at $84.72 is the lowest since early August, a relief for India's import bill and input costs.",
+                    "points": ["Dots: nine members for two hikes, eight for three", "Core CPI +0.245% m/m, about 3.0% annualised", "Brent -6.1% to $84.72/bbl", "US retail buying at $0.5B/day, a two-year low", "Crude positioning at 7th percentile of past year"], "read": "body"}},
+        {"text": "BofA goes Overweight India for 2027, preferring capital goods and materials; Flow Show warns risk-off, CTA Asian shorts beyond 2022 extremes.",
+         "source": "BofA - BofA ASIA Daily: APAC STRATEGY: Growth Beyond AI | ... | FLOW SHOW: Off Cloud 9 (+4 more in Outlook)", "received": "06:48",
+         "detail": {"summary": "The 2027 strategy is Overweight India, Japan, China and Malaysia, and Underweight Taiwan, Australia, HK and Thailand. IT is not among the preferred sectors. Flow Show flags risk-off until stock outflows and curve inversion force the Fed to blink, and CTAs have more equity selling to come.",
+                    "points": ["Overweight India, Japan, China, Malaysia", "Prefers capital goods (JP/IN), materials (TW/IN)", "AI EPS growth slows to 27% from 54%", "Asian CTA shorts beyond 2022 extremes"], "read": "body"}}
+      ]}
+    ],
+    "quiet": ["Cement", "Mining", "Power", "Other coverage-adjacent"]
+  },
+  "global": {
+    "ai_semis": [
+      {"text": "SOX +4.24%, Broadcom +8.72%, AMD +3.15%, Nvidia +1.56%, TSMC ADR +2.07%: broad semis rebound into the weekend.", "source": "Yahoo close 11-Dec"},
+      {"text": "CLSA calls NVDA at 7.5x Jan-28CL PE appealing, rates NVDA, AVGO, AMD, MRVL outperform; TSMC and hyperscalers resilient in most scenarios.", "source": "CLSA - Global Technology: AI: 2027 outlook"},
+      {"text": "Morgan Stanley sees 1GW of ASEAN compute shifting to US hyperscalers by 2028 on chip export curbs, a 2027 growth air pocket.", "source": "Morgan Stanley - IDEA: Powering AI: Hardware, Hyperscalers & Power: Ears to the Ground on US Chip Export Controls"}
+    ],
+    "bellwethers": [{"name": "Accenture", "reason": null}, {"name": "Cognizant", "reason": null}]
+  }
+}

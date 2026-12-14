@@ -1,0 +1,237 @@
+{
+ "date": "2026-12-14",
+ "fetched_at": "2026-12-14T08:10:20",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-11",
+    "close": 7066.17,
+    "prev_date": "2026-12-10",
+    "chg_pct": 0.28,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-11",
+    "close": 23587.96,
+    "prev_date": "2026-12-10",
+    "chg_pct": 1.09,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-11",
+    "close": 48993.88,
+    "prev_date": "2026-12-10",
+    "chg_pct": -0.31,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-11",
+    "close": 9167.84,
+    "prev_date": "2026-12-10",
+    "chg_pct": 4.24,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-11",
+    "close": 127.53,
+    "prev_date": "2026-12-10",
+    "chg_pct": 1.56,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-11",
+    "close": 420.28,
+    "prev_date": "2026-12-10",
+    "chg_pct": 3.15,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-11",
+    "close": 330.97,
+    "prev_date": "2026-12-10",
+    "chg_pct": 2.07,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-11",
+    "close": 350.8,
+    "prev_date": "2026-12-10",
+    "chg_pct": 8.72,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-11",
+    "close": 238.93,
+    "prev_date": "2026-12-10",
+    "chg_pct": -0.47,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-11",
+    "close": 61.42,
+    "prev_date": "2026-12-10",
+    "chg_pct": -1.99,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "Morgan Stanley Adjusts Accenture Price Target to $236 From $195",
+    "publisher": "MT Newswires",
+    "when": "2026-12-11 13:27Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-adjusts-accenture-price-132755328.html"
+   },
+   {
+    "title": "Accenture to Establish Cybersecurity Advanced Center in Singapore",
+    "publisher": "PR Newswire",
+    "when": "2026-12-11 08:30Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/accenture-establish-cybersecurity-advanced-center-083000889.html"
+   },
+   {
+    "title": "Implied Volatility Surging for Accenture Stock Options",
+    "publisher": "Zacks",
+    "when": "2026-12-10 14:14Z",
+    "link": "https://finance.yahoo.com/markets/options/articles/implied-volatility-surging-accenture-stock-141400715.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Is Cognizant Technology Solutions Stock Outperforming the S&P 500?",
+    "publisher": "Barchart",
+    "when": "2026-12-13 10:21Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cognizant-technology-solutions-stock-outperforming-102109906.html"
+   },
+   {
+    "title": "AI Vehicle Inspection System Market Forecast to Grow from $2.21 Billion (2026) to $4.16 Billion by 2030, Profiling Cognizant, Tekion, Hunter Engineering, UVeye, Tractable & 15 Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-10 14:39Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/ai-vehicle-inspection-system-market-143900203.html"
+   },
+   {
+    "title": "TD Cowen Adjusts Price Target on Cognizant Technology Solutions to $62 From $60",
+    "publisher": "MT Newswires",
+    "when": "2026-12-10 12:14Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/td-cowen-adjusts-price-target-121433660.html"
+   },
+   {
+    "title": "Daiwa Securities Adjusts Cognizant Technology Solutions Price Target to $70 From $60",
+    "publisher": "MT Newswires",
+    "when": "2026-12-08 14:20Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/daiwa-securities-adjusts-cognizant-technology-142024426.html"
+   },
+   {
+    "title": "AI for Physical Environments Puts an Additional $1 Trillion of U.S. Work Within Reach of AI, New Cognizant Research Finds",
+    "publisher": "PR Newswire",
+    "when": "2026-12-08 11:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/ai-physical-environments-puts-additional-110000937.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "5-star analyst revamps Nvidia target, warns stock hasn\u2019t bottomed",
+    "publisher": "TheStreet",
+    "when": "2026-12-14 02:03Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/5-star-analyst-revamps-nvidia-020300372.html"
+   },
+   {
+    "title": "Could Nvidia Really Go to $0? My Honest Answer.",
+    "publisher": "Motley Fool",
+    "when": "2026-12-14 01:07Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/could-nvidia-really-0-honest-010702442.html"
+   },
+   {
+    "title": "Asia stocks bounce, eyes on central banks and Nvidia",
+    "publisher": "Reuters",
+    "when": "2026-12-14 00:42Z",
+    "link": "https://finance.yahoo.com/markets/world-indices/articles/asia-stocks-bounce-eyes-central-004224633.html"
+   },
+   {
+    "title": "An Open-Model Ban Would \u201cCrater the Stock Market,\u201d Says Chamath Palihapitiya. Nvidia and Meta Have the Most to Lose",
+    "publisher": "TIKR",
+    "when": "2026-12-14 00:21Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/open-model-ban-crater-stock-002119587.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Not Nvidia. Not Broadcom. This AI Chipmaker Just Posted Record Revenue and Raised Its Outlook.",
+    "publisher": "Motley Fool",
+    "when": "2026-12-13 22:30Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/not-nvidia-not-broadcom-ai-223002849.html"
+   },
+   {
+    "title": "Is Broadcom Stock a Buy Right Now?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-13 16:52Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-stock-buy-now-165202097.html"
+   },
+   {
+    "title": "No Nvidia Chip Renter Should \u201cTrade at Valuations Higher Than Nvidia,\u201d Says Jim Chanos. A Warning for AMD and Broadcom",
+    "publisher": "TIKR",
+    "when": "2026-12-13 15:49Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/no-nvidia-chip-renter-trade-154923448.html"
+   },
+   {
+    "title": "Broadcom\u2019s Mystery AI Chip Customer: \u201cPerhaps the Fifth Is xAI,\u201d per Susquehanna. That\u2019s a Warning for Nvidia",
+    "publisher": "TIKR",
+    "when": "2026-12-13 13:35Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-mystery-ai-chip-customer-133536411.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": [
+   {
+    "title": "No Nvidia Chip Renter Should \u201cTrade at Valuations Higher Than Nvidia,\u201d Says Jim Chanos. A Warning for AMD and Broadcom",
+    "publisher": "TIKR",
+    "when": "2026-12-13 15:49Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/no-nvidia-chip-renter-trade-154923448.html"
+   },
+   {
+    "title": "Musk Touts \u201cGrok Build\u201d as AMD Cuts a Month of Work to a Week. That\u2019s Good News for SpaceX",
+    "publisher": "TIKR",
+    "when": "2026-12-12 19:20Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/musk-touts-grok-build-amd-192053466.html"
+   }
+  ]
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 26138.5,
+  "chg_pct": 0.21,
+  "stamp": "14-Dec-2026 08:10:06",
+  "expiry": "29-Dec-2026",
+  "volume": 1572,
+  "nifty_close": {
+   "close": 25921.8,
+   "stamp": "11-Dec-2026 15:30"
+  },
+  "gap_pts": 216.7,
+  "gap_pct": 0.84
+ }
+}
