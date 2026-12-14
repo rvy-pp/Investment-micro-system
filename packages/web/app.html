@@ -4330,6 +4330,11 @@ function riskBlock(v){
   const one = c === '0.999' && M.fhs ? M.fhs : M.ewma;
   const hz = d => (v.horizons || []).find(z => z.days === d);
   const hk = v.horizon_headline || 'ewma_vr';
+  /* how rare a breach is at this confidence and horizon, in years
+     (250 trading days a year): 99.9% over a week is 1 week in 1,000 */
+  const rare = d => { const yrs = d / (1 - c) / 250;
+    return yrs < 1 ? `about ${Math.round(250 / d * (1 - c) * 10) / 10 || '<0.1'} times a year`
+      : `about once every ${yrs < 10 ? +yrs.toFixed(1) : Math.round(yrs)} years`; };
   const freq = {'0.95': 'about once a month (1 trading day in 20)',
                 '0.99': 'two or three times a year (1 trading day in 100)',
                 '0.999': 'about once every four years (1 trading day in 1,000)'}[c]
@@ -4354,8 +4359,11 @@ function riskBlock(v){
 
   const tile = (l, val, sub, t) => `<div class="rk-tile"${t ? ` data-tip="${tip(t)}"` : ''}>
       <div class="l">${l}</div><div class="v">${val}</div><div class="s">${sub}</div></div>`;
-  const hzTile = (d, l) => { const z = hz(d); return z ? tile(l, $(z[hk][c]), pn(z[hk][c]),
-      `${z.days} trading days, positions unchanged.\nScaled by the book’s measured variance ratio (${z.vr.toFixed(2)}): the pairs partly mean-revert, so risk grows a little slower than √time.\n√time alone: ${$(z.sqrt[c])} · historical: ${$(z.hist[c])}${z.hist_thin[c] ? ' (too little data)' : ''}`) : ''; };
+  const hzTile = (d, l) => { const z = hz(d); if (!z) return ''; const k = z[hk] ? hk : 'ewma_vr', fm = z.fat_meta || {};
+    return tile(l, $(z[k][c]), `${pn(z[k][c])} · ${rare(d)}`,
+      k === 'fat'
+        ? `${z.days} trading days, positions unchanged. Exceeded ${rare(d)}.\nFrom the book’s own ${z.days}-day windows, each scaled by the volatility known when it started, using only windows that began in a ${fm.regime} stretch like today’s (${fm.n_windows} windows): ${fm.regime === 'calm' ? 'calm starts are followed by bigger moves, because volatility reverts' : 'busy starts are followed by smaller moves, because volatility reverts'}. Fat tails from the windows’ own shape (Cornish-Fisher).\nNormal model: ${$(z.ewma_vr[c])} · historical: ${$(z.hist[c])}${z.hist_thin[c] ? ' (too little data)' : ''}`
+        : `${z.days} trading days, positions unchanged.\nScaled by the book’s measured variance ratio (${z.vr.toFixed(2)}).\n√time alone: ${$(z.sqrt[c])} · historical: ${$(z.hist[c])}${z.hist_thin[c] ? ' (too little data)' : ''}`); };
   const tiles = `<div class="rk-tiles">
       ${hzTile(5, 'Over a week')}${hzTile(21, 'Over a month')}
       ${tile('Average bad-day loss', $(one.es[c]), `expected shortfall, beyond the ${pc(+c)} line`,
@@ -4391,15 +4399,15 @@ function riskBlock(v){
   const notThin = (arr) => arr.filter(x => x && !x.thin && x.v != null).map(x => x.v);
   const range = vals => vals.length > 1 ? `${$(Math.min(...vals))} – ${$(Math.max(...vals))}` : '—';
   const dayR = notThin(['hist250', 'hist500', 'ewma', 'fhs'].map(k => M[k] && {v: M[k].var[c], thin: (M[k].thin || {})[c]}));
-  const hzRow = z => `<tr><td>${esc(z.label)}<span class="m">${z.days} trading days</span></td>
+  const hzRow = z => `<tr><td>${esc(z.label)}<span class="m">${z.days} trading days · exceeded ${rare(z.days)}</span></td>
       <td><b>${$(z[hk][c])}</b><span class="m">${pn(z[hk][c])}</span></td>
-      <td class="dim">${range(notThin([{v: z[hk][c]}, {v: z.sqrt[c]}, {v: z.hist[c], thin: z.hist_thin[c]}]))}</td></tr>`;
+      <td class="dim">${range(notThin([{v: z[hk][c]}, {v: z.ewma_vr[c]}, {v: z.sqrt[c]}, {v: z.hist[c], thin: z.hist_thin[c]}]))}</td></tr>`;
   const time = `<div class="rk-sec">
       <h3 class="rk-h">If nothing changes for longer</h3>
       <p class="rk-sub">The same ${pc(+c)} loss if today’s positions were held without trading.
         The range shows how much the different methods disagree.</p>
       <div class="rk-card"><table class="rk-t"><thead><tr><th>Horizon</th><th>Could lose</th><th>Range across methods</th></tr></thead><tbody>
-        <tr><td>1 day<span class="m">1 trading day</span></td><td><b>${$(one.var[c])}</b><span class="m">${pn(one.var[c])}</span></td><td class="dim">${range(dayR)}</td></tr>
+        <tr><td>1 day<span class="m">1 trading day · exceeded ${rare(1)}</span></td><td><b>${$(one.var[c])}</b><span class="m">${pn(one.var[c])}</span></td><td class="dim">${range(dayR)}</td></tr>
         ${(v.horizons || []).map(hzRow).join('')}
       </tbody></table></div></div>`;
 
@@ -4433,8 +4441,8 @@ function riskBlock(v){
   const thinTd = (x, th) => `<td class="${th ? 'thin' : ''}"${th ? ' title="too little data beyond this level: this is the worst day in the window, not a quantile"' : ''}>${$(x)}${th ? '<span class="m">too little data</span>' : ''}</td>`;
   const methRows = v.methods.map(m => `<tr><td>${esc(m.label)}<span class="m">${ld(m.start)} – ${ld(m.end)} · ${m.n} days</span></td>
       ${thinTd(m.var[c], (m.thin || {})[c])}${thinTd(m.es[c], (m.thin || {})[c])}</tr>`).join('');
-  const hzMeth = (v.horizons || []).map(z => `<tr><td>${esc(z.label)}<span class="m">variance ratio ${z.vr.toFixed(2)}</span></td>
-      <td>${$(z.ewma_vr[c])}</td><td>${$(z.sqrt[c])}</td>${thinTd(z.hist[c], z.hist_thin[c])}</tr>`).join('');
+  const hzMeth = (v.horizons || []).map(z => `<tr><td>${esc(z.label)}<span class="m">variance ratio ${z.vr.toFixed(2)}${z.fat_meta ? ` · ${z.fat_meta.regime} start, ${z.fat_meta.n_windows} windows` : ''}</span></td>
+      <td>${z.fat ? $(z.fat[c]) : '—'}</td><td>${$(z.ewma_vr[c])}</td><td>${$(z.sqrt[c])}</td>${thinTd(z.hist[c], z.hist_thin[c])}</tr>`).join('');
   const tl = v.tails, ex = v.excluded || {}, fl = v.flags || {};
   const notes = [
     tl ? `The book’s tail is fatter than a normal curve: scaled by the volatility known the day before, ${tl.beyond_normal_999_pct.toFixed(2)}% of ${tl.n} days fell beyond the normal’s 99.9% line, against 0.10% if it were normal. That is why the 99.9% headline uses the filtered historical estimate.` : '',
@@ -4445,10 +4453,11 @@ function riskBlock(v){
     (ex.unmapped || []).length ? `<span style="color:var(--warn)">Excluded, not in the ticker map: ${ex.unmapped.map(o => esc(o.root)).join(', ')}.</span>` : '',
     `Currency is not modelled: futures carry FX only on their P&amp;L, and the cash positions are ${$(v.cash_legs_usd || 0)}.`,
     'The backtest compares each snapshot’s VaR with the next snapshot’s IMS day P&L, which also includes intraday trading.',
+    'Longer horizons lead with the fat-tailed estimate (since 14 Dec 2026). The normal one was exceeded about four times too often at 99.9%. The new one is better but not cured: tested out of sample since Oct 2024, the week at 99% was still exceeded on 1.3% of weeks against 1% expected, and at 99.9% on 0.75% against 0.1%, almost all in the Jan 2025 small-cap fall. Treat the 99.9% week and month as a floor, not a ceiling.',
   ].filter(Boolean).map(n => `<li>${n}</li>`).join('');
   const more = `<details class="rk-more"><summary>Methods and assumptions</summary>
       <div class="rk-card" style="margin-top:16px"><table class="rk-t"><thead><tr><th>One day, by method</th><th>VaR ${pc(+c)}</th><th>Average beyond</th></tr></thead><tbody>${methRows}</tbody></table></div>
-      <div class="rk-card" style="margin-top:12px"><table class="rk-t"><thead><tr><th>Longer horizons</th><th>Variance-ratio scaled</th><th>√time</th><th>Historical</th></tr></thead><tbody>${hzMeth}</tbody></table></div>
+      <div class="rk-card" style="margin-top:12px"><table class="rk-t"><thead><tr><th>Longer horizons</th><th>Fat-tailed, today’s regime</th><th>Normal, variance-ratio scaled</th><th>√time</th><th>Historical</th></tr></thead><tbody>${hzMeth}</tbody></table></div>
       <ul class="rk-note">${notes}</ul></details>`;
 
   return `<div class="rk">${top}${hero}${tiles}${where}${time}${held}${crises}${more}</div>`;

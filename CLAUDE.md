@@ -1273,6 +1273,30 @@ method was added: today's EWMA sd × the book's own standardised tail. It
 reads $7,371 at 1-day 99.9% against the normal's $6,444, and the strip shows
 the filtered figure.
 
+**The week and month now lead with a fat-tailed, regime-matched estimate
+(2026-12-14, PM: *"If these numbers seem low, can we do something to make
+them more realistic?"*).** They were low. Ex-ante over 939 days, the EWMA x
+sqrt(h x VR) normal was exceeded on 0.43% of days and weeks at 99.9% (0.1%
+expected) and ~1.4% at 99%. `var.fat_horizon`: every overlapping h-day window
+of the held book's P&L, divided by the EWMA sd known when it started, gives
+the book's own standardised h-day loss: fat tails, vol drift inside the
+window and mean reversion all come from the data, not a normal. Only windows
+that started in today's half of the vol range are used, because calm starts
+run wider (11-Dec book: week 2.41 sd from a calm start against 2.11 from a
+busy one, month 5.0 against 3.8). The quantile is Cornish-Fisher on those
+windows' moments, since a 99.9% month cannot be read off 4 years. x today's
+sd. `horizon_headline: fat` in the spec. On the 11-Dec book, 99.9%: week
+$9,792 -> **$13,564**, month $19,112 -> **$22,891**; 99%: week $7,372 -> $9,031.
+**Better, not cured, and the page says so:** out of sample since Oct-2024
+(fitted only on what was known), the week at 99% was exceeded on 1.31% of
+weeks (normal 1.68%) and at 99.9% on 0.75% (normal 0.93%), almost all in the
+Jan-2025 small-cap fall. Read the 99.9% week and month as a floor. The
+common history is only from 2022-11 (the latest-listed legs), so no COVID or
+GFC is inside it; the stress replays cover those. The 1-day hero is unchanged
+(its own backtest is clean, and regime-matching it over-predicted: 0.56% of
+days beyond the 99% line out of sample). The tiles and the horizon table now
+also say how rare a breach is ("about once every 20 years").
+
 **The Risk tab was REDESIGNED on 2026-10-26** (PM: *"make it more sleek and
 easier to comprehend ... more like those company websites like Apple. Try with
 the risk sub tab first"*). It is the first tab to leave the page's

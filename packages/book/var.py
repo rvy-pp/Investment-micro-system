@@ -85,7 +85,7 @@ DEFAULTS = {
     "horizons": [{"label": "1 week", "days": 5}, {"label": "10 days", "days": 10},
                  {"label": "1 month", "days": 21}],
     "horizon_lookback": 1250,
-    "horizon_headline": "ewma_vr",
+    "horizon_headline": "fat",
     "headline": {"method": "ewma", "confidence": 0.99},
     "jump_flag": 0.25,
     "min_sessions": 60,
@@ -149,6 +149,74 @@ def filtered_residuals(pnl: list[float], lam: float, warm: int = 60) -> list[flo
         if v > 0:
             out.append(p / math.sqrt(v))
         v = lam * v + (1 - lam) * p * p
+    return out
+
+
+def ewma_path(pnl: list[float], lam: float, warm: int = 60) -> tuple[list[float], float]:
+    """sigma known BEFORE each day from `warm` on, and today's sigma."""
+    v = sum(p * p for p in pnl[:warm]) / warm
+    out = []
+    for p in pnl[warm:]:
+        out.append(math.sqrt(v))
+        v = lam * v + (1 - lam) * p * p
+    return out, math.sqrt(v)
+
+
+def cornish_fisher(z: list[float], c: float) -> dict:
+    """The (1-c) left-tail quantile of z from its own mean, sd, skew and
+    excess kurtosis - a smooth tail where the sample is too short to read
+    one off (a 99.9% month needs ~1,000 independent months). Returned as a
+    positive loss in z units."""
+    n = len(z)
+    m = sum(z) / n
+    sd = math.sqrt(sum((a - m) ** 2 for a in z) / n)
+    sk = sum((a - m) ** 3 for a in z) / n / sd ** 3
+    ku = sum((a - m) ** 4 for a in z) / n / sd ** 4 - 3
+    q = -z_of(c)
+    w = q + (q * q - 1) * sk / 6 + (q ** 3 - 3 * q) * ku / 24 - (2 * q ** 3 - 5 * q) * sk * sk / 36
+    return {"loss": -(m + sd * w), "mean": m, "sd": sd, "skew": sk, "exkurt": ku}
+
+
+def fat_horizon(pnl: list[float], lam: float, h: int, confs: list[float],
+                warm: int = 60, min_match: int = 250) -> dict | None:
+    """h-day VaR in units of TODAY's EWMA sd, from the book's own history.
+
+    Every overlapping h-day P&L window is divided by the EWMA sd known the
+    day before it started, so a calm year and a wild one sit on one scale.
+    That standardised h-day loss carries, from the data rather than from a
+    normal: the fat tails, the vol drift inside the window, and the spreads'
+    mean reversion (so no separate variance ratio is applied).
+
+    REGIME-MATCHED (2026-12-14, PM: "If these numbers seem low, can we do
+    something to make them more realistic?"). Windows that START calm run
+    wider than windows that start busy, because vol reverts: on the 11-Dec
+    book the standardised week was 2.41 sd from a calm start against 2.11
+    from a busy one, the month 5.0 against 3.8. Only windows that started in
+    today's half (EWMA sd under or over its median) are used, falling back to
+    all of them under `min_match`. The 99.9% is then Cornish-Fisher on those
+    windows' moments: a 99.9% month has nothing to read off 4 years of data.
+
+    Measured before this existed, ex-ante over 939 days: the EWMA x sqrt(h x
+    VR) normal was beaten on 0.43% of days and weeks at 99.9% (0.1% expected)
+    and ~1.4% at 99%. Its week 99.9% read $9,816 against $13,564 here."""
+    if len(pnl) <= warm + h + 250:          # under 250 windows: withheld
+        return None
+    sdb, sd_now = ewma_path(pnl, lam, warm)
+    P = pnl[warm:]
+    med = statistics.median(sdb)
+    calm = sd_now < med
+    z = [(sum(P[t:t + h]) / sdb[t], sdb[t] < med) for t in range(len(P) - h + 1) if sdb[t] > 0]
+    match = [a for a, k in z if k == calm]
+    pool = match if len(match) >= min_match else [a for a, _ in z]
+    out = {"regime": "calm" if calm else "busy", "matched": pool is match,
+           "n_windows": len(pool), "n_independent": len(pool) // h,
+           "sd_now": sd_now, "sd_median": med, "var": {}, "emp": {}}
+    for c in confs:
+        cf = cornish_fisher(pool, c)
+        out["var"][f"{c:g}"] = cf["loss"] * sd_now
+        srt = sorted(pool)
+        out["emp"][f"{c:g}"] = -quantile(srt, 1 - c) * sd_now
+        out["moments"] = {k: round(v, 3) for k, v in cf.items() if k != "loss"}
     return out
 
 
@@ -337,6 +405,16 @@ def measure(x: list[float], R: list[list[float]], dates: list[str], cfg: dict) -
             "sqrt": {f"{c:g}": round(z_of(c) * sd * math.sqrt(h), 0) for c in confs},
             "ewma_vr": {f"{c:g}": round(z_of(c) * sd * math.sqrt(h * vr), 0) for c in confs},
         })
+        fh = fat_horizon(pnl, lam, h, confs)
+        if fh:
+            out["horizons"][-1].update({
+                "fat": {k: round(v, 0) for k, v in fh["var"].items()},
+                "fat_emp": {k: round(v, 0) for k, v in fh["emp"].items()},
+                "fat_emp_thin": {f"{c:g}": thin(fh["n_independent"], c) for c in confs},
+                "fat_meta": {"regime": fh["regime"], "matched": fh["matched"],
+                             "n_windows": fh["n_windows"], "n_independent": fh["n_independent"],
+                             "sd_now": round(fh["sd_now"], 0), "sd_median": round(fh["sd_median"], 0),
+                             **fh["moments"]}})
     worst = sorted(range(len(pe)), key=lambda i: pe[i])[:5]
     off = len(pnl) - len(pe)
     out["worst_days"] = [{"date": dates[off + i], "pnl": round(pe[i], 0)}
@@ -634,6 +712,33 @@ def _selftest() -> None:
     for c in (0.95, 0.99):
         v, es = hist_var(g, c)
         check(es >= v, f"ES >= VaR at {c}")
+
+    # Cornish-Fisher: a normal sample gives back the normal quantile; a
+    # fat-tailed one (Student-t 4) gives a bigger 99.9% loss than its sd x z
+    cfn = cornish_fisher(g, 0.99)
+    check(abs(cfn["loss"] / cfn["sd"] - z_of(0.99)) < 0.15, f"CF on a normal sample ~ z ({cfn['loss']:.2f})")
+    tt = [rng.gauss(0, 1) / math.sqrt(sum(rng.gauss(0, 1) ** 2 for _ in range(4)) / 4) for _ in range(4000)]
+    cft = cornish_fisher(tt, 0.999)
+    check(cft["exkurt"] > 1 and cft["loss"] > z_of(0.999) * cft["sd"], "CF widens a fat-tailed 99.9%")
+    # fat_horizon: regime matching. Synthetic book whose vol reverts: calm
+    # stretches are followed by big days. Today calm -> the matched estimate
+    # must exceed the pooled one (acceptance); today busy -> below it.
+    def regime_series(end_calm):
+        r = random.Random(3)
+        out = []
+        for blk in range(40):
+            calm = blk % 2 == 0
+            out += [r.gauss(0, 0.5 if calm else 2.0) for _ in range(30)]
+        out += [r.gauss(0, 0.5 if end_calm else 2.0) for _ in range(30)]
+        return out
+    fc = fat_horizon(regime_series(True), 0.94, 5, [0.99])
+    fb = fat_horizon(regime_series(False), 0.94, 5, [0.99])
+    pooled_c = fat_horizon(regime_series(True), 0.94, 5, [0.99], min_match=10 ** 9)
+    check(fc["regime"] == "calm" and fb["regime"] == "busy", "fat_horizon reads today's regime")
+    check(fc["matched"] and not pooled_c["matched"], "fat_horizon falls back to all windows under min_match")
+    check(fc["var"]["0.99"] / fc["sd_now"] > pooled_c["var"]["0.99"] / pooled_c["sd_now"],
+          "a calm start reads WIDER than the pooled windows (vol reverts)")
+    check(fat_horizon(g[:100], 0.94, 21, [0.99]) is None, "fat_horizon withholds on a short history")
 
     # EWMA: lam -> 1 is the plain zero-mean RMS; weights sum to 1, newest heaviest
     w = ewma_weights(50, 0.94)
