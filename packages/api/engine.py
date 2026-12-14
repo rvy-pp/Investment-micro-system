@@ -2675,7 +2675,9 @@ def _book_view(date: str | None = None) -> dict:
                 # rolling: the live view runs to the latest close, not the
                 # last pasted snapshot (a paste is days old by design); a
                 # replay runs to its own date
-                rel = sector_rel.build(sconn, [l["entity_id"] for p in out for l in p["legs"]],
+                rel = sector_rel.build(sconn, list(dict.fromkeys(
+                                           [l["entity_id"] for p in out for l in p["legs"]] +
+                                           [t["entity_id"] for t in tokens.values()])),
                                        as_of=None if rep.get("is_latest", True) else rep.get("as_of"))
             finally:
                 sconn.close()
@@ -2685,7 +2687,47 @@ def _book_view(date: str | None = None) -> dict:
             rep["relsec_rules"] = {"window_days": sector_rel.WINDOW_DAYS,
                                   "beta_sessions": sector_rel.BETA_SESSIONS}
         except Exception as e:                       # noqa: BLE001
+            rel = {}
             rep["relsec_rules"] = {"error": f"{type(e).__name__}: {e}"}
+        # ONE ROW PER STOCK for the Positions table (PM, 2026-12-14: "the book
+        # tab is not working out ... instead of pairs, do individual stocks
+        # now with direction depicted as red and green for short long").
+        # Built from `tokens`, i.e. the book's own legs, WHOLE: nothing is
+        # apportioned, so a shared leg (Tata short behind three longs) is one
+        # row with all its dollars, and the rows sum to the book exactly.
+        # The side is the HELD side (book_side), never the dictation's. The
+        # sector is the group of the first pair in force naming the stock
+        # (dictated, else IMS tag), so the table keeps the PM's headings.
+        # pos_ret_pct is the POSITION's move since its own entry anchor
+        # (a short gains when the price falls); ret_pct stays the price move.
+        # Pairs still drive Kelly, VaR, Analysis and grading; only the
+        # Positions table reads this.
+        stocks = []
+        for tok, t in tokens.items():
+            mems = member.get(tok) or []
+            sec = mems[0][0]["sector"] if mems else "OTHER"
+            r = t["ret_pct"]
+            stocks.append({
+                **{k: t[k] for k in ("token", "name", "entity_id", "composite",
+                                     "qty", "first_seen", "entry_cost",
+                                     "entry_open", "ticker_now", "rolls", "gap")},
+                "sector": sec, "side": t["book_side"],
+                "pairs": [m[0]["label"] for m in mems],
+                "ret_pct": r,
+                "pos_ret_pct": (None if r is None else
+                                round(r if t["book_side"] == "L" else -r, 2)),
+                "days": (dt_date(rep["as_of"]) - dt_date(t["first_seen"])).days,
+                "gross_pct": round(t["gross_pct"], 6),
+                "gross_usd": round(t["gross_usd"], 0),
+                "pnl_dtd": round(t["pnl_dtd"], 2), "pnl_mtd": round(t["pnl_mtd"], 2),
+                "pnl_total": round(t["pnl_total"], 2), "pnl_ytd": round(t["pnl_ytd"], 2),
+                "ytd_flags": sorted(set(t["ytd_flags"] or [])),
+                "relsec": rel.get(t["entity_id"]) if t.get("entity_id") else None,
+            })
+        order = {s: i for i, s in enumerate(rep["sectors_order"])}
+        stocks.sort(key=lambda s: (order.get(s["sector"], 99), s["sector"],
+                                   s["side"] != "L", -s["gross_usd"]))
+        rep["stocks"] = stocks
         if not rep.get("is_latest", True):
             rep["kelly"] = None          # today-only tool; see the docstring
         else:

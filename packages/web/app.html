@@ -995,6 +995,12 @@
   .bk .age{color:var(--faint);font-size:var(--t-micro)}
   .bk .up{color:var(--up)} .bk .down{color:var(--down)} .bk .flat{color:var(--faint)}
   .bk td.tot{font-weight:700}
+  /* per-stock rows (2026-12-14): green = long, red = short, on the name and
+     a bar at the stock cell's left edge */
+  .bk tr.stk td.pair{border-left:3px solid transparent}
+  .bk tr.stk-l td.pair{color:var(--up);border-left-color:var(--up);background:var(--up-soft)}
+  .bk tr.stk-s td.pair{color:var(--down);border-left-color:var(--down);background:var(--down-soft)}
+  .bk .stk-side{display:inline-block;width:1.4em;font-size:var(--t-micro);font-weight:700;opacity:.8}
   /* the pair meter: a centre-origin bar under the since-entry % — magnitude
      is width (±10% full scale), direction is side and colour. A pair beyond
      ±5% glows: it has moved enough that the position deserves a revisit
@@ -3968,6 +3974,92 @@ function bookSections(view, order, nav, bookPnl, bk){
       <th>opened</th></tr></thead><tbody>${body}${totalRow}</tbody></table></div></div>`;
 }
 
+/* ONE ROW PER STOCK (PM, 2026-12-14: "the book tab is not working out ...
+   instead of pairs, do individual stocks now with direction depicted as red
+   and green for short long"). Rows are engine's `stocks`: each leg WHOLE,
+   never apportioned, so they sum to the book. Green = long, red = short, on
+   the name and a bar at the row's left edge. "since entry" is the POSITION's
+   move from its own entry anchor (a short that falls is a gain); the price
+   move rides in the hover. Pairs stay in the payload for Kelly, VaR,
+   Analysis and grading; the hover names the pair(s) a stock sits in.
+   bookSections() above is the pair table, kept for a payload with no
+   `stocks` (no dictated pairs). */
+function stockSections(stocks, order, nav, bk){
+  const groups = new Map();
+  stocks.forEach(s => {
+    if (!groups.has(s.sector)) groups.set(s.sector, []);
+    groups.get(s.sector).push(s);
+  });
+  const sum = (ps, f) => ps.reduce((a, p) => a + (p[f] || 0), 0);
+  const net = ps => ps.reduce((a, p) => a + (p.side === 'L' ? 1 : -1) * (p.gross_pct || 0), 0);
+  const inds = (order || []).filter(k => groups.has(k))
+    .concat([...groups.keys()].filter(k => !(order || []).includes(k)));
+  const body = inds.map(k => {
+    const ps = groups.get(k);
+    const secTip = `${k}: gross ${(sum(ps, 'gross_pct') * 100).toFixed(1)}% · net ${(net(ps) * 100).toFixed(1)}%` +
+      ` · ytd ${usd(sum(ps, 'pnl_ytd'))} · mtd ${usd(sum(ps, 'pnl_mtd'))}`;
+    return ps.map((s, i) => {
+      const L = s.side === 'L', r = s.relsec;
+      const anchor = s.entry_open ?? s.entry_cost;
+      const tip = `${L ? '▲ LONG' : '▼ SHORT'} ${s.name} ×${s.qty}  (${s.ticker_now})` +
+        `\nprice ${pctf(s.ret_pct)} since ${dmy(s.first_seen)}` +
+        (anchor != null ? ` @${(Math.round(anchor * 100) / 100).toLocaleString('en-US')} ${s.entry_open != null ? 'open' : 'cost'}` : '') +
+        `\nytd ${usd(s.pnl_ytd)} · mtd ${usd(s.pnl_mtd)} · since start ${usd(s.pnl_total)}` +
+        (s.composite != null ? `\nmodel ${s.composite.toFixed(2)}` : '') +
+        (s.pairs && s.pairs.length ? `\npair: ${s.pairs.join(', ')}` : '') +
+        (r && !r.withheld ? `\n60d: stock ${pctf(r.stock_pct)} = sector ${pctf(r.sector_pct)} (β ${r.beta} × basket ${pctf(r.basket_pct)}) + own ${pctf(r.rel_pct)}; ${r.sector} basket: ${r.peers.join(', ')}` : '');
+      const rel = !r || r.withheld ? '<td class="flat">—</td>'
+        : `<td class="${Math.abs(r.rel_pct) < 0.05 ? 'flat' : r.rel_pct > 0 ? 'up' : 'down'}">${pctf(r.rel_pct)}</td>`;
+      const sec = i === 0 ? `<td class="sec" rowspan="${ps.length}" title="${esc(secTip)}">
+          <span class="t">${esc(k)}</span>
+          <span class="a">${(sum(ps, 'gross_pct') * 100).toFixed(1)}% gr · net ${(net(ps) * 100).toFixed(1)}%</span>
+          <span class="a ${usdCls(sum(ps, 'pnl_ytd'))}">${usd(sum(ps, 'pnl_ytd'))}</span></td>` : '';
+      const chips = (s.gap ? ` <span class="pill warn" title="a roll happened across a snapshot gap">gap</span>` : '') +
+        ((s.ytd_flags || []).length ? ` <span class="pill warn" title="${esc(s.ytd_flags.join(', '))}">ytd?</span>` : '');
+      return `<tr title="${esc(tip)}" class="${i === 0 ? 'secfirst' : ''} stk ${L ? 'stk-l' : 'stk-s'}">
+        ${sec}
+        <td class="pair"><span class="stk-side">${L ? 'L' : 'S'}</span>${esc(s.name)}<span class="chips">${chips}</span></td>
+        <td class="tot ${usdCls(s.pos_ret_pct)}">${pctf(s.pos_ret_pct)}</td>
+        <td>${(s.gross_pct * 100).toFixed(2)}%</td>
+        <td class="${usdCls(s.pnl_ytd)}">${usd(s.pnl_ytd)}</td>
+        ${rel}
+        <td><span class="date">${dmy(s.first_seen)}</span> <span class="age">${s.days}d</span></td>
+      </tr>`;
+    }).join('');
+  }).join('');
+
+  bk = bk || {};
+  const hedges = bk.hedges || [], closedU = bk.closed_unmatched || [], naB = bk.na || {};
+  const extras = [
+    ['option hedges', hedges.map(t => t.name || t.token).join(', '),
+     sum(hedges, 'pnl_ytd'), sum(hedges, 'gross_pct'), hedges.length],
+    ['closed · no live leg', closedU.map(u => u.ticker).join(', '), sum(closedU, 'pnl_ytd'), 0, closedU.length],
+    ['n.a.', 'currency, rollover and fixed costs', naB.pnl_ytd || 0, 0, naB.pnl_ytd != null],
+  ].filter(e => e[4]);
+  const extraRows = extras.map(([k, tip, y, g]) => `<tr class="extra" title="${esc(tip)}">
+    <td class="sec"><span class="a">${esc(k)}</span></td><td class="pair" style="color:var(--muted)">${k === 'n.a.' ? 'currency &amp; costs' : 'hover for names'}</td><td></td>
+    <td>${g ? (g * 100).toFixed(2) + '%' : ''}</td><td class="${usdCls(y)}">${usd(y)}</td><td></td><td></td></tr>`).join('');
+  const bookYtd = sum(stocks, 'pnl_ytd') + extras.reduce((a, e) => a + e[2], 0);
+  const nL = stocks.filter(s => s.side === 'L').length;
+  const totalRow = extraRows + `<tr class="total">
+    <td class="sec"><span class="t">total</span></td>
+    <td class="pair">${nL} long · ${stocks.length - nL} short</td>
+    <td class="${usdCls(bookYtd)}" title="book YTD as % of NAV">${pctf(nav ? bookYtd / nav * 100 : null, 2)}</td>
+    <td>${((sum(stocks, 'gross_pct') + extras.reduce((a, e) => a + e[3], 0)) * 100).toFixed(1)}%</td>
+    <td class="${usdCls(bookYtd)}" title="the whole book: stocks + option hedges + closed contracts with no live leg + n.a.${
+      bk.ims_total && bk.ims_total.pnl_ytd != null ? ` · IMS total row ${usd(bk.ims_total.pnl_ytd)}` : ''}">${usd(bookYtd)}</td>
+    <td></td><td></td></tr>`;
+
+  return `<div class="panel" style="padding:0"><div class="scroll">
+    <table class="bk"><thead><tr>
+      <th class="l">sector</th><th class="l" title="green = long, red = short (the side held on the latest snapshot)">stock</th>
+      <th title="the POSITION's move since its entry anchor (the OPEN of its entry day; fallback IMS avg cost, then the entry-day close). A short gains when the price falls. Hover a row for the price move">since entry</th>
+      <th title="|MV| as % of NAV">gross</th>
+      <th title="calendar year-to-date, USD — this system's own ledger, rolls cannot reset it">ytd</th>
+      <th title="rolling 60-day stock move minus β × its sector's equal-weighted F&amp;O basket (the stock itself excluded). Hover a row for the split">60d vs sector</th>
+      <th>opened</th></tr></thead><tbody>${body}${totalRow}</tbody></table></div></div>`;
+}
+
 /* ============== Kelly sizing (PM, 2026-09-25) ==============================
    Risk is MEASURED (each pair's spread σ and the covariance across pairs,
    from prices). The EDGE is the case agents' pair juice — long lean minus
@@ -4843,7 +4935,9 @@ async function loadBook(){
          REMOVED (PM, 2026-10-06). It fired every day on the option hedges
          (LTM/INFO/PSYS calls, JSTL put), which are kept out of pair lines
          by design. `unassigned` stays in the payload. */
-      + bookSections(bk.view || bk.pairs, bk.sectors_order, bk.nav, bk.book_pnl_total, bk)
+      + ((bk.stocks && bk.stocks.length)
+          ? stockSections(bk.stocks, bk.sectors_order, bk.nav, bk)
+          : bookSections(bk.view || bk.pairs, bk.sectors_order, bk.nav, bk.book_pnl_total, bk))
       /* The index sits BELOW the pair table (PM, 2026-09-11, on the
          charts this one replaced: "keep it below"). The pairs are the
          substance of this tab; the index is the picture that follows

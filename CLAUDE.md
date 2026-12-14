@@ -727,6 +727,19 @@ and REJECTED: it needs a per-contract multiplier, which this system
 deliberately does not have (see the chain-basis rule above).
 
 
+**The Positions table is ONE ROW PER STOCK since 2026-12-14** (PM: *"the
+book tab is not working out ... instead of pairs, do individual stocks now
+with direction depicted as red and green for short long"*). `engine` builds
+`stocks` from the book's own legs, WHOLE (never apportioned, so the rows sum
+to the book: total ties to the IMS total row). The side is the HELD side.
+Green = long, red = short. "since entry" is the POSITION's move (a falling
+short reads positive). The sector heading is the group of the first pair in
+force naming the stock. app.html's `stockSections()` draws it;
+`bookSections()` (the pair table below) is kept only as the fallback for a
+payload with no `stocks`. **Pairs still drive everything else**: Kelly, VaR,
+Analysis, the case agents and grading read `view`, untouched. The pair text
+below describes that layer.
+
 **Pairs are DICTATED, not derived — `specs/book.yaml pairs` (PM, 06-09-2026,
 names verbatim).** The IMS pair tags ("IT 5") are coarser clusters and stay
 internal (the chain and the store still key on them); the page renders the
