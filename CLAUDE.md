@@ -753,6 +753,25 @@ payload with no `stocks`. **Pairs still drive everything else**: Kelly, VaR,
 Analysis, the case agents and grading read `view`, untouched. The pair text
 below describes that layer.
 
+**A stock row's ytd is IN PLAY only; booked profit is the "booked · closed"
+row** (PM, same day: *"put the booked profit in the closed row and the active
+in the normal list with whatever is made on the current gross, use average
+costing"*). `book_io.booked_walk` (selftested) walks each instrument's lot
+counts over this year's snapshots: the open P&L U rides with the lots, a cut
+from n to m lots books U x (n-m)/n, an add or a roll books nothing, an exit
+books all, a flip books the old side. No fill prices or lot sizes: only the
+IMS P&L and the lots (MAX per day over contracts, because mid-roll the IMS
+lists both). A cut is priced at the first snapshot showing fewer lots. P&L of
+contracts closed before 04-Sep sits in play and is booked only in proportion
+at a cut. Closed options on a held name are booked whole. The booked row opens
+into one line per name: exited names plus what cuts booked on names still
+held. Rows + hedges + booked + n.a. still tie to the IMS total row.
+**Closed contracts attach to the live leg by ROOT across every tag** (was:
+inside their own tag). The 24-Nov retag had left Coforge's rolled contracts
+unmatched and, in the carried path, counted eight names' live Dec contracts
+again at their 23-Nov YTD (+2,339 in closed, out of N.A.); the total still
+tied, so only the split showed it.
+
 **Pairs are DICTATED, not derived — `specs/book.yaml pairs` (PM, 06-09-2026,
 names verbatim).** The IMS pair tags ("IT 5") are coarser clusters and stay
 internal (the chain and the store still key on them); the page renders the

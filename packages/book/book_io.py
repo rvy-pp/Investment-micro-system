@@ -264,6 +264,71 @@ def is_option_root(root: str) -> bool:
     return RE_OPTION.search(str(root)) is not None
 
 
+def booked_walk(steps: list, total: float) -> float:
+    """Average-cost booked P&L over one instrument's snapshots.
+
+    steps: [(qty, side, tracked)] in date order; qty 0 = not on the book that
+    day; tracked = the instrument's cumulative YTD seen so far (each contract's
+    last-seen IMS YTD, summed). `total` is the instrument's YTD today; the gap
+    total - tracked[-1] (contracts closed before the first snapshot, final days
+    after a contract's last sighting) is spread over every step, i.e. it sits
+    in play from the start and is booked only in proportion at a cut.
+
+    PM, 2026-12-14: "use average costing". The open P&L U = T - B rides with
+    the lots. A cut from n to m lots books U x (n-m)/n; an ADD books nothing
+    (the new lot joins at a blended entry); a roll keeps the lot count and
+    books nothing; a full exit books all of U; a flip books U as it stood at
+    the previous snapshot and the new side starts fresh. Needs no fill prices
+    and no lot sizes, only the IMS P&L and the lot counts. A cut is priced at
+    the close of the first snapshot that shows fewer lots, not the real fill.
+    """
+    if not steps:
+        return 0.0
+    off = total - steps[-1][2]
+    B, pq, ps, pT = 0.0, 0.0, None, None
+    for q, s, tr in steps:
+        T = tr + off
+        if pq > 0:
+            if q <= 0:
+                B = T
+            elif s != ps:
+                B = pT
+            elif q < pq:
+                B += (T - B) * (pq - q) / pq
+        pq, ps, pT = q, s, T
+    return B
+
+
+def booked_share(conn: sqlite3.Connection, leg: dict, as_of: str) -> float:
+    """The part of a LIVE leg's YTD that was BOOKED by cutting size this
+    year, by average cost (booked_walk). Closed OPTIONS on the leg are booked
+    whole. Everything else of the leg's YTD is in play."""
+    y0 = as_of[:4] + "-01-01"
+    dates = [r[0] for r in conn.execute(
+        "SELECT DISTINCT snap_date FROM book_positions WHERE snap_date>=? AND "
+        "snap_date<=? ORDER BY snap_date", (y0, as_of))]
+    rows: dict = {}
+    for r in conn.execute(
+            "SELECT snap_date, contract, side, qty, pnl FROM book_positions "
+            "WHERE root=? AND snap_date>=? AND snap_date<=?",
+            (leg["root"], y0, as_of)):
+        rows.setdefault(r["snap_date"], []).append(r)
+    seen: dict = {}
+    steps = []
+    for d in dates:
+        day = rows.get(d, [])
+        for r in day:
+            seen[r["contract"]] = r["pnl"] or 0.0   # keyed on contract: IN/CFD alias
+        live = [r for r in day if (r["qty"] or 0) > 0]
+        # MAX over contracts, never the sum: mid-roll the IMS can list the old
+        # and the new contract together (MPHL 20-Nov: X6 2 + Z6 2), and a sum
+        # reads 4 lots then 2 the next day, a fake cut that books half of U.
+        q = max((r["qty"] for r in live), default=0)
+        steps.append((q, live[0]["side"] if live else None, sum(seen.values())))
+    opt = leg.get("closed_opt_ytd") or 0.0
+    return round(booked_walk(steps, (leg.get("pnl_ytd") or 0.0) - opt) + opt, 2)
+
+
 def display_name(root: str) -> str:
     return re.sub(r"\s+(IS|IN|IB)?\s*(Equity|Index|Comdty|Curncy)$",
                   "", root, flags=re.I).strip() or root
@@ -1713,18 +1778,28 @@ def pair_report(conn: sqlite3.Connection | None = None,
             # carried their YTD (-4,370) out of N.A. twice over (N.A. showed
             # +3,885 against a true ~-486). The book total still matched, which
             # is why only the split could show it.
-            live_now = {(r["pair_tag"], r["root"]) for r in conn.execute(
-                "SELECT pair_tag, root FROM book_positions WHERE snap_date=?",
-                (as_of,))}
+            # ...and keyed on the ROOT ALONE, never (tag, root). The 24-Nov
+            # retag (IT 4 -> IT 5 and seven more) made every live Dec contract
+            # of eight names (Coforge, TechM, TCS, HCLT, Persistent, Kaynes,
+            # Syrma, PGEL) read as having LEFT the book at its 23-Nov YTD, so
+            # +2,339 was counted twice in "closed" and taken back out of N.A.
+            # (N.A. -1,491 against a true ~+848). The book total still tied to
+            # the IMS, the same shape as the IN/CFD alias above. Caught by the
+            # PM seeing Coforge in closed AND live, 2026-12-14.
+            live_now = {r["root"] for r in conn.execute(
+                "SELECT root FROM book_positions WHERE snap_date=?", (as_of,))}
             for d in span[:-1]:
-                closed_since = {(c["pair_tag"], c["root"]) for c in keyed.values()
+                # a contract with its own closed row since d is already counted
+                # (root, contract), not ticker_raw: the IN/CFD alias above
+                closed_since = {(c["root"], c["contract"]) for c in keyed.values()
                                 if c["_d"] >= d}
                 for r in conn.execute(
                         "SELECT * FROM book_positions WHERE snap_date=?", (d,)):
-                    k = (r["pair_tag"], r["root"])
-                    if k in live_now or k in closed_since:
+                    if r["root"] in live_now or (r["root"], r["contract"]) in closed_since:
                         continue
-                    k = (r["pair_tag"], r["ticker_raw"])
+                    # one entry per contract whatever its tag, the latest day
+                    # it was seen (a retag must not make two)
+                    k = ("LEFT_BOOK", r["root"], r["contract"])
                     keyed[k] = {"snap_date": d, "pair_tag": r["pair_tag"],
                                 "ticker_raw": r["ticker_raw"], "root": r["root"],
                                 "contract": r["contract"], "flat_kind": "LEFT_BOOK",
@@ -1815,29 +1890,9 @@ def pair_report(conn: sqlite3.Connection | None = None,
             for x in legs:
                 x["pnl_ytd"] = x["pnl_live"] or 0.0      # the IMS YTD column
                 x["closed_ytd"] = x["closed_mtd"] = x["closed_dtd"] = 0.0
+                x["closed_opt_ytd"] = 0.0
                 x["closed_contracts"] = []
                 x["ytd_flags"] = []
-            for c in closed_by_tag.get(pair, []):
-                tok = (c["root"].split() or [""])[0]
-                hit = next((x for x in legs if x["root"] == c["root"]), None)
-                if hit is None and is_option_root(c["root"]):
-                    hit = next((x for x in legs if not is_option_root(x["root"])
-                                and (x["root"].split() or [""])[0] == tok), None)
-                if hit is None:
-                    unmatched.append({"ticker": c["ticker_raw"], "root": c["root"],
-                                      "flat_kind": c["flat_kind"],
-                                      "pnl_dtd": c["pnl_dtd"] or 0.0,
-                                      "pnl_mtd": c["pnl_mtd"] or 0.0,
-                                      "pnl_ytd": c["pnl_ytd"] or 0.0})
-                    continue
-                hit["closed_ytd"] += c["pnl_ytd"] or 0.0
-                hit["closed_mtd"] += c["pnl_mtd"] or 0.0
-                hit["closed_dtd"] += c["pnl_dtd"] or 0.0
-                hit["closed_contracts"].append(c["ticker_raw"])
-            for x in legs:
-                x["pnl_ytd"] = round(x["pnl_ytd"] + x["closed_ytd"], 2)
-                x["pnl_mtd"] = (x["pnl_mtd"] or 0.0) + x["closed_mtd"]
-                x["pnl_dtd"] = (x["pnl_dtd"] or 0.0) + x["closed_dtd"]
         gross_pct = sum(abs(x["mv_pct"]) for x in legs
                         if x["mv_pct"] is not None) or None
         net_pct = sum(x["mv_pct"] for x in legs
@@ -1863,9 +1918,56 @@ def pair_report(conn: sqlite3.Connection | None = None,
             "rolls": rolls, "gap_risk": gap_risk,
             "legs": legs, "closed_unmatched": unmatched,
         })
-        if unmatched:
+
+    # ---- CLOSED CONTRACTS -> the live leg holding the SAME INSTRUMENT -------
+    # Matched on ROOT across EVERY live pair, never inside the closed row's
+    # own tag. Within-tag matching broke at the 24-Nov retag: Coforge's
+    # U6/V6/X6, closed under IT 4, found no IT 4 leg and fell into
+    # `closed_unmatched` while the position lived on under IT 5, so the page
+    # showed Coforge as closed AND live (PM, 2026-12-14). A closed option
+    # attaches to its underlying's live future, same tag preferred. Only a
+    # contract whose instrument is held nowhere stays unmatched: on its tag if
+    # that tag is live, else in closed_tags.
+    leftover: dict = {}
+    if ims_sum:
+        live_legs = [(p, x) for p in pairs for x in p["legs"]]
+        by_root: dict = {}
+        for p, x in live_legs:
+            by_root.setdefault(x["root"], (p, x))
+        for c in closed_rows:
+            hit = by_root.get(c["root"])
+            if hit is None and is_option_root(c["root"]):
+                tok = (c["root"].split() or [""])[0]
+                cands = [(p, x) for p, x in live_legs if not is_option_root(x["root"])
+                         and (x["root"].split() or [""])[0] == tok]
+                hit = next((h for h in cands if h[0]["pair"] == c["pair_tag"]),
+                           cands[0] if cands else None)
+            if hit is None:
+                leftover.setdefault(c["pair_tag"], []).append(c)
+                continue
+            x = hit[1]
+            x["closed_ytd"] += c["pnl_ytd"] or 0.0
+            x["closed_mtd"] += c["pnl_mtd"] or 0.0
+            x["closed_dtd"] += c["pnl_dtd"] or 0.0
+            if is_option_root(c["root"]) and not is_option_root(x["root"]):
+                x["closed_opt_ytd"] += c["pnl_ytd"] or 0.0
+            x["closed_contracts"].append(c["ticker_raw"])
+        for p in pairs:
+            for x in p["legs"]:
+                x["pnl_ytd"] = round(x["pnl_ytd"] + x["closed_ytd"], 2)
+                x["pnl_mtd"] = (x["pnl_mtd"] or 0.0) + x["closed_mtd"]
+                x["pnl_dtd"] = (x["pnl_dtd"] or 0.0) + x["closed_dtd"]
+            p["closed_unmatched"] = [
+                {"ticker": c["ticker_raw"], "root": c["root"],
+                 "flat_kind": c["flat_kind"], "pnl_dtd": c["pnl_dtd"] or 0.0,
+                 "pnl_mtd": c["pnl_mtd"] or 0.0, "pnl_ytd": c["pnl_ytd"] or 0.0}
+                for c in leftover.pop(p["pair"], [])]
             for k in ("pnl_ytd", "pnl_mtd", "pnl_dtd"):
-                pairs[-1][k] = round(pairs[-1][k] + sum(u[k] for u in unmatched), 2)
+                p[k] = round(sum(x[k] or 0 for x in p["legs"]) +
+                             sum(u[k] for u in p["closed_unmatched"]), 2)
+    for p in pairs:
+        for x in p["legs"]:
+            x["pnl_booked"] = booked_share(conn, x, as_of)
 
     pairs.sort(key=lambda p: -(p["pnl_total"] if p["pnl_total"] is not None else 0))
     out = {"as_of": as_of, "prev": prev, "pnl_basis": basis, "nav": nav,
@@ -1892,8 +1994,7 @@ def pair_report(conn: sqlite3.Connection | None = None,
            "closed_tags": [{"pair": t, "pnl_ytd": round(sum(r["pnl_ytd"] or 0
                             for r in rows), 2),
                             "tickers": [r["ticker_raw"] for r in rows]}
-                           for t, rows in sorted(closed_by_tag.items())
-                           if t not in live_pairs],
+                           for t, rows in sorted(leftover.items())],
            "book_pnl_total": round(sum(p["pnl_total"] for p in pairs)
                                    + sum(c["pnl_total"] for c in closed), 2),
            # the as_of snapshot's position events (entered/reopened/flipped
@@ -1997,6 +2098,25 @@ def _selftest() -> None:
         got = normalise_ticker(raw)
         assert got == want, f"{raw}: {got} != {want}"
     assert display_name("TATA IS Equity") == "TATA"
+
+    # booked P&L by average cost (booked_walk, PM 2026-12-14) ---------------
+    # steps are (lots, side, cumulative YTD seen); total = YTD today
+    # held flat, rolls only: nothing booked (acceptance)
+    assert booked_walk([(3, "L", 0), (3, "L", 300), (3, "L", 900)], 900) == 0
+    # an ADD books nothing, even after a gain (the 0.8% -> 1% case)
+    assert booked_walk([(2, "L", 0), (2, "L", 600), (3, "L", 600), (3, "L", 1000)], 1000) == 0
+    # a cut 3 -> 2 books a third of the open P&L at the cut
+    assert abs(booked_walk([(3, "L", 0), (3, "L", 900), (2, "L", 900), (2, "L", 1500)], 1500) - 300) < 1e-9
+    # a second cut books its share of what is STILL open (900 - 300 = 600, half)
+    assert abs(booked_walk([(3, "L", 900), (2, "L", 900), (1, "L", 900)], 900) - 600) < 1e-9
+    # a full exit books everything; re-entry starts fresh and books nothing more
+    assert booked_walk([(2, "S", 0), (2, "S", -400), (0, None, -400), (1, "S", -400), (1, "S", -100)], -100) == -400
+    # a flip books the old side as it stood at the previous snapshot
+    assert booked_walk([(2, "L", 0), (2, "L", 500), (2, "S", 450), (2, "S", 700)], 700) == 500
+    # the pre-capture gap sits in play: no cut, nothing of it booked; at a
+    # cut its share is booked with the rest
+    assert booked_walk([(2, "L", 0), (2, "L", 100)], 1100) == 0
+    assert abs(booked_walk([(2, "L", 0), (1, "L", 100)], 1100) - 550) < 1e-9
 
     # dictation vs held side (reconcile_pair, PM 2026-11-07) — acceptance
     # beside each rejection, per the GLOB lesson ----------------------------

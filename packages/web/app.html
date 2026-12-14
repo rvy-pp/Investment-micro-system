@@ -4004,7 +4004,7 @@ function stockSections(stocks, order, nav, bk){
       const tip = `${L ? '▲ LONG' : '▼ SHORT'} ${s.name} ×${s.qty}  (${s.ticker_now})` +
         `\nprice ${pctf(s.ret_pct)} since ${dmy(s.first_seen)}` +
         (anchor != null ? ` @${(Math.round(anchor * 100) / 100).toLocaleString('en-US')} ${s.entry_open != null ? 'open' : 'cost'}` : '') +
-        `\nytd ${usd(s.pnl_ytd)} · mtd ${usd(s.pnl_mtd)} · since start ${usd(s.pnl_total)}` +
+        `\nytd in play ${usd(s.pnl_ytd)}` + (s.pnl_booked ? ` · booked on cuts ${usd(s.pnl_booked)} (in the booked row) · year total ${usd(s.pnl_ytd_total)}` : '') +
         (s.composite != null ? `\nmodel ${s.composite.toFixed(2)}` : '') +
         (s.pairs && s.pairs.length ? `\npair: ${s.pairs.join(', ')}` : '') +
         (r && !r.withheld ? `\n60d: stock ${pctf(r.stock_pct)} = sector ${pctf(r.sector_pct)} (β ${r.beta} × basket ${pctf(r.basket_pct)}) + own ${pctf(r.rel_pct)}; ${r.sector} basket: ${r.peers.join(', ')}` : '');
@@ -4033,7 +4033,10 @@ function stockSections(stocks, order, nav, bk){
   const extras = [
     ['option hedges', hedges.map(t => t.name || t.token).join(', '),
      sum(hedges, 'pnl_ytd'), sum(hedges, 'gross_pct'), hedges.length],
-    ['closed · no live leg', closedU.map(u => u.ticker).join(', '), sum(closedU, 'pnl_ytd'), 0, closedU.length],
+    /* BOOKED P&L (2026-12-14): names fully exited, plus what cuts in size
+       booked on names still held (average cost; book_io.booked_walk). The
+       stock rows above carry only what the lots still held have made. */
+    ['booked · closed', '', sum(bk.closed_names || [], 'pnl_ytd'), 0, (bk.closed_names || []).length || closedU.length],
     ['n.a.', 'currency, rollover and fixed costs', naB.pnl_ytd || 0, 0, naB.pnl_ytd != null],
   ].filter(e => e[4]);
   /* The closed row OPENS into one line per name with its final P&L (PM,
@@ -4043,10 +4046,10 @@ function stockSections(stocks, order, nav, bk){
      hover. Closed by default, so the table reads as before. */
   const cn = bk.closed_names || [];
   const extraRows = extras.map(([k, tip, y, g]) => {
-    if (k === 'closed · no live leg' && cn.length){
+    if (k === 'booked · closed' && cn.length){
       const subs = cn.map(c => `<tr class="extra cl-sub" hidden title="${esc(c.contracts.map(x =>
           `${x.ticker}  ${usd(x.pnl_ytd)}`).join('\n'))}">
-        <td class="sec"></td><td class="pair">${esc(c.name)} <span class="sub">${c.contracts.length} contract${c.contracts.length === 1 ? '' : 's'}</span></td>
+        <td class="sec"></td><td class="pair">${esc(c.name)} <span class="sub">${c.live ? 'still held · booked on cuts' : 'exited'}</span></td>
         <td></td><td></td><td class="${usdCls(c.pnl_ytd)}">${usd(c.pnl_ytd)}</td><td></td><td></td></tr>`).join('');
       return `<tr class="extra cl-head" style="cursor:pointer" onclick="(r=>{const o=r.classList.toggle('open');
           let n=r.nextElementSibling;while(n&&n.classList.contains('cl-sub')){n.hidden=!o;n=n.nextElementSibling}
@@ -4075,7 +4078,7 @@ function stockSections(stocks, order, nav, bk){
       <th class="l">sector</th><th class="l" title="green = long, red = short (the side held on the latest snapshot)">stock</th>
       <th title="the POSITION's move since its entry anchor (the OPEN of its entry day; fallback IMS avg cost, then the entry-day close). A short gains when the price falls. Hover a row for the price move">since entry</th>
       <th title="|MV| as % of NAV">gross</th>
-      <th title="calendar year-to-date, USD — this system's own ledger, rolls cannot reset it">ytd</th>
+      <th title="calendar year-to-date, USD, IN PLAY: what the lots still held have made, by average cost. Profit booked by cutting size sits in the booked · closed row below (click it). Hover a row for its booked part and year total">ytd</th>
       <th title="rolling 60-day stock move minus β × its sector's equal-weighted F&amp;O basket (the stock itself excluded). Hover a row for the split">60d vs sector</th>
       <th>opened</th></tr></thead><tbody>${body}${totalRow}</tbody></table></div></div>`;
 }
@@ -4935,7 +4938,13 @@ async function loadBook(){
       + (na.pnl_ytd == null ? '' :
           cell('<span title="closed positions’ realized P&L + currency/rollover/fixed costs — the cost of carry of the operation">n.a. ytd</span>',
                usd(na.pnl_ytd), usdCls(na.pnl_ytd)))
-      + ((bk.closed_unmatched || []).length
+      /* the strip's booked figure is the table's booked · closed row (exits
+         plus what cuts booked on names still held, 2026-12-14) */
+      + ((bk.closed_names || []).length
+          ? (() => { const t = bk.closed_names.reduce((s, u) => s + (u.pnl_ytd || 0), 0);
+              return cell(`<span title="profit booked this year: names exited, plus what cuts in size booked on names still held (average cost). Open the booked · closed row in the table for the list">booked ytd</span>`,
+                usd(t), usdCls(t)); })()
+          : (bk.closed_unmatched || []).length
           ? (() => { const cu = bk.closed_unmatched,
                 t = cu.reduce((s, u) => s + (u.pnl_ytd || 0), 0);
               return cell(`<span title="closed contracts this year with no live leg to attach to: ${cu.map(u =>

@@ -2528,7 +2528,7 @@ def _book_view(date: str | None = None) -> dict:
                 "book_side": leg["side"], "qty": 0.0,
                 "gross_pct": 0.0, "gross_usd": 0.0, "pnl_dtd": 0.0,
                 "pnl_mtd": 0.0, "pnl_total": 0.0, "pnl_ytd": 0.0,
-                "ytd_flags": [],
+                "pnl_booked": 0.0, "ytd_flags": [],
                 "ret_pct": leg["ret_pct"], "first_seen": leg["first_seen"],
                 "entry_cost": leg["entry_cost"],
                 "entry_open": leg["entry_open"],
@@ -2540,6 +2540,7 @@ def _book_view(date: str | None = None) -> dict:
             t["pnl_mtd"] += leg["pnl_mtd"] or 0
             t["pnl_total"] += leg["pnl_total"] or 0
             t["pnl_ytd"] += leg["pnl_ytd"] or 0
+            t["pnl_booked"] += leg.get("pnl_booked") or 0
             t["ytd_flags"] += leg.get("ytd_flags") or []
             t["rolls"] += leg["rolls"] or 0
             t["gap"] = t["gap"] or p.get("gap_risk", False)
@@ -2775,7 +2776,15 @@ def _book_view(date: str | None = None) -> dict:
                 "gross_pct": round(t["gross_pct"], 6),
                 "gross_usd": round(t["gross_usd"], 0),
                 "pnl_dtd": round(t["pnl_dtd"], 2), "pnl_mtd": round(t["pnl_mtd"], 2),
-                "pnl_total": round(t["pnl_total"], 2), "pnl_ytd": round(t["pnl_ytd"], 2),
+                "pnl_total": round(t["pnl_total"], 2),
+                # IN PLAY only: the YTD the lots still held have made. What
+                # cuts in size booked (average cost, book_io.booked_walk)
+                # moves to the closed row (PM, 2026-12-14: "put the booked
+                # profit in the closed row and the active in the normal list
+                # with whatever is made on the current gross").
+                "pnl_ytd": round(t["pnl_ytd"] - t["pnl_booked"], 2),
+                "pnl_ytd_total": round(t["pnl_ytd"], 2),
+                "pnl_booked": round(t["pnl_booked"], 2),
                 "ytd_flags": sorted(set(t["ytd_flags"] or [])),
                 "relsec": rel.get(t["entity_id"]) if t.get("entity_id") else None,
             })
@@ -2783,6 +2792,19 @@ def _book_view(date: str | None = None) -> dict:
         stocks.sort(key=lambda s: (order.get(s["sector"], 99), s["sector"],
                                    s["side"] != "L", -s["gross_usd"]))
         rep["stocks"] = stocks
+        # booked P&L of LIVE names joins the closed list, one line per name
+        for st in stocks:
+            if abs(st["pnl_booked"]) < 0.005:
+                continue
+            g = by.setdefault(st["token"], {"name": st["name"], "pnl_ytd": 0.0,
+                                            "contracts": [], "tag": None})
+            g["pnl_ytd"] += st["pnl_booked"]
+            g["contracts"].append({"ticker": f"booked on cuts in size, still held ({'long' if st['side'] == 'L' else 'short'})",
+                                   "pnl_ytd": st["pnl_booked"]})
+            g["live"] = True
+        rep["closed_names"] = sorted(
+            ({**g, "pnl_ytd": round(g["pnl_ytd"], 2)} for g in by.values()),
+            key=lambda g: g["pnl_ytd"], reverse=True)
         if not rep.get("is_latest", True):
             rep["kelly"] = None          # today-only tool; see the docstring
         else:
