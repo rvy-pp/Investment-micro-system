@@ -155,6 +155,18 @@ def check() -> dict:
                             "detail": f"it {bd.get('period')}: {len(bd.get('houses') or [])} "
                                       f"house(s), {len(bd.get('rows') or [])} name(s)"})
 
+    # /api/book_factors - the Book's Factors sub-tab (2026-12-14). A history
+    # shorter than the stored snapshots means a replay died silently.
+    bf, _ = route("/api/book_factors", engine.book_factors)
+    if bf is not None:
+        nh = len(bf.get("history") or [])
+        want_h = len(engine.book_snap_dates())
+        fok = not bf.get("error") and nh == want_h and bool((bf.get("attribution") or {}).get("rows"))
+        if not fok:
+            r["problems"].append(f"/api/book_factors: {bf.get('error') or f'{nh} history rows, {want_h} snapshots'}")
+        r["routes"].append({"route": "/api/book_factors", "ok": fok,
+                            "detail": f"R2 {(bf.get('joint') or {}).get('r2')}, {nh} snapshots replayed"})
+
     # /api/book_analysis - the Book's Analysis sub-tab (2026-10-10). The roster
     # is the dictated legs (32 until PGEL_AMBER made it 33, 2026-10-25; 31 from
     # 2026-10-27, when the cash names DALBHARA and LTTS came off via

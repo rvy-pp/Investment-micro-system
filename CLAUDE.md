@@ -1279,6 +1279,35 @@ and shorts well below, so a momentum reversal is the one unhedged style bet.
 Book vol at today's gross annualises to **0.75% of NAV**, 0.73% residual.
 Whatever "trouble at 40% gross" is, it is not factor exposure in this book.
 
+**On the Book tab since 2026-12-14, as the "Factors" sub-tab after Risk** (PM:
+*"can you show me a factor modelling in the book tab? Momentum, value etc
+till date"*). `/api/book_factors` -> `engine.book_factors` (cached on the Book
+inputs stamp, warmed with the others; ~12s cold) -> `factors.build(
+with_history=True)`. Three additions:
+- **Value, measured now.** Each leg's trailing multiple from screener (P/E for
+  IT and EMS, EV/EBITDA elsewhere) as a z against its OWN last 104 weekly
+  prints; negative is cheap. Own history, never a cross-section: ranking a 3x
+  Coal India against a 15x UltraTech would be a sector bet called value. A
+  tilt like momentum (longs vs shorts, dollar-weighted), not regressed.
+  Withheld under 52 prints, on a stale print, and before a confirmed demerger
+  (VEDL). Histories live in **`data/analysis/value_multiples/`**, a SEPARATE
+  store from the case sigma files (`multiple_sigma.VALUE_STORE`), so a value
+  fetch never overwrites a case's multiple. `factors.py --fetch-value`
+  refreshes them (8s apart: screener answers 429 at ~1/s).
+- **History.** The read re-run at every stored snapshot on prices up to its
+  own date (loadings, R2, momentum and value of each side).
+- **Attribution.** Every session since the first snapshot, the book held at
+  the previous snapshot, split into each factor's slice (that snapshot's
+  joint loading x the factor's move) and stock-specific. The IMS's reported
+  YTD change is drawn beside it from the first snapshot that carries one.
+- **A replay bug fixed on the way:** `build(as_of=...)` loaded prices to TODAY,
+  so a past snapshot was measured on later returns. The grid now stops at
+  the date read.
+First read, 11-Dec book: R2 5%; size the only significant loading (+$605 per
+1%, t 3.1); momentum longs +1.6% vs shorts -12.1% (12-1); value longs -0.71
+sigma vs shorts -0.80 (both cheap vs their own two years, no tilt). Since
+04-Sep the modelled P&L is +$21,955, of which stock-specific +$12,460.
+
 ### Analysis — a Book sub-tab, per STOCK, chat-first (2026-10-10)
 
 PM: *"I think we analyze individually. Pairs can change"* and *"start with the

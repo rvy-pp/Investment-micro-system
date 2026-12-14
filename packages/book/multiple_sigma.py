@@ -46,6 +46,7 @@ import urllib.request
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 STORE = REPO / "data" / "analysis" / "multiples"
+VALUE_STORE = REPO / "data" / "analysis" / "value_multiples"   # factors.py value tilt
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                     "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
@@ -64,7 +65,16 @@ SYMBOLS = {"tcs": "TCS", "infosys": "INFY", "wipro": "WIPRO", "hcl_tech": "HCLTE
            "jsw_energy": "JSWENERGY",          # coverage name, 2026-11-25 (screener consolidated EV multiple)
            "tata_power": "TATAPOWER",          # coverage name, 2026-12-03 (screener consolidated EV multiple)
            "ambuja": "AMBUJACEM", "dalmia": "DALBHARAT", "jsw_steel": "JSWSTEEL",
-           "tata_steel": "TATASTEEL"}
+           "tata_steel": "TATASTEEL",
+           # every other book leg, for factors.py's VALUE tilt only (2026-12-14).
+           # Fetched into a separate store (VALUE_STORE), so a case's σ file is
+           # never overwritten with the other multiple.
+           "amber": "AMBER", "coal_india": "COALINDIA", "dixon": "DIXON",
+           "hindalco": "HINDALCO", "hindustan_zinc": "HINDZINC",
+           "jindal_steel": "JINDALSTEL", "kaynes": "KAYNES", "nalco": "NATIONALUM",
+           "nmdc": "NMDC", "ofss": "OFSS", "pg_electroplast": "PGEL", "sail": "SAIL",
+           "syrma_sgs": "SYRMA", "vedanta": "VEDL", "jindal_stainless": "JSL",
+           "apl_apollo": "APLAPOLLO", "ltts": "LTTS"}
 DAYS = 1095        # three years fetched; the window takes what it needs
 MAX_AGE_DAYS = 35  # a 90-week σ barely moves in a month; older than this is withheld
 
@@ -89,7 +99,7 @@ def weekly(points: list) -> list[tuple[str, float]]:
     return [wk[k] for k in sorted(wk)]
 
 
-def fetch(ent: str, kind: str, today: dt.date | None = None) -> dict:
+def fetch(ent: str, kind: str, today: dt.date | None = None, store: pathlib.Path | None = None) -> dict:
     sym = SYMBOLS.get(ent)
     if not sym:
         raise SystemExit(f"{ent}: no screener symbol in multiple_sigma.SYMBOLS — add it from screener's search")
@@ -122,8 +132,9 @@ def fetch(ent: str, kind: str, today: dt.date | None = None) -> dict:
         raise SystemExit(f"{ent}: screener returned no {key!r} series")
     doc = {"entity": ent, "symbol": sym, "kind": kind, "source": f"screener.in chart {key} (consolidated){note}",
            "fetched": (today or dt.date.today()).isoformat(), "weekly": weekly(pts)}
-    STORE.mkdir(parents=True, exist_ok=True)
-    (STORE / f"{ent}.json").write_text(json.dumps(doc), encoding="utf-8")
+    store = store or STORE
+    store.mkdir(parents=True, exist_ok=True)
+    (store / f"{ent}.json").write_text(json.dumps(doc), encoding="utf-8")
     return doc
 
 

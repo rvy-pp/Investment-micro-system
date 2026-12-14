@@ -184,6 +184,12 @@ class Handler(BaseHTTPRequestHandler):
                 # chat (packages/book/analysis.py --add), "chat first".
                 d = engine.book_analysis()
                 return self._json(d, 500 if d.get("error") else 200)
+            if u.path == "/api/book_factors":
+                # The Book's Factors sub-tab (2026-12-14): market / IT / metal /
+                # size loadings, momentum and value tilts, their history at
+                # every snapshot and the factor attribution since inception.
+                d = engine.book_factors()
+                return self._json(d, 500 if d.get("error") else 200)
             if u.path == "/api/book_model":
                 # A stock's Excel model, rendered from its last save, for the
                 # Analysis card (2026-11-02). `since` = the mtime the page

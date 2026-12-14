@@ -144,6 +144,7 @@ def collect(include_book: bool = True, verbose: bool = True) -> dict:
             put(f"/api/book_index?range={r}", engine.book_index(r))
         ba = engine.book_analysis()
         put("/api/book_analysis", ba)
+        put("/api/book_factors", engine.book_factors())
         # Each stock's Excel model, every sheet, as of the export (2026-11-02).
         # The desk polls for saves and opens Excel; the vault copy can do
         # neither and app.html says so, but the model itself is readable.
@@ -159,6 +160,7 @@ def collect(include_book: bool = True, verbose: bool = True) -> dict:
                         "(exported with --no-book)"}
         put("/api/book", msg)
         put("/api/book_analysis", dict(msg))
+        put("/api/book_factors", dict(msg))
         for r in BIX_RANGES:
             put(f"/api/book_index?range={r}", dict(msg))
 
@@ -464,7 +466,7 @@ def selftest() -> None:
     app |= set(re.findall(r"'(/api/[a-z_]+)\?", (WEB / "app.html").read_text(encoding="utf-8")))
     exported = {"/api/nav", "/api/overview", "/api/morning", "/api/cement_watch",
                 "/api/flows", "/api/oi", "/api/oi_bubbles", "/api/book",
-                "/api/book_index", "/api/book_analysis", "/api/scores", "/api/tape", "/api/sector",
+                "/api/book_index", "/api/book_analysis", "/api/book_factors", "/api/scores", "/api/tape", "/api/sector",
                 "/api/company", "/api/oi_history", "/api/input_history",
                 "/api/oi_movers", "/api/results",
                 "/api/concall", "/api/results_board", "/api/fo_basis", "/api/book_model",

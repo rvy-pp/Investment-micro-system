@@ -912,6 +912,7 @@
     color:var(--faint);padding:22px 0 6px;border-bottom:1px solid var(--hair)}
   #kelly-t tr.rk-grp:first-child td{padding-top:12px}
   #kelly-t tr.rk-none td b{font-weight:500;color:var(--soft)}
+  .fx-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
   .rk-key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12px;color:var(--soft);margin:0 0 12px}
   .rk-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
   .rk-bars{padding:8px 22px}
@@ -4429,7 +4430,7 @@ function wireRisk(){
    payload per snapshot instead of missing every other calendar day. */
 let BOOK_DATE = null;       // null = latest snapshot
 let BOOK_SUB = (() => { try { return sessionStorage.getItem('ims-book-sub') || 'pos'; }
-                        catch (e) { return 'pos'; } })();   // 'pos' | 'ana' | 'kelly' | 'risk'
+                        catch (e) { return 'pos'; } })();   // 'pos' | 'ana' | 'kelly' | 'risk' | 'fac'
 let BOOK_ASKED = null;      // the calendar day the PM picked, when it had no paste
 function bookResolve(day, snaps){
   const prior = (snaps || []).filter(d => d <= day);
@@ -4885,12 +4886,13 @@ async function loadBook(){
   /* Analysis sits BETWEEN Positions and Kelly sizing (PM, 2026-10-10). It is
      today-only like Kelly and filled by loadAnalysis(), fetched once per page
      load. A stored 'pos'/'kelly'/'ana' is honoured; anything else is Positions. */
-  if (!['pos', 'ana', 'kelly', 'risk'].includes(BOOK_SUB)) BOOK_SUB = 'pos';
+  if (!['pos', 'ana', 'kelly', 'risk', 'fac'].includes(BOOK_SUB)) BOOK_SUB = 'pos';
   const sub = ready ? `<nav class="vnav" role="tablist" aria-label="book view" style="margin-bottom:var(--s2)">
       <button class="btab" role="tab" data-b="pos" aria-selected="${BOOK_SUB === 'pos'}">Positions</button>
       <button class="btab" role="tab" data-b="ana" aria-selected="${BOOK_SUB === 'ana'}">Analysis</button>
       <button class="btab" role="tab" data-b="kelly" aria-selected="${BOOK_SUB === 'kelly'}">Kelly sizing</button>
       <button class="btab" role="tab" data-b="risk" aria-selected="${BOOK_SUB === 'risk'}">Risk</button>
+      <button class="btab" role="tab" data-b="fac" aria-selected="${BOOK_SUB === 'fac'}">Factors</button>
     </nav>` : '';
   const showPos = !ready || BOOK_SUB === 'pos';
   $('#s-book').innerHTML = `<div class="pgt">The Book</div>` + sub
@@ -4900,7 +4902,9 @@ async function loadBook(){
     + `<div id="bk-pane-kelly"${ready && BOOK_SUB === 'kelly' ? '' : ' hidden'}>${kellyPane}</div>`
     /* Risk (VaR) is the last sub-tab (2026-10-25). Unlike Kelly it replays
        with the date picker — the picker itself lives on Positions. */
-    + `<div id="bk-pane-risk"${ready && BOOK_SUB === 'risk' ? '' : ' hidden'}>${ready ? riskBlock(bk.var) : ''}</div>`;
+    + `<div id="bk-pane-risk"${ready && BOOK_SUB === 'risk' ? '' : ' hidden'}>${ready ? riskBlock(bk.var) : ''}</div>`
+    /* Factors (2026-12-14) is today-only like Analysis; its history IS the replay. */
+    + `<div id="bk-pane-fac"${ready && BOOK_SUB === 'fac' ? '' : ' hidden'}></div>`;
   if (ready){
     document.querySelectorAll('#s-book .btab').forEach(b => b.addEventListener('click', () => {
       BOOK_SUB = b.dataset.b;
@@ -4911,15 +4915,261 @@ async function loadBook(){
       document.getElementById('bk-pane-ana').hidden = BOOK_SUB !== 'ana';
       document.getElementById('bk-pane-kelly').hidden = BOOK_SUB !== 'kelly';
       document.getElementById('bk-pane-risk').hidden = BOOK_SUB !== 'risk';
+      document.getElementById('bk-pane-fac').hidden = BOOK_SUB !== 'fac';
       if (BOOK_SUB === 'pos') loadIndex(BIX_RANGE);
       if (BOOK_SUB === 'ana') loadAnalysis();
+      if (BOOK_SUB === 'fac') loadFactors();
     }));
     wireBookPicker(bk.snap_dates || []);
     if (bk.kelly) wireKelly();
     wireRisk();
     if (BOOK_SUB === 'pos') loadIndex(BIX_RANGE);
     if (BOOK_SUB === 'ana') loadAnalysis();
+    if (BOOK_SUB === 'fac') loadFactors();
   }
+}
+
+/* ============== Factors (PM, 2026-12-14) ===================================
+   "can you show me a factor modelling in the book tab? Momentum, value etc
+   till date". packages/book/factors.py owns every number: the joint
+   regression of the held book's daily P&L on Nifty / IT-Nifty / Metal-Nifty /
+   Midcap150-Nifty, the momentum (12-1) and value (multiple vs its own two
+   years) TILTS, the same read replayed at every snapshot, and the daily P&L
+   since the first snapshot split by factor. Momentum and value are tilts,
+   never regressed: there is no daily momentum or value index to regress on,
+   and one built from the store's ~45 names would be mostly the book's own
+   legs. Fetched once per page load (/api/book_factors, ~12s cold, warmed by
+   serve.py). Today-only like Analysis: the history IS the replay. */
+let FACTORS = null;
+async function loadFactors(){
+  const host = document.getElementById('bk-pane-fac');
+  if (!host) return;
+  if (!FACTORS){
+    host.innerHTML = `<div class="rk"><div class="rk-asof" style="margin:24px 0">Measuring the book against its factors…</div></div>`;
+    try { FACTORS = await (await fetch('/api/book_factors')).json(); }
+    catch (e) { FACTORS = { error: String(e) }; }
+  }
+  host.innerHTML = factorsBlock(FACTORS);
+  wireTips(host);
+}
+
+/* Multi-line chart on an index axis (snapshots and sessions are irregular in
+   calendar time; equal spacing per point is what the eye compares). One hit
+   column per point carries every series' value in the tooltip. `zero` draws
+   the zero line heavier, since the sign is the read on every chart here. */
+function fxLines(dates, series, fmt, opt = {}){
+  const W = 720, H = opt.h || 230, L = 58, R = 10, T = 12, B = 26;
+  const vals = series.flatMap(s => s.vals.filter(v => v != null));
+  (opt.extra || []).forEach(p => vals.push(p.v));
+  if (!vals.length || dates.length < 2) return '<div class="rk-note" style="padding:16px 0">Not enough history yet.</div>';
+  let hi = Math.max(0, ...vals), lo = Math.min(0, ...vals);
+  const raw = (hi - lo) / 4 || 1, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const st = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw) || raw;
+  hi = Math.ceil(hi / st) * st; lo = Math.floor(lo / st) * st;
+  const y = v => T + (hi - v) / ((hi - lo) || 1) * (H - T - B);
+  const n = dates.length, x = i => L + (W - L - R) * (n === 1 ? 0.5 : i / (n - 1));
+  let g = '';
+  for (let t = lo; t <= hi + 1e-9; t += st)
+    g += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--hair)"/>
+          <text x="${L - 8}" y="${y(t) + 4}" text-anchor="end" class="ax">${fmt(t, true)}</text>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--rule)"/>`;
+  const paths = series.map(s => {
+    let d = '', pen = false;
+    s.vals.forEach((v, i) => {
+      if (v == null){ pen = false; return; }
+      d += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true;
+    });
+    return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}"${s.dash ? ` stroke-dasharray="${s.dash}"` : ''} stroke-linejoin="round" stroke-linecap="round"/>`;
+  }).join('');
+  const idx = Object.fromEntries(dates.map((d, i) => [d, i]));
+  const dots = (opt.extra || []).filter(p => p.date in idx).map(p =>
+    `<circle cx="${x(idx[p.date])}" cy="${y(p.v)}" r="3" fill="none" stroke="${opt.extraColor || 'var(--ink)'}" stroke-width="1.5"/>`).join('');
+  const sd = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
+  const extraAt = Object.fromEntries((opt.extra || []).map(p => [p.date, p.v]));
+  const band = (W - L - R) / Math.max(n - 1, 1);
+  const hits = dates.map((d, i) => {
+    const lines = [sd(d) + (opt.sub ? opt.sub(i) : '')].concat(series.map(s => `${s.name}: ${s.vals[i] == null ? '—' : fmt(s.vals[i])}`));
+    if (d in extraAt) lines.push(`${opt.extraName}: ${fmt(extraAt[d])}`);
+    return `<rect x="${x(i) - band / 2}" y="${T}" width="${band}" height="${H - T - B}" fill="transparent" data-tip="${esc(lines.join('\n')).replace(/\n/g, '&#10;')}"/>`;
+  }).join('');
+  const lab = [0, Math.floor((n - 1) / 2), n - 1].filter((v, i, a) => a.indexOf(v) === i)
+    .map((i, j, a) => `<text x="${x(i)}" y="${H - 6}" text-anchor="${j === 0 ? 'start' : j === a.length - 1 ? 'end' : 'middle'}" class="ax">${sd(dates[i])}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}${paths}${dots}${lab}${hits}</svg>`;
+}
+const fxKey = series => `<div class="rk-key">${series.map(s =>
+  `<span><i style="background:${s.color};height:${s.dash ? 2 : 3}px;border-radius:0;vertical-align:3px"></i>${esc(s.name)}</span>`).join('')}</div>`;
+
+function factorsBlock(f){
+  if (!f) return '';
+  if (f.error) return `<div class="callout accent-amber"><div class="callout-head">
+    <span class="ico">⚠</span><span class="t">Factor check failed</span></div>${esc(f.error)}</div>`;
+  const nav = f.nav || 1;
+  const $ = v => v == null ? '—' : '$' + Math.round(Math.abs(v)).toLocaleString('en-US');
+  const s$ = v => v == null ? '—' : (v < 0 ? '−' : v > 0 ? '+' : '') + $(v);
+  const k$ = (v, ax) => { if (v == null) return '—'; const a = Math.abs(v), sg = v < 0 ? '−' : (ax || !v ? '' : '+');
+    return sg + '$' + (a >= 1000 ? (a / 1000).toFixed(a % 1000 && a < 10000 ? 1 : 0) + 'k' : Math.round(a)); };
+  const pp = (v, d = 1) => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+  const ld = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
+  const J = f.joint, Rr = f.recent;
+  const byKey = (fit, k) => fit.factors.find(x => x.key === k);
+  const NAME = {market: 'Market', it: 'IT vs market', metal: 'Metals vs market', size: 'Midcaps vs Nifty'};
+  const LONG = {market: 'Nifty 50', it: 'Nifty IT minus Nifty 50', metal: 'Nifty Metal minus Nifty 50', size: 'Nifty Midcap 150 minus Nifty 50'};
+  const COL = {market: 'var(--series-1)', it: 'var(--series-2)', metal: 'var(--series-3)', size: 'var(--series-4)',
+               specific: 'var(--series-7)', total: 'var(--ink)'};
+  const keys = ['market', 'it', 'metal', 'size'];
+  const m = f.momentum || {}, v = f.value || {};
+
+  const top = `<div class="rk-top"><div class="rk-eyebrow" style="margin:0">Factor model</div>
+      <div class="rk-asof">Positions ${ld(f.snapshot)} · prices to ${ld(f.as_of)} · ${J.n} sessions</div></div>`;
+  const hero = `<div class="rk-hero">
+      <div class="rk-eyebrow">How much of the book’s daily swing is factor risk?</div>
+      <div class="rk-big">${Math.round(J.r2 * 100)}%<small>explained by four factors</small></div>
+      <p class="rk-lede">Over the last year, market, IT, metals and midcap moves explain
+        ${Math.round(J.r2 * 100)}% of the day-to-day P&amp;L of today’s book. The rest, ${Math.round((1 - J.r2) * 100)}%, is the stock picking.</p>
+      <div class="rk-src">Book volatility ${J.vol_pnl_pct}% of NAV a year; with the factors taken out, ${J.vol_resid_pct}%.
+        Today’s positions held unchanged in dollars through each stock’s own daily returns.</div></div>`;
+
+  const sig = t => Math.abs(t) >= 2;
+  const tile = (l, val, sub, t) => `<div class="rk-tile"${t ? ` data-tip="${esc(t).replace(/\n/g, '&#10;')}"` : ''}>
+      <div class="l">${l}</div><div class="v">${val}</div><div class="s">${sub}</div></div>`;
+  const mk = byKey(J, 'market'), sz = byKey(J, 'size');
+  const momSpread = m.long_12_1_pct != null && m.short_12_1_pct != null ? m.long_12_1_pct - m.short_12_1_pct : null;
+  const valSpread = v.long_z != null && v.short_z != null ? v.long_z - v.short_z : null;
+  const tiles = `<div class="rk-tiles">
+      ${tile('Market', s$(mk.usd_per_pct), `per 1% on the Nifty · t ${pp(mk.t, 2)}${sig(mk.t) ? '' : ', not significant'}`,
+             'Joint regression loading on the Nifty 50, USD of book P&L per 1% index move.')}
+      ${tile('Size', s$(sz.usd_per_pct), `per 1% midcaps beat the Nifty · t ${pp(sz.t, 2)}`,
+             'Loading on Nifty Midcap 150 minus Nifty 50. Positive: the book makes money when midcaps outperform.')}
+      ${tile('Momentum', momSpread == null ? '—' : pp(momSpread) + ' pp',
+             `longs ${pp(m.long_12_1_pct)}% vs shorts ${pp(m.short_12_1_pct)}% over 12-1 months`,
+             'Dollar-weighted 12-1 month return (t-252 to t-21 sessions) of the longs minus the shorts.\nPositive: long the winners, short the losers.\nUniverse median ' + pp(m.universe_median_pct) + '% across ' + m.universe_n + ' names.')}
+      ${tile('Value', valSpread == null ? '—' : pp(valSpread, 2) + ' σ',
+             `longs ${pp(v.long_z, 2)}σ vs shorts ${pp(v.short_z, 2)}σ against their own two years`,
+             'Each leg’s trailing multiple (P/E for IT and EMS, EV/EBITDA elsewhere) as a z against its own last 104 weekly prints.\nNegative is cheap. Value spread = longs minus shorts: negative means the book is long the cheaper names.')}
+    </div>`;
+
+  const expRows = keys.map(k => { const a = byKey(J, k), b = byKey(Rr, k);
+    return `<tr><td>${NAME[k]}<span class="m">${LONG[k]}</span></td>
+      <td><b class="${sig(a.t) ? '' : 'dim'}">${s$(a.usd_per_pct)}</b><span class="m">t ${pp(a.t, 2)}</span></td>
+      <td class="dim">${s$(b.usd_per_pct)}<span class="m">t ${pp(b.t, 2)}</span></td>
+      <td>${s$(a.hedge_notional_usd)}<span class="m">${pp(a.hedge_notional_usd / nav * 100, 2)}% of NAV</span></td></tr>`; }).join('');
+  const exposures = `<div class="rk-sec">
+      <h3 class="rk-h">What the book is exposed to</h3>
+      <p class="rk-sub">Dollars the book makes or loses per 1% move in each factor, all four estimated together.
+        A |t| under 2 is indistinguishable from zero. The hedge is the index notional that would neutralise it.</p>
+      <div class="rk-card"><table class="rk-t"><thead><tr><th>Factor</th><th>Last year</th><th>Last 60 sessions</th><th>Hedge to neutral</th></tr></thead>
+        <tbody>${expRows}</tbody></table></div></div>`;
+
+  const H = (f.history || []).filter(h => !h.error);
+  const hd = H.map(h => h.snapshot);
+  const loadS = keys.map(k => ({name: NAME[k], color: COL[k], vals: H.map(h => h.loadings[k].usd_per_pct)}));
+  const histSec = `<div class="rk-sec">
+      <h3 class="rk-h">How the exposures moved</h3>
+      <p class="rk-sub">The same regression re-run at every stored snapshot since ${ld(hd[0] || f.snapshot)}, each on prices up to its own date —
+        what this page would have said that day. USD per 1% factor move.</p>
+      ${fxKey(loadS)}<div class="rk-card rk-chart">${fxLines(hd, loadS, k$, {sub: i => ` · R² ${Math.round(H[i].r2 * 100)}%`})}</div></div>`;
+
+  const momS = [{name: 'Longs', color: 'var(--up)', vals: H.map(h => h.momentum.long_12_1_pct)},
+                {name: 'Shorts', color: 'var(--down)', vals: H.map(h => h.momentum.short_12_1_pct)}];
+  const valS = [{name: 'Longs', color: 'var(--up)', vals: H.map(h => h.value.long_z)},
+                {name: 'Shorts', color: 'var(--down)', vals: H.map(h => h.value.short_z)}];
+  const pct = (x, ax) => x == null ? '—' : (x > 0 && !ax ? '+' : '') + (+x).toFixed(ax ? 0 : 1) + '%';
+  const zf = (x, ax) => x == null ? '—' : (x > 0 && !ax ? '+' : '') + (+x).toFixed(ax ? 1 : 2) + 'σ';
+  const styles = `<div class="rk-sec">
+      <h3 class="rk-h">Momentum and value, till date</h3>
+      <p class="rk-sub">Momentum: the dollar-weighted 12-1 month return of each side. Value: each side’s multiples against their own
+        two years, in standard deviations (below zero is cheap). Longs above shorts on momentum means long the winners;
+        longs below shorts on value means long the cheaper names.</p>
+      <div class="fx-two">
+        <div><div class="rk-eyebrow">Momentum · 12-1 month return</div>${fxKey(momS)}<div class="rk-card rk-chart">${fxLines(hd, momS, pct, {h: 200})}</div></div>
+        <div><div class="rk-eyebrow">Value · multiple vs own 2 years</div>${fxKey(valS)}<div class="rk-card rk-chart">${fxLines(hd, valS, zf, {h: 200})}</div></div>
+      </div></div>`;
+
+  const A = f.attribution || {}, rows = A.rows || [];
+  const ad = rows.map(r => r.date);
+  const attS = keys.map(k => ({name: NAME[k], color: COL[k], vals: rows.map(r => r.cum[k])}))
+    .concat([{name: 'Stock-specific', color: COL.specific, vals: rows.map(r => r.cum.specific)},
+             {name: 'Total (modelled)', color: COL.total, w: 2.5, vals: rows.map(r => r.cum.total)}]);
+  const last = rows.length ? rows[rows.length - 1].cum : {};
+  const tot = last.total || 0;
+  const attRows = keys.concat(['specific']).map(k => `<tr><td>${k === 'specific' ? 'Stock-specific' : NAME[k]}</td>
+      <td><b class="${(last[k] || 0) >= 0 ? 'up' : 'down'}">${s$(last[k])}</b></td>
+      <td class="dim">${tot ? Math.round((last[k] || 0) / tot * 100) + '%' : '—'}</td></tr>`).join('');
+  const imsLast = (A.ims || []).length ? A.ims[A.ims.length - 1] : null;
+  const attr = `<div class="rk-sec">
+      <h3 class="rk-h">Where the P&amp;L came from</h3>
+      <p class="rk-sub">Every session since ${ld(A.start || f.snapshot)}, the book held at the previous snapshot, split into what each factor
+        explains (that snapshot’s loading × the factor’s move) and the stock-specific rest. Cumulative, USD.</p>
+      ${fxKey(attS)}${(A.ims || []).length ? `<div class="rk-key"><span><i style="background:none;border:1.5px solid var(--ink);border-radius:50%;width:7px;height:7px"></i>IMS reported YTD change, from ${ld(A.ims_base)}</span></div>` : ''}
+      <div class="rk-card rk-chart">${fxLines(ad, attS, k$, {h: 260, extra: (A.ims || []).map(p => ({date: p.date, v: p.cum})), extraName: 'IMS reported'})}</div>
+      <div class="rk-card" style="margin-top:12px"><table class="rk-t"><thead><tr><th>Since ${ld(A.start || f.snapshot)}</th><th>P&amp;L</th><th>Share</th></tr></thead>
+        <tbody>${attRows}<tr><td><b>Total, modelled</b>${imsLast ? `<span class="m">IMS reported over the same span: ${s$(imsLast.cum)}, which also carries intraday trading, closed positions and costs</span>` : ''}</td>
+        <td><b>${s$(tot)}</b></td><td class="dim">100%</td></tr></tbody></table></div></div>`;
+
+  const mom = Object.fromEntries((m.legs || []).map(l => [l.entity_id, l]));
+  const legRows = (v.legs || []).slice().sort((a, b) => (b.usd > 0) - (a.usd > 0) || Math.abs(b.usd) - Math.abs(a.usd)).map(l => {
+    const mm = mom[l.entity_id];
+    const kind = l.kind === 'pe' ? 'P/E' : 'EV/EBITDA';
+    return `<tr><td>${esc(l.token)}<span class="m">${l.usd > 0 ? 'Long' : 'Short'} ${$(l.usd)}</span></td>
+      <td>${mm ? `<b class="${mm.mom_12_1_pct >= 0 ? 'up' : 'down'}">${pp(mm.mom_12_1_pct)}%</b>` : '<span class="m">under a year listed</span>'}</td>
+      <td>${l.multiple != null ? `${(+l.multiple).toFixed(1)}x<span class="m">${kind} · 2y median ${l.median}x</span>` : '—'}</td>
+      <td>${l.z != null ? `<b class="${l.z <= 0 ? 'up' : 'down'}">${pp(l.z, 2)}σ</b><span class="m">${l.pct}th percentile of its 2 years</span>` : `<span class="m">${esc(l.why || 'withheld')}</span>`}</td></tr>`;
+  }).join('');
+  const legs = `<div class="rk-sec">
+      <h3 class="rk-h">Stock by stock</h3>
+      <p class="rk-sub">Each leg’s 12-1 month return and where its multiple sits against its own two years. Green on value is cheap.</p>
+      <div class="rk-card"><table class="rk-t"><thead><tr><th>Leg</th><th>Momentum 12-1</th><th>Multiple</th><th>vs own 2 years</th></tr></thead>
+        <tbody>${legRows}</tbody></table></div></div>`;
+
+  const secRows = (f.sectors || []).map(s => `<tr><td>${esc(s.sector.replace('_', '-'))}<span class="m">basket of ${s.n_basket} F&amp;O names${s.beta_withheld.length ? ` · β=1 assumed for ${s.beta_withheld.map(esc).join(', ')}` : ''}</span></td>
+      <td>${$(s.long_usd)}</td><td>${$(s.short_usd)}</td><td>${s$(s.net_usd)}<span class="m">${pp(s.net_usd / nav * 100, 2)}% NAV</span></td>
+      <td><b>${s$(s.net_beta_usd)}</b><span class="m">${pp(s.net_beta_usd / nav * 100, 2)}% NAV</span></td></tr>`).join('');
+  const sectors = `<div class="rk-sec">
+      <h3 class="rk-h">Sector nets</h3>
+      <p class="rk-sub">Dollar net per sector, and the same net with each leg scaled by its beta to its own sector basket:
+        equal dollars long and short can still be net long a sector if the long moves more with it.</p>
+      <div class="rk-card"><table class="rk-t"><thead><tr><th>Sector</th><th>Long</th><th>Short</th><th>Net</th><th>Beta-adjusted net</th></tr></thead>
+        <tbody>${secRows}</tbody></table></div></div>`;
+
+  const ex = f.excluded || {};
+  const notes = [
+    'Market, IT, metals and size are a joint OLS of the book’s daily P&L (today’s positions in IMS dollars, through each leg’s own returns) on four index series from flow_series. Plain OLS standard errors.',
+    'Momentum and value are tilts, not regressed: no momentum or value index with daily history exists in the store, and one built from its ~45 names would be mostly the book’s own legs.',
+    `Value is each leg’s multiple from screener.in (P/E for IT and EMS, EV/EBITDA elsewhere) against its own last ${v.window_weeks} weekly prints, never across sectors — ranking a 3x Coal India against a 15x UltraTech would be a sector bet called value. Withheld under ${v.min_weeks} prints, on a stale print, and before a confirmed demerger (VEDL).`,
+    (v.withheld || []).length ? `Value withheld: ${v.withheld.map(esc).join(', ')}.` : '',
+    (m.withheld || []).length ? `Momentum withheld (under a year of prices): ${m.withheld.map(esc).join(', ')}.` : '',
+    'The history and the attribution replay each snapshot on prices up to its own date. The attribution holds each day’s book at the previous snapshot; the intercept stays in stock-specific.',
+    (ex.options || []).length ? `Options excluded: ${ex.options.map(o => esc(o.root)).join(', ')}.` : '',
+    (f.history || []).some(h => h.error) ? `Snapshots with under 60 common sessions are not replayed: ${(f.history || []).filter(h => h.error).map(h => ld(h.snapshot)).join(', ')}.` : '',
+  ].filter(Boolean).map(n => `<li>${n}</li>`).join('');
+  const more = `<details class="rk-more"><summary>Methods and assumptions</summary><ul class="rk-note">${notes}</ul></details>`;
+  return `<div class="rk">${top}${hero}${tiles}${exposures}${histSec}${styles}${attr}${legs}${sectors}${more}</div>`;
+}
+
+/* One floating tooltip for every [data-tip] in a pane (the Risk pane's, made
+   reusable for Factors). */
+function wireTips(pane){
+  if (!pane || pane.dataset.tipWired) return;
+  let tipEl = document.getElementById('rk-tip');
+  if (!tipEl){
+    tipEl = document.createElement('div');
+    tipEl.id = 'rk-tip'; tipEl.className = 'rk-tip';
+    document.body.appendChild(tipEl);
+  }
+  pane.dataset.tipWired = '1';
+  pane.addEventListener('mousemove', e => {
+    const t = e.target.closest('[data-tip]');
+    if (!t || !pane.contains(t)){ tipEl.style.display = 'none'; return; }
+    const lines = t.getAttribute('data-tip').split('\n');
+    tipEl.innerHTML = `<b>${esc(lines[0])}</b>` + lines.slice(1).map(l => `<div>${esc(l)}</div>`).join('');
+    tipEl.style.display = 'block';
+    const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+    let left = e.clientX + 14, top = e.clientY + 14;
+    if (left + w > window.innerWidth - 8) left = e.clientX - w - 14;
+    if (top + h > window.innerHeight - 8) top = e.clientY - h - 14;
+    tipEl.style.left = left + 'px'; tipEl.style.top = top + 'px';
+  });
+  pane.addEventListener('mouseleave', () => { tipEl.style.display = 'none'; });
 }
 
 /* ============== the book's equal-weighted long and short indices ==========

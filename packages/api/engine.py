@@ -122,7 +122,8 @@ def book_warm() -> None:
     ready. A failure here is only a cold cache, never an error on the page."""
     for key, fn in ((("book", None), lambda: _book_view(None)),
                     (("index", "5y"), lambda: _book_index("5y")),
-                    (("analysis",), _book_analysis)):
+                    (("analysis",), _book_analysis),
+                    (("factors",), _book_factors)):
         try:
             _book_memo(key, fn)
         except Exception:                             # noqa: BLE001
@@ -2786,6 +2787,27 @@ def _book_index(rng: str = "5y") -> dict:
     finally:
         conn.close()
     return basket_index.window(payload, rng)
+
+
+def book_factors() -> dict:
+    """Cached on the Book inputs stamp (see book_inputs_stamp); _book_factors computes."""
+    return _book_memo(("factors",), _book_factors)
+
+
+def _book_factors() -> dict:
+    """The Book's Factors sub-tab (PM, 2026-12-14: "factor modelling in the
+    book tab? Momentum, value etc till date"). Transport shim -
+    packages/book/factors.py owns the regression, the momentum and value
+    tilts, the per-snapshot history, the attribution and the selftest. ~12s
+    cold (65 snapshot replays), so it is warmed with the other Book payloads.
+    The value store (data/analysis/value_multiples) sits under _BOOK_ROOTS,
+    so a refetch invalidates the cache."""
+    sys.path.insert(0, str(REPO / "packages" / "book"))
+    import factors
+    try:
+        return factors.build(with_history=True)
+    except Exception as e:                       # noqa: BLE001
+        return {"error": f"{type(e).__name__}: {e}"}
 
 
 def book_analysis() -> dict:
