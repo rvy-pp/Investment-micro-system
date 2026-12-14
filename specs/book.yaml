@@ -229,6 +229,11 @@ analysis_coverage:
 # names: what the dashboard prints for each ticker token. The pair line is
 # built from these as Long_Short (PM, 06-09-2026: "Coforge_Persistent").
 names:
+  # closed CFD/cash lines, so the Positions "closed" list prints names
+  # (2026-12-14); print names only, they map to no entity
+  SHYAMMET: Shyam Metalics
+  AVALON: Avalon
+  NUVOCO: Nuvoco
   AMBER: Amber
   SYRMA: Syrma
   DIXON: Dixon

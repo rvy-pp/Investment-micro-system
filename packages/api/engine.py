@@ -2432,6 +2432,28 @@ def _book_view(date: str | None = None) -> dict:
         {"ticker": ", ".join(c["tickers"]), "tag": c["pair"],
          "pnl_ytd": c["pnl_ytd"], "pnl_mtd": 0.0, "pnl_dtd": 0.0}
         for c in rep.get("closed_tags") or []]
+    # The same closed contracts BY NAME, for the Positions table's collapsible
+    # "closed" row (PM, 2026-12-14: "instead of hovering, make a collapsible
+    # feature that lists the entities and the final pnl"). A name's rolled
+    # contracts and options sum into one line. A closed TAG (closed_tags) has
+    # one P&L for all its tickers and cannot be split by name, so it stays one
+    # line named by its tag and tickers; splitting it would invent numbers.
+    by: dict = {}
+    for u in rep["closed_unmatched"]:
+        if u.get("root"):
+            tok = (u["root"].split() or [u["ticker"]])[0]
+            key, nm = tok, names.get(tok, tok)
+        else:
+            toks = list(dict.fromkeys(t.split()[0].split("=")[0]
+                                      for t in u["ticker"].split(", ") if t))
+            key = nm = f"{u['tag']} ({', '.join(names.get(t, t) for t in toks)})"
+        g = by.setdefault(key, {"name": nm, "pnl_ytd": 0.0, "contracts": [],
+                                "tag": u.get("tag")})
+        g["pnl_ytd"] += u.get("pnl_ytd") or 0
+        g["contracts"].append({"ticker": u["ticker"], "pnl_ytd": round(u.get("pnl_ytd") or 0, 2)})
+    rep["closed_names"] = sorted(
+        ({**g, "pnl_ytd": round(g["pnl_ytd"], 2)} for g in by.values()),
+        key=lambda g: g["pnl_ytd"], reverse=True)
 
     # ---- the display view: the PM's dictated pairs over the stored legs ----
     # A leg may serve several pairs (TCS long vs three shorts). DOLLARS are

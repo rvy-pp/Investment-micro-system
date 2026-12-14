@@ -4036,9 +4036,29 @@ function stockSections(stocks, order, nav, bk){
     ['closed · no live leg', closedU.map(u => u.ticker).join(', '), sum(closedU, 'pnl_ytd'), 0, closedU.length],
     ['n.a.', 'currency, rollover and fixed costs', naB.pnl_ytd || 0, 0, naB.pnl_ytd != null],
   ].filter(e => e[4]);
-  const extraRows = extras.map(([k, tip, y, g]) => `<tr class="extra" title="${esc(tip)}">
+  /* The closed row OPENS into one line per name with its final P&L (PM,
+     2026-12-14: "instead of hovering, make a collapsible feature that lists
+     the entities and the final pnl"). engine's `closed_names` sums each
+     name's rolled contracts and options; the contracts ride in each line's
+     hover. Closed by default, so the table reads as before. */
+  const cn = bk.closed_names || [];
+  const extraRows = extras.map(([k, tip, y, g]) => {
+    if (k === 'closed · no live leg' && cn.length){
+      const subs = cn.map(c => `<tr class="extra cl-sub" hidden title="${esc(c.contracts.map(x =>
+          `${x.ticker}  ${usd(x.pnl_ytd)}`).join('\n'))}">
+        <td class="sec"></td><td class="pair">${esc(c.name)} <span class="sub">${c.contracts.length} contract${c.contracts.length === 1 ? '' : 's'}</span></td>
+        <td></td><td></td><td class="${usdCls(c.pnl_ytd)}">${usd(c.pnl_ytd)}</td><td></td><td></td></tr>`).join('');
+      return `<tr class="extra cl-head" style="cursor:pointer" onclick="(r=>{const o=r.classList.toggle('open');
+          let n=r.nextElementSibling;while(n&&n.classList.contains('cl-sub')){n.hidden=!o;n=n.nextElementSibling}
+          r.querySelector('.cl-car').textContent=o?'▾':'▸'})(this)">
+        <td class="sec"><span class="a">${esc(k)}</span></td>
+        <td class="pair" style="color:var(--muted)"><span class="cl-car">▸</span> ${cn.length} names · click to list</td><td></td>
+        <td></td><td class="${usdCls(y)}">${usd(y)}</td><td></td><td></td></tr>` + subs;
+    }
+    return `<tr class="extra" title="${esc(tip)}">
     <td class="sec"><span class="a">${esc(k)}</span></td><td class="pair" style="color:var(--muted)">${k === 'n.a.' ? 'currency &amp; costs' : 'hover for names'}</td><td></td>
-    <td>${g ? (g * 100).toFixed(2) + '%' : ''}</td><td class="${usdCls(y)}">${usd(y)}</td><td></td><td></td></tr>`).join('');
+    <td>${g ? (g * 100).toFixed(2) + '%' : ''}</td><td class="${usdCls(y)}">${usd(y)}</td><td></td><td></td></tr>`;
+  }).join('');
   const bookYtd = sum(stocks, 'pnl_ytd') + extras.reduce((a, e) => a + e[2], 0);
   const nL = stocks.filter(s => s.side === 'L').length;
   const totalRow = extraRows + `<tr class="total">
