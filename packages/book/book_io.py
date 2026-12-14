@@ -1836,6 +1836,22 @@ def pair_report(conn: sqlite3.Connection | None = None,
             last_legs = conn.execute(
                 "SELECT side, root FROM book_positions WHERE pair_tag=? AND "
                 "snap_date=? ORDER BY side, root", (pair, last_seen)).fetchall()
+            # A tag that vanished because its legs were RETAGGED is not a
+            # closed pair (2026-12-14, PM: "a random row at the bottom of the
+            # book tab with ambuja short closed"). CEMENT 2's last leg, the
+            # Ambuja short, moved to CEMENT 1 on 30-Oct, still short; the row
+            # read "Ambuja (short) closed 29-Oct" while it was held (and long
+            # since 23-Nov). A leg still in the book the next snapshot, under
+            # any tag, is dropped from the row; a row left with no legs is
+            # not a close at all.
+            nxt = next((d for d in hist if d > last_seen and d <= as_of), None)
+            if nxt:
+                moved = {r["root"] for r in conn.execute(
+                    "SELECT root FROM book_positions WHERE snap_date=? AND "
+                    "pair_tag<>?", (nxt, pair))}
+                last_legs = [r for r in last_legs if r["root"] not in moved]
+                if not last_legs:
+                    continue
             closed.append({"pair": pair, "inception": inception,
                            "last_seen": last_seen,
                            "days": (_date(last_seen) - _date(inception)).days,
@@ -2408,6 +2424,26 @@ def _selftest() -> None:
     assert not it5["gap_risk"]
     met = next(c for c in rep["closed"] if c["pair"] == "MET 1")
     assert met["pnl_total"] == 1200.0 and met["last_seen"] == "2026-08-05"
+    # a tag whose only leg moves to another tag is NOT closed (CEMENT 2's
+    # Ambuja short, retagged to CEMENT 1 on 30-Oct-2026)
+    # (its own store, so the fixture below keeps its dates)
+    rc = sqlite3.connect(":memory:")
+    rc.row_factory = sqlite3.Row
+    rc.executescript(DDL)
+    for d, pos in (("2026-08-03", [P("CEM 2", "ACEM=U6 IS Equity", -1, 100),
+                                   P("CEM 2", "DALBHARA IN Equity", 1, -50),
+                                   P("CEM 1", "UTCEM=U6 IS Equity", 1, 10)]),
+                   ("2026-08-04", [P("CEM 2", "ACEM=U6 IS Equity", -1, 120),
+                                   P("CEM 1", "UTCEM=U6 IS Equity", 1, 20)]),
+                   ("2026-08-05", [P("CEM 1", "ACEM=U6 IS Equity", -1, 130),
+                                   P("CEM 1", "UTCEM=U6 IS Equity", 1, 30)])):
+        load_snapshot({"date": d, "source_file": "selftest", "nav": 3000000.0,
+                       "positions": pos}, conn=rc)
+    rr = pair_report(rc, as_of="2026-08-05")
+    assert not any(c["pair"] == "CEM 2" for c in rr["closed"]), rr["closed"]
+    rr = pair_report(rc, as_of="2026-08-04")
+    assert not any(c["pair"] == "CEM 2" for c in rr["closed"])   # still live
+    rc.close()
     rep3 = pair_report(conn, as_of="2026-08-05")
     it5_3 = next(p for p in rep3["pairs"] if p["pair"] == "IT 5")
     assert it5_3["pnl_total"] == 6800.0
