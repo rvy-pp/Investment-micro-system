@@ -1,0 +1,231 @@
+{
+ "date": "2026-12-15",
+ "fetched_at": "2026-12-15T08:14:24",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-14",
+    "close": 6984.58,
+    "prev_date": "2026-12-11",
+    "chg_pct": -1.15,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-14",
+    "close": 23308.75,
+    "prev_date": "2026-12-11",
+    "chg_pct": -1.18,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-14",
+    "close": 48499.55,
+    "prev_date": "2026-12-11",
+    "chg_pct": -1.01,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-14",
+    "close": 8886.08,
+    "prev_date": "2026-12-11",
+    "chg_pct": -3.07,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-14",
+    "close": 123.62,
+    "prev_date": "2026-12-11",
+    "chg_pct": -3.07,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-14",
+    "close": 408.5,
+    "prev_date": "2026-12-11",
+    "chg_pct": -2.8,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-14",
+    "close": 323.2,
+    "prev_date": "2026-12-11",
+    "chg_pct": -2.35,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-14",
+    "close": 348.12,
+    "prev_date": "2026-12-11",
+    "chg_pct": -0.76,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-14",
+    "close": 233.94,
+    "prev_date": "2026-12-11",
+    "chg_pct": -2.09,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-14",
+    "close": 60.6,
+    "prev_date": "2026-12-11",
+    "chg_pct": -1.34,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "Accenture vs. Synopsys: Which Stock Is a Better Buy for 2027?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-14 21:35Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-vs-synopsys-stock-better-213502103.html"
+   },
+   {
+    "title": "What Could Accenture (ACN) Gain From A Singapore Cybersecurity Center?",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-14 18:12Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/could-accenture-acn-gain-singapore-181220670.html"
+   },
+   {
+    "title": "Accenture Stock: The Next Catalyst for ACN Is Only Days Away",
+    "publisher": "Barchart",
+    "when": "2026-12-14 16:23Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-stock-next-catalyst-acn-162312831.html"
+   },
+   {
+    "title": "Most Large Organizations Lack Cybersecurity Maturity to Keep Pace with AI Threats, According to New Accenture Research",
+    "publisher": "Business Wire",
+    "when": "2026-12-14 16:20Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/most-large-organizations-lack-cybersecurity-162000318.html"
+   },
+   {
+    "title": "Anthropic Has The Brain. Accenture Has 814,000 Pairs Of Hands.",
+    "publisher": "Trefis",
+    "when": "2026-12-14 14:02Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-brain-accenture-814-000-140256815.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Is Cognizant Technology Solutions Stock Outperforming the S&P 500?",
+    "publisher": "Barchart",
+    "when": "2026-12-13 10:21Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cognizant-technology-solutions-stock-outperforming-102109906.html"
+   },
+   {
+    "title": "AI Vehicle Inspection System Market Forecast to Grow from $2.21 Billion (2026) to $4.16 Billion by 2030, Profiling Cognizant, Tekion, Hunter Engineering, UVeye, Tractable & 15 Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-10 14:39Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/ai-vehicle-inspection-system-market-143900203.html"
+   },
+   {
+    "title": "TD Cowen Adjusts Price Target on Cognizant Technology Solutions to $62 From $60",
+    "publisher": "MT Newswires",
+    "when": "2026-12-10 12:14Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/td-cowen-adjusts-price-target-121433660.html"
+   },
+   {
+    "title": "Daiwa Securities Adjusts Cognizant Technology Solutions Price Target to $70 From $60",
+    "publisher": "MT Newswires",
+    "when": "2026-12-08 14:20Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/daiwa-securities-adjusts-cognizant-technology-142024426.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Dow Jones Futures: S&P 500, Nasdaq, Nvidia Sell Off But Anthropic, SpaceX, Tesla Rally; Oracle Climbs On Earnings",
+    "publisher": "Investor's Business Daily",
+    "when": "2026-12-15 01:47Z",
+    "link": "https://finance.yahoo.com/m/168e3edf-639c-3715-b2fe-d64f7a61200e/dow-jones-futures%3A-s%26p-500%2C.html"
+   },
+   {
+    "title": "Nvidia Stock Is Down 46%. Is It a No-Brainer Buy at $127 or a Value Trap?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-15 01:20Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-down-46-no-012002531.html"
+   },
+   {
+    "title": "\u2018That Stock Could Go Down Considerably,\u2019 Suze Orman Just Warned if Nvidia Breaks This Price. An S&P 500 Index Fund Has Fallen on Every One of the Stock\u2019s 7 Worst Days Since October",
+    "publisher": "24/7 Wall St.",
+    "when": "2026-12-15 01:17Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/stock-could-down-considerably-suze-011700100.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "AMD vs. Broadcom: Which Artificial Intelligence (AI) Chip Stock Is the Better Buy for 2027?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-15 01:01Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/amd-vs-broadcom-artificial-intelligence-010102120.html"
+   },
+   {
+    "title": "Broadcom Is Up 11% in a Week, and Nomura Sees Custom AI Chip Shipments Roughly Doubling. What Will It Take to Get AVGO Stock Back to $400?",
+    "publisher": "24/7 Wall St.",
+    "when": "2026-12-14 19:56Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-11-week-nomura-sees-195617234.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": [
+   {
+    "title": "AMD vs. Broadcom: Which Artificial Intelligence (AI) Chip Stock Is the Better Buy for 2027?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-15 01:01Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/amd-vs-broadcom-artificial-intelligence-010102120.html"
+   },
+   {
+    "title": "Cathie Wood\u2019s ARK Bought $11 Million of AMD Last Week While Selling NVIDIA. AMD Stock Has Sunk 25% in a Month Despite a 94% Gain This Year",
+    "publisher": "24/7 Wall St.",
+    "when": "2026-12-14 19:57Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-ark-bought-11-195706657.html"
+   },
+   {
+    "title": "AMD just delivered a massive AI demand signal, not unlike Broadcom",
+    "publisher": "Yahoo Finance",
+    "when": "2026-12-14 18:00Z",
+    "link": "https://finance.yahoo.com/markets/article/amd-just-delivered-a-massive-ai-demand-signal-not-unlike-broadcom-180056253.html"
+   }
+  ]
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 26094.5,
+  "chg_pct": 0.38,
+  "stamp": "15-Dec-2026 08:14:02",
+  "expiry": "29-Dec-2026",
+  "volume": 1415,
+  "nifty_close": {
+   "close": 25931.5,
+   "stamp": "14-Dec-2026 15:30"
+  },
+  "gap_pts": 163.0,
+  "gap_pct": 0.63
+ }
+}

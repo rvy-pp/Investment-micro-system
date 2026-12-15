@@ -1,0 +1,390 @@
+{
+ "date": "2026-12-15",
+ "generated_at": "2026-12-15T08:13:25",
+ "mail": {
+  "window": "24h to 08:08 IST",
+  "n_scanned": 100,
+  "sectors": [
+   {
+    "sector": "Non-ferrous",
+    "bullets": [
+     {
+      "text": "Kotak cuts FY2028/29 LME aluminium to US$2,750/t, trims FVs 6-9% and EBITDA 7-15%; prefers HNDL over NACL/VAML on Novelis diversification.",
+      "source": "Kotak — [Kotak] Metals & Mining: Aluminum: Macro worries meet supply pressure",
+      "received": "07:59",
+      "detail": {
+       "summary": "Kotak argues macro headwinds and faster supply growth cap aluminium upside, with the market turning surplus from CY2027E. Pure-play producers carry the earnings cut, so HNDL's downstream mix makes it the preferred name.",
+       "points": [
+        "FY2028E EBITDA cuts: HNDL 7.4%, NACL 13%, VAML 15%",
+        "LME assumption US$2,750/t from US$3,000/2,800/t",
+        "Prices down 10% in three months; surplus from CY2027E",
+        "Indonesia adds ~2.2 mtpa over CY2026-28E",
+        "Novelis ~48% of HNDL FY2028E EBITDA"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Emkay stays with VAML > HNDL > NACL, seeing Al at $2,900-3,000/t, but at spot VAML faces ~28% downside to FY28E EBITDA.",
+      "source": "Emkay — Metals & Mining: Metal Monitor #1 – Ferrous leads; VAML preferred in non-ferrous",
+      "received": "19:46",
+      "detail": {
+       "summary": "Emkay sees limited incremental non-ferrous upside at spot, with ferrous offering more. It still prefers VAML for backward integration and cost cuts, opposite to Kotak's HNDL preference, while flagging NACL as most price-sensitive.",
+       "points": [
+        "Al 3M down 3.9% wow to $2,739/t; zinc $3,496/t",
+        "VAML cost cut $100/t by 1HFY28, further $100/t 2HFY28",
+        "Physical inventories down ~50% qoq to decade low",
+        "HNDL most resilient via Novelis and hedging book",
+        "NACL highest earnings sensitivity to Al prices"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Steel",
+    "bullets": [
+     {
+      "text": "Nomura: India HRC eased INR300/t w-w to INR63,150/t, rebar INR850/t lower to INR60,150/t; Buy kept on Tata Steel, JSW Steel, Jindal Steel.",
+      "source": "Nomura — India steel - Steel weekly trends (week ended 11 Dec 2026)",
+      "received": "11:04",
+      "detail": {
+       "summary": "Nomura stays positive on Indian steel as 2HFY27 price hikes should more than absorb raw-material inflation. Flat-long spread has turned in favour of flat products as rebar fell faster than HRC. Coking coal is stable and iron ore sits at its CY26 low.",
+       "points": [
+        "HRC spot margin ~INR36,024/t in Dec-26, up ~INR2,780/t q-q",
+        "Coking coal USD254/t, stable w-w; iron ore USD88/t, CY26 low",
+        "Nov-26 steel consumption +7.8% y-y; imports +72.5% y-y to 0.73MT",
+        "China Nov-26 exports 10.72MT, +8.8% m-m",
+        "Flat-long spread positive INR3,000/t"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Emkay prefers JSTL and JINDALST in ferrous; HRC/rebar at Rs60,000/59,500/t implies over 35% FY28E EBITDA upside versus its Rs54,000/53,000 assumptions.",
+      "source": "Emkay — Metals & Mining: Metal Monitor #1 – Ferrous leads; VAML preferred in non-ferrous",
+      "received": "19:46",
+      "detail": {
+       "summary": "Emkay sees ferrous as the place with earnings upside at spot, while non-ferrous upside is limited. Resilient demand and safeguard duty protection to Apr-28 support prices. Falling coking coal and strong 2HFY27 volumes should lift sequential margins into 3Q.",
+       "points": [
+        "FY28E assumptions: HRC Rs54,000/t, rebar Rs53,000/t",
+        "Domestic HRC ~9% premium to Chinese HRC",
+        "Coking coal -2.1% wow; -8.3% qoq",
+        "Safeguard duty in place until Apr-28",
+        "Domestic HRC/rebar eased to Rs63,000/59,500/t on subdued spot demand"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Vedanta Iron and Steel to merge three subsidiaries; India gains favourable steel quota in Canada via CEPA.",
+      "source": "Kotak — Basic materials - daily news and prices",
+      "received": "08:52",
+      "detail": {
+       "summary": "Kotak's daily lists both items only as headline links to the BSE filing and a news report, with no analysis or numbers in the mail body.",
+       "points": [
+        "Vedanta Iron and Steel: merger of three subsidiaries",
+        "India steel quota in Canada under CEPA",
+        "China weekly steel prices declined on weak demand"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Cement",
+    "bullets": [
+     {
+      "text": "Morgan Stanley (OW, PT Rs13,800) backs UltraTech's 30mnt Phase V: Rs138bn capex, 23% IRR, mostly in high-margin markets, supporting EBITDA/t.",
+      "source": "Morgan Stanley — PULSE: Ultratech Cement Ltd (ULTC.NS): Announces next leg of capacity expansion",
+      "received": "23:09",
+      "detail": {
+       "summary": "The board approved 30mnt of grey capacity including 12.6mnt greenfield. MS says the market expected this given fast growth, and that new capacity lands in high-margin regions, supporting EBITDA/t and returns. It sees UTCEM growing faster than the industry.",
+       "points": [
+        "30mnt grey capacity, 15.9mnt clinker, F29-31",
+        "Capex Rs138bn; Rs4.6K/t; IRR 23%",
+        "Domestic capacity 205mnt to 268mnt",
+        "North adds 13.2mnt; share 20% to 27%",
+        "No Central additions; share 17% to 13%"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Avendus Spark reads UltraTech's Phase V as defending share; with Ambuja also expanding, sees limited scope for better utilisation or pricing power.",
+      "source": "Avendus Spark — To put it briefly – UltraTech announces new capacity expansion plans (Phase V) beyond FY28E",
+      "received": "21:29",
+      "detail": {
+       "summary": "Avendus argues the additions mainly maintain market share rather than lift returns. Organic capacity growth moderates to 6-7% over FY28-30E in line with demand, and Ambuja's renewed expansion limits industry utilisation gains and sustained pricing power.",
+       "points": [
+        "Cement 30mt, clinker 16mt, capex Rs4,593/t",
+        "Capacity 204.7mtpa to 267.5mtpa",
+        "North 44% of additions, South 33%",
+        "Organic capacity CAGR 11% FY26-28E, then 6-7%",
+        "FY26 utilisation 80%"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Mining",
+    "bullets": [
+     {
+      "text": "Emkay: LME copper at $11,919.50/t is ~20% off the September peak; SHFE 15-Dec expiry and Dec-Jan backwardation decide whether China tightness holds.",
+      "source": "Emkay — Weekly Base Metals Report: Copper-Selling pressure persists, but physical tightness could support stabilization",
+      "received": "13:44",
+      "detail": {
+       "summary": "Dollar strength, high bond yields and speculative liquidation drove the correction, but mine-supply constraints and Chinese physical tightness leave the market volatile rather than clearly bearish. Post-expiry backwardation would signal tightness persisting; contango would signal easing.",
+       "points": [
+        "LME copper $11,919.50/t on 11-Dec, ~20% below ~$14,858 peak",
+        "COMEX managed-money net long 23,426 contracts, ~51% below 20-Oct",
+        "Net longs up 5,085 contracts in latest week",
+        "India scrap tight; some secondary smelters cutting operating rates",
+        "Weak treatment charges, constrained concentrate supply"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "India's November non-coking coal imports rose to 15.4 mnt on higher sponge iron and cement purchases (Kotak daily headline).",
+      "source": "Kotak — Basic materials - daily news and prices (+1 more in Outlook)",
+      "received": "08:52"
+     }
+    ]
+   },
+   {
+    "sector": "EMS",
+    "bullets": [
+     {
+      "text": "Voltas: RAC costs up c.22% in a year, margins pressured until 4QFY27; PhillipCapital stays Neutral, TP Rs1,095.",
+      "source": "PhillipCapital — Voltas (VOLT IN) Company Update: Localisation advances, margin headwinds persist",
+      "received": "18:41",
+      "detail": {
+       "summary": "After visiting the Chennai RAC plant, PhillipCapital sees Voltas deepening localisation in compressors and controllers but facing intense competition and cost inflation it could not fully pass on. It expects margin relief only from 1QFY28 and maintains Neutral.",
+       "points": [
+        "RAC costs up c.22% over past year; four price hikes in 12 months",
+        "Voltas RAC share 17.3%, 410bps ahead of No. 2; 62 brands",
+        "Margins under pressure until 4QFY27; respite from 1QFY28",
+        "Fixed-speed and window ACs (6% and 10% of mix) outsourced",
+        "Neutral, TP Rs1,095 (earlier Rs1,105)"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Nuvama: Voltas says recent price hikes were accepted by the channel; Chennai utilisation 95%+, cost relief delayed to Q4FY27-end/early Q1FY28.",
+      "source": "Nuvama — Nuvama Daily: Nuvama Events | Actionables: Voltas, 2Ws, Maruti, Glenmark, PI Industries, Crompton Greaves",
+      "received": "08:45",
+      "detail": {
+       "summary": "Nuvama relays Voltas management commentary: channel has absorbed price hikes, competitive intensity is stable, and commodity cost benefits slip to late Q4FY27 or early Q1FY28. It expects the stock to stay rangebound and holds HOLD.",
+       "points": [
+        "Commodity cost benefit delayed to Q4FY27-end/early Q1FY28",
+        "Price hikes accepted by channel, supporting order bookings",
+        "Chennai plant utilisation improved to 95%+",
+        "VoltBek EBITDA breakeven targeted FY28"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "BHEL bags Rs10,049cr Odisha thermal contract after state cabinet clearance, plus Rs2,000-2,500cr Dangote gas turbine order; thermal capex read-across.",
+      "source": "Kotak — [Kotak] Infra Daily Wrap: BHEL bags new gas turbine and thermal power orders; IndiGo faces Microsoft Azure outage leading to 250+ flights getting cancelled; GMR Airports records 10.5 mn pax in Nov'26, (-)5% yoy;",
+      "received": "08:43",
+      "detail": {
+       "summary": "Kotak's wrap lists BHEL wins in thermal and gas turbines, headline-level only. The Odisha cabinet cleared a thermal power deal with BHEL as contractor, while Dangote in Nigeria ordered gas turbine packages.",
+       "points": [
+        "Odisha thermal deal cleared: Rs10,049 crore, BHEL gets contract",
+        "Dangote (Nigeria) gas turbine packages: Rs2,000-2,500 crore",
+        "Headline links only; no broker commentary on margins or timing"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Torrent Power (read-across) sees 3.2GW potential thermal expansion, 3GW PSP under construction and 4GW BESS connectivity applications; gas stays key for balancing renewables.",
+      "source": "Morgan Stanley — MS India Trends & Themes: SOE Banks Face Pension Headwinds; Reliance Industries' US$1.8bn Settlement; Torrent Power Management Takeaways & more… (+1 more in Outlook)",
+      "received": "08:55",
+      "detail": {
+       "summary": "Morgan Stanley's management-meet takeaways say Torrent expects gas to remain important for balancing renewables, with efficiency upgrades and competitive sourcing supporting profitability. Only a short digest line appears in the mail body.",
+       "points": [
+        "3.2GW potential thermal expansion in pipeline",
+        "3GW pumped storage (PSP) under construction",
+        "4GW BESS connectivity applications",
+        "Gas needed to balance renewables"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "IT / AI-tech",
+    "bullets": [
+     {
+      "text": "BofA reiterates Infosys BUY, PO Rs1,310 vs Rs1,204: AI deflation nearing peak, but H2FY27 margins stay pressured by wages and INR.",
+      "source": "BofA — INFO IN: Infosys: Management meeting takeaways - BUY - India",
+      "received": "15:47",
+      "detail": {
+       "summary": "US investor meetings show no change in demand over 6-8 months. The first wave of AI deflation looks past peak and a second wave looks unlikely for now, which with new AI services and mega-deal pipeline could help FY28. H2FY27 margins remain challenged.",
+       "points": [
+        "PO Rs1,310 vs price Rs1,204, BUY reiterated",
+        "Demand unchanged over past 6-8 months",
+        "H2FY27 margin hit: wage hikes, INR appreciation, low growth",
+        "INR drag seen as near-term as contracts reprice",
+        "Cybersecurity low-single-digit share, growing faster than company"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Emkay keeps TCS ADD, TP Rs2,600 (16x Sep-28E EPS), 0.3% downside to Rs2,609; crypto-agility/PQC seen as multi-year cyber lever.",
+      "source": "Emkay — TCS: Cracking the crypto-agility code; ADD; Target: Rs2,600",
+      "received": "01:39",
+      "detail": {
+       "summary": "TCS CTO outlined an enterprise cyber-resilience pitch as AI speeds vulnerability discovery and quantum threatens RSA/ECC, with quantum-safe migration horizon at 2027. Emkay sees an incremental multi-year growth lever from TCS's seven-stage framework and contextual knowledge across client estates.",
+       "points": [
+        "TP Rs2,600 on 16x Sep-28E EPS; CMP Rs2,609",
+        "FY27E/FY28E EPS Rs153.7/Rs159.3",
+        "Quantum-safe migration planning horizon: 2027",
+        "Seven-stage framework: discovery to validation",
+        "Stock +8.4% 1M, +18.5% 3M"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Macro & strategy",
+    "bullets": [
+     {
+      "text": "India Nov CPI 6.2% vs 6.3% consensus, core ex-gold/silver at 4.1%; UBS still sees one more 25bp hike, terminal repo 6.25–6.50%.",
+      "source": "UBS — India Economic Comment \"CPI inflation rises to 6.2% in November\"",
+      "received": "19:21",
+      "detail": {
+       "summary": "Headline CPI hit its highest in over two years on food and base effects, while price pressure is broadening beyond food. UBS expects inflation near or above 6% until April/May 2027 and one more 25bp hike after 75bp delivered.",
+       "points": [
+        "CPI 6.2% YoY vs 6.1% in Oct",
+        "Food inflation 9.0% vs 8.9%",
+        "Core ex-gold/silver 4.1%, 19-month high",
+        "54% of basket above 4% inflation",
+        "Rural CPI 6.7% vs urban 5.5%"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "India-US interim deal: 17% tariff vs 20% for Vietnam/China, ~$16bn of exports exempt; $500bn US purchase pledge may partly offset gains.",
+      "source": "Avendus Spark — To Put it Briefly – India–US Interim Trade Agreement - Our Initial Take",
+      "received": "07:27",
+      "detail": {
+       "summary": "The main gain is lower tariff uncertainty and restored relative competitiveness, not an immediate export windfall. Avendus stays constructive on export-oriented sectors and flags the $500bn purchase pledge as conditional, with final legal text still to watch.",
+       "points": [
+        "17% vs 18% Bangladesh/Indonesia, 20% Vietnam/China",
+        "1,850+ product lines, ~$16bn exports exempt",
+        "$500bn US purchases over five years, conditional",
+        "India-EU FTA signing due 16 December",
+        "Bloomberg Global Aggregate inclusion: $15-20bn potential passive demand"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "MF equity inflows fell to Rs68bn in Nov from Rs330bn in Oct; MFs cut IT 51bps and metals & mining 23bps, added financials 129bps.",
+      "source": "PhillipCapital — MF Tracker (Nov'26) - MF Flows drop sharply, its future course critical for equities (+10 more in Outlook)",
+      "received": "13:42",
+      "detail": {
+       "summary": "MF flows dropped sharply after three years of strong inflows, and PhillipCapital expects a reversal within a few months as in 2023. With Nifty near peak on FII flows that have also eased, MF flow direction is critical for equities.",
+       "points": [
+        "Rs68bn Nov vs Rs330bn Oct equity net flows",
+        "SIP Rs319.7bn, -0.6% mom",
+        "Financials weight 32%, +129bps",
+        "IT weight 5.8%, -51bps; metals & mining 3.2%, -23bps",
+        "Cash 3.4% of AUM vs 3.8%"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Other coverage-adjacent",
+    "bullets": [
+     {
+      "text": "Draft MoRTH ABS mandate from April 2028 hits 94% of Hero and 59% of TVS volumes; Kotak sees FY29E EPS cuts 9% and 6%.",
+      "source": "Kotak — [Kotak] Automobiles & Components: ABS returns, potentially with a costlier twist",
+      "received": "08:13",
+      "detail": {
+       "summary": "MoRTH draft rules require anti-lock on both wheels of every 2W above 50cc from April 2028, which may mean dual-channel ABS. Kotak sees entry-level demand pressure, HMCL and TVS most exposed, and Endurance and Bosch gaining. Rules are open for 30 days and may change.",
+       "points": [
+        "83% of domestic 2W volumes below 125cc, no ABS today",
+        "Price rise 4-5% single-channel, 8-10% dual-channel",
+        "FY29E EPS cut: HMCL 9%, TVS 6%, Bajaj 2% (single-channel)",
+        "2W ABS market Rs19bn to Rs80-149bn; Endurance EPS +9-14%",
+        "Draft open for 30 days; final norms may change"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "JPM downgrades GAIL to Neutral from Overweight, PT Rs210 unchanged vs Rs200.88 price; trading spreads turn negative from 4QFY27 on lower crude.",
+      "source": "JPM — GAIL India Ltd: Peak trading gains in 3Q; downgrade to Neutral",
+      "received": "07:00",
+      "detail": {
+       "summary": "JPM argues lower crude will squeeze GAIL gas-trading, petchem and LPG margins, while the stock is near target after its rally. It stays off Underweight because December should be another strong trading quarter and valuations are reasonable. Earnings estimates and PT are unchanged.",
+       "points": [
+        "Rs200.88 price vs Rs210 Sep-27 PT",
+        "Stock up c.43% since end-March, c.28% ahead of Nifty",
+        "One-year forward P/E c.12x, near long-term averages",
+        "9M-vs-3M crude spread positive in 3QFY27, negative from 4QFY27",
+        "PTA plant commissioning, PDH plant FY28 may cushion 2HFY28"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Maruti Suzuki flags production disruption at Haryana plants after a supplier factory fire (14 Dec); extent not quantified in the note.",
+      "source": "Kotak — Kotak Auto News: Maruti Suzuki Flags Production Disruption at Haryana Plants After Supplier Factory Fire (+5 more in Outlook)",
+      "received": "08:21"
+     }
+    ]
+   }
+  ],
+  "quiet": []
+ },
+ "global": {
+  "ai_semis": [
+   {
+    "text": "BofA initiates Anthropic at Buy, PO $148 (9x 2028E sales); cuts Nvidia PO to $180 from $280, Buy retained.",
+    "source": "BofA — China Daily: ANTHROPIC initiation, NVDA PO $180"
+   },
+   {
+    "text": "CLSA: House Rules Committee advanced NDAA with MATCH semicap controls 8-3; China node migration and HBM yields at risk, Japan equipment partly priced.",
+    "source": "CLSA — Global semiconductor: MATCH point for semicap"
+   },
+   {
+    "text": "Morgan Stanley: US chip export curbs halt some component shipments; sees 1GW ASEAN data-centre compute shifting to US hyperscalers by 2028.",
+    "source": "Morgan Stanley — Powering AI: Ears to the Ground on US Chip Export Controls"
+   }
+  ],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": null
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ }
+}
