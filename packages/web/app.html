@@ -1280,10 +1280,12 @@ async function loadPos(host){
   // power (OI since 2026-11-20) sits below IT on the PM's instruction; its
   // rows and Syrma's come from the NSE bhavcopy (vault_oi.BHAVCOPY), not
   // from a vault file.
-  const ORDER = ['aluminium', 'zinc', 'steel', 'cement', 'mining', 'ems', 'it', 'power'];
+  const ORDER = ['aluminium', 'zinc', 'steel', 'cement', 'mining', 'ems', 'it', 'power',
+                 'capgoods_defence', 'oil_gas', 'auto_ancs'];
   const SEC_LABEL = {aluminium:'Aluminium', zinc:'Zinc', steel:'Steel',
                      cement:'Cement', mining:'Mining', ems:'EMS', it:'IT',
-                     power:'Power', other:'Other'};
+                     power:'Power', capgoods_defence:'Capital Goods & Defence',
+                     oil_gas:'Oil & Gas', auto_ancs:'Auto Ancs', other:'Other'};
   const bySector = {};
   for (const r of rows) (bySector[r.sector || 'other'] =
       bySector[r.sector || 'other'] || []).push(r);

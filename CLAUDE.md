@@ -4356,8 +4356,13 @@ look finished.**
 - **They also reach** Results, Futures vs cash, results_today's core list,
   grading's sector map (so sector_rel baskets) and delivery, all through the
   specs. The morning brief has a bucket for each.
-- **Not done:** no OI page rows (so no Morning-read positioning line), no
-  consensus capture, no case agents, no rota day.
+- **OI since the same day** (PM: *"Add to OI"*): all 33 sit in
+  `vault_oi.BHAVCOPY`, so the Flows OI page carries them, and
+  `sector_oi.ORDER` gives each sector a positioning line in the daily review
+  and the Morning read. Capital goods is split from defence, and oil & gas into
+  producers / fuel marketers / gas, when they disagree. Siemens Energy's 3m read
+  is withheld until it has 63 sessions (futures since 2026-09-30).
+- **Not done:** no consensus capture, no case agents, no rota day.
 - **Closes from 2007.** Two wrong-basis prefixes were deleted: ABB before
   2007-06-28 (+443% in a day) and GE Vernova T&D before 2008-06-30 (+4,934%).
   A full re-fetch brings them back. Motherson's +28.6% on 2022-01-14 (the

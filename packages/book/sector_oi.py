@@ -62,9 +62,12 @@ SHARE_BAND = 10.0   # % relative change in market share that counts
 WEEK_OI_BAND = 1.0  # the same dead-bands for a 5-session window
 WEEK_PX_BAND = 0.75
 
-ORDER = ["non_ferrous", "steel", "cement", "mining", "ems", "it", "power"]
+ORDER = ["non_ferrous", "steel", "cement", "mining", "ems", "it", "power",
+         "capgoods_defence", "oil_gas", "auto_ancs"]
 LABEL = {"non_ferrous": "Non-ferrous", "steel": "Steel", "cement": "Cement",
-         "mining": "Mining", "ems": "EMS", "it": "IT", "power": "Power"}
+         "mining": "Mining", "ems": "EMS", "it": "IT", "power": "Power",
+         "capgoods_defence": "Capital goods & defence",
+         "oil_gas": "Oil & gas", "auto_ancs": "Auto ancs"}
 MERGE = {"aluminium": "non_ferrous", "zinc": "non_ferrous"}   # the tab's group
 # A sector whose halves are different businesses is read by half when the
 # halves disagree. Power: generation and transmission against equipment.
@@ -72,7 +75,21 @@ SUBGROUPS = {"power": {
     "utilities": ["ntpc", "tata_power", "jsw_energy", "nhpc", "adani_power",
                   "adani_green", "power_grid", "adani_energy_solutions"],
     "equipment": ["waaree_energies", "premier_energies", "suzlon",
-                  "inox_wind"]}}
+                  "inox_wind"]},
+    # 2026-12-16. Reliance is in no half: it is neither business.
+    "capgoods_defence": {
+        "capital goods": [
+        "abb", "siemens", "siemens_energy", "ge_vernova_td",
+        "hitachi_energy", "cg_power", "bhel", "cummins_india",
+        "havells", "crompton", "voltas", "larsen_toubro",
+        "nbcc", "rvnl"],
+        "defence": [
+        "hal", "bharat_electronics", "bharat_dynamics", "mazagon_dock",
+        "cochin_shipyard", "solar_industries"]},
+    "oil_gas": {
+        "producers": ["ongc", "oil_india"],
+        "fuel marketers": ["indian_oil", "bpcl", "hpcl"],
+        "gas": ["gail", "petronet_lng"]}}
 
 PHRASE = {"LB": "longs building", "SB": "shorts building",
           "SC": "shorts covering", "LU": "longs leaving",
