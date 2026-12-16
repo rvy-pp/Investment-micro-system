@@ -1,0 +1,413 @@
+{
+ "date": "2026-12-16",
+ "generated_at": "2026-12-16T08:10:04",
+ "mail": {
+  "window": "24h to 08:07 IST",
+  "n_scanned": 105,
+  "sectors": [
+   {
+    "sector": "Non-ferrous",
+    "bullets": [
+     {
+      "text": "Kotak cuts FY28/29 LME aluminium to US$2,750/t, trims FVs 6-9% and FY28E EBITDA 7.4%/13%/15% for Hindalco/NALCO/Vedanta Aluminium; prefers Hindalco.",
+      "source": "Kotak - Kotak Daily: Metals - Aluminium ; Economy - CPI Inflation, November Trade Data",
+      "received": "09:57",
+      "detail": {
+       "summary": "Tighter monetary policy, a stronger dollar and AI capex worries drove a 10% price correction. Faster Middle East normalisation and Indonesian additions push the market into surplus from CY2027 after three deficit years. Hindalco is preferred for diversified earnings.",
+       "points": [
+        "LME FY28/29E US$2,750/t from US$3,000/2,800/t",
+        "FY28E EBITDA cut 7.4% HNDL, 13% NACL, 15% VAML",
+        "FVs trimmed 6-9%",
+        "Novelis ~48% of Hindalco FY28E EBITDA",
+        "Global surplus seen from CY2027"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak's basic-materials news flags Vedanta refinery shutdown risk as an Odisha miner opposes bauxite supply, and LME aluminium stocks at four-decade lows.",
+      "source": "Kotak - Basic materials - daily news and prices",
+      "received": "09:03",
+      "detail": {
+       "summary": "Headlines only: Business Line reports India's top aluminium maker told a court its refinery is low on ore, while the Odisha miner opposes bauxite supply. Reuters says the LME squeeze is deepening.",
+       "points": [
+        "Vedanta refinery low on ore, shutdown risk",
+        "Odisha miner opposes bauxite supply",
+        "LME warehouse stocks at four-decade lows"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Emkay: LME aluminium fell 1.68% to $2,693/t and zinc 1.94% on Monday as the dollar index neared 106.",
+      "source": "Emkay - Daily Commodity Market Report: Dollar surge drags metals lower; crude holds near four-month lows",
+      "received": "10:07",
+      "detail": {
+       "summary": "A sharp dollar rally hit base metals at the start of the week. Copper led declines while lead was most resilient.",
+       "points": [
+        "Aluminium -1.68% to $2,693/t",
+        "Zinc -1.94%, nickel -1.30%",
+        "Copper -2.27% to $11,649.50/t",
+        "Dollar index toward 106"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Steel",
+    "bullets": [
+     {
+      "text": "Tata Steel secures NCLT approval for amalgamation with Neelachal Ispat Nigam.",
+      "source": "Avendus Spark - AVENDUS SPARK DAILY NEWS - 15 December 2026",
+      "received": "09:05",
+      "detail": {
+       "summary": "The daily news list carries the NCLT approval as a headline only, with no terms or effective date. Tokyo Steel also raised flats list prices for January contracts, a regional price datapoint.",
+       "points": [
+        "NCLT approval: Tata Steel and Neelachal Ispat Nigam amalgamation",
+        "Tokyo Steel flats list prices up $12-31/t for Jan contracts",
+        "No effective date or terms in the mail"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Mutual funds sold Rs15.7bn of APL Apollo Tubes in November, across 9 AMCs, among the largest mid-cap sales.",
+      "source": "Kotak - November 2026 Mutual Fund Buying & Selling Analysis (+3 more in Outlook)",
+      "received": "13:34",
+      "detail": {
+       "summary": "Mid caps saw net MF buying of Rs40.1bn in November while large caps saw net selling of Rs244.7bn. APL Apollo Tubes was a key mid-cap sale and is also flagged among industrials that saw selling.",
+       "points": [
+        "APL Apollo Tubes sales Rs15.7bn, 9 AMCs",
+        "Mid-cap net buying Rs40.1bn; large-cap net selling Rs244.7bn",
+        "Industrials were a major buying theme overall"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Cement",
+    "bullets": [
+     {
+      "text": "ICICI Securities sees 182mtpa of capacity added over FY27-29 against 104mt of demand, taking utilisation from 67% to 64%; sector stays Neutral.",
+      "source": "ICICI Securities - Cement: The relentless race for capacity share (+2 more in Outlook)",
+      "received": "07:18",
+      "detail": {
+       "summary": "UltraTech's Phase V follows Ambuja's ~30mtpa revival seven weeks ago, and UltraTech is the only company to have announced capex for FY30/FY31. ICICI expects incumbents to emulate it, and drought in five states adds demand risk.",
+       "points": [
+        "182mtpa capacity FY27-29 vs 104mt incremental demand at 7% growth",
+        "Utilisation 67% FY26 to 64% FY29",
+        "North India utilisation below 80% in FY29 vs 84% FY26",
+        "Capacity adds: 51mtpa FY27, 92mtpa FY28, 38mtpa FY29",
+        "Sector stance Neutral, unchanged"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak keeps UltraTech at SELL, fair value Rs8,900, on full valuations despite Phase 5; calls the read-through for other producers challenging.",
+      "source": "Kotak - [Kotak] UTCEM (Rs8,900, SELL): Phase 5 expansion extends growth visibility; challenging read-through for rest of the industry",
+      "received": "08:50",
+      "detail": {
+       "summary": "Kotak sees the best growth visibility in the sector, with volumes at 7-8% CAGR, but says the leader's growth keeps share competition alive. Cement prices and returns for others, especially greenfield-heavy names, stay rangebound; estimates, fair value and rating are unchanged.",
+       "points": [
+        "30mtpa for Rs137.8bn, about US$48/t, commissioning FY29-31",
+        "Incremental post-tax RoCE ~13% at Rs1,200/t margin",
+        "44% of new capacity in North, 32% in South",
+        "CC ratio to 1.61x from 1.49x",
+        "Earnings from Phase 5 mostly accrue from FY30"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "IIFL maintains BUY on UltraTech with fair value Rs15,000 at 18x 2YF Ebitda; guided ~23% Phase V post-tax IRR is the highest of any phase.",
+      "source": "IIFL - Ultratech Cement - Phase V extends the growth runway - Maintain BUY",
+      "received": "19:04",
+      "detail": {
+       "summary": "IIFL reads the 23% IRR and 1.89x incremental CC ratio as management signalling structurally higher Ebitda/t. It expects the capex to be funded from internal cash flow, with net debt/Ebitda falling.",
+       "points": [
+        "Ebitda CAGR 17% over FY27-29; Ebitda/t Rs1,268 by FY29",
+        "Implied Ebitda/t above Rs1,500-1,600 vs ~Rs1,000 now",
+        "Capex Rs4,593/t, ~20% below Phases 2 and 3",
+        "OCF ~Rs612bn vs capex ~Rs320bn over FY27-29",
+        "Capacity CAGR 9.2% vs listed industry 8.7%"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "EMS",
+    "bullets": [
+     {
+      "text": "Kotak's Voltas Chennai visit: 1.5mn-unit RAC plant at ~90% utilisation, only motors and controllers bought out, low-margin models go to ODMs as demand needs.",
+      "source": "Kotak - [Kotak] Voltas (CMP: Rs1,235, FV: Rs1,200, REDUCE): Highlights from Chennai plant visit",
+      "received": "07:17",
+      "detail": {
+       "summary": "Voltas keeps high-volume models in-house while capacity allows and outsources low-margin models to ODMs depending on demand. Kotak says RAC margins recover from 1QFY28 as raw-material cost eases; FV Rs1,200 and REDUCE are maintained. Read-across for Amber and PGEL: less in-house room for ODM volume, and ODM share is the low-margin tail.",
+       "points": [
+        "Chennai capacity 1.5mn units, expandable to 2mn; Pantnagar adds 1.5mn",
+        "Peak month ~130K units; ~6K ODUs and ~4.8K IDUs a day",
+        "Only motors and controllers sourced externally",
+        "RAC margin recovery from 1QFY28; Voltbek EBIT breakeven by FY2028",
+        "FV Rs1,200 maintained, REDUCE"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "CLSA keeps Voltas at Hold, TP Rs1,080 unchanged: 45-55% of RAC bill of materials is outsourced, with in-house controllers planned; margins normalise only in FY28.",
+      "source": "CLSA - CLSA: Voltas (VOLT IS): All eyes on weather and competition",
+      "received": "01:36",
+      "detail": {
+       "summary": "After the Chennai visit CLSA sees stock performance hinging on summer intensity and competition. Margin recovery is expected in FY28 as lower-cost inventory flows through and price hikes land. The planned in-house controller line and an Atomberg compressor JV are aimed at localisation. Read-across to Amber and PGEL: a large outsourced share remains, but controllers are being brought in-house.",
+       "points": [
+        "Voltas RAC volume share 17.3%, +1.3ppt YoY",
+        "c.45-55% of RAC bill of materials outsourced",
+        "In-house controller manufacturing planned; Atomberg compressor JV",
+        "No estimate change; Hold, target Rs1,080",
+        "Margin recovery FY28 on lower-cost inventory, hikes, Beko breakeven"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "December MTD power demand is +7.32% YoY while IEX December average price is Rs5.48/kWh, +39.9% YoY; peak demand is flat at -0.1%.",
+      "source": "Nuvama - Daily Power Demand",
+      "received": "09:15",
+      "detail": {
+       "summary": "Demand growth is broad (YTD +11.40%) and coal generation is keeping pace, but the December peak is not growing. Exchange prices are running far above last year, which favours merchant capacity.",
+       "points": [
+        "Dec MTD demand +7.32% YoY; YTD +11.40%",
+        "Coal generation Dec MTD +6.78%; YTD +12.14%",
+        "IEX Dec average Rs5.48/kWh, +39.9% YoY",
+        "IEX 17:00-23:00 average Rs7.59/kWh, +34.4% YoY",
+        "Dec'26 peak demand 2,41,062, -0.1% YoY"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Ambit: KPIL raised FY27 order-inflow guidance to Rs350-360bn from Rs300bn; transmission inflows rebounded in 1HFY27 on a larger Power Grid order book.",
+      "source": "Ambit - Ambit Sales: Buy Endurance; Cement - Margins capped; Coffee Can portfolio; POwer Transmission - Order flow strong; PayTM",
+      "received": "09:58",
+      "detail": {
+       "summary": "Transmission capex is flowing through to contractors, with Power Grid's larger order book the driver. Ambit prefers KPIL over KEC, which lost inflows after its debarment.",
+       "points": [
+        "KPIL inflows +47%, Skipper +22%, KEC -33% in 1HFY27",
+        "KPIL FY26-29 revenue CAGR forecast 14%; KEC 11%",
+        "Ambit BUY on KPIL, SELL on KEC"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Chhattisgarh has introduced mandatory battery storage and new banking rules for renewable energy projects, per a 14-Dec report in Kotak's wrap.",
+      "source": "Kotak - Infra Daily Wrap (+1 more in Outlook)",
+      "received": "09:00",
+      "detail": {
+       "summary": "The wrap carries only the headline, so terms such as storage size and banking limits are not in the mail. It adds to storage requirements on renewable developers.",
+       "points": [
+        "Chhattisgarh: mandatory storage on renewable projects",
+        "New banking rules 2026 for renewable energy"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "IT / AI-tech",
+    "bullets": [
+     {
+      "text": "CLSA's 2027 India IT outlook says AI disruption outweighs opportunities, citing deflationary pressure, and downgrades some IT stocks.",
+      "source": "CLSA - CLSA Digital: 2027 Outlook - India IT: AI disruption outweighs opportunities",
+      "received": "12:57",
+      "detail": {
+       "summary": "Sumeet Jain sees more headwinds than tailwinds for Indian IT: AI creates new opportunities, but rising deflationary pressure and mounting headwinds dominate. The mail is a video teaser and names no stocks or targets; the report itself is on clsa.com.",
+       "points": [
+        "Downgrades some IT stocks (names not in mail)",
+        "AI deflation pressure outweighs new opportunities",
+        "Headwinds exceed tailwinds into 2027"
+       ],
+       "read": "snippet"
+      }
+     },
+     {
+      "text": "JPM (Neutral, PT Rs3,700) flags LTTS's $50mn five-year cybersecurity deal as worth ~1% of FY28 revenue growth if net new.",
+      "source": "JPM - L&T Technology Services: Cybersecurity deal win",
+      "received": "23:49",
+      "detail": {
+       "summary": "LTTS is among the first to announce a cybersecurity deal win, for OT security at a global industrial technology client. JPM stays Neutral, waiting for proof that the divestment-led focus on profitable growth continues to show in growth and margins.",
+       "points": [
+        "$50mn over 5 years, OT security",
+        "~1% to FY28 revenue growth if net new",
+        "Price Rs4,484 vs PT Rs3,700 (Sep-27)",
+        "PT on 21x P/E"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "IIFL keeps TCS at BUY, TP Rs2,500, after its cyber-resilience session sees post-quantum crypto-agility as a recurring program, sized at 2-3x software spend.",
+      "source": "IIFL - TCS [TCS IN, BUY]: Crypto-agility: a perpetual modernization cycle (+2 more in Outlook)",
+      "received": "14:19",
+      "detail": {
+       "summary": "TCS's CTO argued AI-found vulnerabilities and quantum risk are pulling crypto deadlines forward to CY27. IIFL says services opportunity is 2-3x that of software spends but is not yet sized.",
+       "points": [
+        "~7% of enterprises have quantum-safe crypto deployed",
+        "81% say security stack not ready",
+        "Early wins: EU bank with ~28k servers, 3k+ apps",
+        "23 patent applications, PQC research since ~2016"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Macro & strategy",
+    "bullets": [
+     {
+      "text": "JPM: India-US interim trade deal proposes a 17% US tariff (25% without a deal) against 10% now; earnings impact limited, prefers domestic cyclicals over exporters.",
+      "source": "JPM - India Equity Strategy: Interim Bilateral Trade Agreement - Modest now, meaningful later",
+      "received": "22:16",
+      "detail": {
+       "summary": "Only 25 BSE 500 goods companies have 20% or more US revenue, 14 of them pharma where generics stay tariff-free. Goods exports to the US are 2.4% of GDP, and a hawkish Fed into a slowing US cycle is the bigger risk to risk assets.",
+       "points": [
+        "US$500bn purchase intent over five years, ~US$100bn a year",
+        "Section 301 comments due 5-Jan, hearings from 25-Jan",
+        "India-EU FTA signing due 16-Dec",
+        "Exports to US +14.5% YoY in Apr-Oct 2026",
+        "Underweight IT and Materials; overweight Financials, Industrials"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "CLSA: October high-frequency data points to 3QFY27 growth ahead of RBI's 7.5% GDP forecast; 60% of core indicators in line or above, industry leading.",
+      "source": "CLSA - India strategy: Industry driving growth",
+      "received": "18:09",
+      "detail": {
+       "summary": "Industrial activity drove the beat while macro deteriorated on rising inflation, a wider trade deficit and falling direct taxes. Consumption was mixed, and fiscal and external pressure plus pre-UP-election policy moves are the items to watch.",
+       "points": [
+        "65+ indicators tracked, 35+ core; 40% suggest a miss",
+        "Engineering exports at four-year highs",
+        "CPI/WPI at two- to four-year highs",
+        "Early Nov: vehicle registrations recovered, diesel and hiring weak"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak: mutual funds sold Rs244.7bn of large caps in November, bought Rs40.1bn mid caps and Rs88.2bn small caps; HDFC Bank and Bajaj Finance bought.",
+      "source": "Kotak - November 2026 Mutual Fund Buying & Selling Analysis (+6 more in Outlook)",
+      "received": "13:34",
+      "detail": {
+       "summary": "Large-cap selling led by ICICI Bank (Rs65.8bn), Bharti Airtel (Rs54.3bn), Reliance and Maruti. Buying rotated into industrials, new-age platforms and selective IT, with Infosys and Coforge sold while TCS and Persistent were bought.",
+       "points": [
+        "HDFC Bank Rs56.0bn, Bajaj Finance Rs42.3bn largest large-cap buys",
+        "Infosys Rs24.1bn, Coforge Rs21.0bn sold",
+        "Schaeffler Rs28.1bn, Cummins Rs22.3bn bought",
+        "Ambit: BFSI weight +173bps, IT -60bps in Nov"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Other coverage-adjacent",
+    "bullets": [
+     {
+      "text": "Avendus launches Rs15.3bn Sansera Engineering block (up to 4.61% equity, upsizable to 5.57%) at Rs5,300 floor, 2.1% below close; books close 16-Dec ~8am IST.",
+      "source": "Avendus Spark - AVENDUS LAUNCHES US$165.5 MM (INR 15,257.7 MM) BLOCK DEAL IN SANSERA ENGINEERING WITH AN OPTION TO UPSIZE",
+      "received": "18:35",
+      "detail": {
+       "summary": "Vendor sale by the Devaraj family and associates, 100% secondary, on screen via Spark/Avendus and Nomura on best-effort basis. Pricing guidance only after the cross on 16-Dec; settlement T+1 on 17-Dec.",
+       "points": [
+        "Base 2,878,813 shares (4.61%); with upsize 3,478,813 (5.57%)",
+        "Floor Rs5,300 vs Rs5,413.10 NSE close on 15-Dec",
+        "Up to Rs18.4bn (US$199.9mn) if fully upsized",
+        "Trade 16-Dec, settlement 17-Dec",
+        "Buyer pays 25bps brokerage"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak lifts IndusInd Bank FV to Rs925 from Rs850 but stays REDUCE; Emkay keeps BUY with TP Rs1,050 after the analyst meet.",
+      "source": "Kotak - [Kotak] IndusInd Bank (CMP: Rs964, FV: Rs925, REDUCE): Strategic clarity improves; execution to drive re-rating",
+      "received": "23:46",
+      "detail": {
+       "summary": "Both houses took the analyst meet as improving visibility on the RoA >1.5% target, but disagree on price. Kotak says RoE stays below frontline banks, so a discount is warranted; Emkay sees recovery with execution the test.",
+       "points": [
+        "Kotak FV Rs925 (from Rs850), REDUCE vs CMP Rs964",
+        "Emkay TP Rs1,050 unchanged, 1.2x Dec-28E ABV, 8.9% upside",
+        "Target RoA >1.5% vs ~1% in 2QFY27",
+        "Emkay: 60bps capital hit from ECL, raise possible in 6-12 months",
+        "Emkay RoA 0.9-1.2% over FY27-29E"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak downgrades TVS to REDUCE from ADD after the rally, though fair value rises to Rs4,600; Hero and Bajaj Auto stay SELL.",
+      "source": "Kotak - Automobiles & Components: Industry volume upgraded; risk-reward remains unfavorable (+6 more in Outlook)",
+      "received": "20:53",
+      "detail": {
+       "summary": "Kotak lifts its two-wheeler volume and EPS numbers on GST 2.0 affordability and returning replacement buyers, but says the shares already reflect it. Growth slows after FY27, and new braking norms, not yet in estimates, are a downside risk to scooters and small motorcycles.",
+       "points": [
+        "FY27 2W wholesale growth 14%, from 11%; 5-7% beyond",
+        "TVS FV Rs4,600 from Rs4,400; FY27-29 EPS +4-5%",
+        "Hero FV Rs5,000 from Rs4,900; Bajaj Rs9,750 from Rs9,675",
+        "Margin pressure eases from 4QFY27 on lower commodities",
+        "ABS rule could lift prices 3-5%"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   }
+  ],
+  "quiet": [
+   "Mining"
+  ]
+ },
+ "global": {
+  "ai_semis": [
+   {
+    "text": "Nvidia fell 3.07% on 14-Dec and plunged again on 15-Dec while AMD and Broadcom bucked the semiconductor sell-off; SOX closed -0.52%.",
+    "source": "Motley Fool - Stock Market Today, Dec. 15: Why Nvidia Stock Plunged Today as AMD and Broadcom Bucked the Semiconductor Sell-Off"
+   },
+   {
+    "text": "BNP Paribas and BofA both initiate Anthropic at Buy/Outperform with a $148 target; BofA flags up to ~1.7bn shares eligible for sale after 2026 results.",
+    "source": "BNP Paribas - Initiating Coverage: ANTHROPIC (+); BofA - Asia Insight Daily"
+   },
+   {
+    "text": "BofA US Semis sees SOX 10-15% downside to 8,000-8,500 before a 1Q27 bottom; top picks Broadcom, Micron, Synopsys, Marvell, Coherent.",
+    "source": "BofA - Asia Insight Daily: US Semis: 1Q Trough"
+   }
+  ],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": null
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ }
+}

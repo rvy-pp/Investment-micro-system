@@ -1,0 +1,255 @@
+{
+ "date": "2026-12-16",
+ "fetched_at": "2026-12-16T08:10:49",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-15",
+    "close": 6893.46,
+    "prev_date": "2026-12-14",
+    "chg_pct": -1.3,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-15",
+    "close": 23106.43,
+    "prev_date": "2026-12-14",
+    "chg_pct": -0.87,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-15",
+    "close": 47713.51,
+    "prev_date": "2026-12-14",
+    "chg_pct": -1.62,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-15",
+    "close": 8840.19,
+    "prev_date": "2026-12-14",
+    "chg_pct": -0.52,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-14",
+    "close": 123.62,
+    "prev_date": "2026-12-11",
+    "chg_pct": -3.07,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-14",
+    "close": 408.5,
+    "prev_date": "2026-12-11",
+    "chg_pct": -2.8,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-14",
+    "close": 323.2,
+    "prev_date": "2026-12-11",
+    "chg_pct": -2.35,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-14",
+    "close": 348.12,
+    "prev_date": "2026-12-11",
+    "chg_pct": -0.76,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-14",
+    "close": 233.94,
+    "prev_date": "2026-12-11",
+    "chg_pct": -2.09,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-14",
+    "close": 60.6,
+    "prev_date": "2026-12-11",
+    "chg_pct": -1.34,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "AI in Agriculture Market Forecast to Grow from $2.4 Billion (2025) to $9.2 Billion by 2032, Profiling Accenture, AgroScout, AgShift & Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-15 20:28Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/ai-agriculture-market-forecast-grow-202800171.html"
+   },
+   {
+    "title": "Australia System Integration Market Forecast to Grow from $9.95 Billion (2025) to $19.20 Billion by 2035, Profiling Accenture, Infosys, NEC Australia & 6 Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-15 17:29Z",
+    "link": "https://finance.yahoo.com/technology/articles/australia-system-integration-market-forecast-172900179.html"
+   },
+   {
+    "title": "Thailand Digital Transformation Market Forecast to Grow from $10.03 Billion (2025) to $21.64 Billion by 2034, Profiling Accenture, Microsoft, Amazon Web Services & 6 Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-15 17:27Z",
+    "link": "https://finance.yahoo.com/technology/articles/thailand-digital-transformation-market-forecast-172700559.html"
+   },
+   {
+    "title": "Accenture Acquires Indigo Consulting",
+    "publisher": "MT Newswires",
+    "when": "2026-12-15 16:53Z",
+    "link": "https://finance.yahoo.com/technology/articles/accenture-acquires-indigo-consulting-165303156.html"
+   },
+   {
+    "title": "Accenture Acquires Indigo Consulting to Expand Identity Cybersecurity Capabilities in Canada",
+    "publisher": "Business Wire",
+    "when": "2026-12-15 16:15Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/accenture-acquires-indigo-consulting-expand-161500337.html"
+   },
+   {
+    "title": "Enterprise Technology and Services Market Forecast to Grow from $1.47 Trillion (2026) to $2.07 Trillion by 2030, Profiling Microsoft, IBM, Accenture & 25 Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-15 14:25Z",
+    "link": "https://finance.yahoo.com/technology/articles/enterprise-technology-services-market-forecast-142500347.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Cognizant Technology Solutions (CTSH) Signed A 10 Year AI Mortgage Platform Deal",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-15 21:08Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-technology-solutions-ctsh-signed-210825603.html"
+   },
+   {
+    "title": "Cognizant to Support Rabobank's Mortgage Business; Eyes European Mortgage Market",
+    "publisher": "MT Newswires",
+    "when": "2026-12-15 11:52Z",
+    "link": "https://finance.yahoo.com/technology/articles/cognizant-support-rabobank-apos-mortgage-115257731.html"
+   },
+   {
+    "title": "Cognizant Launches AI-Enabled Mortgage Utility for European Financial Institutions",
+    "publisher": "PR Newswire",
+    "when": "2026-12-15 11:05Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-launches-ai-enabled-mortgage-110500182.html"
+   },
+   {
+    "title": "Rabobank and Cognizant enter into a strategic partnership to make applying for and managing mortgages faster and easier",
+    "publisher": "PR Newswire",
+    "when": "2026-12-15 11:00Z",
+    "link": "https://finance.yahoo.com/real-estate/articles/rabobank-cognizant-enter-strategic-partnership-110000271.html"
+   },
+   {
+    "title": "Rabobank and Cognizant enter into a strategic partnership to make applying for and managing mortgages faster and easier",
+    "publisher": "CNW Group",
+    "when": "2026-12-15 11:00Z",
+    "link": "https://finance.yahoo.com/real-estate/articles/rabobank-cognizant-enter-strategic-partnership-110000994.html"
+   },
+   {
+    "title": "Rabobank and Cognizant enter into a strategic partnership to make applying for and managing mortgages faster and easier",
+    "publisher": "PR Newswire",
+    "when": "2026-12-15 11:00Z",
+    "link": "https://finance.yahoo.com/real-estate/articles/rabobank-cognizant-enter-strategic-partnership-110000840.html"
+   },
+   {
+    "title": "Is Cognizant Technology Solutions Stock Outperforming the S&P 500?",
+    "publisher": "Barchart",
+    "when": "2026-12-13 10:21Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cognizant-technology-solutions-stock-outperforming-102109906.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Dow Jones Futures Fall After Dow, Nvidia Hit New Lows; Anthropic, SpaceX, Cloudflare Rise",
+    "publisher": "Investor's Business Daily",
+    "when": "2026-12-16 02:29Z",
+    "link": "https://finance.yahoo.com/m/b6d32695-5725-3fdd-affc-b5d61500670b/dow-jones-futures-fall-after.html"
+   },
+   {
+    "title": "Prediction: Nvidia Stock Will Recover Its October Record High by June 2028",
+    "publisher": "Motley Fool",
+    "when": "2026-12-16 02:20Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/prediction-nvidia-stock-recover-october-022002399.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Stock Market Today, Dec. 15: Why Nvidia Stock Plunged Today as AMD and Broadcom Bucked the Semiconductor Sell-Off",
+    "publisher": "Motley Fool",
+    "when": "2026-12-15 22:11Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-15-221135684.html"
+   },
+   {
+    "title": "Prediction: This Will Be Broadcom's Stock Price at the End of 2027",
+    "publisher": "Motley Fool",
+    "when": "2026-12-15 20:25Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/prediction-broadcoms-stock-price-end-202502842.html"
+   },
+   {
+    "title": "Is Broadcom a Smarter AI Chip Bet Than Nvidia Right Now?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-15 19:20Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-smarter-ai-chip-bet-192002262.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": [
+   {
+    "title": "Stock Market Today, Dec. 15: Why Nvidia Stock Plunged Today as AMD and Broadcom Bucked the Semiconductor Sell-Off",
+    "publisher": "Motley Fool",
+    "when": "2026-12-15 22:11Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-15-221135684.html"
+   },
+   {
+    "title": "AMD Is Up 97% This Year but Has Tumbled 21% in the Past Month. Can AMD Stock Climb to $500 Before the End of 2027?",
+    "publisher": "24/7 Wall St.",
+    "when": "2026-12-15 19:02Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-97-tumbled-21-past-190225234.html"
+   },
+   {
+    "title": "AMD Stocks Move Lower After Bank of America Cuts Target to $550",
+    "publisher": "GuruFocus.com",
+    "when": "2026-12-15 18:52Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-stocks-move-lower-bank-185231725.html"
+   }
+  ]
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 25867.0,
+  "chg_pct": -0.1,
+  "stamp": "16-Dec-2026 08:10:50",
+  "expiry": "29-Dec-2026",
+  "volume": 1038,
+  "nifty_close": {
+   "close": 25900.600000000002,
+   "stamp": "15-Dec-2026 15:30"
+  },
+  "gap_pts": -33.6,
+  "gap_pct": -0.13
+ }
+}
