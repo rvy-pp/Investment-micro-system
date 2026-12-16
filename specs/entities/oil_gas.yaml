@@ -1,0 +1,145 @@
+# ============================================================================
+# Oil & Gas — entity roster, TRACKED NOT SCORED (added 2026-12-16)
+# ============================================================================
+# PM, 2026-12-16: "Add a Capital Goods & Defence subtab to the front-end. Also
+# add Oil & Gas, Auto Ancs".
+#
+# A ROSTER and nothing else, the power.yaml shape: every name carries
+# `peer_group: null`, so invariant 7 keeps it out of every pillar, pair chart
+# and backtest, while the names still land in `prices` (Yahoo closes), the
+# Results tab, Futures-vs-cash, results_today and grading's sector map. No
+# outputs, no inputs, no base_ebitda until modelling starts.
+#
+# THE ROSTER is the eight oil and gas names on the PM's extended coverage
+# list, GAIL included (GICS files it under utilities).
+#
+# All names trade F&O (checked against fo_oi, 2026-12-15 rows). Yahoo symbols
+# were resolved with packages/adapters/yahoo_search.py, not guessed.
+
+sector: oil_gas
+spec_version: 0.1.0
+currency: INR
+
+# Nothing here price_links a series. The tab's commodity table is context,
+# declared in engine.SECTORS.
+reference_entities: []
+
+entities:
+  - id: reliance
+    kind: company
+    name: Reliance Industries
+    sector: oil_gas
+    peer_group: null
+    nse_symbol: RELIANCE
+    bloomberg: RELIANCE IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Refining and petrochemicals, upstream gas, Jio and retail. Crude reaches
+      only the O2C and upstream parts. Roster entry only.
+    verify: pending
+
+  - id: ongc
+    kind: company
+    name: ONGC
+    sector: oil_gas
+    peer_group: null
+    nse_symbol: ONGC
+    bloomberg: ONGC IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Upstream crude and gas; consolidates HPCL and MRPL, so the group figure
+      carries refining and marketing too. Roster entry only.
+    verify: pending
+
+  - id: oil_india
+    kind: company
+    name: Oil India
+    sector: oil_gas
+    peer_group: null
+    nse_symbol: OIL
+    bloomberg: OINL IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Upstream crude and gas; holds Numaligarh Refinery. Roster entry only.
+    verify: pending
+
+  - id: indian_oil
+    kind: company
+    name: Indian Oil
+    sector: oil_gas
+    peer_group: null
+    nse_symbol: IOC
+    bloomberg: IOCL IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Largest refiner and fuel marketer, pipelines and petrochemicals.
+      Bloomberg token is IOCL. Roster entry only.
+    verify: pending
+
+  - id: bpcl
+    kind: company
+    name: BPCL
+    sector: oil_gas
+    peer_group: null
+    nse_symbol: BPCL
+    bloomberg: BPCL IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Refining and fuel marketing. Roster entry only.
+    verify: pending
+
+  - id: hpcl
+    kind: company
+    name: HPCL
+    sector: oil_gas
+    peer_group: null
+    nse_symbol: HINDPETRO
+    bloomberg: HPCL IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Refining and fuel marketing; sells more than it refines, so the most
+      exposed of the three to marketing margins. ONGC subsidiary. Roster entry
+      only.
+    verify: pending
+
+  - id: gail
+    kind: company
+    name: GAIL
+    sector: oil_gas
+    peer_group: null
+    nse_symbol: GAIL
+    bloomberg: GAIL IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Gas transmission at regulated tariffs, gas marketing (US LNG contracts),
+      petrochemicals and LPG. Roster entry only.
+    verify: pending
+
+  - id: petronet_lng
+    kind: company
+    name: Petronet LNG
+    sector: oil_gas
+    peer_group: null
+    nse_symbol: PETRONET
+    bloomberg: PLNG IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      LNG regasification at Dahej and Kochi; earns a tolling tariff on volume.
+      Roster entry only.
+    verify: pending

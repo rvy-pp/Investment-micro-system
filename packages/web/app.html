@@ -115,6 +115,9 @@
         box-shadow:inset 0 -1px 0 var(--rule);
         scrollbar-width:none;-ms-overflow-style:none}
   nav.snav::-webkit-scrollbar{display:none}
+  /* Wrap rather than scroll on a desktop: the scrollbar is hidden, so an
+     overflowing tab simply vanished (2026-12-16). Phones keep the swipe. */
+  @media (min-width:761px){ nav.snav{flex-wrap:wrap;overflow-x:visible} }
   .stab{background:none;border:0;border-bottom:2px solid transparent;
         color:var(--soft);padding:var(--s3) var(--s4) 10px;cursor:pointer;
         font-size:var(--t-md);font-weight:500;letter-spacing:-.01em;
@@ -3032,9 +3035,11 @@ async function loadSectorNav(){
     // "prices only", not "no spec": the chip describes what the TAB HOLDS, not
     // what the sector lacks. "No spec" read as "this tab is empty" once cement
     // gained a chart and a watch — the tab shows prices; it just scores nothing.
-    `<button class="stab" role="tab" data-s="${esc(s.id)}"
+    // A TOOLTIP since 2026-12-16: with five unscored sectors the chips pushed
+    // Auto Ancs and Results off the bar. The tab's first line says it anyway.
+    `<button class="stab" role="tab" data-s="${esc(s.id)}"${
+       s.kind === 'sector' && !s.live ? ` title="${esc(s.label)}: prices only, not scored"` : ''}
        aria-selected="${s.id === SECTOR}">${esc(s.label)}${
-       s.kind === 'sector' && !s.live ? '<span class="n">prices only</span>' :
        s.kind === 'flows' && !s.live ? '<span class="n">scoped</span>' : ''}</button>`).join('');
   document.querySelectorAll('.stab').forEach(b =>
     b.addEventListener('click', () => sector(b.dataset.s)));
@@ -6540,7 +6545,9 @@ async function loadSector(){
       fmtY: v => String(Math.round(v)), fmtV: v => v.toFixed(1),
       xDom: xDom, xTicks: xTicks, allDates: all,
       marks: pc.marks || [],
-      axisLabel: esc(d.label) + ' price · ' + esc(pc.unit)
+      // lineChart escapes it. A roster tab's chart is ONE commodity, so it is
+      // named for that: "Oil & Gas price" over Brent read as the stocks.
+      axisLabel: d.roster && pc.title ? pc.title : d.label + ' price · ' + pc.unit
     });
     const legend = '<div class="lgd">' + drawn.map(s =>
       '<span><i style="border-top-color:' + inkOf(s.slot) + '"></i>' +
@@ -6965,12 +6972,36 @@ async function loadSector(){
       </ol>
     </details>`;
 
+  /* ------- the stocks, where an unscored sector declares a roster -------
+     2026-12-16. Closes and % moves only; windows are calendar days. */
+  let rosterHtml = '';
+  if (d.roster && d.roster.length){
+    const mv = v => v == null ? '<td class="n flat">—</td>'
+      : `<td class="n" style="color:${v > 0 ? 'var(--up)' : v < 0 ? 'var(--down)'
+          : 'var(--faint)'}">${(v >= 0 ? '+' : '') + v.toFixed(1)}%</td>`;
+    const all = d.roster.flatMap(g => g.rows);
+    const newest = all.map(r => r.date || '').sort().pop();
+    const body = d.roster.map(g => `<tr><td class="k" colspan="8"
+        style="padding-top:14px">${esc(g.group)}</td></tr>` + g.rows.map(r => `<tr>
+        <td><b>${esc(r.name)}</b></td>
+        <td class="n">${r.last == null ? '—' : fmtNum(r.last)}</td>
+        ${mv(r.d1)}${mv(r.w1)}${mv(r.m1)}${mv(r.m3)}${mv(r.y1)}
+        <td class="k${r.date && r.date < newest ? '' : ' flat'}">${esc(r.date || 'no price')}</td>
+      </tr>`).join('')).join('');
+    rosterHtml = `<h2>${esc(d.label)} stocks · ${all.length} names</h2>
+      <div class="scroll"><table><thead><tr><th>stock</th>
+        <th class="n">close (₹)</th><th class="n">1d</th><th class="n">1w</th>
+        <th class="n">1m</th><th class="n">3m</th><th class="n">1y</th>
+        <th>as of</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  }
+
   PW_DATA = null;   // a sector without the block must not keep Power's
   const powerHtml = powerWatchHtml(d.power_watch);
   $('#s-sector').innerHTML = `
     ${buildNote}
     ${estHtml}
     ${powerHtml}
+    ${rosterHtml}
     ${chartHtml}
     ${watchHtml}
     <h2>${esc(d.label)} inputs · ${d.n_priced}/${d.n_total} priced</h2>

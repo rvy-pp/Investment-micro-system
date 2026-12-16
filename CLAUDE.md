@@ -4336,6 +4336,36 @@ route; app.html draws a table (last, 1w, 4w, 1y) and three charts with a
   all, so it reads as sector sentiment. No beta is served and the page says so.
   The test scripts were scratch and are not in the repo.
 
+## Capital Goods & Defence, Oil & Gas, Auto Ancs — tracked tabs (2026-12-16)
+
+PM: *"Add a Capital Goods & Defence subtab to the front-end. Also add Oil & Gas,
+Auto Ancs."* Three more tabs in Power's shape: a spec roster
+(`specs/entities/{capgoods_defence,oil_gas,auto_ancs}.yaml`), every name
+`peer_group: null`, no pillars. **Do not give them a peer group to make a tab
+look finished.**
+- **Rosters, 33 names, all F&O.** Capital goods 14 (the PM's 30-Nov working set:
+  pipes and cables out) plus defence 6; oil & gas 8; auto ancs 5. Ashok Leyland
+  and Force Motors are NOT in auto ancs: they build vehicles, and OEMs left
+  coverage on 2026-10-21.
+- **The tab lists its stocks.** `roster` in the SECTORS entry ->
+  `engine.sector_roster` -> close and 1d / 1w / 1m / 3m / 1y on calendar-day
+  windows, by display group. It rides `/api/sector`, so the vault copy needed no
+  route. A window with no close near its start prints a dash. So does 1d when the
+  name lacks the previous session: Yahoo had no 15-Dec bar for six of them, and
+  the row-before difference printed a two-session move as 1d.
+- **They also reach** Results, Futures vs cash, results_today's core list,
+  grading's sector map (so sector_rel baskets) and delivery, all through the
+  specs. The morning brief has a bucket for each.
+- **Not done:** no OI page rows (so no Morning-read positioning line), no
+  consensus capture, no case agents, no rota day.
+- **Closes from 2007.** Two wrong-basis prefixes were deleted: ABB before
+  2007-06-28 (+443% in a day) and GE Vernova T&D before 2008-06-30 (+4,934%).
+  A full re-fetch brings them back. Motherson's +28.6% on 2022-01-14 (the
+  wiring demerger) is left in, unverified.
+- **The nav bar wraps now**, and "prices only" moved from a chip to a tooltip:
+  the new tabs had pushed Results off the right edge, and the scrollbar is
+  hidden.
+
 ## Sector positioning in the daily review — `sector_oi.py` (2026-11-20)
 
 PM: *"an analysis on each sector, looking at the OI in the daily review? Not

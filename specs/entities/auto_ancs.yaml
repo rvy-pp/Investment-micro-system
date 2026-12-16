@@ -1,0 +1,105 @@
+# ============================================================================
+# Auto Ancs — entity roster, TRACKED NOT SCORED (added 2026-12-16)
+# ============================================================================
+# PM, 2026-12-16: "Add a Capital Goods & Defence subtab to the front-end. Also
+# add Oil & Gas, Auto Ancs".
+#
+# A ROSTER and nothing else, the power.yaml shape: every name carries
+# `peer_group: null`, so invariant 7 keeps it out of every pillar, pair chart
+# and backtest, while the names still land in `prices` (Yahoo closes), the
+# Results tab, Futures-vs-cash, results_today and grading's sector map. No
+# outputs, no inputs, no base_ebitda until modelling starts.
+#
+# THE ROSTER is the five component makers on the PM's extended coverage list.
+# Ashok Leyland and Force Motors sit beside them in the desk's split but build
+# vehicles, and auto OEMs left coverage on 2026-10-21, so they are NOT here.
+# Add them only on the PM's word. The removed `auto` sector is a different
+# thing and stays removed.
+#
+# All names trade F&O (checked against fo_oi, 2026-12-15 rows). Yahoo symbols
+# were resolved with packages/adapters/yahoo_search.py, not guessed.
+
+sector: auto_ancs
+spec_version: 0.1.0
+currency: INR
+
+# Nothing here price_links a series. The tab's commodity table is context,
+# declared in engine.SECTORS.
+reference_entities: []
+
+entities:
+  - id: bharat_forge
+    kind: company
+    name: Bharat Forge
+    sector: auto_ancs
+    peer_group: null
+    nse_symbol: BHARATFORG
+    bloomberg: BHFC IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Forged and machined components for commercial vehicles and industrials,
+      large US and Europe exposure, plus defence (artillery). Roster entry
+      only.
+    verify: pending
+
+  - id: motherson
+    kind: company
+    name: Samvardhana Motherson
+    sector: auto_ancs
+    peer_group: null
+    nse_symbol: MOTHERSON
+    bloomberg: MOTHERSO IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Global wiring, vision systems, modules and polymers; most revenue is
+      outside India. Roster entry only.
+    verify: pending
+
+  - id: sona_blw
+    kind: company
+    name: Sona BLW
+    sector: auto_ancs
+    peer_group: null
+    nse_symbol: SONACOMS
+    bloomberg: SONACOMS IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Differential gears, assemblies and motors, weighted to electric-vehicle
+      programmes and North America. Roster entry only.
+    verify: pending
+
+  - id: uno_minda
+    kind: company
+    name: UNO Minda
+    sector: auto_ancs
+    peer_group: null
+    nse_symbol: UNOMINDA
+    bloomberg: UNOMINDA IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Switches, lighting, alloy wheels, seating and horns for Indian two- and
+      four-wheeler makers. Roster entry only.
+    verify: pending
+
+  - id: tube_investments
+    kind: company
+    name: Tube Investments
+    sector: auto_ancs
+    peer_group: null
+    nse_symbol: TIINDIA
+    bloomberg: TIINDIA IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Precision tubes, metal-formed parts, bicycles and an EV venture; parent
+      of CG Power, whose value dominates the group's. Roster entry only.
+    verify: pending

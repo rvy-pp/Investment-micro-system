@@ -171,6 +171,45 @@ CANDIDATES: dict[str, list[tuple[str, str]]] = {
     # LIMITED"). The pattern requires "wind limited" so the former holding
     # company, Inox Wind ENERGY Ltd, can never satisfy it.
     "inox_wind":              [("INOXWIND.NS", r"inox\s*wind\s+limited")],
+    # --- equities: capital goods & defence, oil & gas, auto ancs, 2026-12-16
+    # (PM; tracked, not scored — specs/entities/<sector>.yaml). Resolved with
+    # yahoo_search.py. Traps: "Siemens" must not match SIEMENS ENERGY (ENRIN),
+    # so both patterns are anchored; "OIL INDIA" sits inside no other name only
+    # because it is anchored too. GVT&D.NS carries its ampersand in the URL PATH,
+    # where it is legal. ---
+    "abb":                    [("ABB.NS", r"abb\s+india")],
+    "siemens":                [("SIEMENS.NS", r"^siemens\s+ltd")],
+    "siemens_energy":         [("ENRIN.NS", r"siemens\s+energy\s+india")],
+    "ge_vernova_td":          [("GVT&D.NS", r"ge\s+vernova\s+t&d")],
+    "hitachi_energy":         [("POWERINDIA.NS", r"hitachi\s+energy")],
+    "cg_power":               [("CGPOWER.NS", r"cg\s+power")],
+    "bhel":                   [("BHEL.NS", r"^bhel|bharat\s+heavy")],
+    "cummins_india":          [("CUMMINSIND.NS", r"cummins\s+india")],
+    "havells":                [("HAVELLS.NS", r"havells")],
+    "crompton":               [("CROMPTON.NS", r"crompt\w*\s+gre\w*\s+con")],
+    "voltas":                 [("VOLTAS.NS", r"voltas")],
+    "larsen_toubro":          [("LT.NS", r"larsen\s*&\s*toubro")],
+    "nbcc":                   [("NBCC.NS", r"nbcc")],
+    "rvnl":                   [("RVNL.NS", r"rail\s+vikas")],
+    "hal":                    [("HAL.NS", r"hindustan\s+aeronautics")],
+    "bharat_electronics":     [("BEL.NS", r"bharat\s+electronics")],
+    "bharat_dynamics":        [("BDL.NS", r"bharat\s+dynamics")],
+    "mazagon_dock":           [("MAZDOCK.NS", r"mazagon\s+dock")],
+    "cochin_shipyard":        [("COCHINSHIP.NS", r"cochin\s+shipyard")],
+    "solar_industries":       [("SOLARINDS.NS", r"solar\s+industries")],
+    "reliance":               [("RELIANCE.NS", r"reliance\s+industries")],
+    "ongc":                   [("ONGC.NS", r"oil\s+(and|&)\s+natural\s+gas|^ongc")],
+    "oil_india":              [("OIL.NS", r"^oil\s+india")],
+    "indian_oil":             [("IOC.NS", r"indian\s+oil\s+corp")],
+    "bpcl":                   [("BPCL.NS", r"bharat\s+petroleum")],
+    "hpcl":                   [("HINDPETRO.NS", r"hindustan\s+petroleum")],
+    "gail":                   [("GAIL.NS", r"^gail")],
+    "petronet_lng":           [("PETRONET.NS", r"petronet\s+lng")],
+    "bharat_forge":           [("BHARATFORG.NS", r"bharat\s+forge")],
+    "motherson":              [("MOTHERSON.NS", r"samv\w*\s+m\w*\s+int")],
+    "sona_blw":               [("SONACOMS.NS", r"sona\s+blw")],
+    "uno_minda":              [("UNOMINDA.NS", r"uno\s+minda")],
+    "tube_investments":       [("TIINDIA.NS", r"tube\s+invest")],
     # --- fx ---
     "usdinr":         [("USDINR=X", r"usd\s*/?\s*inr")],
     "usdcny":         [("CNY=X", r"usd\s*/?\s*cny")],
@@ -224,6 +263,15 @@ EQUITIES = {
     "ntpc", "power_grid", "tata_power", "jsw_energy", "nhpc",
     "adani_power", "adani_green", "adani_energy_solutions",
     "inox_wind",
+    "abb", "siemens", "siemens_energy", "ge_vernova_td",
+    "hitachi_energy", "cg_power", "bhel", "cummins_india",
+    "havells", "crompton", "voltas", "larsen_toubro",
+    "nbcc", "rvnl", "hal", "bharat_electronics",
+    "bharat_dynamics", "mazagon_dock", "cochin_shipyard", "solar_industries",
+    "reliance", "ongc", "oil_india", "indian_oil",
+    "bpcl", "hpcl", "gail", "petronet_lng",
+    "bharat_forge", "motherson", "sona_blw", "uno_minda",
+    "tube_investments",
 }
 
 # Symbols probed and DELIBERATELY rejected. Kept so nobody re-adds them.

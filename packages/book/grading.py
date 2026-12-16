@@ -97,7 +97,11 @@ SPEC_SECTOR = {"aluminium.yaml": "non_ferrous", "steel.yaml": "steel",
                # tracked, not scored. Listed here so its eight F&O names are
                # a sector for sector_rel baskets, fo_basis and results_today
                # from day one, the same way IT is below.
-               "power.yaml": "power"}
+               "power.yaml": "power",
+               # 2026-12-16, the same tracked-not-scored shape as power.
+               "capgoods_defence.yaml": "capgoods_defence",
+               "oil_gas.yaml": "oil_gas",
+               "auto_ancs.yaml": "auto_ancs"}
 
 DDL = """
 CREATE TABLE IF NOT EXISTS book_calls (

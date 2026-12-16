@@ -96,6 +96,26 @@ KEYWORDS: dict[str, list[str]] = {
         r"coal stock", r"imported coal", r"blending", r"FGD", r"DISCOM",
         r"late payment", r"LPS", r"smart meter", r"pumped storage", r"IEX",
     ],
+    # added 2026-12-16 with the three rosters; INERT like power's until a
+    # name carries a peer_group.
+    "capgoods_defence": [
+        r"order inflow", r"order book", r"order win", r"\bL1\b", r"HVDC",
+        r"STATCOM", r"transformer", r"switchgear", r"EPC", r"DAC\b",
+        r"acceptance of necessity", r"\bAoN\b", r"MoD", r"Tejas", r"missile",
+        r"frigate", r"submarine", r"indigeni[sz]ation", r"export order",
+    ],
+    "oil_gas": [
+        r"\bGRM\b", r"refining margin", r"marketing margin", r"under-?recover",
+        r"LPG", r"windfall tax", r"excise", r"retail price", r"\bAPM\b",
+        r"gas allocation", r"regasification", r"\bLNG\b", r"tariff",
+        r"turnaround", r"crack spread", r"OPEC", r"KG[- ]?D",
+    ],
+    "auto_ancs": [
+        r"order book", r"order win", r"localisation", r"localization",
+        r"class 8", r"\bEV\b", r"rare earth", r"magnet", r"wiring harness",
+        r"casting", r"forging", r"alloy wheel", r"tariff", r"\bPLI\b",
+        r"joint venture", r"content per vehicle",
+    ],
 }
 
 # Aliases the spec fields cannot supply. Keep SMALL — anything derivable should

@@ -1128,6 +1128,91 @@ SECTORS = [
             "marks": [],
         },
     },
+    # ------------------------------------------------------------------
+    # Three TRACKED, UNSCORED sectors, 2026-12-16. PM: "Add a Capital Goods &
+    # Defence subtab to the front-end. Also add Oil & Gas, Auto Ancs". The
+    # Power shape: a spec roster with every peer_group null, no pillars. Do
+    # NOT give them a peer group to make a tab look finished. `roster` is the
+    # tab's content: without it an unscored tab lists commodities and never
+    # names a stock. Its groups are display only, not scoring universes.
+    # ------------------------------------------------------------------
+    {
+        "id": "capgoods_defence",
+        "label": "Capital Goods & Defence",
+        "peer_groups": [],
+        "roster": {
+            "Electrical & T&D": [
+                "abb", "siemens", "siemens_energy", "ge_vernova_td",
+                "hitachi_energy", "cg_power", "bhel", "cummins_india"],
+            "Consumer electricals": [
+                "havells", "crompton", "voltas"],
+            "Infra & EPC": [
+                "larsen_toubro", "nbcc", "rvnl"],
+            "Defence": [
+                "hal", "bharat_electronics", "bharat_dynamics", "mazagon_dock",
+                "cochin_shipyard", "solar_industries"],
+        },
+        "commodities": ["lme_copper", "lme_aluminium", "hrc_india_inr",
+                        "usdinr"],
+        "chart": {
+            "ids": ["lme_copper"],
+            "divide": 1.0,
+            "unit": "USD/t",
+            "title": "LME copper · USD/t",
+            "caption": "Context, not a driver: no name here is modelled. "
+                       "Copper goes into windings, switchgear and cable; the "
+                       "defence names are driven by orders, which have no "
+                       "series in the store.",
+            "marks": [],
+        },
+    },
+    {
+        "id": "oil_gas",
+        "label": "Oil & Gas",
+        "peer_groups": [],
+        "roster": {
+            "Integrated": ["reliance"],
+            "Upstream": ["ongc", "oil_india"],
+            "Fuel marketers": ["indian_oil", "bpcl", "hpcl"],
+            "Gas": ["gail", "petronet_lng"],
+        },
+        "commodities": ["brent", "usdinr"],
+        "chart": {
+            "ids": ["brent"],
+            "divide": 1.0,
+            "unit": "USD/bbl",
+            "title": "Brent · USD/bbl",
+            "caption": "Context, not a driver: no name here is modelled, and "
+                       "crude pulls the groups in opposite directions. It is "
+                       "revenue for ONGC and Oil India and a cost for the "
+                       "fuel marketers when pump prices are held. Refining "
+                       "margins, product cracks and LNG have no series in the "
+                       "store.",
+            "marks": [],
+        },
+    },
+    {
+        "id": "auto_ancs",
+        "label": "Auto Ancs",
+        "peer_groups": [],
+        "roster": {
+            "Component makers": [
+                "bharat_forge", "motherson", "sona_blw", "uno_minda",
+                "tube_investments"],
+        },
+        "commodities": ["hrc_india_inr", "lme_aluminium", "lme_copper",
+                        "usdinr"],
+        "chart": {
+            "ids": ["hrc_india_inr"],
+            "divide": 1.0,
+            "unit": "Rs/t",
+            "title": "India HRC · Rs/t",
+            "caption": "Context, not a driver: no name here is modelled. "
+                       "Steel is the main input for forgings and tubes, and "
+                       "supply contracts usually pass it through with a lag.",
+            "marks": [],
+        },
+    },
 ]
 
 # Series the pack carries that no sector claims yet. Surfaced so a captured
@@ -1310,6 +1395,68 @@ def sector_list() -> list[dict]:
              "live": bool(s["peer_groups"])} for s in SECTORS]
 
 
+# Look-backs in CALENDAR days, never row counts (the windows rule).
+_ROSTER_WINDOWS = (("w1", 7), ("m1", 30), ("m3", 91), ("y1", 365))
+_ROSTER_SLACK = 10      # an anchor close older than this is no anchor
+
+
+def _roster_move(px: list[tuple[str, float]], prev: str | None) -> dict:
+    """Last close and % moves off ascending (date, close). A window with no
+    close near its start is None, not measured from the first print: Siemens
+    Energy listed in 2025 and must not show a 1y move over a shorter span.
+
+    `prev` is the session before this close, taken across the whole tab. d1
+    needs a close ON it: Yahoo had no 2026-12-15 bar for six of these names,
+    and the row-before difference printed their two-session move as 1d."""
+    import bisect
+    import datetime as _dt
+    out = {"last": None, "date": None, "d1": None,
+           **{k: None for k, _n in _ROSTER_WINDOWS}}
+    if not px:
+        return out
+    dates = [d for d, _c in px]
+    d0, c0 = px[-1]
+    out["last"], out["date"] = c0, d0
+    if len(px) > 1 and px[-2][1] and px[-2][0] == prev:
+        out["d1"] = (c0 / px[-2][1] - 1) * 100.0
+    for key, n in _ROSTER_WINDOWS:
+        want = _dt.date.fromisoformat(d0) - _dt.timedelta(days=n)
+        i = bisect.bisect_right(dates, want.isoformat()) - 1
+        if i < 0 or not px[i][1]:
+            continue
+        if (want - _dt.date.fromisoformat(dates[i])).days > _ROSTER_SLACK:
+            continue
+        out[key] = (c0 / px[i][1] - 1) * 100.0
+    return out
+
+
+def sector_roster(groups: dict[str, list[str]]) -> list[dict]:
+    """The stocks of an unscored sector tab, by display group. Price only:
+    reads `prices`, writes nothing, scores nothing."""
+    import datetime as _dt
+    entities, _u, _f = load_specs()
+    since = (_dt.date.today() - _dt.timedelta(days=400)).isoformat()
+    conn = connect()
+    px_of = {eid: [(r["date"], r["close"]) for r in conn.execute(
+        "SELECT date, close FROM prices WHERE entity_id=? AND date>=? "
+        "AND close IS NOT NULL ORDER BY date", (eid, since))]
+        for ids in groups.values() for eid in ids}
+    conn.close()
+    sessions = sorted({d for px in px_of.values() for d, _c in px})
+    out = []
+    for g, ids in groups.items():
+        rows = []
+        for eid in ids:
+            e = entities.get(eid) or {}
+            px = px_of[eid]
+            i = sessions.index(px[-1][0]) if px else 0
+            prev = sessions[i - 1] if i else None
+            rows.append({"id": eid, "name": e.get("name") or eid,
+                         "nse": e.get("nse_symbol"), **_roster_move(px, prev)})
+        out.append({"group": g, "rows": rows})
+    return out
+
+
 def sector_detail(sector_id: str, est_date: str | None = None) -> dict:
     """Everything the page needs for one sector tab.
 
@@ -1443,6 +1590,9 @@ def sector_detail(sector_id: str, est_date: str | None = None) -> dict:
             "watch": cement_watch() if spec.get("watch") else None,
             # demand / IEX / India 10Y (PM 2026-12-11); its own table, own conn
             "power_watch": power_watch() if spec.get("power_watch") else None,
+            # the stocks themselves, on a tab with no pillars (2026-12-16)
+            "roster": (sector_roster(spec["roster"])
+                       if spec.get("roster") else None),
             # consensus_panel() likewise
             "estimates": (consensus_panel(spec["id"], est_date)
                           if spec.get("estimates") else None),

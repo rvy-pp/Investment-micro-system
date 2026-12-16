@@ -74,6 +74,7 @@ Buckets = the modelled sectors plus the desk's standing interests:
 
 ```
 Non-ferrous (aluminium/zinc) · Steel · Cement · Mining · EMS · Power
+Capital goods & defence · Oil & gas · Auto ancs
 IT / AI-tech · Macro & strategy · Other coverage-adjacent
 ```
 
@@ -83,7 +84,9 @@ this list. Power (added 2026-11-09) is the exception: it has an ENTITY spec
 (`specs/entities/power.yaml`, eight utilities, tracked not scored) and no
 sector spec yet, and it gets a bucket on the PM's instruction that it is
 active coverage — NTPC, Power Grid, Tata Power, JSW Energy, NHPC, Adani
-Power, Adani Green, Adani Energy Solutions. Bucket on subject + summary in the main chat (cheap); a mail that
+Power, Adani Green, Adani Energy Solutions. The same goes for capital goods &
+defence, oil & gas and auto ancs (added 2026-12-16): read the names from
+`specs/entities/{capgoods_defence,oil_gas,auto_ancs}.yaml`. Bucket on subject + summary in the main chat (cheap); a mail that
 plausibly belongs to two buckets goes to both.
 
 Spawn the sector agents **in parallel, one per non-empty bucket**, each with

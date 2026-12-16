@@ -1,0 +1,328 @@
+# ============================================================================
+# Capital Goods & Defence — entity roster, TRACKED NOT SCORED (added 2026-12-16)
+# ============================================================================
+# PM, 2026-12-16: "Add a Capital Goods & Defence subtab to the front-end. Also
+# add Oil & Gas, Auto Ancs".
+#
+# A ROSTER and nothing else, the power.yaml shape: every name carries
+# `peer_group: null`, so invariant 7 keeps it out of every pillar, pair chart
+# and backtest, while the names still land in `prices` (Yahoo closes), the
+# Results tab, Futures-vs-cash, results_today and grading's sector map. No
+# outputs, no inputs, no base_ebitda until modelling starts.
+#
+# THE ROSTER is twenty names: the PM's capital-goods working set of 2026-11-30
+# (electrical / T&D, consumer electricals, infra / EPC; pipes and cables
+# removed that day, so Astral, Supreme, Polycab and KEI are NOT here) plus the
+# defence block of six. The four renewable-equipment names sit on the Power OI
+# page.
+#
+# All names trade F&O (checked against fo_oi, 2026-12-15 rows). Yahoo symbols
+# were resolved with packages/adapters/yahoo_search.py, not guessed.
+
+sector: capgoods_defence
+spec_version: 0.1.0
+currency: INR
+
+# Nothing here price_links a series. The tab's commodity table is context,
+# declared in engine.SECTORS.
+reference_entities: []
+
+entities:
+  - id: abb
+    kind: company
+    name: ABB India
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: ABB
+    bloomberg: ABB IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Electrification, motion, process automation and robotics; short-cycle
+      industrial orders. Parent ABB Ltd. Roster entry only.
+    verify: pending
+
+  - id: siemens
+    kind: company
+    name: Siemens
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: SIEMENS
+    bloomberg: SIEM IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Digital industries, smart infrastructure and mobility. The energy
+      business was demerged into Siemens Energy India in 2025. Roster entry
+      only.
+    verify: pending
+
+  - id: siemens_energy
+    kind: company
+    name: Siemens Energy India
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: ENRIN
+    bloomberg: ENRIN IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Transmission equipment and turbines, demerged from Siemens in 2025;
+      short price history by construction. Roster entry only.
+    verify: pending
+
+  - id: ge_vernova_td
+    kind: company
+    name: "GE Vernova T&D"
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: "GVT&D"
+    bloomberg: GVTD IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      High-voltage transmission equipment and HVDC; formerly GE T&D India. NSE
+      symbol carries an ampersand: URL-quote it. Roster entry only.
+    verify: pending
+
+  - id: hitachi_energy
+    kind: company
+    name: Hitachi Energy India
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: POWERINDIA
+    bloomberg: POWERIND IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Transformers, grid integration and HVDC; formerly ABB Power Products and
+      Systems India. Roster entry only.
+    verify: pending
+
+  - id: cg_power
+    kind: company
+    name: CG Power
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: CGPOWER
+    bloomberg: CGPOWER IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Motors, transformers and switchgear, railways, plus an OSAT
+      semiconductor venture. Murugappa group. Roster entry only.
+    verify: pending
+
+  - id: bhel
+    kind: company
+    name: BHEL
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: BHEL
+    bloomberg: BHEL IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      State-owned thermal power equipment and EPC, plus industry and defence;
+      execution of a large thermal order book. Roster entry only.
+    verify: pending
+
+  - id: cummins_india
+    kind: company
+    name: Cummins India
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: CUMMINSIND
+    bloomberg: KKC IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Diesel and gas engines and gensets, power generation, distribution and
+      exports. Bloomberg token is KKC. Roster entry only.
+    verify: pending
+
+  - id: havells
+    kind: company
+    name: Havells
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: HAVELLS
+    bloomberg: HAVL IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Cables and wires, switchgear, lighting, consumer durables and Lloyd air
+      conditioners; copper is a pass-through input. Roster entry only.
+    verify: pending
+
+  - id: crompton
+    kind: company
+    name: Crompton Consumer
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: CROMPTON
+    bloomberg: CROMPTON IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Fans, pumps, appliances and lighting, with Butterfly kitchen appliances.
+      Roster entry only.
+    verify: pending
+
+  - id: voltas
+    kind: company
+    name: Voltas
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: VOLTAS
+    bloomberg: VOLT IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Room air conditioners, electro-mechanical projects and the Voltas Beko
+      appliances venture. Roster entry only.
+    verify: pending
+
+  - id: larsen_toubro
+    kind: company
+    name: "Larsen & Toubro"
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: LT
+    bloomberg: LT IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      Domestic and Middle East EPC, hydrocarbon, defence, plus listed IT
+      subsidiaries. LTTS and LTIMindtree are covered under IT. Roster entry
+      only.
+    verify: pending
+
+  - id: nbcc
+    kind: company
+    name: NBCC
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: NBCC
+    bloomberg: NBCC IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      State-owned project management consultancy and redevelopment. Roster
+      entry only.
+    verify: pending
+
+  - id: rvnl
+    kind: company
+    name: RVNL
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: RVNL
+    bloomberg: RVNL IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      State-owned rail infrastructure EPC. Roster entry only.
+    verify: pending
+
+  - id: hal
+    kind: company
+    name: Hindustan Aeronautics
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: HAL
+    bloomberg: HNAL IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      DEFENCE. Military aircraft and helicopters, engines, repair and
+      overhaul. Roster entry only.
+    verify: pending
+
+  - id: bharat_electronics
+    kind: company
+    name: Bharat Electronics
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: BEL
+    bloomberg: BHE IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      DEFENCE. Radar, electronic warfare, communication and missile-system
+      electronics. Roster entry only.
+    verify: pending
+
+  - id: bharat_dynamics
+    kind: company
+    name: Bharat Dynamics
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: BDL
+    bloomberg: BDL IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      DEFENCE. Guided missiles and torpedoes. Roster entry only.
+    verify: pending
+
+  - id: mazagon_dock
+    kind: company
+    name: Mazagon Dock
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: MAZDOCK
+    bloomberg: MAZDOCKS IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      DEFENCE. Warships and submarines. Roster entry only.
+    verify: pending
+
+  - id: cochin_shipyard
+    kind: company
+    name: Cochin Shipyard
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: COCHINSHIP
+    bloomberg: COCHIN IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      DEFENCE. Naval and commercial shipbuilding and ship repair. Roster entry
+      only.
+    verify: pending
+
+  - id: solar_industries
+    kind: company
+    name: Solar Industries
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: SOLARINDS
+    bloomberg: SOIL IN
+    effective_from: 2026-12-16
+    outputs: []
+    inputs: []
+    source_note: >
+      DEFENCE on the desk's split, chemicals on GICS. Industrial explosives
+      plus a growing defence munitions book. Roster entry only.
+    verify: pending
