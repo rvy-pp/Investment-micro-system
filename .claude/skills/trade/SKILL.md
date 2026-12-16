@@ -8,8 +8,8 @@ description: Change a stock's position on the AlphaLab portfolio page by changin
 The portfolio page builds positions from AlphaLab's saved scores (guide
 `reference/shared/construction.md`). This skill solves the inverse: which
 scores make the page show the trade. `packages/alphalab/trade.py` rebuilds
-the page and does the arithmetic (selftest 64 checks); the agent reads and
-writes AlphaLab. The rules are guide **1.34.0** (checked 2026-12-10 against 1.27.0: same construction, only new run settings whose defaults change nothing): if `alphalab_guide` reports
+the page and does the arithmetic (selftest 79 checks); the agent reads and
+writes AlphaLab. The rules are guide **1.35.0** (diffed 2026-12-16 against 1.34.0: construction.md identical, only admin "factor choice" rules on weight saves are new): if `alphalab_guide` reports
 another version, re-read `construction.md` and check `trade.py`'s rules still
 match before saving anything.
 
@@ -108,6 +108,16 @@ name may change side here.
 
     python packages/alphalab/trade.py --state <folder> --book 2026-12-03
 
+- **No trades, no change (PM, 2026-12-16: "you dont change scores if that sector
+  has no trades").** A sector whose LOTS match the snapshot its page was last
+  verified against keeps its scores and is printed as NO TRADES, with its miss
+  against the book. A price move, a rollover or an option is not a trade; a flip,
+  a resize, an entry or an exit is. The baselines are in
+  `data/alphalab/trade/synced.json`, written only by a passing `--verify-book`,
+  so a missed night or a refused sector is caught the next time. No baseline =
+  fitted. `--all` fits every sector regardless (the PM's word only). A held
+  sector can drift from the book on its own when its WEIGHTS change,
+  which can push a name just across the 3.3 or 2.8 line; report it, never fix it unasked.
 - **Inputs.** It reads `book_positions` for that date. Options are left out,
   because their MV is premium, not exposure; the report lists them. IMS
   tokens that differ from AlphaLab's go through `ALIASES` (JINDA, KPITT, COFOR,
@@ -163,6 +173,9 @@ task only. The procedure lives in the task's prompt and follows steps 1-2,
   more than 0.05% of NAV (at 100% gross) off the fit's expectation. The miss
   against the BOOK is printed and never gated, because it is the sector
   net's rounding to a step.
+- **Sectors with no trades since the last sync are left alone** (see above), so
+  most nights save one or two sectors or none. Run step 6 even when the plan is
+  empty: the passing verify is what moves the baselines forward.
 - **Gross is still the PM's.** Scores set ratios and nets. The FIXED sector
   shares the report prints are set by hand on the page, so the run reports
   them and records nothing in `capital.json`.

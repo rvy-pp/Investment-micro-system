@@ -38,11 +38,15 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 CAPITAL_FILE = os.path.join(REPO, "data", "alphalab", "trade", "capital.json")
+# {sector: the snapshot its page was last verified against}; --book skips a sector with no trades since
+SYNCED_FILE = os.path.join(REPO, "data", "alphalab", "trade", "synced.json")
 
-GUIDE_VERSION = "1.34.0"          # the construction rules below are this version's
+GUIDE_VERSION = "1.35.0"          # the construction rules below are this version's
 # 1.27.0 -> 1.34.0 (checked 2026-12-10): lines, funding gap, base weights, net bands, gate and
 # the 10% cap are unchanged; the additions (Max borrow, Max per stock, SCHEDULE shares, Rank /
 # Top-bottom weights) are run settings whose defaults change nothing on the page
+# 1.34.0 -> 1.35.0 (diffed 2026-12-16, PM accepted): construction.md unchanged; the only addition is
+# admin "factor choice" rules on WEIGHT saves, which this script never makes
 LONG_LINE, SHORT_LINE, FUND_GAP = 3.3, 2.8, 0.8
 NETS = (-20, -10, 0, 10, 20)
 NET_CAP = 0.10                    # portfolio |net| / gross
@@ -574,14 +578,23 @@ def fit_sector(sec, targets):
     return plan, new_sec
 
 
-def fit_book(sectors, targets):
+def fit_book(sectors, targets, hold=()):
     """targets: {ticker: signed % NAV} across the portfolio. Every sector is
     fitted; capitals become the targets' sector gross in the SAME units, so
-    the fit is scale-free: scores set ratios and nets, the PM sets gross."""
+    the fit is scale-free: scores set ratios and nets, the PM sets gross.
+    hold: sectors with no trades since their last sync. Their scores are left
+    exactly as they are, and they are sized at the book's gross so the report
+    and the shares still cover them."""
     plans, after_sec = {}, {}
     for code, sec in sectors.items():
         names = {x["t"] for x in sec["stocks"]}
         mine = {t: v for t, v in targets.items() if t in names}
+        if code in hold:
+            cap = sum(abs(v) for v in mine.values())
+            plans[code] = {"sector": code, "held": True, "targets": {t: mine.get(t, 0.0) for t in names},
+                           "stock_cells": {}, "sector_cells": {}, "capital": cap, "net": sec["net"]}
+            after_sec[code] = dict(sec, capital=cap)
+            continue
         try:
             plans[code], after_sec[code] = fit_sector(sec, mine)
         except SystemExit as e:        # one sector's refusal must not hide the other six
@@ -621,6 +634,56 @@ def book_targets(sectors, snap_date, db=None):
     return out, opts
 
 
+def load_synced(path=None):
+    path = path or SYNCED_FILE
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+
+
+def book_lots(sectors, snap_date, db=None):
+    """{AlphaLab ticker: signed lots} on one snapshot, options left out. MAX over
+    a name's contracts, never the sum (book_io.booked_walk's rule): mid-roll the
+    IMS can list the old and the new contract together (MPHL 20-Nov-2026: X6 2 +
+    Z6 2), and a sum would read the roll as a trade, twice. A token the page does
+    not carry keeps its own name; None when the snapshot is not stored."""
+    import sqlite3
+    con = sqlite3.connect(db or os.path.join(REPO, "data", "ims.db"))
+    rows = con.execute("SELECT root, contract, side, qty FROM book_positions WHERE snap_date = ?",
+                       (snap_date,)).fetchall()
+    con.close()
+    if not rows:
+        return None
+    by = {}
+    for root, contract, side, qty in rows:
+        if "/" in root:
+            continue
+        try:
+            _, t = find_ticker(sectors, root.split()[0])
+        except SystemExit:
+            t = root.split()[0]
+        c = by.setdefault(t, {})
+        c[contract] = c.get(contract, 0.0) + (qty if side == "L" else -qty)
+    return {t: max(c.values(), key=abs) for t, c in by.items()}
+
+
+def sector_trades(sectors, snap_date, synced, db=None):
+    """{sector: [(ticker, lots then, lots now)]} since each sector's last
+    verified sync, or None where there is no baseline (so it is fitted).
+    PM 2026-12-16: "you dont change scores if that sector has no trades". LOTS,
+    not mv_pct: a price move or a rollover is not a trade. The baseline is the
+    last SYNC, not yesterday, so a night the sync missed or a sector it refused
+    still gets its trades the next time."""
+    now, out = book_lots(sectors, snap_date, db), {}
+    for code, sec in sectors.items():
+        base = synced.get(code)
+        then = book_lots(sectors, base, db) if base and base <= snap_date else None
+        if then is None or now is None:
+            out[code] = None
+            continue
+        out[code] = [(x["t"], then.get(x["t"], 0.0), now.get(x["t"], 0.0)) for x in sec["stocks"]
+                     if then.get(x["t"], 0.0) != now.get(x["t"], 0.0)]
+    return out
+
+
 def book_report(plans, before, after, binfo, ainfo, targets, opts, date, snap):
     out = [f"/trade --book {snap}: fit every sector to the IMS snapshot "
            f"(scores dated {date}, guide {GUIDE_VERSION})"]
@@ -629,7 +692,7 @@ def book_report(plans, before, after, binfo, ainfo, targets, opts, date, snap):
     gross = sum(abs(v) for v in targets.values())
     k = 100 / gross
     out.append(f"  book gross {gross:.2f}% of NAV; the % columns are at 100% gross (x{k:.3f})")
-    miss = []
+    miss, hmiss = [], []
     for code, pl in plans.items():
         out.append("")
         if pl.get("error"):
@@ -637,6 +700,14 @@ def book_report(plans, before, after, binfo, ainfo, targets, opts, date, snap):
             for t in sorted(pl["targets"], key=lambda t: -pl["targets"][t]):
                 out.append(f"    {t:20s} book {pl['targets'][t] * k:+6.2f}  page (unchanged, not comparable) "
                            f"{before.get(t, (code, 0.0))[1]:+6.2f} % NAV at today's gross")
+            continue
+        if pl.get("held"):
+            out.append(f"  {code}: NO TRADES since the last sync - scores left as they are "
+                       f"(net {pl['net']:+d}, book gross {pl['capital']:.2f}% NAV)")
+            for t in sorted(pl["targets"], key=lambda t: -pl["targets"][t]):
+                tg, a = pl["targets"][t] * k, after.get(t, (code, 0.0))[1] * k
+                hmiss.append(abs(a - tg))
+                out.append(f"    {t:20s} book {tg:+6.2f}  page {a:+6.2f}  miss {a - tg:+5.2f}")
             continue
         out.append(f"  {code}: book net {pl['raw_net']:+.1f}% -> step {pl['net']:+d} (was {pl['net_before']:+d}), "
                    f"gross {pl['capital']:.2f}% NAV")
@@ -664,8 +735,12 @@ def book_report(plans, before, after, binfo, ainfo, targets, opts, date, snap):
     if bad:
         out.append(f"  WARNING: {len(bad)} sector(s) refused and left as they are: {bad}. The shares above leave "
                    "them out; the portfolio net below mixes the fit with their current scores.")
-    out.append(f"  miss vs book at 100% gross (fitted sectors): mean {sum(miss) / len(miss):.3f}, worst {max(miss):.3f} "
-               "(from rounding each sector's net to a step, and the 4-decimal scores)")
+    if miss:
+        out.append(f"  miss vs book at 100% gross (fitted sectors): mean {sum(miss) / len(miss):.3f}, worst {max(miss):.3f} "
+                   "(from rounding each sector's net to a step, and the 4-decimal scores)")
+    if hmiss:
+        out.append(f"  miss vs book at 100% gross (sectors with no trades, left alone): mean {sum(hmiss) / len(hmiss):.3f}, "
+                   f"worst {max(hmiss):.3f} (adds price drift since the last sync)")
     out.append(f"  portfolio |net|/gross: {binfo['ratio'] * 100:.2f}% -> {ainfo['ratio'] * 100:.2f}% "
                f"(cap {NET_CAP * 100:.0f}%)")
     if ainfo["k"] is not None:
@@ -1034,6 +1109,35 @@ def selftest():
           all("CAT_EVENT_DRIVEN" in p_["stock_cells"][t] for t in p_["extra"]))
     nf2 = dict(nf, code="OTHER")
     check("... a sector not in RATIO_EVENTS still refuses", fit_book({"OTHER": nf2}, nft)[0]["OTHER"].get("error"))
+    # no trades -> scores untouched (PM 2026-12-16)
+    import sqlite3
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        db = os.path.join(td, "t.db")
+        con = sqlite3.connect(db)
+        con.execute("CREATE TABLE book_positions (snap_date, root, contract, side, qty, mv_pct)")
+        con.executemany("INSERT INTO book_positions VALUES (?,?,?,?,?,?)", [
+            ("2026-12-01", "TCS IS Equity", "X6", "L", 5, .010), ("2026-12-01", "INFO IS Equity", "X6", "S", 7, -.012),
+            # a price move on TCS, and INFO mid-roll with both contracts listed: neither is a trade
+            ("2026-12-02", "TCS IS Equity", "Z6", "L", 5, .013), ("2026-12-02", "INFO IS Equity", "X6", "S", 7, -.011),
+            ("2026-12-02", "INFO IS Equity", "Z6", "S", 7, -.011), ("2026-12-02", "TCS IS 12/29/26 C1 Equity", None, "L", 1, 0),
+            ("2026-12-03", "TCS IS Equity", "Z6", "S", 5, -.013), ("2026-12-03", "INFO IS Equity", "Z6", "S", 7, -.011),
+            ("2026-12-04", "TCS IS Equity", "Z6", "L", 5, .013)])
+        con.commit()
+        con.close()
+        s1 = {"IT": fixture()["IT"]}
+        tr = lambda snap, syn: sector_trades(s1, snap, syn, db)["IT"]
+        check("price move + rollover + option = no trades", tr("2026-12-02", {"IT": "2026-12-01"}) == [])
+        check("a flip at the same lots IS a trade",
+              tr("2026-12-03", {"IT": "2026-12-02"}) == [("TCS IN Equity", 5.0, -5.0)])
+        check("a closed leg IS a trade", tr("2026-12-04", {"IT": "2026-12-01"}) == [("INFO IN Equity", -7.0, 0.0)])
+        check("no baseline, or one not stored: fitted", tr("2026-12-02", {}) is None and
+              tr("2026-12-02", {"IT": "2026-11-01"}) is None)
+    plh, _, afth, bih, aih, sech = fit_book(fx5, tg5, hold={"IT"})
+    check("a held sector plans no cells and saves nothing", plh["IT"]["held"] and book_payload(plh, "2026-12-10", "") == [])
+    check("... its scores are untouched and it verifies", sech["IT"]["stocks"] == fx5["IT"]["stocks"] and
+          verify_book(fx5, tg5, [], book_expect(afth, tg5, plh))[0])
+    check("... and the report says so", "NO TRADES" in book_report(plh, {}, afth, bih, aih, tg5, [], "d", "s"))
     print(f"\n{ok[0]} passed, {ok[1]} failed")
     return ok[1] == 0
 
@@ -1047,6 +1151,8 @@ def main():
     ap.add_argument("--set-capital", help="'IT LARGECAP=15.873,POWER=14.286' after the PM set the page")
     ap.add_argument("--book", metavar="SNAP_DATE",
                     help="fit every sector to that stored IMS snapshot (e.g. 2026-12-03)")
+    ap.add_argument("--all", action="store_true",
+                    help="with --book: fit every sector, including those with no trades since the last sync")
     ap.add_argument("--verify-book", metavar="SNAP_DATE",
                     help="after saving: check the re-read --state against that snapshot")
     ap.add_argument("--plan", help="with --verify-book: the plan_BOOK file that was saved "
@@ -1084,10 +1190,23 @@ def main():
         ok, lines = verify_book(sectors, targets, pay, exp)
         print(f"/trade --verify-book {a.verify_book} (scores dated {date})")
         print("\n".join(lines))
+        if ok and exp is not None:      # a refused sector is not in exp: its old baseline stays, so it is retried
+            synced = load_synced()
+            for code, sec in sectors.items():
+                if any(x["t"] in exp for x in sec["stocks"]):
+                    synced[code] = a.verify_book
+            json.dump(synced, open(SYNCED_FILE, "w", encoding="utf-8"), indent=1)
+            print(f"synced: {synced}")
         sys.exit(0 if ok else 1)
     if a.book:
         targets, opts = book_targets(sectors, a.book)
-        plans, bef, aft, bi, ai, _ = fit_book(sectors, targets)
+        synced = load_synced()
+        trades = sector_trades(sectors, a.book, synced)
+        hold = set() if a.all else {c for c, tr in trades.items() if tr == []}
+        for c, tr in trades.items():
+            print(f"  {c}: " + ("no baseline, fitted" if tr is None else f"no trades since {synced[c]}" if not tr else
+                  f"trades since {synced[c]}: " + ", ".join(f"{t.split()[0]} {x:+g} -> {y:+g} lots" for t, x, y in tr)))
+        plans, bef, aft, bi, ai, _ = fit_book(sectors, targets, hold)
         print(book_report(plans, bef, aft, bi, ai, targets, opts, date, a.book))
         # blank unless the PM gives one (PM 2026-12-04: "leave the reason blank"); an empty
         # string CLEARS the old reason on save, while leaving the key out keeps it
