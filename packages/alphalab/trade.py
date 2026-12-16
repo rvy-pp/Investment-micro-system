@@ -1153,6 +1153,8 @@ def main():
                     help="fit every sector to that stored IMS snapshot (e.g. 2026-12-03)")
     ap.add_argument("--all", action="store_true",
                     help="with --book: fit every sector, including those with no trades since the last sync")
+    ap.add_argument("--refit", metavar="CODES",
+                    help="with --book: fit these sectors even with no trades, e.g. CEMENT (the PM's word only)")
     ap.add_argument("--verify-book", metavar="SNAP_DATE",
                     help="after saving: check the re-read --state against that snapshot")
     ap.add_argument("--plan", help="with --verify-book: the plan_BOOK file that was saved "
@@ -1203,6 +1205,10 @@ def main():
         synced = load_synced()
         trades = sector_trades(sectors, a.book, synced)
         hold = set() if a.all else {c for c, tr in trades.items() if tr == []}
+        refit = {c.strip() for c in (a.refit or "").split(",") if c.strip()}
+        if refit - set(sectors):
+            ap.error(f"--refit: no such sector {sorted(refit - set(sectors))}; have {sorted(sectors)}")
+        hold -= refit
         for c, tr in trades.items():
             print(f"  {c}: " + ("no baseline, fitted" if tr is None else f"no trades since {synced[c]}" if not tr else
                   f"trades since {synced[c]}: " + ", ".join(f"{t.split()[0]} {x:+g} -> {y:+g} lots" for t, x, y in tr)))

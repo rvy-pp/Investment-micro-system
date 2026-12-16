@@ -115,7 +115,8 @@ name may change side here.
   a resize, an entry or an exit is. The baselines are in
   `data/alphalab/trade/synced.json`, written only by a passing `--verify-book`,
   so a missed night or a refused sector is caught the next time. No baseline =
-  fitted. `--all` fits every sector regardless (the PM's word only). A held
+  fitted. `--refit CEMENT` fits a named
+  sector anyway and `--all` fits every one (the PM's word only). A held
   sector can drift from the book on its own when its WEIGHTS change,
   which can push a name just across the 3.3 or 2.8 line; report it, never fix it unasked.
 - **Inputs.** It reads `book_positions` for that date. Options are left out,
