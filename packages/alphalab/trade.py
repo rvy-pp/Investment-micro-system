@@ -40,8 +40,9 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 CAPITAL_FILE = os.path.join(REPO, "data", "alphalab", "trade", "capital.json")
 # {sector: the snapshot its page was last verified against}; --book skips a sector with no trades since
 SYNCED_FILE = os.path.join(REPO, "data", "alphalab", "trade", "synced.json")
+GUIDE_STORE = os.path.join(REPO, "data", "alphalab", "guide_accepted.json")
 
-GUIDE_VERSION = "1.35.0"          # the construction rules below are this version's
+GUIDE_VERSION = "1.35.0"          # the rules below were written/checked against this; later versions: --check-guide
 # 1.27.0 -> 1.34.0 (checked 2026-12-10): lines, funding gap, base weights, net bands, gate and
 # the 10% cap are unchanged; the additions (Max borrow, Max per stock, SCHEDULE shares, Rank /
 # Top-bottom weights) are run settings whose defaults change nothing on the page
@@ -634,6 +635,51 @@ def book_targets(sectors, snap_date, db=None):
     return out, opts
 
 
+# the guide files trade.py's arithmetic and the save step rest on; a change anywhere else
+# (weights, checks, sector admin) cannot alter how scores become positions
+GUIDE_FILES = ("reference/shared/construction.md", "reference/shared/total-score.md",
+               "reference/shared/dated-values.md", "reference/scores.md")
+
+
+def guide_diff(old, new):
+    """Unified diff lines of GUIDE_FILES between two guides' {path: text}. A
+    file missing on either side counts as a change, never as 'same'."""
+    import difflib
+    out = []
+    for f in GUIDE_FILES:
+        a, b = old.get(f), new.get(f)
+        if a is None or b is None:
+            out.append(f"{f}: missing from the {'accepted' if a is None else 'new'} guide")
+        elif a != b:
+            out += list(difflib.unified_diff(a.splitlines(), b.splitlines(), f, f, n=1, lineterm=""))
+    return out
+
+
+def check_guide(path, accept=False, store=None):
+    """PM 2026-12-16: "if they update the guide again, just accept it unless it
+    drastically changes the process". The same rules are accepted here; changed
+    ones are printed for the agent to judge, and --accept-guide records its yes.
+    The read-back after a save CANNOT catch a missed rule change: it rebuilds
+    the page with these same rules. Returns True when the version may be used."""
+    store = store or GUIDE_STORE
+    d = json.load(open(path, encoding="utf-8"))["data"]
+    ver, files = d["version"], d["files"]
+    old = json.load(open(store, encoding="utf-8")) if os.path.exists(store) else None
+    diff = guide_diff(old["files"], files) if old else ["no accepted guide stored to compare with"]
+    was = old["version"] if old else None
+    if diff and not accept:
+        print(f"GUIDE {was} -> {ver}: RULES TEXT CHANGED, not accepted yet")
+        print("\n".join(diff))
+        return False
+    os.makedirs(os.path.dirname(store), exist_ok=True)
+    json.dump({"version": ver, "files": {f: files[f] for f in GUIDE_FILES if f in files}},
+              open(store, "w", encoding="utf-8"), indent=1)
+    print(f"GUIDE {ver}: " + ("unchanged" if was == ver and not diff else
+                              f"accepted (was {was}), " + ("rules text changed, judged compatible" if diff
+                                                           else "rules text identical")))
+    return True
+
+
 def load_synced(path=None):
     path = path or SYNCED_FILE
     return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
@@ -1133,6 +1179,21 @@ def selftest():
         check("a closed leg IS a trade", tr("2026-12-04", {"IT": "2026-12-01"}) == [("INFO IN Equity", -7.0, 0.0)])
         check("no baseline, or one not stored: fitted", tr("2026-12-02", {}) is None and
               tr("2026-12-02", {"IT": "2026-11-01"}) is None)
+    with tempfile.TemporaryDirectory() as td:
+        st, gp = os.path.join(td, "acc.json"), os.path.join(td, "g.json")
+
+        def guide(ver, **chg):
+            files = {f: "line 3.3\n" for f in GUIDE_FILES}
+            files["reference/weights.md"] = "w"
+            files.update(chg)
+            json.dump({"data": {"version": ver, "files": files}}, open(gp, "w", encoding="utf-8"))
+            return gp
+        check("a guide with no accepted baseline is not waved through", not check_guide(guide("1"), store=st))
+        check("... --accept-guide stores it", check_guide(guide("1"), True, st))
+        check("a new version with the same rules is accepted", check_guide(guide("2", **{"reference/weights.md": "x"}), store=st)
+              and json.load(open(st))["version"] == "2")
+        check("a changed construction rule is NOT accepted",
+              not check_guide(guide("3", **{GUIDE_FILES[0]: "line 3.5\n"}), store=st) and json.load(open(st))["version"] == "2")
     plh, _, afth, bih, aih, sech = fit_book(fx5, tg5, hold={"IT"})
     check("a held sector plans no cells and saves nothing", plh["IT"]["held"] and book_payload(plh, "2026-12-10", "") == [])
     check("... its scores are untouched and it verifies", sech["IT"]["stocks"] == fx5["IT"]["stocks"] and
@@ -1159,10 +1220,14 @@ def main():
                     help="after saving: check the re-read --state against that snapshot")
     ap.add_argument("--plan", help="with --verify-book: the plan_BOOK file that was saved "
                                    "(its expect_BOOK twin, written by --book, is read beside it)")
+    ap.add_argument("--check-guide", metavar="FILE", help="the saved alphalab_guide response: exit 0 = usable, 2 = read the diff")
+    ap.add_argument("--accept-guide", metavar="FILE", help="accept it after reading the diff --check-guide printed")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
         sys.exit(0 if selftest() else 1)
+    if a.check_guide or a.accept_guide:
+        sys.exit(0 if check_guide(a.accept_guide or a.check_guide, bool(a.accept_guide)) else 2)
     if a.set_capital:
         caps = load_capitals()
         for part in a.set_capital.split(","):

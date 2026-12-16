@@ -8,10 +8,25 @@ description: Change a stock's position on the AlphaLab portfolio page by changin
 The portfolio page builds positions from AlphaLab's saved scores (guide
 `reference/shared/construction.md`). This skill solves the inverse: which
 scores make the page show the trade. `packages/alphalab/trade.py` rebuilds
-the page and does the arithmetic (selftest 79 checks); the agent reads and
-writes AlphaLab. The rules are guide **1.35.0** (diffed 2026-12-16 against 1.34.0: construction.md identical, only admin "factor choice" rules on weight saves are new): if `alphalab_guide` reports
-another version, re-read `construction.md` and check `trade.py`'s rules still
-match before saving anything.
+the page and does the arithmetic (selftest 83 checks); the agent reads and
+writes AlphaLab. The rules are guide **1.35.0** (diffed 2026-12-16 against 1.34.0: construction.md identical, only admin "factor choice" rules on weight saves are new): a later
+version goes through the guide check below before anything is saved.
+
+**A new guide version is accepted unless it drastically changes the process**
+(PM, 2026-12-16). Run `python packages/alphalab/trade.py --check-guide <the saved
+alphalab_guide response>`. Exit 0: the rules this skill rests on are word for word
+the same, the version is accepted, carry on. Exit 2: it prints what changed in
+them. Read it and decide:
+- **Accept** (`--accept-guide <file>`) when trade.py would still build the same
+  positions and save the same way: rewording, examples, clarifications, new
+  optional settings whose defaults change nothing, new fields or limits that do
+  not touch these cells. Say in the report what changed.
+- **Stop, save nothing** when how scores become positions changed: the 3.3 / 2.8
+  lines, the funding gap, base weights, the net bands or steps, the valuation
+  gate, the 10% net cap, the score formula, how a saved value carries forward, or
+  what `alphalab_save_scores` needs. Quote the change. Also stop if it is unclear:
+  the check after a save cannot catch this, because it rebuilds the page with the
+  same rules.
 
 ## The PM's rules (2026-12-04)
 
@@ -156,8 +171,8 @@ task only. The procedure lives in the task's prompt and follows steps 1-2,
 `--book`, step 5 and step 6 above, plus:
 - **No snapshot for today: nothing is read or saved.** An older snapshot is
   never fitted under today's date.
-- **The guide version must equal `trade.py`'s `GUIDE_VERSION`**, or nothing is
-  saved. An unattended run cannot re-check the construction rules.
+- **A new guide version goes through `--check-guide`** (see the top) and is
+  accepted unless it drastically changes the process. If it does, nothing is saved.
 - **Reasons are always `""`** (PM, same day: *"dont put any reason
   anywhere"*). The run never passes `--reason`.
 - A whole-book refusal (a book leg not on the page) saves nothing. A refused
