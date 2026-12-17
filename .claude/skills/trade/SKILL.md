@@ -8,9 +8,18 @@ description: Change a stock's position on the AlphaLab portfolio page by changin
 The portfolio page builds positions from AlphaLab's saved scores (guide
 `reference/shared/construction.md`). This skill solves the inverse: which
 scores make the page show the trade. `packages/alphalab/trade.py` rebuilds
-the page and does the arithmetic (selftest 83 checks); the agent reads and
-writes AlphaLab. The rules are guide **1.35.0** (diffed 2026-12-16 against 1.34.0: construction.md identical, only admin "factor choice" rules on weight saves are new): a later
-version goes through the guide check below before anything is saved.
+the page and does the arithmetic (selftest 91 checks); the agent reads and
+writes AlphaLab. The rules are guide **1.41.0**: a later version goes through
+the guide check below before anything is saved.
+
+**1.35.0 -> 1.41.0 changed two rules, re-coded in trade.py on 2026-12-17** (the
+16-Dec nightly sync stopped on them and saved nothing; PM: "Update trade.py"):
+- the funding gap is **0.7**, was 0.8;
+- the portfolio net cap is **heavy side down**: over 10% |net| / gross, only the
+  heavy side of the same-leaning sectors is cut and the cut stays in cash. It
+  used to scale those sectors' nets and keep the gross.
+The latest saved state (16-Dec) rebuilds to the same positions under both
+rule sets: no sector is in a funding case and the book is at 2.86% net.
 
 **A new guide version is accepted unless it drastically changes the process**
 (PM, 2026-12-16). Run `python packages/alphalab/trade.py --check-guide <the saved
@@ -87,7 +96,8 @@ move, and the report proves it ("largest move on any OTHER name").
    - the net/gross check.
    Read the WARNING lines aloud:
    - below the 5% min trade: the page will not trade it;
-   - over the portfolio net cap: AlphaLab would scale other sectors.
+   - over the portfolio net cap: AlphaLab would cut the heavy side of the
+     same-leaning sectors and leave the cut in cash.
    A refusal (levers at their limits, a funding or flat sector) is the
    answer; never work around it with other factors.
 5. **Save only on the PM's yes**, from `data/alphalab/trade/<date>/plan_<TOKEN>.json`:

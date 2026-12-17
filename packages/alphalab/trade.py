@@ -42,13 +42,22 @@ CAPITAL_FILE = os.path.join(REPO, "data", "alphalab", "trade", "capital.json")
 SYNCED_FILE = os.path.join(REPO, "data", "alphalab", "trade", "synced.json")
 GUIDE_STORE = os.path.join(REPO, "data", "alphalab", "guide_accepted.json")
 
-GUIDE_VERSION = "1.35.0"          # the rules below were written/checked against this; later versions: --check-guide
+GUIDE_VERSION = "1.41.0"          # the rules below were written/checked against this; later versions: --check-guide
 # 1.27.0 -> 1.34.0 (checked 2026-12-10): lines, funding gap, base weights, net bands, gate and
 # the 10% cap are unchanged; the additions (Max borrow, Max per stock, SCHEDULE shares, Rank /
 # Top-bottom weights) are run settings whose defaults change nothing on the page
 # 1.34.0 -> 1.35.0 (diffed 2026-12-16, PM accepted): construction.md unchanged; the only addition is
 # admin "factor choice" rules on WEIGHT saves, which this script never makes
-LONG_LINE, SHORT_LINE, FUND_GAP = 3.3, 2.8, 0.8
+# 1.35.0 -> 1.41.0 (2026-12-17, the nightly sync stopped on it on 16-Dec and the PM said "Update
+# trade.py"). Two rules changed and both are re-coded here:
+#   * FUND_GAP was 0.8, is 0.7 (longs above the funding short's score + 0.7; shorts below the
+#     funding long's - 0.7). Nothing but the guide diff showed it: the guide's own funding and
+#     flat examples build the same under either gap, so the selftest carries one that does not.
+#   * the portfolio net cap was "scale the same-leaning sectors' NETS by k" (gross unchanged) and
+#     is "heavy side down": only the heavy side of those sectors is cut, the cut stays in cash.
+#     See portfolio_cap. Country neutral (off by default), the per-sector borrow cap and the
+#     bounds on run-set score lines are settings this script does not model; defaults unchanged.
+LONG_LINE, SHORT_LINE, FUND_GAP = 3.3, 2.8, 0.7
 NETS = (-20, -10, 0, 10, 20)
 NET_CAP = 0.10                    # portfolio |net| / gross
 MIN_TRADE = 0.05
@@ -177,18 +186,32 @@ def build_sector(stocks, net):
 
 
 def portfolio_cap(caps, nets):
-    """Step 4: k for the sectors leaning with the book. caps, nets: {code: x}.
-    Returns (scaled nets, k or None, net/gross before)."""
+    """Step 4, guide 1.41.0 "heavy side down" (SCALE_HEAVY_SIDE_DOWN). caps:
+    {code: sector gross, % NAV}; nets: {code: net, % of the sector's gross}.
+    When |N| / G is over the limit L, x = (|N| - L*G) / (1 - L) comes off the
+    heavy side (longs when the book is net long) of the sectors leaning with
+    the book, pro rata by their nets; nothing grows and x stays in cash.
+    Returns ({code: factor on that sector's heavy side, 1.0 = untouched},
+    x in % NAV or None, net/gross before, +1 / -1 / 0 = the heavy side).
+
+    Until 1.41.0 this scaled those sectors' NETS by one k and kept the gross
+    (three equal sectors +20/+10/+10: nets 15/7.5/7.5). The same case now
+    cuts 3.70 off the longs and ends at gross 96.3, so a caller must scale
+    the heavy side's WEIGHTS, never rebuild the sector at a smaller net."""
     G = sum(caps.values())
     tot = sum(caps[c] * nets[c] / 100 for c in caps)
     ratio = abs(tot) / G if G else 0.0
+    one = {c: 1.0 for c in caps}
     if ratio <= NET_CAP + 1e-12 or tot == 0:
-        return dict(nets), None, ratio
+        return one, None, ratio, 0
     sign = 1 if tot > 0 else -1
+    x = (abs(tot) - NET_CAP * G) / (1 - NET_CAP)
     H = sum(caps[c] * nets[c] / 100 for c in caps if nets[c] * sign > 0)
-    O = tot - H
-    k = max(0.0, min(1.0, (sign * NET_CAP * G - O) / H))
-    return {c: (nets[c] * k if nets[c] * sign > 0 else nets[c]) for c in caps}, k, ratio
+    for c in caps:
+        if nets[c] * sign > 0:
+            heavy = caps[c] * (100 + sign * nets[c]) / 200      # that side's % NAV
+            one[c] = max(0.0, 1 - x * (caps[c] * nets[c] / 100 / H) / heavy)
+    return one, x, ratio, sign
 
 
 # ---------------------------------------------------------------- reading state
@@ -255,13 +278,15 @@ def positions(sectors):
     for c, s in sectors.items():
         b = build_sector(s["stocks"], s["net"])
         nets[c] = s["net"] if b["case"] != "flat" else 0
-    scaled, k, ratio = portfolio_cap(caps, nets)
+    fac, cut, ratio, sign = portfolio_cap(caps, nets)
     pos = {}
     for c, s in sectors.items():
-        b = build_sector(s["stocks"], scaled[c])
+        b = build_sector(s["stocks"], s["net"])
         for t, w in b["weights"].items():
+            if w * sign > 0:                  # the heavy side of a same-leaning sector
+                w *= fac[c]
             pos[t] = (c, w * s["capital"] / 100)
-    return pos, {"k": k, "ratio": ratio, "nets": nets, "scaled": scaled}
+    return pos, {"cut": cut, "ratio": ratio, "nets": nets, "factors": fac}
 
 
 # IMS tokens that are not the first word of AlphaLab's Bloomberg ticker (book 2026-12-03)
@@ -789,8 +814,9 @@ def book_report(plans, before, after, binfo, ainfo, targets, opts, date, snap):
                    f"worst {max(hmiss):.3f} (adds price drift since the last sync)")
     out.append(f"  portfolio |net|/gross: {binfo['ratio'] * 100:.2f}% -> {ainfo['ratio'] * 100:.2f}% "
                f"(cap {NET_CAP * 100:.0f}%)")
-    if ainfo["k"] is not None:
-        out.append(f"  WARNING: over the cap - AlphaLab scales the same-leaning nets by k = {ainfo['k']:.3f}")
+    if ainfo["cut"] is not None:
+        out.append(f"  WARNING: over the cap - AlphaLab cuts {ainfo['cut']:.2f}% of NAV off the heavy side "
+                   "of the same-leaning sectors and leaves it in cash")
     return "\n".join(out)
 
 
@@ -935,9 +961,10 @@ def report(plan, before, after, binfo, ainfo, date):
             worst_other = max(worst_other, abs(a - bb))
     out.append(f"  largest move on any OTHER name: {worst_other:.3f}% of NAV")
     out.append(f"  portfolio |net|/gross: {binfo['ratio'] * 100:.2f}% -> {ainfo['ratio'] * 100:.2f}% (cap {NET_CAP * 100:.0f}%)")
-    if ainfo["k"] is not None:
-        out.append(f"  WARNING: over the cap - AlphaLab scales the same-leaning nets by k = {ainfo['k']:.3f}; "
-                   "other sectors' positions move. Do not save without the PM's word.")
+    if ainfo["cut"] is not None:
+        out.append(f"  WARNING: over the cap - AlphaLab cuts {ainfo['cut']:.2f}% of NAV off the heavy side of the "
+                   "same-leaning sectors (it stays in cash); other sectors' positions move. "
+                   "Do not save without the PM's word.")
     return "\n".join(out)
 
 
@@ -971,16 +998,46 @@ def selftest():
     check("guide funding-short example", w == [30.6, 19.4, 0, 0, -50.0])
     b = build_sector(st(3.27, 3.14, 3.12, 3.02, 2.89, 2.64), 0)
     check("guide flat example", b["case"] == "flat")
+    # the guide's examples build the same at a 0.8 gap, so these two carry the 0.7 (1.41.0):
+    # funding short at 2.9, cut-off 3.6. 3.65 is in (out at 0.8); 3.55 is out
+    b = build_sector(st(4.2, 3.65, 3.1, 2.9), 0)
+    check("funding gap 0.7: a long at 3.65 over a 2.9 funding short is held", b["weights"]["S1"] > 0)
+    b = build_sector(st(4.2, 3.55, 3.1, 2.9), 0)
+    check("funding gap 0.7: a long at 3.55 is still cut", b["weights"]["S1"] == 0 and abs(b["weights"]["S0"] - 50) < 1e-9)
+    b = build_sector(st(3.27, 3.0, 2.55), 0)
+    check("funding gap 0.7: a short at 2.55 under a 3.27 funding long is held (flat at 0.8)",
+          b["case"] == "funding" and b["weights"]["S2"] == -50)
     # net bands and the gate
     check("net bands", [net_from(x, 3) for x in (1.5, 1.6, 2.5, 2.51, 3.5, 4.49, 4.5)] == [-20, -10, -10, 0, 10, 10, 20])
     check("gate blocks a long lean on cheap-for-shorts valuation", net_from(3.7, 2.4) == 0)
     check("gate allows a long lean when valuation agrees", net_from(3.7, 4.0) == 10)
     check("no valuation -> 0", net_from(4.0, None) == 0)
-    # the portfolio cap example: three equal sectors +20, +10, +10 -> k 0.75
-    s, k, r = portfolio_cap({"a": 1, "b": 1, "c": 1}, {"a": 20, "b": 10, "c": 10})
-    check("portfolio cap k = 0.75", abs(k - 0.75) < 1e-12 and abs(s["a"] - 15) < 1e-9)
-    s, k, r = portfolio_cap({"a": 1, "b": 1}, {"a": 10, "b": 0})
-    check("under the cap is untouched (rejection of a needless scale)", k is None and s["a"] == 10)
+    # the guide's cap example (1.41.0, heavy side down): three equal sectors +20, +10, +10.
+    # x = 3.70 off the longs: 20 -> 18.15 and 18.33 -> 17.41; net 9.63 of gross 96.3
+    c3 = {"a": 100 / 3, "b": 100 / 3, "c": 100 / 3}
+    n3 = {"a": 20, "b": 10, "c": 10}
+    f, x, r, sg = portfolio_cap(c3, n3)
+    la, lb = c3["a"] * 0.6 * f["a"], c3["b"] * 0.55 * f["b"]
+    check("portfolio cap: x = 3.70 off the longs", abs(x - 3.7037) < 1e-3 and sg == 1)
+    check("portfolio cap: longs 20 -> 18.15 and 18.33 -> 17.41", abs(la - 18.148) < 5e-3 and abs(lb - 17.407) < 5e-3)
+    lng = la + 2 * lb
+    sht = c3["a"] * 0.4 + 2 * c3["b"] * 0.45
+    check("portfolio cap: the book lands on 10% with gross 96.3",
+          abs((lng - sht) / (lng + sht) - 0.10) < 1e-9 and abs(lng + sht - 96.296) < 5e-3)
+    f, x, r, sg = portfolio_cap({"a": 50, "b": 50}, {"a": -20, "b": -10})
+    check("portfolio cap, net short: the SHORTS are cut", sg == -1 and f["a"] < 1 and f["b"] < 1)
+    f, x, r, sg = portfolio_cap({"a": 40, "b": 40, "c": 20}, {"a": 20, "b": 20, "c": -10})
+    check("portfolio cap: a sector leaning the other way is untouched", f["c"] == 1.0 and f["a"] < 1)
+    f, x, r, sg = portfolio_cap({"a": 1, "b": 1}, {"a": 10, "b": 0})
+    check("under the cap is untouched (rejection of a needless cut)", x is None and f["a"] == 1.0)
+    # positions(): the cut reaches only the heavy side's names; the old rule (rebuild at a
+    # smaller net) would have GROWN the shorts
+    two = lambda tag: [{"t": tag + "L", "s": 4.0}, {"t": tag + "S", "s": 2.0}]
+    secs = {k_: {"stocks": two(k_), "net": n3[k_], "capital": c3[k_]} for k_ in c3}
+    ps, inf = positions(secs)
+    check("positions: longs cut, shorts as built",
+          abs(ps["aL"][1] - 18.148) < 5e-3 and abs(ps["aS"][1] + c3["a"] * 0.4) < 1e-9
+          and abs(ps["bL"][1] - 17.407) < 5e-3 and abs(inf["cut"] - 3.7037) < 1e-3)
     # band targets land inside their band
     for n in NETS:
         for cur in (1.0, 2.0, 2.75, 3.6, 4.8):
