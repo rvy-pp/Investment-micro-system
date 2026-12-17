@@ -81,7 +81,8 @@ SUBGROUPS = {"power": {
         "capital goods": [
         "abb", "siemens", "siemens_energy", "ge_vernova_td",
         "hitachi_energy", "cg_power", "bhel", "cummins_india",
-        "havells", "crompton", "voltas", "larsen_toubro",
+        "havells", "polycab", "kei_industries", "crompton", "voltas",
+        "larsen_toubro",
         "nbcc", "rvnl"],
         "defence": [
         "hal", "bharat_electronics", "bharat_dynamics", "mazagon_dock",

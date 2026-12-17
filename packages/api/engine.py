@@ -1145,7 +1145,7 @@ SECTORS = [
                 "abb", "siemens", "siemens_energy", "ge_vernova_td",
                 "hitachi_energy", "cg_power", "bhel", "cummins_india"],
             "Consumer electricals": [
-                "havells", "crompton", "voltas"],
+                "havells", "polycab", "kei_industries", "crompton", "voltas"],
             "Infra & EPC": [
                 "larsen_toubro", "nbcc", "rvnl"],
             "Defence": [

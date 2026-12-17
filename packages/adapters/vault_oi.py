@@ -202,7 +202,8 @@ BHAVCOPY: dict[str, tuple[str, str, str, bool]] = {
     "suzlon":                 ("SUZLON", "Suzlon", "power", True),
     "inox_wind":              ("INOXWIND", "Inox Wind", "power", True),
     # capital goods & defence, oil & gas, auto ancs (PM, 2026-12-16: "Add to
-    # OI"). Rosters are the entity specs; all 33 trade F&O.
+    # OI"). Rosters are the entity specs; all 33 trade F&O
+    # (35 with Polycab and KEI, 2026-12-17).
     "abb":                    ("ABB", "ABB India",
                                "capgoods_defence", False),
     "siemens":                ("SIEMENS", "Siemens",
@@ -220,6 +221,11 @@ BHAVCOPY: dict[str, tuple[str, str, str, bool]] = {
     "cummins_india":          ("CUMMINSIND", "Cummins India",
                                "capgoods_defence", False),
     "havells":                ("HAVELLS", "Havells",
+                               "capgoods_defence", False),
+    # 2026-12-17 (PM: "Add in OI tab as well").
+    "polycab":                ("POLYCAB", "Polycab",
+                               "capgoods_defence", False),
+    "kei_industries":         ("KEI", "KEI Industries",
                                "capgoods_defence", False),
     "crompton":               ("CROMPTON", "Crompton Consumer",
                                "capgoods_defence", False),

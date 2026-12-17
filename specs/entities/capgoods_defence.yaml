@@ -10,11 +10,12 @@
 # Results tab, Futures-vs-cash, results_today and grading's sector map. No
 # outputs, no inputs, no base_ebitda until modelling starts.
 #
-# THE ROSTER is twenty names: the PM's capital-goods working set of 2026-11-30
-# (electrical / T&D, consumer electricals, infra / EPC; pipes and cables
-# removed that day, so Astral, Supreme, Polycab and KEI are NOT here) plus the
-# defence block of six. The four renewable-equipment names sit on the Power OI
-# page.
+# THE ROSTER is twenty-two names: the PM's capital-goods working set of
+# 2026-11-30 (electrical / T&D, consumer electricals, infra / EPC; pipes and
+# cables removed that day, so Astral and Supreme are NOT here) plus the
+# defence block of six. Polycab and KEI came back on 2026-12-17 on the PM's
+# word, under consumer electricals beside Havells. The four
+# renewable-equipment names sit on the Power OI page.
 #
 # All names trade F&O (checked against fo_oi, 2026-12-15 rows). Yahoo symbols
 # were resolved with packages/adapters/yahoo_search.py, not guessed.
@@ -192,6 +193,41 @@ entities:
     source_note: >
       Room air conditioners, electro-mechanical projects and the Voltas Beko
       appliances venture. Roster entry only.
+    verify: pending
+
+  # PM, 2026-12-17: "add polycab, kei and havells to the capital goods tab,
+  # add to consumer electricals". Havells was already here; these two are the
+  # cable makers the 30-Nov working set had left out.
+  - id: polycab
+    kind: company
+    name: Polycab
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: POLYCAB
+    bloomberg: POLYCAB IN
+    effective_from: 2026-12-17
+    outputs: []
+    inputs: []
+    source_note: >
+      Cables and wires (the largest domestic maker), plus fans, lighting and
+      switchgear; copper and aluminium are pass-through inputs. Roster entry
+      only.
+    verify: pending
+
+  - id: kei_industries
+    kind: company
+    name: KEI Industries
+    sector: capgoods_defence
+    peer_group: null
+    nse_symbol: KEI
+    bloomberg: KEII IN
+    effective_from: 2026-12-17
+    outputs: []
+    inputs: []
+    source_note: >
+      Power and house cables and wires, EHV cables, exports; copper and
+      aluminium are pass-through inputs. Bloomberg token is KEII. Roster entry
+      only.
     verify: pending
 
   - id: larsen_toubro

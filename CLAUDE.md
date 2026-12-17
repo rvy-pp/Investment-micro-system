@@ -4347,6 +4347,12 @@ look finished.**
   pipes and cables out) plus defence 6; oil & gas 8; auto ancs 5. Ashok Leyland
   and Force Motors are NOT in auto ancs: they build vehicles, and OEMs left
   coverage on 2026-10-21.
+- **Polycab and KEI joined on 2026-12-17** (PM: *"add polycab, kei and havells
+  to the capital goods tab, add to consumer electricals. Add in OI tab as
+  well"*). Havells was already there. Capital goods is 16, the three rosters
+  35. Ids `polycab`, `kei_industries` (Bloomberg KEII IN); spec, the SECTORS
+  roster, `yahoo_prices.CANDIDATES`/`EQUITIES`, `vault_oi.BHAVCOPY` and
+  `sector_oi`'s capital-goods half. Astral and Supreme (pipes) stay out.
 - **The tab lists its stocks.** `roster` in the SECTORS entry ->
   `engine.sector_roster` -> close and 1d / 1w / 1m / 3m / 1y on calendar-day
   windows, by display group. It rides `/api/sector`, so the vault copy needed no
