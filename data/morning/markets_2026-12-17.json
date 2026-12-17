@@ -1,0 +1,272 @@
+{
+ "date": "2026-12-17",
+ "fetched_at": "2026-12-17T08:13:33",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-16",
+    "close": 6974.08,
+    "prev_date": "2026-12-15",
+    "chg_pct": 1.17,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-16",
+    "close": 23448.5,
+    "prev_date": "2026-12-15",
+    "chg_pct": 1.48,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-16",
+    "close": 47916.42,
+    "prev_date": "2026-12-15",
+    "chg_pct": 0.43,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-16",
+    "close": 9369.93,
+    "prev_date": "2026-12-15",
+    "chg_pct": 5.99,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-16",
+    "close": 123.28,
+    "prev_date": "2026-12-15",
+    "chg_pct": 3.41,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-16",
+    "close": 454.45,
+    "prev_date": "2026-12-15",
+    "chg_pct": 9.3,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-16",
+    "close": 333.4,
+    "prev_date": "2026-12-15",
+    "chg_pct": 5.04,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-16",
+    "close": 360.68,
+    "prev_date": "2026-12-15",
+    "chg_pct": 3.07,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-16",
+    "close": 220.9,
+    "prev_date": "2026-12-15",
+    "chg_pct": -3.02,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-16",
+    "close": 57.7,
+    "prev_date": "2026-12-15",
+    "chg_pct": -2.55,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "Accenture\u2019s Big Bet on Cybersecurity Faces an Earnings Test",
+    "publisher": "Barrons.com",
+    "when": "2026-12-16 21:05Z",
+    "link": "https://finance.yahoo.com/m/83512795-ef97-3d6a-a212-6b3a0edf5a30/accenture%E2%80%99s-big-bet-on.html"
+   },
+   {
+    "title": "Accenture Earnings Preview: Options Traders Brace for a 9% Swing in ACN Stock",
+    "publisher": "TipRanks",
+    "when": "2026-12-16 19:02Z",
+    "link": "https://finance.yahoo.com/markets/options/articles/accenture-earnings-preview-options-traders-190200689.html"
+   },
+   {
+    "title": "Accenture (ACN) Stock Could Be Trading At A Discount To Fair Value",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-16 18:11Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-acn-stock-could-trading-181146336.html"
+   },
+   {
+    "title": "Accenture Seen Posting Inline Q1 Results, Reaffirming Fiscal 2027 Guidance, RBC Says",
+    "publisher": "MT Newswires",
+    "when": "2026-12-16 16:46Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-seen-posting-inline-q1-164601830.html"
+   },
+   {
+    "title": "Accenture to Report Q1 Earnings: Here's What Investors Should Know",
+    "publisher": "Zacks",
+    "when": "2026-12-16 15:45Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-report-q1-earnings-heres-154500249.html"
+   },
+   {
+    "title": "Generative AI in Financial Services - A $32.8 Billion Market Opportunity by 2032 - Track AWS, Google Cloud, IBM, and Accenture",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-16 15:04Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/generative-ai-financial-services-32-150400800.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Cognizant collaborates with Google Cloud to bring industry-specific intelligence to customer experience AI agents",
+    "publisher": "PR Newswire",
+    "when": "2026-12-16 17:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-collaborates-google-cloud-bring-170000993.html"
+   },
+   {
+    "title": "Cognizant Technology Solutions (CTSH) Signed A 10 Year AI Mortgage Platform Deal",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-15 21:08Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-technology-solutions-ctsh-signed-210825603.html"
+   },
+   {
+    "title": "Cognizant to Support Rabobank's Mortgage Business; Eyes European Mortgage Market",
+    "publisher": "MT Newswires",
+    "when": "2026-12-15 11:52Z",
+    "link": "https://finance.yahoo.com/technology/articles/cognizant-support-rabobank-apos-mortgage-115257731.html"
+   },
+   {
+    "title": "Cognizant Launches AI-Enabled Mortgage Utility for European Financial Institutions",
+    "publisher": "PR Newswire",
+    "when": "2026-12-15 11:05Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-launches-ai-enabled-mortgage-110500182.html"
+   },
+   {
+    "title": "Rabobank and Cognizant enter into a strategic partnership to make applying for and managing mortgages faster and easier",
+    "publisher": "PR Newswire",
+    "when": "2026-12-15 11:00Z",
+    "link": "https://finance.yahoo.com/real-estate/articles/rabobank-cognizant-enter-strategic-partnership-110000271.html"
+   },
+   {
+    "title": "Rabobank and Cognizant enter into a strategic partnership to make applying for and managing mortgages faster and easier",
+    "publisher": "CNW Group",
+    "when": "2026-12-15 11:00Z",
+    "link": "https://finance.yahoo.com/real-estate/articles/rabobank-cognizant-enter-strategic-partnership-110000994.html"
+   },
+   {
+    "title": "Rabobank and Cognizant enter into a strategic partnership to make applying for and managing mortgages faster and easier",
+    "publisher": "PR Newswire",
+    "when": "2026-12-15 11:00Z",
+    "link": "https://finance.yahoo.com/real-estate/articles/rabobank-cognizant-enter-strategic-partnership-110000840.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Nvidia's secret weapon, ASML, is suddenly in trouble",
+    "publisher": "TheStreet",
+    "when": "2026-12-17 02:17Z",
+    "link": "https://finance.yahoo.com/technology/articles/nvidias-secret-weapon-asml-suddenly-021700002.html"
+   },
+   {
+    "title": "Cantor Fitzgerald defends Nvidia trades ahead of Lutnick hearing\u00a0in US Senate",
+    "publisher": "Reuters",
+    "when": "2026-12-17 02:10Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cantor-fitzgerald-defends-nvidia-trades-021029923.html"
+   },
+   {
+    "title": "Nvidia Finally Filed Its 10-Q. Could It Kickstart a Rally to End 2026?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-17 02:10Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-finally-filed-10-q-021002822.html"
+   },
+   {
+    "title": "Jim Cramer Says \u2018Get Out Of Nvidia, Get Out Of Micron\u2019 \u2014 Picks Elon Musk\u2019s SpaceX As Stock To Own For The Next 10 Years",
+    "publisher": "Stocktwits",
+    "when": "2026-12-17 01:57Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-says-nvidia-micron-015746813.html"
+   },
+   {
+    "title": "Nvidia Is Down Nearly 50% From Its High. History Says a $10,000 Investment Made Now Could Be Worth This Much by 2027.",
+    "publisher": "Motley Fool",
+    "when": "2026-12-17 01:38Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-down-nearly-50-high-013801139.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Broadcom (AVGO) Stock Fair Value Edges Lower As Analysts Weigh AI Strength And Valuation",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-17 02:11Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-stock-fair-value-021137749.html"
+   },
+   {
+    "title": "UBS has strong words for Broadcom stock market investors",
+    "publisher": "TheStreet",
+    "when": "2026-12-17 01:37Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/ubs-strong-words-broadcom-stock-013700191.html"
+   },
+   {
+    "title": "SpaceX And Broadcom Are Reportedly Building AI Chip That Could Arrive As Early As 2028 In Fresh Blow To Nvidia",
+    "publisher": "Stocktwits",
+    "when": "2026-12-16 23:24Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/spacex-broadcom-reportedly-building-ai-232443087.html"
+   },
+   {
+    "title": "SpaceX Is Developing AI Chips With Broadcom, Report Says. The Risk for Nvidia.",
+    "publisher": "Barrons.com",
+    "when": "2026-12-16 22:50Z",
+    "link": "https://finance.yahoo.com/m/53b56377-904b-365f-9e4b-701d0e7f8fe1/spacex-is-developing-ai-chips.html"
+   },
+   {
+    "title": "Broadcom partners with SpaceX as chipmaker reveals half its revenue comes from 5 customers",
+    "publisher": "Yahoo Finance",
+    "when": "2026-12-16 22:46Z",
+    "link": "https://finance.yahoo.com/markets/stocks/article/broadcom-partners-with-spacex-as-chipmaker-reveals-half-its-revenue-comes-from-5-customers-225402334.html"
+   },
+   {
+    "title": "SpaceX partners with Broadcom to develop custom AI chip, Reuters reports",
+    "publisher": "Investing.com",
+    "when": "2026-12-16 22:33Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/spacex-partners-broadcom-develop-custom-223311851.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": []
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 25630.5,
+  "chg_pct": -0.22,
+  "stamp": "17-Dec-2026 08:13:27",
+  "expiry": "29-Dec-2026",
+  "volume": 2329,
+  "nifty_close": {
+   "close": 25666.7,
+   "stamp": "16-Dec-2026 15:30"
+  },
+  "gap_pts": -36.2,
+  "gap_pct": -0.14
+ }
+}
