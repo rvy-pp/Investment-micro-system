@@ -1,0 +1,496 @@
+{
+ "date": "2026-12-18",
+ "generated_at": "2026-12-18T08:13:39",
+ "mail": {
+  "window": "24h to 08:01 IST",
+  "n_scanned": 88,
+  "sectors": [
+   {
+    "sector": "Non-ferrous (aluminium/zinc)",
+    "bullets": [
+     {
+      "text": "Ambit prefers non-ferrous over ferrous, ranking Hindalco > VAML; sees steel margins compressing ~Rs4,000/t by FY29 and non-ferrous already corrected from peaks.",
+      "source": "Ambit - Sales | Initiate on JSW Infra; Metals: Ferrous margins to compress",
+      "received": "09:25",
+      "detail": {
+       "summary": "Ambit argues ferrous earnings face safeguard-duty expiry and Simandou supply, while non-ferrous has already de-rated. It flags a global recession as the key risk, which would hit non-ferrous harder.",
+       "points": [
+        "Non-ferrous pecking order: HNDL > VAML",
+        "Steel EBITDA/t down ~Rs4,000 by FY29",
+        "Safeguard duty expires April 2028",
+        "Risk: global recession hits non-ferrous harder",
+        "Metals webinar 22 Dec, 2:30 PM"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Hindalco and Rio Tinto plan a 375,000 TPA aluminium JV per BSE filing; India zinc ingot prices fell further on weak demand, import premiums firm.",
+      "source": "Kotak - Basic materials - daily news and prices",
+      "received": "08:59",
+      "detail": {
+       "summary": "Kotak's daily lists the Hindalco-Rio Tinto JV filing and a Bigmint item on Indian zinc ingot weakness. Only headlines are given, with no financial terms in the mail.",
+       "points": [
+        "375,000 TPA aluminium JV, Hindalco and Rio Tinto",
+        "Zinc ingot prices decline further, weak demand",
+        "Import premiums hold firm"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Steel",
+    "bullets": [
+     {
+      "text": "Ambit: ferrous margins to compress ~Rs4,000/t by FY29 on safeguard duty expiry (Apr-28) and Simandou ore; JSW Steel top SELL, TP Rs1,250.",
+      "source": "Ambit - Ambit Sales | Initiate on JSW Infra; Metals: Ferrous margins to compress",
+      "received": "09:25",
+      "detail": {
+       "summary": "Safeguard duty expires April 2028 with a weaker successor ADD, and Simandou ore ramps, cutting domestic steel EBITDA/t. Near term, Indian HRC and Korean offers sit at unusually wide premiums to China, which Ambit expects to self-correct. Prefers non-ferrous over ferrous.",
+       "points": [
+        "~Rs4,000/t EBITDA/t moderation by FY29",
+        "Indian HRC Rs63,000/t; Korea $605/t FoB; China $490/t FoB",
+        "Ferrous order: JSL > Shyam > JSPL > NMDC > TSL > JSW Steel",
+        "JSW Steel SELL, TP Rs1,250; 100% India, 80% flat exposure",
+        "Metals webinar 22 Dec, 2:30 PM"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "ABC Capital keeps SAIL BUY, cuts TP to Rs205 from Rs225 (5.5x target multiple); sees Q3FY27 EBITDA/t Rs11,500-12,000 vs Rs8,173 in Q2.",
+      "source": "Aditya Birla Money - SAIL | Company Update: OFS overhang behind; margin liftoff next (BUY)",
+      "received": "16:51",
+      "detail": {
+       "summary": "The government OFS completed last week, removing the technical overhang that made SAIL underperform peers for six months. Stronger realisations should lift EBITDA/t more than they lose on volumes, making H2FY27 a strong half; the TP cut reflects a lower target multiple.",
+       "points": [
+        "TP Rs205 vs Rs225 earlier; target multiple 5.5x",
+        "Q3FY27 EBITDA/t Rs11,500-12,000 vs Rs8,173 in Q2FY27",
+        "H2FY27 seen strong on firm pricing",
+        "OFS completed last week"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "India secures higher steel export quota under EU FTA and opens talks on CBAM; EU approves India to import scrap under new waste-export rules.",
+      "source": "Kotak - Basic materials - daily news and prices (+2 more in Outlook)",
+      "received": "08:59"
+     }
+    ]
+   },
+   {
+    "sector": "Cement",
+    "bullets": [
+     {
+      "text": "IIFL dealer checks: Dec first-fortnight all-India price -1% vs Nov, but 3QFY27TD +4% qoq (Rs12/bag); expects sequential EBITDA/t gain; prefers UltraTech, JK Cement, Dalmia.",
+      "source": "IIFL - The Front Page: RPTECH (Initiation); IT; Cement; BSE; RELIANCE; NXST",
+      "received": "07:46",
+      "detail": {
+       "summary": "October hikes have largely held, so 3Q prices sit above 2Q even as December attempts to hike failed on weak demand. Price gains offset the 2Q EBITDA/t decline, though water shortages may temper the 4Q volume recovery. Lower petcoke aids FY28 visibility.",
+       "points": [
+        "Dec 1H prices -1% vs Nov; South the only region up",
+        "3QFY27TD +4% qoq, Rs12/bag; Rs200/t ex-GST",
+        "East +6% (Rs300/t), West +4% (Rs250/t); Nuvoco, Dalmia gain most",
+        "Oct-Nov volume growth mid-single digits yoy; November weak",
+        "Petcoke down ~10% from highs to US$170/t"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "EMS",
+    "bullets": [
+     {
+      "text": "India electronics exports on track for $50bn in April-December, up 42% YoY, ~60% smartphones; industry sees FY27 at $65-68bn after Canada, EU and US trade deals.",
+      "source": "Nomura - India Consumer Durables and EMS: India's electronics exports set to cross $50 billion in nine months",
+      "received": "09:28",
+      "detail": {
+       "summary": "Commerce ministry data show exports running well ahead of last year, led by iPhones and other smartphones plus components and PCBs. Executives expect new trade deals to lift full-year exports; full-year figures are industry projections, not official outcomes.",
+       "points": [
+        "Apr-Nov FY27 exports $45.5bn, up 47% from $31bn",
+        "Apr-Dec estimate $50bn vs $35.27bn, up 42%",
+        "Nine months exceed all of FY26's $47.96bn",
+        "MeitY sees exports crossing $60bn by FY27-end",
+        "Semicon 2.0 outlay Rs 1.27 lakh crore notified Aug-2026"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "CLSA: Motherson buys controlling stake in Philippines EMS player IMI and Japan's Akebono Brake; $511-533m combined, adds 9-10% to FY29 revenue; maintains OPF, TP Rs217.",
+      "source": "CLSA - AI Token Consumption & ROI | MOTHERSO: Buys Braking and EMS",
+      "received": "08:52",
+      "detail": {
+       "summary": "Motherson continues its inorganic path with two acquisitions closing by 1HFY28. CLSA sees modest earnings upside and leverage staying well inside its threshold, so keeps its rating and target.",
+       "points": [
+        "Implied equity value $511-533m combined",
+        "FY29CL upside: revenue 9-10%, Ebitda 4-5%, PAT 2-3%",
+        "Net debt/Ebitda to ~1.2x from 0.8x vs 2.5x threshold",
+        "Akebono holds ~30% of Japan's four-wheeler braking market"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "CLSA: India power demand +11% YoY in Nov but Dec MTD +7%; merchant prices +8%; prefers regulated NTPC, NHPC, CESC over JSWE, TPWR.",
+      "source": "CLSA - India power - Nov demand strong but...",
+      "received": "08:28",
+      "detail": {
+       "summary": "November demand was lifted by El Nino weather, and December has moderated as winter arrived on time. CLSA argues the current energy crisis and structural turn favour cheaper regulated utilities over expensive merchant power names.",
+       "points": [
+        "Nov base demand +11% YoY, peak +9%",
+        "Dec MTD demand +7% YoY",
+        "Merchant prices +8% with 236GW monthly peak",
+        "FY26 capacity additions +87% YoY; solar generation +36% in Nov",
+        "Favours NTPC, NHPC, CESC; wary of JSWE, TPWR"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "IIFL: ~112GW thermal pipeline vs 105GW government target; Adani Power BUY, TP Rs230, with equipment ordered for entire 23.7GW expansion.",
+      "source": "IIFL Sales - Eclerx: Initiate BUY | Exchanges | Thermal capacity opportunity | Nykaa | BPCL",
+      "received": "08:46",
+      "detail": {
+       "summary": "IIFL sees coal capacity ambitions outpacing execution, which raises the value of operational assets as replacement costs rise. Adani Power is best placed given its equipment orders and environmental clearances.",
+       "points": [
+        "~112GW thermal pipeline vs 105GW government target",
+        "~27.5GW upcoming state-led PPAs",
+        "~70% of capacity under construction due FY30 or later",
+        "Adani Power BUY, TP Rs230; ~93% environmental clearance coverage"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Capital goods & defence",
+    "bullets": [
+     {
+      "text": "CLSA lifts L&T target to Rs5,145 from Rs4,842 on c.1% higher EPS and roll-forward; keeps O-PF, cites large-project focus.",
+      "source": "CLSA - India Research | L&T | Samvardhana Motherson | Telecoms | Power Pulse",
+      "received": "08:42",
+      "detail": {
+       "summary": "CLSA's Mumbai infra tour reinforced that L&T's focus on large, complex projects strengthens its moat and lets it grow faster on a high base while staying asset light. It positions L&T as an emerging global energy infrastructure builder.",
+       "points": [
+        "TP Rs5,145 vs Rs4,842 earlier",
+        "EPS c.1% higher plus roll-forward",
+        "US$8bn bullet train backlog, 75% award share",
+        "US$950m Orange Gate tunnel in Mumbai"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak flags Centre may plan record Rs13tn capex for Budget 2027; ABB to acquire Quebec-based Comaintel.",
+      "source": "Kotak - Infra Daily Wrap: Center may be planning Rs13 tn capex for Budget 2027; ABB to acquire Comaintel",
+      "received": "08:44"
+     },
+     {
+      "text": "IIFL sales desk sees L&T breakout on volume at CMP 4,244: BUY, target 4,700, closing stoploss 4,080.",
+      "source": "IIFL Sales - Thoughts on Charts - Larsen & Toubro (LT IN) -- Breakout -- Target 4700 (+1 more in Outlook)",
+      "received": "10:42",
+      "detail": {
+       "summary": "A technical call from IIFL's sales desk, not research. Price has reportedly broken out of a consolidation range with a volume spurt, and a retest makes the setup attractive.",
+       "points": [
+        "CMP 4,244",
+        "Target 4,700",
+        "Closing stoploss 4,080",
+        "Sales view, not research team view"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Oil & gas",
+    "bullets": [
+     {
+      "text": "Kotak keeps REDUCE on BPCL: Andhra refinery capex Rs1,267bn is ~30% above the initial Rs950bn and needs ~US$32/bbl gross margins for nominal returns.",
+      "source": "Kotak - BPCL - Expensive build (Indigo - Bipolar Duopoly sales note)",
+      "received": "08:22",
+      "detail": {
+       "summary": "At BPCL's investor day the Andhra Pradesh refinery and petchem project was costed higher than first planned and far above HPCL's Rajasthan project. Kotak sees little economic sense in another expensive refinery while India is refining-surplus with large additions underway.",
+       "points": [
+        "Capex Rs1,267bn (+/-20%) vs initial Rs950bn",
+        "~60% above HPCL Rajasthan project",
+        "Needs ~US$32/bbl gross margin for nominal returns",
+        "India refining-surplus, capacity already being added",
+        "REDUCE maintained"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "PhillipCapital stays NEUTRAL on BPCL with Mar'28 TP Rs305 (3% upside on Rs295); models FY27 integrated margin US$12/bbl, normalising to US$17 in FY28-29.",
+      "source": "PhillipCapital - BPCL - Capex led expansion positions BPCL for sustained growth",
+      "received": "22:54",
+      "detail": {
+       "summary": "Rs3,000bn FY24-32 capex lifts refining to 53mmtpa and petchem intensity to 14% post Andhra complex. Staggered commissioning (Oct'27-Mar'32) should limit leverage, but West Asia crude volatility and under-recoveries keep the stance cautious.",
+       "points": [
+        "TP Rs305 = Rs275 standalone at 1x FY29 BV + Rs29 upstream",
+        "Capex ~Rs3,000bn; Andhra Rs1,270bn at 65:35 debt-equity",
+        "Refining 35.3 to 53mmtpa; Andhra ~12% IRR",
+        "Consolidated D/E to rise from 0.43x to ~1.5x",
+        "FY27E EPS Rs8.0 vs FY28E Rs47.1"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Reliance joins Repsol and ONGC in a Venezuela heavy-oil project; CREA says Reliance exported record fuel volumes to the EU in November.",
+      "source": "Kotak - [Kotak] Energy News Wrap: December 17, 2026 (+2 more in Outlook)",
+      "received": "08:43",
+      "detail": {
+       "summary": "Kotak's daily energy wrap links press reports on Reliance's Venezuela heavy-oil entry alongside ONGC, and on record Reliance fuel exports to the EU. It also flags India's crude imports slumping 16% to a three-month low.",
+       "points": [
+        "Reliance, Repsol, ONGC in Venezuela heavy oil project",
+        "Reliance record fuel exports to EU in November (CREA)",
+        "India crude imports down 16% to three-month low",
+        "Russian oil imports at 7-month low in November"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Auto ancs",
+    "bullets": [
+     {
+      "text": "CLSA keeps Motherson O-PF, TP Rs217, on Akebono Brake and IMI buys: 9-10% FY29CL revenue, 4-5% Ebitda, 2-3% PAT upside; leverage 0.8x to ~1.2x.",
+      "source": "CLSA - CLSA India Research | L&T | Samvardhana Motherson | Telecoms | Power Pulse",
+      "received": "08:42",
+      "detail": {
+       "summary": "SAMIL is taking a controlling stake in EMS player IMI and buying Japan's Akebono Brake, adding electronics and safety-critical braking and deepening Japanese OEM ties. CLSA keeps estimates unchanged and sees leverage staying well inside the company's threshold.",
+       "points": [
+        "Combined implied equity value US$511-533m",
+        "Both deals close by 1HFY28",
+        "FY29CL upside: revenue 9-10%, Ebitda 4-5%, PAT 2-3%",
+        "Net debt/Ebitda 0.8x (FY27CL) to ~1.2x vs 2.5x threshold",
+        "Estimates, O-PF rating and TP Rs217 unchanged"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "PhillipCapital: India-EU FTA cuts auto-parts duties to zero over 5-10 years; Bharat Forge, Sona BLW, Uno Minda named most direct beneficiaries; FY28 earnings impact.",
+      "source": "PhillipCapital - India-Europe FTA | Major winners – domestic ancillaries; limited competition for OEMs",
+      "received": "19:23",
+      "detail": {
+       "summary": "The FTA helps export-led component makers more than it hurts carmakers. Europe is roughly 29-30% of India's auto-component exports and European OEMs seek China+1 suppliers. Entry into force is expected around mid-2027, so earnings impact starts in FY28.",
+       "points": [
+        "Europe ~$7bn of ~$23bn annual component exports",
+        "Indian duty on EU parts 7.5-28% to 0% over 5-10 years",
+        "Europe export share: SAMIL 43%, Bharat Forge 25%, Sona BLW 15%",
+        "Signed 16 Dec 2026; in force ~mid-2027"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak news: ACMA warns Indian component exporters may face further US tariffs amid excess-capacity probe; Bharat Forge subsidiary gets Rs632.1mn FY23 GST demand.",
+      "source": "Kotak - Kotak Auto News: Motherson to acquire Philippines' IMI, Japan's Akebono Brake for up to Rs49 bn",
+      "received": "08:45"
+     }
+    ]
+   },
+   {
+    "sector": "IT / AI-tech",
+    "bullets": [
+     {
+      "text": "CLSA keeps U-PF on TCS, Infosys, HCL, TechM, Wipro after ACN 1Q27, flagging more EPS downside risk from share loss and rupee strength.",
+      "source": "CLSA - India IT: ACN 1Q27: Gaining market share",
+      "received": "00:57",
+      "detail": {
+       "summary": "ACN hit the high end of revenue guidance and held FY27 guidance, but CLSA sees Indian IT losing share to ACN. Cyber is a growth pocket where Indian vendors have little exposure, and discretionary demand stays muted.",
+       "points": [
+        "ACN cyber revenue US$12bn in FY26, c.16% of total",
+        "Indian IT cyber exposure low- to mid-single digits",
+        "FY27 guide 3-6% with 2.5% inorganic",
+        "BFSI +0.5% YoY; managed services order book -3.6% YoY",
+        "Negative read-across for Infosys and Wipro; positive for TechM (comms +7%)"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Morgan Stanley reads ACN 1Q27 as neutral for Indian IT: Dec-quarter trends stable, but no evidence yet for FY28 growth acceleration.",
+      "source": "Morgan Stanley - India Technology: IT Services: Read-across from ACN's F1Q27",
+      "received": "02:34",
+      "detail": {
+       "summary": "MS sees low risk of a negative surprise in the Dec quarter, but ACN gives no signal that the organic acceleration assumed for F2028e will arrive. Conversion of order book, not TCV, is the bigger driver of growth.",
+       "points": [
+        "ACN bookings +4% YoY, ahead of expectations",
+        "Financial services growth 2% LC vs 6% in F4Q26",
+        "F2Q27 guide 2-6%; pricing stays intensely competitive through F2027",
+        "Cyber demand strong but unclear if net accretive"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "ACN 1QFY27 grew 5% cc, kept FY27 guidance at 3-6% and 2Q at 2-6%; IIFL says discretionary recovery is still pushed out.",
+      "source": "IIFL - Accenture 1Q read across: Steady start; demand inflection still awaited (+6 more in Outlook)",
+      "received": "20:46",
+      "detail": {
+       "summary": "IIFL calls the unchanged guidance a relief, with margin guidance held despite a larger FX headwind. Indian IT firms tell IIFL recovery keeps being pushed out, so AI and cyber commentary offers limited rerating catalyst.",
+       "points": [
+        "Bookings US$21.5bn, +4% cc, book-to-bill 1.1x",
+        "FY27 adj. EBIT margin guide held at 15.9-16.1%",
+        "FX headwind for FY27 now -2% vs flat earlier",
+        "FS +2% cc vs +6% in 4Q; Products +1%",
+        "32 clients with US$100mn+ bookings vs 37 in 4Q"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Macro & strategy",
+    "bullets": [
+     {
+      "text": "Kotak: MSCI Feb review (announce 9 Feb) sees NSE (US$472mn) and GNP (US$375mn) as high-probability adds; ICICILIF, OINL, PAG, DABUR likely deletions.",
+      "source": "Kotak - [Kotak] MSCI February Rebalancing - Early Estimates",
+      "received": "13:20",
+      "detail": {
+       "summary": "Early estimates ahead of the February MSCI review, effective at the close on 26 Feb. The cut-off date falls in the second half of January, so the list is preliminary. NSE could draw about $1.8bn more passive buying at the May review.",
+       "points": [
+        "NSE est flow $472mn (3.63x ADV); GNP $375mn (16.3x ADV)",
+        "Medium adds: ASTERDM, UNOMINDA, KALYANKJ; ATHERENE likely misses (ASM list)",
+        "Deletions: ICICILIF -$137mn, OINL -$139mn, PAG -$154mn, DABUR -$142mn",
+        "Medium deletions: SI -$153mn, SRCM -$157mn on a further 5-8% fall"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "CLSA: FIIs bought a record US$17.3bn of Indian equities in November, led by US$20.4bn from active funds; DMF inflows collapsed 94% to a four-year low.",
+      "source": "CLSA - India strategy: Foreigners take the baton",
+      "received": "20:38",
+      "detail": {
+       "summary": "India was the only key EM to see foreign inflows in November as the Nifty rose 13.4%. Foreign buying was active-fund led, while domestic mutual fund flows dried up and discretionary equity redemptions hit a record.",
+       "points": [
+        "Nifty +13.4% in November; realty +20.3%, banks +18.4%",
+        "FII inflow US$17.3bn vs Taiwan -US$31.9bn and Korea -US$9.8bn",
+        "FIIs added financials 55bps, cut industrials 38bps and healthcare 11bps",
+        "Equity DMF inflows Rs31.7bn; passive funds saw first outflow in two years"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "BNPP flows tracker: FIIs added large-cap financials and autos in November and sold capital goods and IT; India's MSCI EM weight rose from 10% to 13%.",
+      "source": "BNPP - INDIA QUICK NOTES: STRATEGY: Flows tracker | INITIATE: DMART (+)",
+      "received": "09:01",
+      "detail": {
+       "summary": "November's record FII buying was driven by a global rotation out of AI trades, lower oil and a stronger INR. DIIs were liquidity providers, selling US$4.2b to book profits from low cash levels, while SIP flows held up.",
+       "points": [
+        "FII inflow US$17.3b, reversing 30% of two years of selling",
+        "Nifty-50 +13.2% m-m in November",
+        "DIIs sold US$4.2b amid critically low cash",
+        "Total MF AUM up about 10% despite slower lump-sum inflows"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Other coverage-adjacent",
+    "bullets": [
+     {
+      "text": "Elara raises BSE TP to Rs5,065 (Buy) on 1-Jan options charge hike; FY28E/29E PAT +8.7%/8.8%. Avendus upgrades to Buy, TP Rs4,800.",
+      "source": "Elara - Non-Lending Financials - Bombay Stock Exchange - Pricing power unlocks earnings upside",
+      "received": "23:33",
+      "detail": {
+       "summary": "BSE's higher Sensex/Bankex options charge, partly offset by a cash-market cut, lifts earnings without needing more volume. Elara changes no turnover, share or premium-to-notional assumptions; the TP rise is entirely the upgrade. Avendus separately upgraded to Buy on pricing realignment (subject line only).",
+       "points": [
+        "Options charge Rs325 to Rs355 per mn premium (+9.2%), from 1 Jan 2027",
+        "Cash charge cut Rs37.5 to Rs30 per mn (-20%)",
+        "FY28E/29E revenue +Rs5.2bn/6.3bn (6.6%/6.8%)",
+        "Cost-to-income 28.9%/27.8% FY28E/29E vs 30.7%/29.5%",
+        "TP Rs5,065 from Rs4,635 at 40x Dec-28E core PAT; CMP Rs3,953"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "BNPP initiates Avenue Supermarts at Underperform: Blinkit's net order value exceeded DMART's sales in 2QFY27; target 48x FY29E P/E.",
+      "source": "BNPP - AVENUE SUPERMARTS (-): Monthly trolley, interrupted - KEY REPORT ALERT",
+      "received": "15:47",
+      "detail": {
+       "summary": "Kunal Vora says DMART is structurally sound but valuation ignores decelerating growth quality as quick commerce spreads to Tier 2-3 cities. Owned-store model makes expansion slow against Blinkit's pace, and DMART's price lead in staples has narrowed.",
+       "points": [
+        "2QFY27 standalone revenue +18.4% y/y; PAT +8.5%",
+        "Consolidated EBITDA margin 7.1% vs 7.3%",
+        "DMART Ready: 11 cities vs 25 peak in FY25; 1Q loss +32% to Rs753mn",
+        "DMART best year 85 stores; Blinkit ~1,250 in FY27, ~1,500 in FY28",
+        "Target 48x FY29E P/E, ~15% discount to TTAN at 55x"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Avendus initiates Nykaa at Add, SOTP TP Rs400; sees FY26-29E revenue/EBITDA CAGR 25%/42%, stock at 65x FY28 EV/EBITDA.",
+      "source": "Avendus Spark - Initiating Coverage | FSN E-Commerce Ventures (NYKAA) (Rating: ADD, TP: Rs.400) (+2 more in Outlook)",
+      "received": "06:54",
+      "detail": {
+       "summary": "Avendus sees Beauty and Fashion margins at an inflection, with Fashion at EBITDA breakeven in 4QFY26. Valuation is the only constraint, but it prefers to react to any slowdown rather than pre-empt it. Risks are customer saturation, quick-commerce frequency pressure and ad-revenue reliance.",
+       "points": [
+        "Beauty valued at 58x Sep'28E EV/EBITDA in SOTP",
+        "Beauty revenue CAGR 24%, EBITDA 34% over FY26-29",
+        "Fashion revenue CAGR 35% FY26-29; mid-single-digit margin by FY29",
+        "Beauty NSV/EBITDA CAGR 26%/33% over FY24-26",
+        "One in three beauty shoppers already engage with Nykaa"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   }
+  ],
+  "quiet": [
+   "Mining"
+  ]
+ },
+ "global": {
+  "ai_semis": [
+   {
+    "text": "SOX +8.65%, Nvidia +11.75%, AMD +11.60%, Broadcom +7.87% in a US risk-on session (Nasdaq +4.14%).",
+    "source": "Yahoo closes 17-Dec (markets file)"
+   },
+   {
+    "text": "JPM desk ties the semis surge to a $17bn raise to buy Nvidia chips, a US-China trade pact and a Micron beat; flags mostly hedge-fund covering.",
+    "source": "JPM - Overnight Brief! 12/18 - US risk on? shares gained 3.1%"
+   },
+   {
+    "text": "Morgan Stanley: Asia hardware and power companies still await US chip-export licence approvals; Micron signed Singapore power deals, Google expanding AI datacenters in Malaysia.",
+    "source": "Morgan Stanley - US Chip Export Controls: Asia Datacenter/Power Implications"
+   }
+  ],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": "Fell 3.1% after 1QFY27 results (17-Dec): revenue +5% cc and FY27 guidance of 3-6% retained, but brokers read discretionary recovery as still pushed out (IIFL, I-Sec)."
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ }
+}

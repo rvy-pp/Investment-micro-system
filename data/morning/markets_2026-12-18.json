@@ -1,0 +1,224 @@
+{
+ "date": "2026-12-18",
+ "fetched_at": "2026-12-18T08:10:10",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-17",
+    "close": 7196.6,
+    "prev_date": "2026-12-16",
+    "chg_pct": 3.19,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-17",
+    "close": 24420.18,
+    "prev_date": "2026-12-16",
+    "chg_pct": 4.14,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-17",
+    "close": 48973.79,
+    "prev_date": "2026-12-16",
+    "chg_pct": 2.21,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-17",
+    "close": 10180.03,
+    "prev_date": "2026-12-16",
+    "chg_pct": 8.65,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-17",
+    "close": 137.77,
+    "prev_date": "2026-12-16",
+    "chg_pct": 11.75,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-17",
+    "close": 507.18,
+    "prev_date": "2026-12-16",
+    "chg_pct": 11.6,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-17",
+    "close": 357.07,
+    "prev_date": "2026-12-16",
+    "chg_pct": 7.1,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-17",
+    "close": 389.05,
+    "prev_date": "2026-12-16",
+    "chg_pct": 7.87,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-17",
+    "close": 213.98,
+    "prev_date": "2026-12-16",
+    "chg_pct": -3.13,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-17",
+    "close": 58.14,
+    "prev_date": "2026-12-16",
+    "chg_pct": 0.76,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "Accenture (ACN) Stock Falls Despite Strong Q1 Earnings Results",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-17 23:16Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-acn-stock-falls-despite-231633061.html"
+   },
+   {
+    "title": "Accenture Earnings, Revenue, Bookings Top Wall Street Targets",
+    "publisher": "Investor's Business Daily",
+    "when": "2026-12-17 21:42Z",
+    "link": "https://finance.yahoo.com/m/21c8db94-6bdf-39fb-a05d-da3699ce6289/accenture-earnings%2C-revenue%2C.html"
+   },
+   {
+    "title": "Nvidia, Anthropic, Micron, Alphabet, Moderna, Accenture, and More Stocks That Explain Today\u2019s Market",
+    "publisher": "Barrons.com",
+    "when": "2026-12-17 21:22Z",
+    "link": "https://finance.yahoo.com/m/3c664bdc-c722-34c8-8b0b-8dc8e1a722ef/nvidia%2C-anthropic%2C-micron%2C.html"
+   },
+   {
+    "title": "Accenture earnings analysis: questions answered and next catalysts",
+    "publisher": "Investing.com",
+    "when": "2026-12-17 20:40Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-earnings-analysis-questions-answered-204010993.html"
+   },
+   {
+    "title": "3 Things Long-Term Investors Should Know About Accenture Earnings",
+    "publisher": "Motley Fool",
+    "when": "2026-12-17 20:06Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/3-things-long-term-investors-200600230.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Cognizant, Vodafone Partner on AI Services for UK Enterprises",
+    "publisher": "MT Newswires",
+    "when": "2026-12-17 09:43Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-vodafone-partner-ai-services-094308281.html"
+   },
+   {
+    "title": "Cognizant and Vodafone Business Announce Strategic Partnership to Drive UK Enterprise Transformation",
+    "publisher": "PR Newswire",
+    "when": "2026-12-17 09:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-vodafone-business-announce-strategic-090000086.html"
+   },
+   {
+    "title": "Cognizant collaborates with Google Cloud to bring industry-specific intelligence to customer experience AI agents",
+    "publisher": "PR Newswire",
+    "when": "2026-12-16 17:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-collaborates-google-cloud-bring-170000993.html"
+   },
+   {
+    "title": "Cognizant Technology Solutions (CTSH) Signed A 10 Year AI Mortgage Platform Deal",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-15 21:08Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-technology-solutions-ctsh-signed-210825603.html"
+   },
+   {
+    "title": "Cognizant to Support Rabobank's Mortgage Business; Eyes European Mortgage Market",
+    "publisher": "MT Newswires",
+    "when": "2026-12-15 11:52Z",
+    "link": "https://finance.yahoo.com/technology/articles/cognizant-support-rabobank-apos-mortgage-115257731.html"
+   },
+   {
+    "title": "Cognizant Launches AI-Enabled Mortgage Utility for European Financial Institutions",
+    "publisher": "PR Newswire",
+    "when": "2026-12-15 11:05Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-launches-ai-enabled-mortgage-110500182.html"
+   },
+   {
+    "title": "Rabobank and Cognizant enter into a strategic partnership to make applying for and managing mortgages faster and easier",
+    "publisher": "PR Newswire",
+    "when": "2026-12-15 11:00Z",
+    "link": "https://finance.yahoo.com/real-estate/articles/rabobank-cognizant-enter-strategic-partnership-110000271.html"
+   },
+   {
+    "title": "Rabobank and Cognizant enter into a strategic partnership to make applying for and managing mortgages faster and easier",
+    "publisher": "CNW Group",
+    "when": "2026-12-15 11:00Z",
+    "link": "https://finance.yahoo.com/real-estate/articles/rabobank-cognizant-enter-strategic-partnership-110000994.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Dow Jones Futures: Nasdaq, Nvidia Fly As Palantir Leads New Buys; Micron Falls Late On Earnings",
+    "publisher": "Investor's Business Daily",
+    "when": "2026-12-18 02:28Z",
+    "link": "https://finance.yahoo.com/m/9fb619af-df1b-3b63-a8a9-e50c60331585/dow-jones-futures%3A-nasdaq%2C.html"
+   },
+   {
+    "title": "Not Jensen Huang. Not China. This Is the Biggest Risk for Nvidia Stock in 2027.",
+    "publisher": "Motley Fool",
+    "when": "2026-12-18 02:20Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/not-jensen-huang-not-china-022002586.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "If You Buy Broadcom (AVGO) Stock Below $400 Per Share, Could It Make You a Millionaire?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-17 21:20Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/buy-broadcom-avgo-stock-below-212002958.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": []
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 25745.5,
+  "chg_pct": -0.24,
+  "stamp": "18-Dec-2026 08:09:03",
+  "expiry": "29-Dec-2026",
+  "volume": 882,
+  "nifty_close": {
+   "close": 25660.25,
+   "stamp": "17-Dec-2026 15:30"
+  },
+  "gap_pts": 85.2,
+  "gap_pct": 0.33
+ }
+}
