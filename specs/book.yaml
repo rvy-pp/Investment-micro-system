@@ -79,6 +79,10 @@ ticker_map:
   # coverage, 2026-12-03 (PM: "Lets create a tata power agent"). Bloomberg TPWR IN.
   # TATA is Tata Steel; never alias them.
   TPWR: tata_power
+  # on the book since 2026-12-18 (IMS tag POWER 1, short). Mapped by the
+  # daily-review-book task: entity in specs/entities/power.yaml, NHPC.NS in
+  # yahoo_prices.CANDIDATES. Bloomberg NHPC IN.
+  NHPC: nhpc
   # IT
   TCS: tcs
   INFO: infosys
@@ -244,6 +248,7 @@ names:
   INXW: Inox Wind
   JSW: JSW Energy
   TPWR: Tata Power
+  NHPC: NHPC
   TCS: TCS
   INFO: Infosys
   WPRO: Wipro
