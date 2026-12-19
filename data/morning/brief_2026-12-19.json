@@ -1,0 +1,137 @@
+{
+ "date": "2026-12-19",
+ "generated_at": "2026-12-19T08:45:00+05:30",
+ "mail": {
+  "window": "24h to 08:10 IST",
+  "n_scanned": 63,
+  "sectors": [
+   {"sector": "Non-ferrous", "bullets": [
+    {"text": "VAML board meets 22-Dec on a share buyback; CLSA sees a sentiment positive but a small quantum, given Rs59/share book value.",
+     "source": "CLSA - Vedanta Aluminium Metals Ltd (VAML IN) - Board to consider buy-back", "received": "09:20",
+     "detail": {"summary": "CLSA reads the buyback as a positive signal on capital allocation, though the financial impact is likely limited. A board-approved buyback is capped at 10% of paid-up capital plus free reserves, and book value is low. It could support the stock after the recent weakness on bauxite availability.",
+      "points": ["Board meeting 22-Dec-2026 to consider buyback", "Trading window closed 18-24 Dec", "Book value Rs59/share as of Sept 2026", "Cap: 10% of paid-up capital + free reserves", "CLSA: cash flows can fund buyback, dividends, capex and debt repayment"], "read": "body"}},
+    {"text": "VAML's FTSE addition at Friday's close carried an estimated $237mn passive inflow, 10.5x ADV, the largest of any FTSE addition.",
+     "source": "Kotak - RE: Sensex & FTSE Rebalancing At Close Today (Refreshed Estimated Flows)", "received": "10:01",
+     "detail": {"summary": "Kotak's derivatives desk lists estimated passive flows for the Sensex and FTSE rebalances effective at the 18-Dec close. VAML and SBIFUNDS see the notable FTSE inflows, with VAML far ahead of the next-largest addition. The follow-up mail corrects SBICARD to SBIFUNDS.",
+      "points": ["VAML FTSE flow: $237mn, 10.5x ADV", "Next largest: SBIFUNDS $29mn, 3.2x ADV", "Effective at 18-Dec close", "SAIL also added to FTSE: $17mn, 0.7x ADV"], "read": "body"}}
+   ]},
+   {"sector": "Steel", "bullets": [
+    {"text": "India HRC flat WoW at Rs62.8K/t (+9% since end-July), ~10% above import parity incl. safeguard duty; MS says spot spreads are peaking.",
+     "source": "Morgan Stanley - PULSE: India Materials: India Steel Tracker", "received": "11:20",
+     "detail": {"summary": "Domestic demand is supportive and inventories are depleted, but supply should rise as mills restart after seasonal shutdowns and new capacity ramps. The 10% premium to import parity, including safeguard duty, limits further price upside. Chinese steel prices are expected to stay range-bound.",
+      "points": ["HRC Rs62.8K/t, +9% since end-July", "Secondary rebar Rs50.5K/t, +15% since end-July", "HRC ~10% above import parity vs ~9% last week", "Spreads up ~2% since April 2026 peak, ~46% since Dec-2025 lows", "Spreads near highest since September 2023"], "read": "body"}},
+    {"text": "Met coal (Australian HCC) up ~1% WoW to US$257/t, +19% since end-July, likely to stay elevated near term on China supply disruption.",
+     "source": "Morgan Stanley - PULSE: India Materials: India Steel Tracker", "received": "11:20",
+     "detail": {"summary": "Coking coal is the first key monitorable MS lists: how far lower costs translate into better margins. China supply disruption is keeping prices high near term. MS's spread formula weights HCC at 0.6x alongside 1.6x NMDC iron ore.",
+      "points": ["HCC US$257/t, +1% WoW", "HCC +19% since end-July", "China CFR iron ore (~61% Fe) ~US$88/t, -1% WoW", "Domestic ore at ~44% discount to parity vs 5Y avg ~56%"], "read": "body"}},
+    {"text": "Steel stocks +5% YTD on MCAP weight vs Sensex -2%; MS expects performance to differentiate on volume growth as spreads have little headroom.",
+     "source": "Morgan Stanley - PULSE: India Materials: India Steel Tracker", "received": "11:20",
+     "detail": {"summary": "With spreads near multi-year highs and the safeguard duty extension already priced in, MS sees limited further spread expansion. It therefore expects stock performance to split by volume growth potential in the near term. Industry view is In-Line.",
+      "points": ["Steel stocks +5% YTD, MCAP-weighted", "Sensex -2% YTD", "Industry View: In-Line", "Monitorables: coking coal, China supply discipline, domestic inventories"], "read": "body"}}
+   ]},
+   {"sector": "Cement", "bullets": [
+    {"text": "Dec first-fortnight all-India cement prices -1% vs Nov, but 3QFY27TD +4% qoq (Rs12/bag); East +6% (Rs300/t), West +4% (Rs250/t), others +2-3%.",
+     "source": "IIFL - Cement - Dealers Price checks - October hikes hold; demand lags", "received": "12:01",
+     "detail": {"summary": "Early-October hikes have largely held, even though attempted December hikes failed on weak demand. The Rs200/t ex-GST gain in 3Q is enough to offset the 2Q Ebitda/t decline, so IIFL expects Ebitda/t to improve sequentially. East-heavy names gain most.",
+      "points": ["Dec 1H all-India -1% vs Nov average; only South up", "3QFY27TD +4% qoq, Rs12/bag; ex-GST Rs10/bag, Rs200/t", "East +6% (Rs300/t); West +4% (Rs250/t)", "Other regions +2-3% (Rs100-150/t)", "Nuvoco and Dalmia benefit most; UltraTech and Ambuja gain broadly"], "read": "body"}},
+    {"text": "Dealers call November weak, Oct-Nov volumes up mid-single digits yoy; water shortages hit Mumbai, Pune, Indore, Hyderabad; petcoke down ~10% to US$170/t.",
+     "source": "IIFL - Cement - Dealers Price checks - October hikes hold; demand lags", "received": "12:01",
+     "detail": {"summary": "Demand stayed soft into December, and water shortages could temper the 4Q volume recovery. Falling petcoke and crude improve FY28 profit visibility, though 3Q could come in below IIFL's earlier estimates. Preferred picks are UltraTech, JK Cement and Dalmia Bharat.",
+      "points": ["Oct-Nov volume growth mid-single digit yoy; November weak after healthy October", "Petcoke ~10% off highs, at US$170/t", "Crude fall suggests room for more petcoke softening", "3Q may miss earlier estimates; 4Q volume pickup still expected", "Preferred: UltraTech, JK Cement, Dalmia Bharat"], "read": "body"}},
+    {"text": "NCLT approved the Ambuja Cements & Orient Cement merger.",
+     "source": "Kotak - Basic materials - daily news and prices", "received": "09:12",
+     "detail": {"summary": "Kotak's daily news list leads with the NCLT approval of the merger, linked to a BSE filing. The mail gives no terms or timeline, and the rest of it covers metals.",
+      "points": ["NCLT approval of Ambuja-Orient Cement merger, linked to a BSE filing", "No swap ratio or completion date in the mail", "Daily Cement Pack dated 18 Dec attached"], "read": "body"}}
+   ]},
+   {"sector": "Power", "bullets": [
+    {"text": "IEX December average price is INR5.58/kWh, +42.5% YoY, with the 17:00-23:00 peak at INR7.63 (+35.3%) as December MTD demand grows 7.62% YoY.",
+     "source": "Nuvama - Daily Power Demand", "received": "09:09",
+     "detail": {"summary": "Nuvama's daily file, with data to 16 December, shows demand growth running well ahead of last year while coal generation lags total demand growth. Exchange prices are sharply higher, which favours merchant capacity.",
+      "points": ["December MTD demand +7.62% YoY; YTD +11.37%", "December MTD coal generation +6.77%; YTD +12.07%", "December peak demand 2,46,428, +2.2% YoY", "IEX Dec average INR5.58/kWh, +42.5% YoY"], "read": "body"}},
+    {"text": "Adani Power generation fell 9% YoY in the first 16 days of December, with Raipur TPP down 44% and Mundra Unit III down 50%.",
+     "source": "Elara - Monthly Sector Update-December'26", "received": "08:42",
+     "detail": {"summary": "Elara's monthly update shows total generation up 8.1% while Adani Power lagged the market. The decline came from two plants rather than the whole fleet.",
+      "points": ["Raipur TPP -44% to 242.8MU", "Mundra TPP Unit III -50% to 233.1MU", "Tiroda TPP -7%", "All-India generation +8.1% YoY to 82.5BU"], "read": "body"}},
+    {"text": "Peak demand hit a record 246.43GW on 16 December, while DAM prices rose 52% YoY to INR5.6/unit and RTM prices 48% to INR5.3.",
+     "source": "Elara - Monthly Sector Update-December'26", "received": "08:42",
+     "detail": {"summary": "Elara's update shows strong volume and price momentum in power markets. Power generation is up 8.1% in the first 16 days of December and 11.3% YTD in FY27, with exchange prices rising much faster than volumes.",
+      "points": ["Generation +8.1% YoY to 82.5BU in Dec 1-16", "YTD FY27 generation +11.3% to 1464BU", "Plant coal stock 27.8MT, 9.2 days", "DAM volume -14%, RTM volume +34% YoY"], "read": "body"}}
+   ]},
+   {"sector": "Capital goods & defence", "bullets": [
+    {"text": "Elara initiates Data Patterns at Accumulate, TP Rs5,815 (60x FY29E P/E), and Axiscades at Buy, TP Rs2,500 (35x FY29E).",
+     "source": "Elara - Thematic Report - Capital Goods - The Electronic Arsenal: Private India's Decade; Data Patterns India (Accumulate, INR 5815); Axiscades Technologies (Buy, INR 2500)", "received": "19:05",
+     "detail": {"summary": "Electronics are rising as a share of platform cost, and Elara expects private defence electronics firms to outgrow DPSUs as they move from subsystems to full systems integration. The call rests on a multi-year global rearmament cycle and India's indigenisation push.",
+      "points": ["Electronics 30-60% of military equipment cost vs 15-30% in 1980", "India capex budget Rs2.2tn in FY27BE, +17% YoY", "Modernisation budget seen +20% YoY in FY28BE", "AoN approvals tripled YoY to Rs6.7tn in FY26", "Defence exports +62% YoY to Rs384bn in FY26"], "read": "body"}},
+    {"text": "Voltamp wins a ~Rs3.4bn GETCO LoI for power transformers, executable over 16 months; order book could rise to Rs22.5bn. Nuvama stays BUY.",
+     "source": "Nuvama - Nuvama Daily: Actionables: Indian IT, Voltamp, Zydus, Marico, Apar | Insider Trades", "received": "09:26",
+     "detail": {"summary": "The LoI lifts Voltamp's order book to about 1x FY26 sales. With the new EHV facility commissioned, Nuvama sees 20%+ EPS growth in FY28E. Softer copper and an industrial capex recovery add upside.",
+      "points": ["LoI ~Rs3.4bn from GETCO, executable over 16 months", "Order book potentially Rs22.5bn, 1x FY26 sales", "New EHV facility commissioned", "20%+ EPS growth expected in FY28E", "Rating BUY"], "read": "body"}},
+    {"text": "Elara raises Voltas TP to Rs1,280, Accumulate; fourth price hike due January 2027, margin recovery and Voltbek breakeven expected from FY28.",
+     "source": "Elara - Elara Stinger: India must woo manufacturing operations moving out of Europe: DPIIT secy - Company Update: TP chg: Bombay Stock Exchange (5,065); Voltas (1,280)", "received": "09:42",
+     "detail": {"summary": "Elara expects Voltas to keep market leadership and see margins recover from FY28. Repeated price hikes support that view. The mail gives headline points only, with no estimate detail.",
+      "points": ["TP raised to Rs1,280; rating Accumulate maintained", "Three price hikes in 12 months", "Fourth hike in January 2027", "Margin recovery and Voltbek breakeven from FY28"], "read": "body"}}
+   ]},
+   {"sector": "Oil & gas", "bullets": [
+    {"text": "IIFL cuts RIL O2C EBITDA 30%/18% (consol EPS -12%/-6%) as cracks fall; TP Rs1,463 (+18% return), Buy maintained.",
+     "source": "IIFL - Reliance Industries - Attractive risk-reward", "received": "09:36",
+     "detail": {"summary": "Product prices have fallen 30-40% against a ~20% fall in Brent, so IIFL expects a smaller, shorter refining upcycle. It adds RCPL and JioStar to the SoTP and cuts the Reliance Retail target multiple to 20x from 22.5x.",
+      "points": ["O2C EBITDA cut 30%/18%; consol EPS cut 12%/6%", "Product prices down 30-40% vs Brent ~20%", "Retail EV/EBITDA 20x from 22.5x", "RCPL Rs47/share, JioStar Rs20/share at 12x PE", "New Energy valued at Rs110/share"], "read": "body"}},
+    {"text": "I-Sec raises BPCL TP to Rs390 from Rs360, Buy; Q3 weaker on lower GRMs, recovery expected from Q4; FY29E EPS Rs56.",
+     "source": "I-Sec - i-Opener (Consumer, BPCL and Technology)", "received": "07:26",
+     "detail": {"summary": "After BPCL's analyst meet, I-Sec sees lower crude lifting retail margins but hurting GRMs, so Q3 is weaker. It expects earnings to recover from Q4 and strengthen in FY28-29E as downstream, petchem and gas expansion plans play out.",
+      "points": ["TP Rs390 from Rs360; Buy retained", "FY29E EPS of Rs56 introduced", "6x FY28E PER, 5.3x EV/EBITDA, 1.1x PBV", "Plan expands downstream, petchem and gas"], "read": "body"}},
+    {"text": "Government cuts windfall tax on diesel exports to 50 paise and scraps the ATF levy, per press reports in Kotak's wrap.",
+     "source": "Kotak - Energy News Wrap: December 18, 2026", "received": "09:31",
+     "detail": {"summary": "This is a headline link only, with no broker analysis in the mail. It matters for export-oriented refiners' diesel and ATF realisations.",
+      "points": ["Windfall tax on diesel exports cut to 50 paise", "ATF levy scrapped", "Oil settled up 4% on 17 Dec on Middle East tanker attacks, then slipped"], "read": "body"}}
+   ]},
+   {"sector": "Auto ancs", "bullets": [
+    {"text": "BofA reiterates Buy on Motherson International (SAMIL), top pick; PO Rs205 from Rs195; 27% EPS CAGR FY26-29E at 10.6x FY28 EV/EBITDA.",
+     "source": "BofA - MOTHERSO IN: SAMIL (Motherson International): The re-rating case is getting stronger. Reiterate Buy; top pick", "received": "09:28",
+     "detail": {"summary": "BofA argues SAMIL's growth and non-auto scale are mispriced against Indian peers. Revenue should compound at mid-teens, margins should expand, and M&A adds upside. The SoTP values core auto at 8.5x, with non-auto contributing about Rs60 per share.",
+      "points": ["PO Rs205 from Rs195; price Rs169", "EBITDA margin to reach 10% vs ~8.8% in 1H", "10.6x FY28E EV/EBITDA vs 20x+ Indian auto-component peers", "Nexans, Yutaka, IMI, Akebono add ~US$4bn revenue potential", "Net debt/EBITDA below 1x"], "read": "body"}}
+   ]},
+   {"sector": "IT / AI-tech", "bullets": [
+    {"text": "Kotak: Accenture's 2.5% inorganic contribution implies FY27 organic guide of 0.5-3.5%, a 25bps midpoint cut; calls the read-through weak.",
+     "source": "Kotak - Kotak : BSE - Closing Gap; Bima Sugam - So it starts; ACN - Weak Read Through", "received": "08:26",
+     "detail": {"summary": "Headline 1QFY27 growth beat the guidance midpoint, but the guide was not raised and inorganic M&A now explains more of it. Kotak expects investors to be mildly disappointed, as there was no near-term acceleration call and no sign the AI price deflation has bottomed.",
+      "points": ["1QFY27 growth 5% yoy in local currency vs 2-6% guide", "Consulting bookings +9.2% yoy to US$10.8bn", "Managed services bookings -3.6% yoy to US$10.7bn", "Products and BFSI verticals lagged", "Inorganic outlook raised from 2-2.5% to 2.5%"], "read": "body"}},
+    {"text": "BNPP calls Accenture stable and +ve for IT, but FQ2 revenue guide midpoint is 3% below consensus and revenue per head grew only 3%.",
+     "source": "BNPP - BNPP INDIA QUICK NOTES: DMART - Initiation ( -ve ) | ACCENTURE - Stable Demand | SpaceX - Feedback Review | ECB - Cycle End | Macro - Tech Rally | Roadshow - Pharma Tour", "received": "08:34",
+     "detail": {"summary": "BNPP reads the print as a top-line beat with unchanged FY27 constant-currency guidance and stable demand, though pricing is very competitive. It sees no AI inflection yet, since headcount still grows in line with revenue. It also notes the implied slight organic downgrade, which Kotak treats as the main negative.",
+      "points": ["FQ2 USD revenue guide $17.85-18.85bn vs consensus $18.7bn", "FY27 constant-currency growth held at 3-6%", "FY27 USD growth cut to 1-4% from 3-6% (FX)", "Bookings +4% constant currency, beat consensus", "Employees +4% yoy, in line with revenue growth"], "read": "body"}},
+    {"text": "CLSA: Accenture BFSI grew just 0.5% yoy, negative read-through for most large Indian IT; Comms +7% helps TechM; U-PF kept on five names.",
+     "source": "CLSA - CLSA India Research - India IT | India Strategy (+4 more in Outlook)", "received": "08:47",
+     "detail": {"summary": "CLSA sees Accenture's cyber boom (US$12bn, double-digit growth) as largely out of reach for Indian IT, which has low-to-mid-single-digit exposure. Soft financial services and weak discretionary demand remain the sector's sore points. It sees more downside risk to INR EPS estimates for the five U-PF names.",
+      "points": ["Cyber is ~16% of Accenture revenue, growing double digits", "Indian IT cyber exposure only low-to-mid single digit", "Comms +7% yoy, positive read-through for TechM", "U-PF on TCS, Infosys, HCL, TechM, Wipro", "FY27 growth guide held at 3-6%, 2.5% inorganic"], "read": "body"}}
+   ]},
+   {"sector": "Macro & strategy", "bullets": [
+    {"text": "Vedanta and Ambuja are on PhillipCapital's expected large-to-mid-cap downgrade list for 1H27; list unchanged this week, updated weekly to 31-Dec.",
+     "source": "PhillipCapital - Strategy: SEBI Classification - Expected changes for 1H27 (PhillipCapital India)", "received": "15:11",
+     "detail": {"summary": "PhillipCapital's weekly model of SEBI's half-yearly reclassification shows Vedanta and Ambuja moving from Large Cap to Mid Cap for 1H27. The downgrade-to-mid-cap list was unchanged week on week, based on 17-Dec closing data. Updates continue every week until 31-Dec.",
+      "points": ["Vedanta, Ambuja: Large Cap to Mid Cap", "Seven large-cap names on the downgrade-to-mid-cap list", "Astral, AIA Engineering now downgraded to Small Cap", "Data as of 17-Dec-2026 close", "Weekly update until 31-Dec"], "read": "body"}},
+    {"text": "Mutual funds added Hindalco worth Rs26bn in December, the largest addition; Coforge saw a Rs26bn cut, the second-largest reduction after HDFC Bank at Rs100bn.",
+     "source": "Avendus Spark - Quant-Attentive: GAMUT - Get A Mutual Fund Update | December 2026 - Chronicling the Mutual Fund Space", "received": "21:11",
+     "detail": {"summary": "Avendus's December mutual fund tracker shows active money rotating into Hindalco and out of Coforge. Seven schemes fully exited Tata Power and 17 exited APL Apollo Tubes. SIP flows stand at Rs320bn against net equity flows of Rs69bn for the month so far.",
+      "points": ["Hindalco: largest addition at Rs26bn", "Coforge: Rs26bn reduction; HDFC Bank Rs100bn", "7 schemes exited Tata Power (Rs10.7bn)", "17 schemes exited APL Apollo Tubes (Rs15.7bn)", "SIPs Rs320bn; net equity flows Rs69bn"], "read": "body"}},
+    {"text": "FIIs bought US$1.5bn in the week, cutting CY26 outflows to US$10.9bn, while the Nifty fell 0.7% with IT the weakest sector and cement stocks among laggards.",
+     "source": "CLSA - CLSA: India strategy: Weekly wrap (+6 more in Outlook)", "received": "21:48",
+     "detail": {"summary": "The Nifty snapped a two-week winning streak and lagged most global peers, even as FII buying continued. Valuations are above long-run averages and sentiment remains extremely bullish, though the Bull-Bear Index eased. BoJ and ECB each raised rates 25bps after the Fed's hike last week.",
+      "points": ["Nifty -0.7% WoW; IT weakest sector", "FII buying US$1.5bn; CY26-TD outflow US$10.9bn", "Nifty 12m fwd PE 18.8x; bond-earnings yield gap 2.0ppts", "Bull-Bear Index 93.4%, down from 98.3%", "ACC, Dalmia Bharat, Ambuja among biggest BSE200 laggards"], "read": "body"}}
+   ]}
+  ],
+  "quiet": ["Mining", "EMS", "Other coverage-adjacent"]
+ },
+ "global": {
+  "ai_semis": [
+   {"text": "Nasdaq +4.14% and S&P +3.19% on the second-strongest session of 2026, with semiconductors (MSXXSEMI) +8.5% leading the AI rebound.",
+    "source": "Morgan Stanley - MS India Trends & Themes: India Equity Strategy: A Late U-Turn in 2026; IT Services: Read-Across from Accenture's F1Q27 & more (Thursday's US session)"},
+   {"text": "Micron guides a tight supply-demand outlook, while consumer weakness and regulatory or financing risks remain, per CLSA.",
+    "source": "CLSA - Webinars: Jim Chanos, India Data Centers | ACN 1Q | Micron | Flowmeter | L&T | Deals Brief | AI Token Consumption & ROI"}
+  ],
+  "bellwethers": [
+   {"name": "Accenture", "reason": null},
+   {"name": "Cognizant", "reason": null}
+  ]
+ }
+}
