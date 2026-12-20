@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-20",
+ "generated_at": "2026-12-20T08:25:00+05:30",
+ "mail": {
+  "window": "24h to 08:10 IST",
+  "n_scanned": 4,
+  "sectors": [
+   {"sector": "Macro & strategy", "bullets": [
+    {"text": "India-EU FTA, signed 16-Dec, cuts tariffs on 96.6% of India's import value and 99.3% of EU's; implementation likely Jun'27 after ratification.",
+     "source": "I-Sec - Strategy: India - EU FTA: Preferential trade liberalisation to boost job creation and growth", "received": "11:22",
+     "detail": {"summary": "I-Sec sees the FTA as a positive step for goods trade, with labour-intensive SMID exporters gaining most. It rests on zero tariffs on day 1 for many products. The exhibits with the tariff schedule are images, so metal and auto-parts lines are not stated in the body.",
+      "points": ["USD 138bn FY26 goods trade; India exports USD 72bn, EU USD 66bn", "India eliminates or reduces tariffs on 96.6% of trade value", "EU does so on 99.3% once fully implemented", "Implementation likely Jun'27, after ratification", "SMID stocks benefit more than large caps; engineering goods exports USD 16.6bn FY25"], "read": "body"}},
+    {"text": "Kotak: Indian 10Y G-sec held at 7.23% and WACR rose to 6.11%, with liquidity at a Rs3.1tn deficit; November CPI 6.2%, WPI 11.9%.",
+     "source": "Kotak - Economy Tracker: Markets Update; IN-US interim trade deal; IN RBI MPC minutes; November CPI; November trade; November WPI; November PPI; November labor data; EZ ECB policy; UK BOE policy; JP BOJ policy", "received": "11:03",
+     "detail": {"summary": "Kotak's weekly tracker shows tightening liquidity and persistent inflation. The RBI MPC minutes favour front-loaded tightening without pre-committing to more hikes. Global central banks diverged this week: ECB and BoJ hiked, BoE held.",
+      "points": ["Liquidity deficit Rs3.1tn on 17-Dec vs Rs223bn surplus on 10-Dec", "November CPI 6.2% (October 6.1%); core 4.5%", "WPI 11.9% (October 12.3%); fuel and power 31.2%", "Goods trade deficit US$50bn in November vs US$40bn in October", "Brent US$92.7/bbl vs US$97.2; copper +0.7% on the week"], "read": "body"}}
+   ]}
+  ],
+  "quiet": ["Non-ferrous", "Steel", "Cement", "Mining", "EMS", "Power", "Capital goods & defence", "Oil & gas", "Auto ancs", "IT / AI-tech", "Other coverage-adjacent"]
+ },
+ "global": {
+  "ai_semis": [],
+  "bellwethers": [
+   {"name": "Accenture", "reason": null},
+   {"name": "Cognizant", "reason": null}
+  ]
+ }
+}
