@@ -1,0 +1,231 @@
+{
+ "date": "2026-12-21",
+ "fetched_at": "2026-12-21T08:10:49",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-18",
+    "close": 7301.33,
+    "prev_date": "2026-12-17",
+    "chg_pct": 1.46,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-18",
+    "close": 24888.18,
+    "prev_date": "2026-12-17",
+    "chg_pct": 1.92,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-18",
+    "close": 49574.63,
+    "prev_date": "2026-12-17",
+    "chg_pct": 1.23,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-18",
+    "close": 10194.41,
+    "prev_date": "2026-12-17",
+    "chg_pct": 0.14,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-18",
+    "close": 141.22,
+    "prev_date": "2026-12-17",
+    "chg_pct": 2.5,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-18",
+    "close": 512.84,
+    "prev_date": "2026-12-17",
+    "chg_pct": 1.12,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-18",
+    "close": 355.06,
+    "prev_date": "2026-12-17",
+    "chg_pct": -0.56,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-18",
+    "close": 391.05,
+    "prev_date": "2026-12-17",
+    "chg_pct": 0.51,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-18",
+    "close": 222.15,
+    "prev_date": "2026-12-17",
+    "chg_pct": 3.82,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-18",
+    "close": 59.71,
+    "prev_date": "2026-12-17",
+    "chg_pct": 2.7,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "What Is Accenture (ACN) Telling Investors With Its Americas Leadership Shakeup?",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-20 20:05Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-acn-telling-investors-americas-200511167.html"
+   },
+   {
+    "title": "Accenture Stock Slides After Earnings, But Cash Flow Remains a Bright Spot",
+    "publisher": "MarketBeat",
+    "when": "2026-12-19 13:35Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-stock-slides-earnings-cash-133500836.html"
+   },
+   {
+    "title": "Warehouse Assessment Service Market Forecast to Grow from $4.59 Billion (2026) to $7.31 Billion by 2032, Profiling Accenture, Fortna, Jones Lang LaSalle & 16 Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-18 21:29Z",
+    "link": "https://finance.yahoo.com/technology/articles/warehouse-assessment-market-forecast-grow-212900556.html"
+   },
+   {
+    "title": "Weekly earnings results: Jabil surges on guidance while Micron, Nike and Accenture disappoint",
+    "publisher": "Investing.com",
+    "when": "2026-12-18 21:19Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/weekly-earnings-results-jabil-surges-211945263.html"
+   },
+   {
+    "title": "Accenture gets Jefferies upgrade on AI and cybersecurity demand",
+    "publisher": "Proactive",
+    "when": "2026-12-18 17:04Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/accenture-gets-jefferies-upgrade-ai-170400692.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Cognizant, Vodafone Partner on AI Services for UK Enterprises",
+    "publisher": "MT Newswires",
+    "when": "2026-12-17 09:43Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-vodafone-partner-ai-services-094308281.html"
+   },
+   {
+    "title": "Cognizant and Vodafone Business Announce Strategic Partnership to Drive UK Enterprise Transformation",
+    "publisher": "PR Newswire",
+    "when": "2026-12-17 09:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-vodafone-business-announce-strategic-090000086.html"
+   },
+   {
+    "title": "Cognizant collaborates with Google Cloud to bring industry-specific intelligence to customer experience AI agents",
+    "publisher": "PR Newswire",
+    "when": "2026-12-16 17:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-collaborates-google-cloud-bring-170000993.html"
+   },
+   {
+    "title": "Cognizant Technology Solutions (CTSH) Signed A 10 Year AI Mortgage Platform Deal",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-15 21:08Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-technology-solutions-ctsh-signed-210825603.html"
+   },
+   {
+    "title": "Cognizant to Support Rabobank's Mortgage Business; Eyes European Mortgage Market",
+    "publisher": "MT Newswires",
+    "when": "2026-12-15 11:52Z",
+    "link": "https://finance.yahoo.com/technology/articles/cognizant-support-rabobank-apos-mortgage-115257731.html"
+   },
+   {
+    "title": "Cognizant Launches AI-Enabled Mortgage Utility for European Financial Institutions",
+    "publisher": "PR Newswire",
+    "when": "2026-12-15 11:05Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-launches-ai-enabled-mortgage-110500182.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Nvidia Stock Is Down 48%. Is It a No-Brainer Buy at $125 or a Value Trap?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-21 02:31Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-down-48-no-023101625.html"
+   },
+   {
+    "title": "Nvidia Stock Is on Track to Do Something It Has Never Done in Its 27-Year History.",
+    "publisher": "Motley Fool",
+    "when": "2026-12-21 01:09Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-track-something-never-010922243.html"
+   },
+   {
+    "title": "Shares rise in Asia, inflation and Nvidia remain a risk",
+    "publisher": "Reuters",
+    "when": "2026-12-21 00:51Z",
+    "link": "https://finance.yahoo.com/markets/world-indices/articles/shares-rise-asia-inflation-nvidia-005107009.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Broadcom CEO sends a strong warning to Nvidia investors",
+    "publisher": "TheStreet",
+    "when": "2026-12-20 02:03Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-ceo-sends-strong-warning-020300728.html"
+   },
+   {
+    "title": "Broadcom Is Down 28% From Its High. Is It a Buy for 2027?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-19 11:35Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-down-28-high-buy-113502106.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": [
+   {
+    "title": "Prediction: A $10,000 Investment in AMD Made Now Will Be Worth This Much by the End of 2027",
+    "publisher": "Motley Fool",
+    "when": "2026-12-20 11:41Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/prediction-10-000-investment-amd-114101497.html"
+   }
+  ]
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 25815.0,
+  "chg_pct": -0.04,
+  "stamp": "21-Dec-2026 08:10:46",
+  "expiry": "29-Dec-2026",
+  "volume": 601,
+  "nifty_close": {
+   "close": 25728.55,
+   "stamp": "18-Dec-2026 15:30"
+  },
+  "gap_pts": 86.5,
+  "gap_pct": 0.34
+ }
+}

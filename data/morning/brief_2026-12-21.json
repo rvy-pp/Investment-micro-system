@@ -1,0 +1,269 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T08:28:00+05:30",
+  "mail": {
+    "window": "24h to 08:10 IST",
+    "n_scanned": 25,
+    "sectors": [
+      {
+        "sector": "Cement",
+        "bullets": [
+          {
+            "text": "Avendus defers margin-accretive cement hikes to 1HFY28E; industry EBITDA/t stuck at Rs800-900, mean reversion to Rs1,000-1,100 only by FY28E.",
+            "source": "Avendus Spark - Avendus Spark Cement - Recovery tests patience",
+            "received": "07:02",
+            "detail": {
+              "summary": "Demand recovery stalled on drought and weak government spending, while fuel costs stay high. Price hikes have not stuck, so EBITDA upgrades depend on fuel cost reversal, not pricing. Avendus keeps its constructive stance on mean reversion from below-average multiples, but the recovery is slower than it expected. Picks: UltraTech, Ramco, JK Lakshmi.",
+              "points": [
+                "Demand growth <5% in Nov/Dec'26 vs ~7-8% in 1HFY27",
+                "Spot petcoke/coal ~$165/$130/t vs ~$150/$120/t in Mar'26",
+                "1HFY27 hikes Rs10-15/bag (3-5%), insufficient to offset costs",
+                "Next hike attempt expected from Jan'27 after Pongal",
+                "Broad demand recovery pushed to 2HFY28E"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Ambuja revives 29.7mt capacity adds by FY28E and UltraTech adds another 30mt beyond FY28E; industry additions seen averaging ~57mt a year over FY27-29E.",
+            "source": "Avendus Spark - Avendus Spark Cement - Recovery tests patience",
+            "received": "07:02",
+            "detail": {
+              "summary": "Both leaders are expanding through brownfield and GU routes at under Rs5,000/t, so they need less price to earn acceptable RoCE. Avendus expects this to cap pricing power, and flags Ambuja's pricing for share in South and East as a monitorable.",
+              "points": [
+                "~60% of FY27-29E industry additions come from these two",
+                "~57mt/yr FY27-29E vs ~47mt/yr over FY24-26",
+                "UltraTech utilisation ~80%, stronger execution track record",
+                "Share gainers: UltraTech, JK Cement, JSW Cement; Ambuja, Dalmia struggling",
+                "Dalmia hit by Konark brand phase-out"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "EMS",
+        "bullets": [
+          {
+            "text": "India-EU FTA zeroes ~62% of HS84/85 tariff lines on entry into force; Emkay sees Syrma benefiting sooner, Avalon in the medium term.",
+            "source": "Emkay - EMS Pulse: Week of 14-20 Dec",
+            "received": "08:02",
+            "detail": {
+              "summary": "Emkay's in-house analysis of the India-EU FTA says electronics exports in industrial inputs, EV chargers and consumer durables should gain. Syrma has an established EU export presence, so it benefits first. Avalon needs its Zollner partnership to build footprint, so its gain comes later.",
+              "points": [
+                "~62% of HS84/85 tariff lines go to zero immediately",
+                "Syrma SGS benefits sooner on existing EU exports",
+                "Avalon benefits medium term via Zollner partnership",
+                "India-US BTA and India-Canada CEPA tariff lines not yet published",
+                "Exports to cross $50bn in 9MFY27; $60-65bn in FY27"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Memory prices softening: DDR5 spot -7.6% from Oct-26 peak, NAND TLC spot -22% from Aug-26 peak; NAND contract pricing seen under pressure through 3QCY27.",
+            "source": "Emkay - EMS Pulse: Week of 14-20 Dec",
+            "received": "08:02",
+            "detail": {
+              "summary": "Memory weakness is attributed to soft Chinese hyperscaler demand under US export controls, with HBM commitments rolled back, and to rising CXMT and YMTC output. Consensus expects the DRAM dip to be short-lived. NAND has no HBM capacity sink, so it stays weaker for longer.",
+              "points": [
+                "DDR5 spot -7.6% from Oct-26 peak",
+                "NAND TLC spot -22% from Aug-26 peak",
+                "DRAM dip expected to last through 1HCY27 only",
+                "NAND bit supply growth of 25-30%, led by YMTC",
+                "Crude +5% wow on Hormuz tanker attacks"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Power",
+        "bullets": [
+          {
+            "text": "MNRE: net-metering and open-access projects commissioned after 31-Dec-2026 must use ALMM List-II cells; NISE portal applications due 15-Jan-2027, exemptions end 31-Mar-2027.",
+            "source": "Kotak - [Kotak] Renewable Energy: ALMM-II on track; govt scheme extensions pivotal for pricing",
+            "received": "07:47",
+            "detail": {
+              "summary": "MNRE's 16-Dec confirmation gives no blanket extension. Relief is case by case, only for projects at an advanced stage. Kotak reads this as bringing most C&I demand under ALMM-II from 4QFY27, as new cell capacity comes on stream at Premier, Waaree and Emmvee. Estimates, FVs and ratings are unchanged.",
+              "points": [
+                "Cutoff: commissioning after 31-Dec-2026",
+                "NISE portal application deadline 15-Jan-2027",
+                "Net-metering exemptions expire 31-Mar-2027",
+                "Relief only if all modules installed or defined steps taken",
+                "Kotak keeps all estimates, FVs and ratings"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "ALMM List-II cell capacity ~49GW now; 36GW more listed from Premier 7, Waaree 10, Emmvee 6 in FY27, so 80GW+ possible by end-FY27, a risk to DCR pricing.",
+            "source": "Kotak - [Kotak] Renewable Energy: ALMM-II on track; govt scheme extensions pivotal for pricing",
+            "received": "07:47",
+            "detail": {
+              "summary": "Kotak expects a large cell capacity ramp in CY2027. Listed makers add 36GW and large integrated players add another 20GW. Announcements imply 80GW+ installed cell capacity by end-FY27. DCR pricing then depends on how many plants actually get commissioned.",
+              "points": [
+                "Current ALMM List-II cell capacity ~49GW",
+                "Listed adds in FY27: 36GW (Vikram 9, Saatvik 2.4, Shakti Pumps 2.2)",
+                "Large integrated adds 20GW: Reliance 10, Adani 6, ReNew 4",
+                "End-FY27 installed capacity potentially 80GW+",
+                "Commissioning pace is the swing factor for DCR pricing"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "PM Surya Ghar closed to new applications at the 1 crore household target; Budget on 1-Feb-2027 may bring PM KUSUM 2.0 and Surya Ghar 2.0.",
+            "source": "Kotak - [Kotak] Renewable Energy: ALMM-II on track; govt scheme extensions pivotal for pricing",
+            "received": "07:47",
+            "detail": {
+              "summary": "MNRE has stopped taking new PM Surya Ghar applications because active applications, including ~28 lakh sanctioned under the state-led ULA model, have hit the target. Kotak does not see this as a major long-term negative for solar stocks. It treats the possible 2.0 scheme announcements in the Budget as the key event to watch.",
+              "points": [
+                "~28 lakh households sanctioned under the state-led ULA model",
+                "Direct non-ULA applications ~7.2mn",
+                "Scheme deadline 31-Mar-2027",
+                "Union Budget 1-Feb-2027 is the catalyst",
+                "Kotak: not a major long-term negative for solar stocks"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Capital goods & defence",
+        "bullets": [
+          {
+            "text": "Emkay raises HAL TP 12.6% to Rs6,700 (36x 1HFY29E EPS), BUY; models 14 Tejas Mk1A deliveries in FY27, 20 in FY28 after IAF clearance.",
+            "source": "Emkay - Hindustan Aeronautics: IAF clears Tejas Mk1A for induction; overhang lifts; BUY; Target: Rs6,700",
+            "received": "19:36",
+            "detail": {
+              "summary": "IAF clearance removes the main overhang on the Rs1.1tn Tejas Mk1A order, which had slipped on engine and integration delays. With 16 GE engines and 25+ airframes in hand, Emkay sees deliveries ramping sharply, and calls the structural growth story intact. The TP implies about 20% upside.",
+              "points": [
+                "First 5 jets by Dec-26, 18 aircraft by Mar-27",
+                "Order book ~Rs2.55tn at end-FY26; Mk1A is Rs1.1tn",
+                "Pipeline ~Rs1.0tn expected over 1-2 years",
+                "FY27E/FY28E EPS Rs161.9/Rs173.5; stock at 34.3x FY27E",
+                "Radar range issue to be resolved by Mar-27"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Kotak lifts HAL FV to Rs5,890 from Rs5,410 on roll-forward to Mar-28E, ADD; models 10/16 Tejas deliveries FY27/28 and flags mix-led margin dilution.",
+            "source": "Kotak - [Kotak] Hindustan Aeronautics (CMP: Rs5,562, FV: Rs5,890, ADD): Tejas Mk1A nears induction; engines and margins remain key",
+            "received": "07:01",
+            "detail": {
+              "summary": "Kotak argues GE engine supply, not airframes, will set the delivery pace, since 16 engines roughly cover one squadron. For Tejas to reach 24 deliveries a year, engine supply and closure of the radar concessions by Mar-27 must be resolved. More manufacturing revenue relative to ROH could dilute margins.",
+              "points": [
+                "GE F404 engines received: 16 by early Dec vs 7 in July",
+                "HAL targets 16-18 jets by Mar-27 for No. 3 Squadron",
+                "FY28/29E estimates revised by 0.9%/3.4%",
+                "Tejas Mk1A is 43% of order book",
+                "CEMILAC and DGAQA certificates still pending before handover"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "IT / AI-tech",
+        "bullets": [
+          {
+            "text": "BofA hosts a KPMG cybersecurity expert call on 12-Jan-2027, 2:00 PM IST, on how rising security budgets reach India IT services.",
+            "source": "BofA - Webcast Event - Jan 12: India IT Services: Expert call with KPMG cybersecurity practice leader - India",
+            "received": "06:32",
+            "detail": {
+              "summary": "The invitation sets up a call on how higher enterprise cybersecurity budgets could create addressable work for Indian IT services. The speaker is KPMG's global cyber practice leader. This is an event notice with no estimates or rating changes.",
+              "points": [
+                "Call on Tue 12-Jan-2027, 2:00 PM IST",
+                "Speaker: Akhilesh Tuteja, KPMG global cyber leader",
+                "Budget drivers: AI-led threats, cloud security, post-quantum cryptography",
+                "Spend split: software, hardware, consulting, implementation, managed services",
+                "Services openings: vulnerability remediation, identity, cloud security, SOC"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Macro & strategy",
+        "bullets": [
+          {
+            "text": "S&P 500 +1.46% to 7,301 and Nasdaq 100 +1.53% Friday; Nikkei +5.07% on the week, Hang Seng -0.99%; UST 10y 4.976%, WTI $84.06.",
+            "source": "Citi - Your Monday Morning Flash from Citi Velocity",
+            "received": "04:38",
+            "detail": {
+              "summary": "The Monday flash is a market snapshot taken at 06:55 HKT. US equities rose strongly into the weekend while Asia was mixed on the week. Yields, crude and USDJPY sit at elevated levels.",
+              "points": [
+                "S&P 500 7,301.33, +3.33% on the week",
+                "Nasdaq 100 27,826.80, +5.75% on the week",
+                "UST 10y 4.976%; JGB 10y 2.690%",
+                "WTI $84.06, +6.36% on the week",
+                "Gold $3,674.50, -1.61% on the day; USDJPY 161.70"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "India-EU FTA signed 16-Dec; implementation likely Jun'27 after ratification, covering USD138bn FY26 goods trade (India exports USD72bn, EU exports USD66bn).",
+            "source": "I-Sec - i-Opener (Consumer, Hyundai Motor India, Speciality Chemicals, Building Material and Strategy)",
+            "received": "07:18",
+            "detail": {
+              "summary": "I-Sec calls the FTA, the end of a 20-year effort, a directional positive for liberalising goods trade through tariff elimination or reduction. Sensitive agriculture is safeguarded on both sides, including Indian dairy, cereals and poultry, and EU beef, poultry, rice and sugar.",
+              "points": [
+                "Signed in Brussels on 16-Dec-2026",
+                "Implementation likely Jun'27 after ratification",
+                "FY26 goods trade USD138bn",
+                "India exports to EU USD72bn; EU exports to India USD66bn",
+                "Indian dairy, cereals, poultry protected"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "India's correlation with Asian AI stocks flipped from +0.38 to -0.34 in 2026; BofA derivatives sees Nasdaq tracking Netscape's path to a May-2028 peak.",
+            "source": "BofA - BofA Global Research: Must Read Research This Week",
+            "received": "22:51",
+            "detail": {
+              "summary": "BofA's derivatives team draws a 1990s analogy for 2026 markets. The Nasdaq is tracking Netscape's post-1994 path since LLMs launched, and AI capex at 3.6% of GDP a year would be the largest US infrastructure project ever. Anti-AI havens such as India have emerged.",
+              "points": [
+                "Nasdaq path implies a peak around May 2028",
+                "AI buildout 3.6% of GDP a year; 20% cumulative in six years",
+                "Bubble Risk Indicator has not crossed 0.8 on the Nasdaq",
+                "Levered ETF financing ~120bp over SOFR in June",
+                "Income ETFs ~$250bn, growing 5x faster than all ETFs"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      }
+    ],
+    "quiet": ["Non-ferrous", "Steel", "Mining", "Oil & gas", "Auto ancs", "Other coverage-adjacent"]
+  },
+  "global": {
+    "ai_semis": [
+      {
+        "text": "Zhipu (Z.AI) rose 7.2% Friday, up 60%+ in a month; GLM-5.5 launch around year-end and January 2027 lock-up expiry are next catalysts.",
+        "source": "Goldman Sachs - China Front Row: AI model, robotics & tax"
+      },
+      {
+        "text": "Citi on Micron: NAND deteriorating, DRAM stable; estimates hold for now.",
+        "source": "Citi - Your Monday Morning Flash from Citi Velocity (headline only)"
+      },
+      {
+        "text": "BofA sees the security TAM nearly doubling from $209B in 2025 to $412B by 2030, with securing AI ~$53B and AI-run SOCs ~$111B.",
+        "source": "BofA - BofA Global Research: Must Read Research This Week"
+      }
+    ],
+    "bellwethers": [
+      {"name": "Accenture", "reason": null},
+      {"name": "Cognizant", "reason": null}
+    ]
+  }
+}
