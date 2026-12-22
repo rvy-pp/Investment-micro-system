@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-22",
+ "generated_at": "2026-12-22T08:30:00+05:30",
+ "mail": {
+  "window": "24h to 08:10 IST",
+  "n_scanned": 62,
+  "sectors": [
+   {"sector": "Non-ferrous", "bullets": [
+    {"text": "LME 3M aluminium fell ~3.24% week-on-week to ~$2,733/t; China downstream operating rates slipped to 61.3% while nearby cash premiums stay elevated.",
+     "source": "Emkay - Weekly Base Metals Report: Aluminum—Demand Headwinds Intensify as LME Physical Premiums Defy the Price Correction",
+     "received": "13:04",
+     "detail": {"summary": "Weak Chinese industrial activity, cautious buying and tight global monetary policy weigh on prices, while tight nearby LME supply holds up cash premiums. Thin holiday trading could bring sharp moves with no clear direction.",
+      "points": ["61.3% China downstream operating rate, down 0.5pp, week to 17-Dec", "65.6% plate, sheet and strip utilisation, down 1.4pp", "53.4% secondary alloy utilisation; foil down to 69%", "67.2% wire and cable, supported by December deliveries"],
+      "read": "body"}},
+    {"text": "Vedanta Group chairman announced a Rs1 trillion investment plan for Bihar.",
+     "source": "Kotak - Basic materials - daily news and prices",
+     "received": "08:55"}
+   ]},
+   {"sector": "Steel", "bullets": [
+    {"text": "HRC -0.2% WoW to Rs63,375/t; HRC-patra spread narrows to Rs15,958/t, still elevated and unfavourable for HRC-based pipe makers such as APL Apollo.",
+     "source": "Nuvama - HRC-patra spread narrows to INR 15,958/tonne",
+     "received": "09:32",
+     "detail": {"summary": "Patra rose while HRC eased, narrowing the spread to near its three-month average. Nuvama still calls it elevated and unfavourable for HRC-based pipe manufacturers, particularly those in the lower-end HRC segment. The APL Apollo link is our read; the mail names no company.",
+      "points": ["HRC Rs63,375/t, -0.2% WoW; 3-month average Rs64,037", "Patra Rs47,417/t, +1.9% WoW after +3.6%", "Spread Rs15,958/t, -5.9% WoW; 3-month average Rs16,187", "Over three months: HRC -1%, patra -5%", "Prose says spread 'widened'; headline and table show narrowing"],
+      "read": "body"}}
+   ]},
+   {"sector": "Cement", "bullets": [
+    {"text": "Nuvama: Dec cement prices up MoM in South only, stable elsewhere; petcoke down to USD165/t; sector Neutral, top pick JK Cement.",
+     "source": "Nuvama - Nuvama Daily: Actionables: -DRRD; +ARBP; +HAL | Co Update: RIL; WAAREEN | Sector Update: Cement | Insider Trades",
+     "received": "08:53",
+     "detail": {"summary": "Nuvama stays Neutral: demand is mixed, so it says stock prices will turn on demand, cement prices and the petcoke cost path. South and central demand is up MoM, while the NCR construction ban and Maharashtra drought weigh elsewhere.",
+      "points": ["Petcoke USD165/t, tracking the fall in crude", "Prices up MoM in South, stable in other regions", "Apr-Oct'26 government capex +27% YoY", "Apr-Oct'26 residential launch volumes -12% YoY", "Neutral on sector; top pick JK Cement"],
+      "read": "body"}}
+   ]},
+   {"sector": "EMS", "bullets": [
+    {"text": "Elcina seeks lower raw-material duty and anti-dumping on select passive components; ~88% of India's bare PCB demand is imported. Request only.",
+     "source": "Nomura - India Consumer Durables and EMS: Crompton and its Project Partner received an order for 10000 Solar Rooftop Units; Components body seeks lower duty on raw materials...",
+     "received": "09:36",
+     "detail": {"summary": "The electronics components body argues imported inputs raise costs and blunt competitiveness against China. It has asked the government for duty changes; the mail reports no government decision.",
+      "points": ["~88% of bare PCB demand met by imports, per industry", "Duty cut sought on motherboard and optical-fibre raw materials", "Bare PCB anti-dumping exemption sought for auto, matching mobiles", "Anti-dumping duty sought on selected passive components"],
+      "read": "body"}}
+   ]},
+   {"sector": "Power", "bullets": [
+    {"text": "Power demand up 7.62% YoY December to date (data to 18 Dec); IEX December average Rs5.66/kWh, up 44.4%, evening hours Rs7.79, up 37.9%.",
+     "source": "Nuvama - Daily Power Demand",
+     "received": "09:10",
+     "detail": {"summary": "December demand growth is running below the year-to-date pace, while IEX prices are up much more sharply than demand, both across the day and in the evening block.",
+      "points": ["December MTD demand +7.62% YoY; YTD +11.34%", "Coal generation: December MTD +6.81%, YTD +12.03%", "December peak demand 2,53,068, up 4.9% YoY", "IEX all-day Rs5.66/kWh, +44.4% YoY", "IEX 17:00-23:00 Rs7.79/kWh, +37.9% YoY"],
+      "read": "body"}},
+    {"text": "Waaree Energies: Nuvama cuts target to Rs3,600 from Rs4,375, keeps BUY, after hosting its CFO on the Rs100bn battery storage plan.",
+     "source": "Nuvama - Nuvama Daily: Actionables: -DRRD; +ARBP; +HAL | Co Update: RIL; WAAREEN | Sector Update: Cement | Insider Trades",
+     "received": "08:53",
+     "detail": {"summary": "Nuvama argues Waaree is building the most integrated battery storage platform ahead of peers, with its distribution network as the moat and green hydrogen adding captive demand later.",
+      "points": ["BUY; TP Rs3,600, earlier Rs4,375", "Capex Rs100bn; Rs10bn equity raised", "India storage runway 236GWh by FY32", "C&I/retail EBITDA margin 17-20%", "14x/12x FY28/29E EPS at CMP"],
+      "read": "body"}},
+    {"text": "ALMM-II confirmed: net-metering and open-access projects commissioned after 31 December 2026 must use domestic-list cells, covering most C&I demand from 4QFY27.",
+     "source": "Kotak - Kotak : Tata Capital - Well Placed; HNAL - Ready for Flight; ALMM II - on track ; MPC - Hawkish, Cautious on Hikes : DRRD - Abtatacept delays : ARBP - wellness boost",
+     "received": "08:41",
+     "detail": {"summary": "Kotak says MNRE is holding its timeline, with relief only for advanced projects. Domestic cell pricing now hinges on whether the Budget renews the PM Surya Ghar and PM KUSUM schemes, as large cell capacity additions arrive.",
+      "points": ["~49GW current ALMM List-II cell capacity", "36GW listed additions FY2027: Premier 7GW, Waaree 10GW", "20GW more from Reliance, Adani, ReNew", "PM Surya Ghar stopped new applications at 1 crore", "Waaree -8.3%, OI +25.4%: Kotak flags short addition"],
+      "read": "body"}}
+   ]},
+   {"sector": "Capital goods & defence", "bullets": [
+    {"text": "CLSA raises HAL target to Rs6,270 from Rs5,625 (O-PF); Tejas Mk1A delivery expected as early as Dec 2026 or early Jan 2027.",
+     "source": "CLSA - HAL (HNAL IN): Historical Make in India moment",
+     "received": "09:04",
+     "detail": {"summary": "CLSA argues that Mk1A deliveries remove a structural drag on EPS growth, so it drops HAL's valuation discount to peers. It calls HAL the cheapest pure-play defence stock, with the GE engine deal the other catalyst.",
+      "points": ["Rs6,270 target, up from Rs5,625", "Mk1A is 39% of US$27bn backlog", "US$48bn decadal pipeline, including large helicopter orders", "Mk1A deliveries start 3Q/4QFY27", "Marine helicopter first flight this month"],
+      "read": "body"}},
+    {"text": "Kotak revises HAL FY27-29 estimates by 0.9% to 3.4%, fair value Rs5,890; first Tejas Mk1A squadron targeted by March 2027.",
+     "source": "Kotak Institutional Equities - India Daily: Hindustan Aeronautics, Tata Capital, Dr Reddy's Laboratories, Aurobindo Pharma, Renewable Energy, Economy",
+     "received": "08:10",
+     "detail": {"summary": "Kotak sees IAF induction of Tejas Mk1A as likely, with most issues near resolution. First deliveries de-risk the 180-jet order, but delivery pace, engine supply and margins remain the things to watch.",
+      "points": ["Fair value Rs5,890", "FY27-29E revised 0.9% to 3.4%", "25 airframes and 16 engines in hand", "180-jet order de-risked by first deliveries"],
+      "read": "body"}},
+    {"text": "Elara says private capex upturn has arrived: GFCF a record 36.1% of GDP in Q2FY27, manufacturing capacity utilisation 75.9% against 73.6% long-term average.",
+     "source": "Elara Capital - India private capex: the upturn is here, and it has legs (Author: Garima Kapoor)",
+     "received": "15:20",
+     "detail": {"summary": "Elara expects the capex cycle to last: global capex is broadening, listed companies are adding capacity, capital goods imports are rising and policy is supportive. Order books are lifting in data centres, grid and power, defence, aerospace and hydrocarbons.",
+      "points": ["36.1% GFCF to GDP, series high", "14.5% YoY core capital goods imports, eight-quarter average", "9% manufacturing net asset additions growth, H1FY27", "75.9% capacity utilisation, three-quarter average", "74% of NSE 500 grew TTM profit"],
+      "read": "body"}}
+   ]},
+   {"sector": "Oil & gas", "bullets": [
+    {"text": "RIL: Nuvama sees Q3 EBITDA at INR525bn, -7% QoQ/+14% YoY, with O2C down 21% QoQ; BUY, TP INR1,703.",
+     "source": "Nuvama - Nuvama Daily: Actionables: -DRRD; +ARBP; +HAL | Co Update: RIL; WAAREEN | Sector Update: Cement | Insider Trades",
+     "received": "08:53",
+     "detail": {"summary": "Nuvama argues that restored crude supply to Asian refiners has crashed product cracks, hitting RIL's O2C earnings in Q3. High freight and insurance, costlier ethane and weaker oil-linked realisations add pressure, while Digital holds steady and Retail is weak.",
+      "points": ["Gasoline/gasoil/ATF cracks: -40%/-21%/-14% QoQ", "O2C EBITDA: -21% QoQ", "Ethane feedstock: +8% QoQ", "Digital +18% YoY; Retail -1%; O&G -2%", "19x FY28E EPS; CMP INR1,244"],
+      "read": "body"}},
+    {"text": "WTI rose 4.98% on the week to $81.25/bbl on Middle East shipping risk; NYMEX gas fell 11.2% to $3.571/mmBtu.",
+     "source": "Emkay - Weekly Energy Market Report: Crude Oil Reclaims Momentum, but Supply Glut Clouds Recovery",
+     "received": "13:44",
+     "detail": {"summary": "Emkay reads crude's rebound as a geopolitical premium from Iran's escalating attacks on shipping and new US sanctions. It argues ample physical supply, with record November seaborne crude and condensate imports, still tempers the bullish case.",
+      "points": ["WTI $81.25/bbl, +4.98% on week", "MCX crude Rs7,538/bbl, +5.53%", "NYMEX gas $3.571/mmBtu, -11.20%", "Strongest weekly crude advance in nearly two months"],
+      "read": "body"}},
+    {"text": "BPCL has received Tamil Nadu notices proposing a Rs3,306 crore VAT penalty.",
+     "source": "Kotak - [Kotak] Energy News Wrap: December 21, 2026",
+     "received": "08:41",
+     "detail": {"summary": "Kotak relays a public news headline: the notices propose a penalty, so this is a contingent exposure rather than a charge booked. The wrap gives no company response or timeline.",
+      "points": ["Rs3,306 crore proposed VAT penalty", "Issued by Tamil Nadu", "News headline only; no broker view"],
+      "read": "body"}}
+   ]},
+   {"sector": "Auto ancs", "bullets": [
+    {"text": "Sona BLW: Kotak stays SELL, FV Rs725 from Rs675 (CMP Rs985); FY27-29 EBITDA raised 3-5% on traction motors and differential assembly.",
+     "source": "Kotak - [Kotak] Sona BLW Precision (CMP: Rs985, FV: Rs725, SELL): Strong outlook, stretched valuation",
+     "received": "18:21",
+     "detail": {"summary": "Management guides to strong growth with range-bound margins, but Kotak says the price needs about 20% revenue CAGR for the non-motor business over FY2026-50E. Legacy organic growth was about 13-14%, leaving limited margin of safety.",
+      "points": ["20% revenue CAGR guided over FY2027-29E", ">30% CAGR guided for traction motors, fastest-growing segment", "29% CAGR: differential assembly, Kotak FY2026-29E", "Range-bound margins: operating leverage, softer steel offset weaker mix", "Rs54/share of FV for 4W traction motor opportunity"],
+      "read": "body"}},
+    {"text": "Schaeffler India has received the nod to resume operations at its Talegaon plant (news headline relayed by Kotak).",
+     "source": "Kotak - Kotak Auto News: Schaeffler India gets nod to resume operations at Talegaon plant; Ashok Leyland incorporates wholly owned subsidiary in Indonesia; ...",
+     "received": "08:54"}
+   ]},
+   {"sector": "IT / AI-tech", "bullets": [
+    {"text": "CLSA stays U-PF on TCS, INFY, HCLT, Wipro, TechM; 4% QTD INR appreciation threatens margins and INR EPS; Coforge HC O-PF.",
+     "source": "CLSA - CLSA: India IT: Stable demand with FX headwinds",
+     "received": "16:48",
+     "detail": {"summary": "CLSA sees stable 3Q demand but weak seasonality and INR appreciation pressuring margins. It stays cautious because large caps trade well above intrinsic value amid muted macro, weak discretionary spend, AI deflation and low-to-mid single digit organic growth.",
+      "points": ["4% QTD INR appreciation vs USD", "U-PF: TCS, INFY, HCLT, Wipro, TechM", "HC O-PF Coforge; O-PF Hexaware", "Nifty IT 7% below Nasdaq; 10-year average 16%", "BFSI and tech verticals more resilient"],
+      "read": "body"}},
+    {"text": "50-70% of IT's existing book has been repriced for AI; weak discretionary demand hurts Infosys and Wipro more than HCL (CLSA).",
+     "source": "CLSA - CLSA: India IT: Stable demand with FX headwinds",
+     "received": "16:48",
+     "detail": {"summary": "CLSA expects stable pipeline, orderbook and headcount, but discretionary spending stays subdued. Cybersecurity is a medium-term driver, not an immediate one, with no large deals yet in the pipeline.",
+      "points": ["50-70% of existing book repriced due to AI", "Cyber: low-to-mid single digit revenue share", "Accenture cyber exposure is mid-teens", "TCS, INFY, Wipro, LTM orderbook stable to improving", "Wipro flags stiff competition, margin pressure"],
+      "read": "body"}}
+   ]},
+   {"sector": "Macro & strategy", "bullets": [
+    {"text": "Kotak still pencils a 25bps February hike; a December CPI below its 6.1% estimate would substantially raise the odds of a pause.",
+     "source": "Kotak - Kotak : Tata Capital - Well Placed; HNAL - Ready for Flight; ALMM II - on track ; MPC – Hawkish, Cautious on Hikes : DRRD – Abtatacept delays : ARBP – wellness boost",
+     "received": "08:41",
+     "detail": {"summary": "December MPC minutes show worry about broadening inflation and comfort with growth, but no pre-commitment to more hikes. Positioning has improved but still points to a range-bound market.",
+      "points": ["December MPC hike was 50bps", "Inflation seen above 6% in December", "FIIs net bought USD 585mn on Friday, cash plus futures", "Retail cut USD 1.27bn of index longs", "Nifty 26000 the key hurdle"],
+      "read": "body"}},
+    {"text": "Ambit: November DMF net equity inflows fell to Rs51bn, 90% below the July-25 peak; prefers large caps over SMIDs for 9-12 months.",
+     "source": "Ambit - Ambit strategy: Moderating returns are weighing on DMF net equity inflows",
+     "received": "10:34",
+     "detail": {"summary": "Flat two-year returns on the largest schemes are dragging retail flows to their weakest since May-23. Ambit expects a last leg of rising concentration that hurts SMIDs, given their entry multiples.",
+      "points": ["Inflows Rs509bn (July-25) to Rs51bn (Nov-26)", "SMID median TTM P/E 30-34x", "1HDec FII: BFSI +USD 2.6bn, Consumer +USD 1.4bn", "1HDec FII: Utilities -USD 2bn, Oil & Gas -USD 0.33bn", "IT bought 5 fortnights; Capital Goods sold 7"],
+      "read": "body"}},
+    {"text": "Avendus sees mid-teens FY28E earnings growth, more margin-led than volume-led, but only ~30% of its coverage offers valuation comfort.",
+     "source": "Avendus Spark - Strategy: The Pecking Order – Ideas through quantitative and qualitative framework (+1 more in Outlook)",
+     "received": "06:48",
+     "detail": {"summary": "Flows, balance of payments, capex and softer commodities support earnings, but inflation, weaker gold loans, rural moderation and state finances make demand uneven. Elevated multiples argue for bottom-up stock picking.",
+      "points": ["Best score plus valuation: private banks, insurance, cement", "Also building materials and oil & gas", "Metals, EMS, industrials: good scores, unfavourable valuations", "IT, power utilities: favourable scores, neutral valuations"],
+      "read": "body"}}
+   ]},
+   {"sector": "Other coverage-adjacent", "bullets": [
+    {"text": "Ambit initiates Usha Martin at BUY, TP Rs585 (35% upside): EBITDA/t seen rising from ~Rs34K in FY26 to ~Rs45K in FY29E.",
+     "source": "Ambit - Ambit Sales | 3 New Initiations - Bluestone (Top Cons Disc SMID pick); Usha Martin & Niva Bupa; Leela (Upgrade est & TP); Belrise",
+     "received": "09:06",
+     "detail": {"summary": "Ambit argues a low-cost India and Thailand base lets Usha Martin take global wire rope share, with net cash and annual cash accrual funding downstream acquisitions in Europe and North America. Ropes are safety-mandated consumables, so demand is resilient.",
+      "points": ["16% / 17% / 18% revenue / EBITDA / PAT CAGR, FY26-29", "TP Rs585 implies 24x / 21x FY29 / FY30E EPS", "65-70% share of India's organised steel wire ropes", "Net cash above Rs4bn; Rs7-8bn annual operating cash accrual", "1% global share gain adds 25% to sales"],
+      "read": "body"}},
+    {"text": "Kotak initiates Atomberg at SELL, FV Rs150 vs CMP Rs171: 32% revenue CAGR over FY26-30E is not enough for the price.",
+     "source": "Kotak - [Kotak] Atomberg Technologies (CMP: Rs171, FV: Rs150, SELL): Challenging the status quo",
+     "received": "07:56",
+     "detail": {"summary": "Kotak likes the R&D-led premium fan franchise and the components subsidiary's optionality but says valuation already covers it. The FV is a sum of DCFs for the consumer and component businesses, and assumes gross margin compression offset by operating leverage.",
+      "points": ["SoTP Rs150: B2C Rs130/share, B2B Rs20/share", "BLDC/premium fan value share 40-45% / 46%, FY26", "Standalone gross margin down 265bps; EBITDA margin 7.8% by FY30E", "Ceiling and overall fan share seen 29% / 10% by FY30E", "Risks: BLDC competition, client concentration, related party transactions"],
+      "read": "body"}}
+   ]}
+  ],
+  "quiet": ["Mining"]
+ },
+ "global": {
+  "ai_semis": [
+   {"text": "SOX fell 0.67% while the S&P rose 0.66%: AMD -1.5% on China chip curbs, Broadcom +2.2%.",
+    "source": "markets file; GuruFocus - AMD Stock Falls on China Chip Curbs"},
+   {"text": "BofA-hosted ex-Anthropic finance head: compute, not demand, limits revenue; over 250 enterprises now spend above $10mn a year.",
+    "source": "BofA - Anthropic Initiation Call Recap + Anthropic Former Expert Call Replay"},
+   {"text": "China cybersecurity sectors rallied ~10% while memory and optical lagged; Microsoft pulled its post-quantum cryptography target from 2029 to end-2027 (GS).",
+    "source": "Goldman Sachs - China Front Row: cybersecurity surges as AI hardware stalls"}
+  ],
+  "bellwethers": [
+   {"name": "Accenture", "reason": null},
+   {"name": "Cognizant", "reason": null}
+  ]
+ }
+}

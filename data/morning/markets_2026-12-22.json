@@ -1,0 +1,255 @@
+{
+ "date": "2026-12-22",
+ "fetched_at": "2026-12-22T08:13:08",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-21",
+    "close": 7349.16,
+    "prev_date": "2026-12-18",
+    "chg_pct": 0.66,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-21",
+    "close": 25017.28,
+    "prev_date": "2026-12-18",
+    "chg_pct": 0.52,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-21",
+    "close": 49799.83,
+    "prev_date": "2026-12-18",
+    "chg_pct": 0.45,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-21",
+    "close": 10125.62,
+    "prev_date": "2026-12-18",
+    "chg_pct": -0.67,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-21",
+    "close": 141.44,
+    "prev_date": "2026-12-18",
+    "chg_pct": 0.16,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-21",
+    "close": 504.94,
+    "prev_date": "2026-12-18",
+    "chg_pct": -1.54,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-21",
+    "close": 358.04,
+    "prev_date": "2026-12-18",
+    "chg_pct": 0.84,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-21",
+    "close": 399.79,
+    "prev_date": "2026-12-18",
+    "chg_pct": 2.24,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-21",
+    "close": 218.71,
+    "prev_date": "2026-12-18",
+    "chg_pct": -1.55,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-21",
+    "close": 60.24,
+    "prev_date": "2026-12-18",
+    "chg_pct": 0.89,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "Accenture Is Getting Paid to Make AI Actually Work",
+    "publisher": "Motley Fool",
+    "when": "2026-12-21 19:03Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/accenture-getting-paid-ai-actually-190301383.html"
+   },
+   {
+    "title": "Accenture (ACN) Reliance on International Sales: What Investors Need to Know",
+    "publisher": "Zacks",
+    "when": "2026-12-21 13:15Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-acn-reliance-international-sales-131514419.html"
+   },
+   {
+    "title": "Is Accenture Stock Riskier Than It Looks?",
+    "publisher": "Trefis",
+    "when": "2026-12-21 12:42Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-stock-riskier-looks-124219660.html"
+   },
+   {
+    "title": "Deutsche Bank Adjusts Price Target on Accenture to $207 From $209",
+    "publisher": "MT Newswires",
+    "when": "2026-12-21 11:24Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/deutsche-bank-adjusts-price-target-112418842.html"
+   },
+   {
+    "title": "What Is Accenture (ACN) Telling Investors With Its Americas Leadership Shakeup?",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-20 20:05Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-acn-telling-investors-americas-200511167.html"
+   },
+   {
+    "title": "Accenture Stock Slides After Earnings, But Cash Flow Remains a Bright Spot",
+    "publisher": "MarketBeat",
+    "when": "2026-12-19 13:35Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-stock-slides-earnings-cash-133500836.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Cognizant Brings OpenAI Models to Oracle Finance Workflows With New AI Offering",
+    "publisher": "MT Newswires",
+    "when": "2026-12-21 13:43Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-brings-openai-models-oracle-134329036.html"
+   },
+   {
+    "title": "Cognizant brings OpenAI to enterprise finance teams with the launch of Agentic Finance Transformation for Oracle",
+    "publisher": "PR Newswire",
+    "when": "2026-12-21 13:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-brings-openai-enterprise-finance-130000799.html"
+   },
+   {
+    "title": "Cognizant, Vodafone Partner on AI Services for UK Enterprises",
+    "publisher": "MT Newswires",
+    "when": "2026-12-17 09:43Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-vodafone-partner-ai-services-094308281.html"
+   },
+   {
+    "title": "Cognizant and Vodafone Business Announce Strategic Partnership to Drive UK Enterprise Transformation",
+    "publisher": "PR Newswire",
+    "when": "2026-12-17 09:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-vodafone-business-announce-strategic-090000086.html"
+   },
+   {
+    "title": "Cognizant collaborates with Google Cloud to bring industry-specific intelligence to customer experience AI agents",
+    "publisher": "PR Newswire",
+    "when": "2026-12-16 17:00Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-collaborates-google-cloud-bring-170000993.html"
+   },
+   {
+    "title": "Cognizant Technology Solutions (CTSH) Signed A 10 Year AI Mortgage Platform Deal",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-15 21:08Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-technology-solutions-ctsh-signed-210825603.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Broadcom To Lead The Next Big Wave Of AI Chips After Nvidia, Says Morningstar \u2014 Here Are 4 Other Stock Picks For 2027",
+    "publisher": "Stocktwits",
+    "when": "2026-12-22 02:15Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-lead-next-big-wave-021543292.html"
+   },
+   {
+    "title": "Nvidia faces uncertain future as Senate targets AI exports",
+    "publisher": "TheStreet",
+    "when": "2026-12-22 01:37Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-faces-uncertain-future-senate-013700248.html"
+   },
+   {
+    "title": "The Biggest Risk to Nvidia Stock in 2027 Isn't AI Demand. It's Jensen Huang.",
+    "publisher": "Motley Fool",
+    "when": "2026-12-22 00:50Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/biggest-risk-nvidia-stock-2027-005002685.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Broadcom To Lead The Next Big Wave Of AI Chips After Nvidia, Says Morningstar \u2014 Here Are 4 Other Stock Picks For 2027",
+    "publisher": "Stocktwits",
+    "when": "2026-12-22 02:15Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-lead-next-big-wave-021543292.html"
+   },
+   {
+    "title": "Broadcom (AVGO) Is Growing Faster than Ever, and I Think the Stock Has Room to Run",
+    "publisher": "TipRanks",
+    "when": "2026-12-21 19:57Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-growing-faster-ever-195700430.html"
+   },
+   {
+    "title": "Nvidia vs. Broadcom: Which Is the Better AI Chip Stock for 2027?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-21 18:12Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-vs-broadcom-better-ai-181259139.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": [
+   {
+    "title": "AMD Stock Falls 2.4% on China Chip Curbs Despite 'Not Material' China GPU Sales",
+    "publisher": "GuruFocus.com",
+    "when": "2026-12-21 19:25Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-stock-falls-2-4-192539599.html"
+   },
+   {
+    "title": "Cathie Wood\u2019s ARK Boosted Its AMD Stake by 14% in Two Weeks. The Chip Stock Just Fell 3% Today After an 18% Weekly Surge",
+    "publisher": "24/7 Wall St.",
+    "when": "2026-12-21 17:58Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-ark-boosted-amd-175828706.html"
+   },
+   {
+    "title": "AMD Gained $63 Billion on a Headline, But Its Plan For 2027 Is the Real Reason to Buy.",
+    "publisher": "Barchart",
+    "when": "2026-12-21 17:26Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-gained-63-billion-headline-172603176.html"
+   }
+  ]
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 25614.0,
+  "chg_pct": -0.14,
+  "stamp": "22-Dec-2026 08:10:44",
+  "expiry": "29-Dec-2026",
+  "volume": 585,
+  "nifty_close": {
+   "close": 25562.55,
+   "stamp": "21-Dec-2026 15:30"
+  },
+  "gap_pts": 51.5,
+  "gap_pct": 0.2
+ }
+}
