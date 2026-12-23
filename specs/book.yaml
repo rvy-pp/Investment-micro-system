@@ -85,10 +85,13 @@ ticker_map:
   NHPC: nhpc
   # on the book since 2026-12-21 (IMS tag POWER 3, long). Mapped by the
   # daily-review-book task on specs/entities/power.yaml's `bloomberg: ADANI IN`
-  # (Adani Power, ADANIPOWER.NS in yahoo_prices.CANDIDATES). The same tag's
-  # short, ADANE, matches no Bloomberg ticker in the specs and is NOT mapped:
-  # ask the PM which Adani name it is, never guess.
+  # (Adani Power, ADANIPOWER.NS in yahoo_prices.CANDIDATES).
   ADANI: adani_power
+  # The same tag's short (POWER 3, on the book since 2026-12-21). ADANE matches
+  # no Bloomberg ticker in the specs, so it was left unmapped until the PM
+  # named it (2026-12-23: "Adani Energy Solutions"). ADANIENSOL.NS in
+  # yahoo_prices.CANDIDATES.
+  ADANE: adani_energy_solutions
   # IT
   TCS: tcs
   INFO: infosys
@@ -256,6 +259,7 @@ names:
   TPWR: Tata Power
   NHPC: NHPC
   ADANI: Adani Power
+  ADANE: Adani Energy Solutions
   TCS: TCS
   INFO: Infosys
   WPRO: Wipro
