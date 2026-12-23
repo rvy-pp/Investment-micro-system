@@ -1,0 +1,373 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T08:25:00+05:30",
+  "mail": {
+    "window": "24h to 08:07 IST",
+    "n_scanned": 50,
+    "sectors": [
+      {
+        "sector": "Non-ferrous",
+        "bullets": [
+          {
+            "text": "VAML announces Rs34bn tender buyback at Rs425, a 24% premium (record date 29-Dec); CLSA sees 1.3%/1.4% FY28/29 EPS accretion, estimates and target unchanged.",
+            "source": "CLSA — CLSA: Vedanta Aluminium (VAML IN): Buyback announced",
+            "received": "18:23",
+            "detail": {
+              "summary": "CLSA sees the buyback as slightly EPS accretive with little valuation effect: higher net debt offsets the lower share count. Estimates and target stay unchanged until the buyback concludes.",
+              "points": [
+                "Up to 80m shares, 2.05% of equity",
+                "Record date 29-Dec-2026; promoters (56.4%) eligible",
+                "Implied value Rs525 to Rs527 at 6x FY28 EV/EBITDA",
+                "Net debt Rs287bn to Rs321bn if fully utilised"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "LME aluminium fell 1.25% to $2,696.50/t and zinc 0.59% to $3,534.50/t on Monday 21-Dec; aluminium was the weakest base metal.",
+            "source": "Emkay — Daily Commodity Market Report: Gold and silver fall as yields hit 5%, crude holds steady",
+            "received": "10:08",
+            "detail": {
+              "summary": "Base metals were mixed: copper and lead held up while aluminium lagged. Aluminium inventories across the four tracked exchanges edged higher.",
+              "points": [
+                "LME aluminium $2,696.50/t, -1.25%",
+                "LME zinc $3,534.50/t, -0.59%",
+                "Aluminium stocks 303,469t, up 350t",
+                "MCX aluminium Rs294.70/kg, -0.39%"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Newcastle coal at $161/t is up 9% in a month and 48% in a year; Richards Bay $131/t, up 5% in a month.",
+            "source": "Avendus Spark — Weekly Update on Commodity Prices - For the week ended 21st December, 2026",
+            "received": "11:59",
+            "detail": {
+              "summary": "Seaborne thermal coal was broadly flat on the week but higher over one month across all three tracked grades, while Brent rose week-on-week.",
+              "points": [
+                "Newcastle $161/t, flat week-on-week",
+                "Richards Bay $131/t, +1% week-on-week",
+                "Indonesian 6,322 kcal $136/t, +4% month",
+                "Brent $91/bbl, +7% week, -2% month"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Steel",
+        "bullets": [
+          {
+            "text": "Jindal Steel International submitted the only bid for Romania's Liberty Galati steelworks (21-Dec news link); listed Jindal Steel's involvement is not stated.",
+            "source": "Kotak — Basic materials - daily news and prices",
+            "received": "08:49"
+          }
+        ]
+      },
+      {
+        "sector": "Cement",
+        "bullets": [
+          {
+            "text": "Kotak pushes any meaningful cement margin uplift to 1QFY28E: 3QFY27 prices lag industry expectations and international coal remains near 3-year highs.",
+            "source": "Kotak — [Kotak] JSW Cement (CMP: Rs122, FV: Rs140, BUY): Placed well on growth path",
+            "received": "21:13",
+            "detail": {
+              "summary": "Petcoke has corrected, but coal stays expensive and prices have not improved as the industry expected. Kotak still keeps JSW Cement at BUY on capacity growth, regional diversification, renewable-power savings and reasonable valuation.",
+              "points": [
+                "Pet coke ~11% off recent peak",
+                "BUY; FV Rs140 and earnings unchanged",
+                "RE share ~60-65% by FY2028E; saves ~Rs70-80/t",
+                "~16% blended volume CAGR, FY2026-29E",
+                "US$72 EV/t ex-CWIP"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "PhillipCapital books profits and exits its long UltraTech / short Shree technical pair, called 18-Nov, with the price ratio up 6.5%.",
+            "source": "PhillipCapital — Ratio up by 6.5%...BOOK PROFITS AND EXIT… Long–Short Pair Trade of BUY ULTRATECH SELL SHREE CEMENT (call given on 18th NOV) ..moved Stop loss of 9th DEC",
+            "received": "11:31",
+            "detail": {
+              "summary": "The desk is closing a technical trade built on the weekly UltraTech/Shree ratio chart. It had moved the stop to breakeven on 9-Dec and now takes profits short of the original 10% target.",
+              "points": [
+                "Entry ratio 0.49499 on 18-Nov",
+                "Entry: UltraTech 12,313; Shree 24,875",
+                "Original target +10%, stop -3.5%",
+                "Stop moved to breakeven 9-Dec at +3.5%"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Power",
+        "bullets": [
+          {
+            "text": "December power demand +7.31% YoY to 20 December; IEX average price Rs5.77/kWh, +47.3% YoY.",
+            "source": "Nuvama — Daily Power Demand",
+            "received": "09:03",
+            "detail": {
+              "summary": "Demand is still growing in December, though more slowly than the year-to-date rate. IEX prices are up far more than demand, in both the all-day and evening windows.",
+              "points": [
+                "December MTD demand +7.31% YoY; YTD +11.29%",
+                "December coal generation +6.43% YoY; YTD +11.96%",
+                "December peak demand 253,068, +4.9% YoY",
+                "Evening (17:00-23:00) IEX Rs7.96/kWh, +41.0% YoY"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Capital goods & defence",
+        "bullets": [
+          {
+            "text": "KEI: Aditya Birla cuts FY27-29E EPS 4-6% and TP to Rs5,400 on softer margins, keeps BUY; FY27 25% growth guidance retained.",
+            "source": "Aditya Birla (ABM) — KEI Industries | Company Update: Near-term earnings pressure; structural growth drivers intact (BUY)",
+            "received": "06:57",
+            "detail": {
+              "summary": "After meeting management, ABM sees the commodity correction tempering H2FY27 growth and margins, but calls it transitory. It argues the de-rating largely discounts near-term headwinds and competition concerns, with growth visibility intact.",
+              "points": [
+                "TP Rs5,400, 33x Dec'28E EPS",
+                "FY27-29E EPS cut 4-6%",
+                "FY27 growth guidance 25%, H2 moderation likely",
+                "Sanand ramp-up and exports support medium-term growth",
+                "New industry capacity seen as manageable"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Zen Technologies: Elara keeps Buy, TP INR 2,530, after INR 700mn start-up acquisitions add high-altitude platforms (INR 150bn market) and radar software.",
+            "source": "Elara — Diet Report - Capital Goods - Zen Technologies - Enters space through HAPS (Author: Harshit Kapadia)",
+            "received": "22:55",
+            "detail": {
+              "summary": "Elara sees the deals widening Zen's addressable market into space and radar, but both targets are at R&D stage, so major revenue likely comes after FY30. FY27-29E estimates are unchanged.",
+              "points": [
+                "TP INR 2,530, 40x September FY28E P/E",
+                "Dashagriv: INR 557mn for 52.9%",
+                "Traana: INR 138mn for 51%",
+                "Bhairav Robotics and AI Turing become subsidiaries",
+                "Risk: order delays against INR 40bn FY27-28 guidance"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Sagar Defence IPO, price band INR 93-98: Elara says Do not Subscribe, as valuation leaves no margin of safety despite stellar growth and margins.",
+            "source": "Elara — Elara Stinger: Centre seeks House nod for INR 1.58tn extra spend  - IPO Note: Sagar Defence Engineering",
+            "received": "09:38",
+            "detail": {
+              "summary": "Elara likes the exposure to unmanned systems, which it calls the fastest-growing slice of defence spend, and the company's growth and margins. It flags quality of growth as a concern and finds valuations stretched.",
+              "points": [
+                "Price band INR 93-98/share",
+                "Rating: Do not Subscribe",
+                "Concern: quality of growth"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Oil & gas",
+        "bullets": [
+          {
+            "text": "Avendus Spark upgrades IOCL to Buy from Add, TP Rs185; keeps Add on HPCL (TP Rs445) and BPCL (TP Rs340).",
+            "source": "Avendus Spark — Avendus Spark O&G: Probability of low crude & gas prices in CY27 finds support from increasing shock absorbers",
+            "received": "06:47",
+            "detail": {
+              "summary": "Lower crude should help fuel marketers' margins and earnings. IOCL has the better risk-reward, while HPCL's higher FY27 loss and BPCL's higher capex limit their upside.",
+              "points": [
+                "IOCL: 0.9x one-year forward book vs 1.1x average",
+                "IOCL refining volume +20%, expansion starting this year",
+                "1H outperformance: book value accretion vs expected PAT loss",
+                "HPCL: higher FY27 PAT loss",
+                "BPCL: higher-than-expected medium-term capex"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Avendus Spark cuts ONGC to Add from Buy, TP Rs240; prefers Oil India, Buy, TP Rs600.",
+            "source": "Avendus Spark — Avendus Spark O&G: Probability of low crude & gas prices in CY27 finds support from increasing shock absorbers",
+            "received": "06:47",
+            "detail": {
+              "summary": "The house thinks low crude risk is priced into upstream names. ONGC is cut on weaker production growth from key projects, while Oil India is preferred for volume-backed earnings growth.",
+              "points": [
+                "ONGC pencils in ~$70/bbl crude at current price",
+                "Oil India pencils in ~$60/bbl",
+                "NRL expansion 3 to 9MMT, est. start March 2027",
+                "ONGC: lower-than-expected production growth from key projects"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Avendus Spark's CY27 base case: Brent balances at $70-75/bbl, spot LNG below $15/mmbtu versus $23 now, aiding city gas margins.",
+            "source": "Avendus Spark — Avendus Spark O&G: Probability of low crude & gas prices in CY27 finds support from increasing shock absorbers",
+            "received": "06:47",
+            "detail": {
+              "summary": "Crude and gas both head toward surplus in CY27, and the market can absorb shocks better. The stated risk is the West Asia crisis escalating or continuing.",
+              "points": [
+                "Diesel crack build $20 vs $36 Oct/Nov average",
+                "GRM build $8-10/bbl",
+                "LNG plant additions 50/90 MMT in CY27/28",
+                "Add: IGL TP Rs165, MGL Rs1,250, Gujarat Energy Rs270"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Auto ancs",
+        "bullets": [
+          {
+            "text": "Sona BLW: Kotak stays SELL, FV Rs725; management guides 20% revenue CAGR over FY2027-29E, which Kotak's reverse DCF says CMP already demands.",
+            "source": "Kotak — Kotak Daily: Initiating on Atomberg Technologies, Sona BLW - Strong Outlook, Stretched Valuations, Narayana - Promoter Transition",
+            "received": "08:29",
+            "detail": {
+              "summary": "Kotak sees a strong outlook but a stretched valuation. Its reverse DCF says the non-starter motor business must compound revenue at 20% to justify the current price, which it considers challenging.",
+              "points": [
+                "SELL, FV Rs725, mcap Rs616bn",
+                "20% revenue CAGR guided, FY2027-29E",
+                "Traction motors fastest, >30% CAGR",
+                "Railways mid-teens CAGR",
+                "Margins range-bound"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "IT / AI-tech",
+        "bullets": [
+          {
+            "text": "I-Sec sees Q3FY27 organic growth of -0.1% to 3.5% QoQ cc, and 2–4% near-term EPS downgrades on rupee appreciation.",
+            "source": "I-Sec — Technology: IT Services Preview Q3FY27: Demand status quo; rising short-cycle AI-led deals yet to move growth needle",
+            "received": "06:38",
+            "detail": {
+              "summary": "Demand is unchanged: furloughs, fewer working days and currency weigh on Q3. I-Sec attributes the three-month Nifty IT re-rating largely to FII flows as the AI trade unwinds, not to EPS upgrades.",
+              "points": [
+                "~100bps average cross-currency revenue headwind",
+                "40–70bps QoQ currency headwind to EBIT margin",
+                "Flat-to-slight sequential EBIT margin improvement expected",
+                "FY28E large-cap growth largely 3–4% cc (FY27E 1–3% organic)"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "I-Sec stays cautious on large caps, prefers Mphasis, Coforge, Persistent and TechM, and sees HCLTech leading large caps at 3.8% QoQ cc.",
+            "source": "I-Sec — Technology: IT Services Preview Q3FY27: Demand status quo; rising short-cycle AI-led deals yet to move growth needle",
+            "received": "06:38",
+            "detail": {
+              "summary": "Mid-caps are preferred for strong deal TCV, which gives visibility on organic growth. TechM is the large-cap pick for FY28 outperformance. Rising cyber incidents could divert budgets from new projects to security spend.",
+              "points": [
+                "HCLT 3.5% organic; products up 29% QoQ cc",
+                "Coforge and Persistent 2.7–3% QoQ cc",
+                "TechM: assumes USD1bn+ deal TCV run-rate sustains",
+                "TCS may grow better among large peers from Q4FY27",
+                "One USD500mn+ deal announced so far: Wipro–BP"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "CLSA flags the rupee's 4% quarter-to-date rise as likely forcing INR EPS cuts; Underperform on TCS, Infosys, HCLTech, Wipro and TechM.",
+            "source": "CLSA — IT: FX headwind | Replay: India Data Centers with S&W DC CEO | Deals Brief",
+            "received": "09:11",
+            "detail": {
+              "summary": "CLSA expects a steady but seasonally weak Q3 with stable demand; the problem is currency pressure on margins. Cybersecurity is a medium-term tailwind but too small a revenue exposure to scale immediately.",
+              "points": [
+                "BFSI and Tech likely to hold up",
+                "Manufacturing and Consumer may remain weak",
+                "Persistent Hold; Coforge high-conviction Outperform",
+                "Hexaware Outperform"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Macro & strategy",
+        "bullets": [
+          {
+            "text": "Emkay sets Dec-27 Nifty target at 29,500 (+15%), upgrades Financials to its largest overweight and moves IT to underweight.",
+            "source": "Emkay — India Strategy – 2027 outlook: Optimistic on fundamentals; external risks balanced",
+            "received": "17:12",
+            "detail": {
+              "summary": "Emkay argues a flat 2026 with resilient earnings and reasonable valuations sets up a better 2027. Domestic flows absorb new issuance, while an underweight FPI stance skews risk upward; high US yields are the counter-argument.",
+              "points": [
+                "29,500 target: 19x Dec-28E earnings",
+                "Nifty 18.8x 1YF PER vs 5Y average 19.3x",
+                "FY28E Nifty EPS growth 13% vs FY27E 19%",
+                "Healthcare to neutral; staples underweight",
+                "Large caps to lead 1H; selective SMIDs in 2H"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "I-Sec: CY26's >20% NSE500 winners share earnings growth and consensus upgrades; P/E, P/B, size and RoE did not separate winners from losers.",
+            "source": "I-Sec — [Quantitative Strategy]: Flat CY26 Nifty 500 returns supported by right-tail skewness",
+            "received": "22:07",
+            "detail": {
+              "summary": "I-Sec argues a flattish headline hides wide dispersion, with earnings momentum driving the right tail. Cyclicals and healthcare led, while quality and valuation factors gave no clear signal.",
+              "points": [
+                "127 stocks up >20%; 116 down >20%",
+                "Median return -3%, average +8%, to 18-Dec",
+                "88 of 127 winners started above 20x FY27E P/E",
+                "75 of 127 winners had FY26 RoE below 15%",
+                "Industrials 25%, healthcare 20% of outperformers"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "BNPP flags rural risk: winter sowing down c9% y-y, high food inflation and low reservoirs could weaken consumption against a high post-GST-cut base.",
+            "source": "BNP Paribas — BNPP INDIA QUICK NOTES: INDIA Strategy - Rural Slump | Sales Commentary | MSCI Small Cap | Asia Strategy - Divergent Flows (+4 more in Outlook)",
+            "received": "08:41",
+            "detail": {
+              "summary": "BNPP sees mixed high-frequency data: industry and services hold up, but rural indicators are deteriorating. It expects higher inflation and rates to hit private consumption, with fiscal pressure limiting government spending.",
+              "points": [
+                "Winter sowing down c9% y-y",
+                "Nov-26 steel and PV production growth slowed",
+                "RBI sees inflation above 6% for rest of FY27",
+                "~57bp of hikes pencilled in for 2027"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      }
+    ],
+    "quiet": ["Mining", "EMS", "Other coverage-adjacent"]
+  },
+  "global": {
+    "ai_semis": [
+      {
+        "text": "SOX fell 4.57% to 9,662.63 on 22-Dec, against Nasdaq -1.08% and S&P 500 -0.42%.",
+        "source": "Markets file — US close 22-Dec-2026"
+      },
+      {
+        "text": "US Senate passed S.6088 on 20-Dec, including a DUV immersion ban that BNPP says significantly hits EU semicap, especially ASML's China revenue.",
+        "source": "BNP Paribas — BNPP INDIA QUICK NOTES (Semi-equipment), 22-Dec"
+      },
+      {
+        "text": "BofA data: share of business clients buying AI rose about 7pp year on year in November; AI spend per small/mid business rose over 26% year-to-date.",
+        "source": "Bank of America Institute — Daily Insights: Seven points higher: AI adoption spreads among businesses"
+      }
+    ],
+    "bellwethers": [
+      {"name": "Accenture", "reason": null},
+      {"name": "Cognizant", "reason": null}
+    ]
+  }
+}
