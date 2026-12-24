@@ -1,0 +1,201 @@
+{
+ "date": "2026-12-24",
+ "fetched_at": "2026-12-24T08:11:43",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-23",
+    "close": 7378.44,
+    "prev_date": "2026-12-22",
+    "chg_pct": 0.82,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-23",
+    "close": 25028.96,
+    "prev_date": "2026-12-22",
+    "chg_pct": 1.14,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-23",
+    "close": 50106.46,
+    "prev_date": "2026-12-22",
+    "chg_pct": 0.65,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-23",
+    "close": 9831.26,
+    "prev_date": "2026-12-22",
+    "chg_pct": 1.75,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-23",
+    "close": 140.81,
+    "prev_date": "2026-12-22",
+    "chg_pct": 4.36,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-23",
+    "close": 487.62,
+    "prev_date": "2026-12-22",
+    "chg_pct": 2.52,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-23",
+    "close": 349.85,
+    "prev_date": "2026-12-22",
+    "chg_pct": 0.8,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-23",
+    "close": 399.65,
+    "prev_date": "2026-12-22",
+    "chg_pct": 2.75,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-23",
+    "close": 223.89,
+    "prev_date": "2026-12-22",
+    "chg_pct": 0.06,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-23",
+    "close": 59.72,
+    "prev_date": "2026-12-22",
+    "chg_pct": -0.55,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "Earnings Hold Firm Could Be A Game Changer For Accenture (ACN)",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-23 16:08Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/earnings-hold-firm-could-game-160843861.html"
+   },
+   {
+    "title": "AI in Fashion Market Forecast to Grow from $3.8 Billion (2025) to $32.8 Billion by 2032, Profiling NVIDIA, Accenture, Heuritech & Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-23 14:55Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/ai-fashion-market-forecast-grow-145500985.html"
+   },
+   {
+    "title": "The Open Question Under Accenture's Stock Price",
+    "publisher": "Trefis",
+    "when": "2026-12-22 23:14Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/open-under-accentures-stock-price-231437285.html"
+   },
+   {
+    "title": "System Integration Market Forecast to Grow from $521.1 Billion (2026) to $1.09 Trillion by 2033, Profiling Accenture, IBM, Capgemini & 12 Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-22 15:42Z",
+    "link": "https://finance.yahoo.com/technology/articles/system-integration-market-forecast-grow-154200065.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Cognizant Technology Solutions (CTSH) Detracted Amid AI Transition Scrutiny",
+    "publisher": "Insider Monkey",
+    "when": "2026-12-22 18:10Z",
+    "link": "https://finance.yahoo.com/technology/articles/cognizant-technology-solutions-ctsh-detracted-181026544.html"
+   },
+   {
+    "title": "Cognizant Turns Palo Alto Networks\u2019 Prisma AIRS Into a Playbook for Securing AI Agents",
+    "publisher": "Benzinga",
+    "when": "2026-12-22 12:27Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-turns-palo-alto-networks-122722951.html"
+   },
+   {
+    "title": "Cognizant Integrates Palo Alto Networks Prisma AIRS Into AI Security Services",
+    "publisher": "MT Newswires",
+    "when": "2026-12-22 08:45Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-integrates-palo-alto-networks-084504561.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Taiwan\u2019s Worst December in 26 Years Could Signal Trouble for Nvidia",
+    "publisher": "BeInCrypto",
+    "when": "2026-12-24 00:31Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/taiwan-worst-december-26-years-003133516.html"
+   },
+   {
+    "title": "Altimeter\u2019s Brad Gerstner Scoops Up Nvidia And CoreWeave After Steep Selloff, Says \u2018Too Cheap To Ignore\u2019",
+    "publisher": "Stocktwits",
+    "when": "2026-12-24 00:03Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/altimeter-brad-gerstner-scoops-nvidia-000319079.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Michael Burry Goes Long AVGO After Quick NVDA Exit: Says Broadcom Is \u2018A Natural Winner\u2019 As Nvidia Reign Fades",
+    "publisher": "Stocktwits",
+    "when": "2026-12-23 21:51Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/big-short-investor-michael-burry-215138875.html"
+   },
+   {
+    "title": "Erste Upgrades Broadcom Stock to Buy on a $26 Billion AI Chip Forecast",
+    "publisher": "GuruFocus.com",
+    "when": "2026-12-23 20:22Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/erste-upgrades-broadcom-stock-buy-202253067.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": [
+   {
+    "title": "Mizuho Picks AMD Stock Over Nvidia, but Shares Trade 41% Above GF Value",
+    "publisher": "GuruFocus.com",
+    "when": "2026-12-23 20:03Z",
+    "link": "https://finance.yahoo.com/technology/articles/mizuho-picks-amd-stock-over-200347622.html"
+   }
+  ]
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 25459.0,
+  "chg_pct": -0.25,
+  "stamp": "24-Dec-2026 08:11:38",
+  "expiry": "29-Dec-2026",
+  "volume": 4429,
+  "nifty_close": {
+   "close": 25526.0,
+   "stamp": "23-Dec-2026 15:30"
+  },
+  "gap_pts": -67.0,
+  "gap_pct": -0.26
+ }
+}

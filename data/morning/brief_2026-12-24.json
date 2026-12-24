@@ -1,0 +1,152 @@
+{
+ "date": "2026-12-24",
+ "generated_at": "2026-12-24T08:10:00+05:30",
+ "mail": {
+  "window": "24h to 07:50 IST",
+  "n_scanned": 34,
+  "sectors": [
+   {"sector": "Non-ferrous", "bullets": [
+    {"text": "VAML's Rs34b tender buyback at Rs425 is a 24% premium, record date 29 Dec; CLSA keeps Outperform, Rs525 target, estimates unchanged.",
+     "source": "CLSA - VAML Buyback | WAU Trends | Replay: Jim Chanos | Deals Brief",
+     "received": "10:24",
+     "detail": {"summary": "CLSA sees the buyback as modestly EPS accretive but of limited consequence for valuation, because the cash outgo raises net debt and almost offsets the lower share count.",
+      "points": ["2.05% of equity bought back through tender offer", "1.3% / 1.4% EPS accretion in FY28 / FY29", "Implied value Rs527 versus Rs525 before", "Net debt Rs321b versus Rs287b"],
+      "read": "body"}},
+    {"text": "LME 3M zinc rose 0.85% to $3,564.50/t on Tuesday, while aluminium fell 0.59% to $2,680.50 and copper 0.49% to $11,943.",
+     "source": "Emkay - Daily Commodity Market Report: Gold slips for third session on energy-led inflation and 5% yields; crude steadies near $84",
+     "received": "09:58",
+     "detail": {"summary": "The base metals complex closed mostly lower with zinc the lone gainer. Emkay notes a falling rupee could cushion domestic MCX prices against international declines, while raising import costs for Indian consumers.",
+      "points": ["Nickel -0.63% to $14,901/t, lead -0.24% to $1,872.50/t", "MCX aluminium December -0.81% to Rs292.30/kg", "MCX zinc -0.13% to Rs355.10/kg", "Rs92.79 per US dollar, down 39 paise"],
+      "read": "body"}},
+    {"text": "Global primary aluminium output fell 1% y-o-y in Jan-Nov 2026 on Gulf and African supply disruptions, per BigMint.",
+     "source": "Kotak - Basic materials - daily news and prices",
+     "received": "08:42"}
+   ]},
+   {"sector": "Steel", "bullets": [
+    {"text": "Kotak cuts Jindal Steel FV to Rs1,285 from Rs1,320, keeps BUY; FY28-29 EBITDA trimmed ~2-2.5% on lower volumes.",
+     "source": "Kotak - [Kotak] Jindal Steel (CMP: Rs1,094, FV: Rs1,285, BUY): Set to harvest growth amid cyclical tailwinds",
+     "received": "20:15",
+     "detail": {"summary": "The BUY rests on earnings harvest as capex nears completion: ~6 mtpa commissioned, plus cost projects (slurry pipeline, Utkal B1 coal, pellet plant). Softer iron ore and coking coal should widen 4Q margins.",
+      "points": ["2HFY27E EBITDA ~Rs14,000/t vs Rs11,216/t in 1HFY27", "FY27/28/29E EBITDA Rs12,814/13,578/14,617 per tonne", "Volume/EBITDA CAGR ~16%/29% over FY26-29E", "7.5x EV/EBITDA on Sep-28E; trades 5.9x FY29E"],
+      "read": "body"}},
+    {"text": "Primary rebar is down 7.1% in a month; Kotak sees domestic HRC still 5-6% above import parity, implying a marginal further correction.",
+     "source": "Kotak - [Kotak] Jindal Steel (CMP: Rs1,094, FV: Rs1,285, BUY): Set to harvest growth amid cyclical tailwinds",
+     "received": "20:15",
+     "detail": {"summary": "Despite recent softness, 3QFY27 steel prices remain well above 2Q. The rebar fall unwinds an unusually high premium over secondary rebar, while weak Chinese demand should keep raw material costs under pressure.",
+      "points": ["3QFY27 blended steel prices +11.9% QoQ", "Long +17%, flat +6.7% QoQ", "Rebar premium to secondary: 25% normalised to 10-11%", "HRC ~5-6% above import parity at spot"],
+      "read": "body"}}
+   ]},
+   {"sector": "Cement", "bullets": [
+    {"text": "Kotak retains JSW Cement BUY, FV Rs140, on unchanged earnings after meeting management; north ramp-up and brownfield capacity support the pan-India path.",
+     "source": "Kotak - Kotak Daily: JSW Cement - Well Placed; FirstCry - Margin Recovery in Near Term; Jubilant Ingrevia",
+     "received": "08:27",
+     "detail": {"summary": "The case rests on regional diversification: a ramping Rajasthan plant opens the north and brownfield projects add capacity. More renewable power should support margins while costs are higher and price hikes muted.",
+      "points": ["US$72 EV/ton (ex-CWIP), called reasonable", "Clinker-backed project visibility likely within 12-18 months", "Pan-India player expected over next 3-5 years", "Higher costs, muted price hikes; RE power aids margins"],
+      "read": "body"}}
+   ]},
+   {"sector": "Mining", "bullets": [
+    {"text": "Lloyds Metals has signed a term sheet to revive the Panguna copper-gold mine, per a mining.com headline carried by Kotak.",
+     "source": "Kotak - Basic materials - daily news and prices",
+     "received": "08:42"},
+    {"text": "LME 3M copper closed Tuesday at $11,943/t, down 0.49%, a small negative price mark for Hindustan Copper.",
+     "source": "Emkay - Daily Commodity Market Report: Gold slips for third session on energy-led inflation and 5% yields; crude steadies near $84",
+     "received": "09:58"}
+   ]},
+   {"sector": "Power", "bullets": [
+    {"text": "December peak demand is 253GW, up 4.4% YoY; coal generation is up 6.4% in December and 11.9% YTD, to 21-Dec.",
+     "source": "Nuvama - Weekly Power Demand",
+     "received": "09:38"},
+    {"text": "Adani Group signs a 25-year power deal with West Bengal and commits Rs50,000 crore of investment (news headline).",
+     "source": "Kotak - [Kotak] Infra Daily Wrap: Four projects approved under Rs375 bn coal gasification scheme; L&T to buy out Mitsubishi partners",
+     "received": "09:15"}
+   ]},
+   {"sector": "Capital goods & defence", "bullets": [
+    {"text": "L&T to buy out Mitsubishi partners in two power equipment JVs for Rs661.5 crore.",
+     "source": "Kotak - [Kotak] Infra Daily Wrap: Four projects approved under Rs375 bn coal gasification scheme; L&T to buy out Mitsubishi partners",
+     "received": "09:15"},
+    {"text": "ABB India wins a Rs271 crore order to equip 153 Indian Railways electric locomotives.",
+     "source": "Kotak - [Kotak] Infra Daily Wrap: Four projects approved under Rs375 bn coal gasification scheme; L&T to buy out Mitsubishi partners",
+     "received": "09:15"}
+   ]},
+   {"sector": "Oil & gas", "bullets": [
+    {"text": "Avendus upgrades IOC to BUY from ADD and prefers it over HPCL and BPCL (both ADD): 0.9x forward P/B against a 1.1x average.",
+     "source": "Avendus Spark - Oil & Gas Sector Update | Recent Reports: Avendus IE Sales",
+     "received": "09:09",
+     "detail": {"summary": "IOC's case rests on valuation and refining growth, backed by better-than-expected 1HFY27 profitability. Higher FY27 losses constrain HPCL's relative upside, and elevated medium-term capex constrains BPCL's.",
+      "points": ["0.9x one-year forward P/B vs 1.1x historical average", "~20% refining volume expansion beginning this year", "HPCL ADD: higher FY27 losses", "BPCL ADD: elevated medium-term capex"],
+      "read": "body"}},
+    {"text": "Avendus cuts ONGC to ADD from BUY on weaker-than-expected production growth from key projects; Oil India (BUY) stays its preferred upstream name.",
+     "source": "Avendus Spark - Oil & Gas Sector Update | Recent Reports: Avendus IE Sales",
+     "received": "09:09",
+     "detail": {"summary": "Upstream selection now depends on volume growth rather than crude realisations. Current prices appear to discount low enough crude to limit downside, and Oil India has the Numaligarh Refinery expansion as its volume driver.",
+      "points": ["~US$70/bbl crude discounted in ONGC's price", "~US$60/bbl discounted in Oil India's price", "Numaligarh 3MMT to 9MMT", "Commissioning targeted to start Mar-27"],
+      "read": "body"}},
+    {"text": "Avendus sees CY27 Brent at US$70-75, diesel cracks already down to ~US$20 from ~US$36, and spot LNG below US$15 from ~US$23.",
+     "source": "Avendus Spark - Oil & Gas Sector Update | Recent Reports: Avendus IE Sales (+1 more in Outlook)",
+     "received": "09:09",
+     "detail": {"summary": "Supply normalisation rests on alternative oil routes, more tankers and new LNG capacity, which shifts the earnings opportunity towards OMCs and city gas. A prolonged or escalating West Asia conflict is the main risk.",
+      "points": ["GRMs assumed at US$8-10/bbl", "~60% of pre-war Hormuz volumes could be de-risked", "50MMT/90MMT LNG capacity additions expected CY27/28", "~5mbd global refining capacity still offline"],
+      "read": "body"}}
+   ]},
+   {"sector": "Auto ancs", "bullets": [
+    {"text": "Maruti estimates up to 35,000 units of lost production from a supplier fire, a direct volume hit for its component suppliers.",
+     "source": "Kotak - Kotak Auto News: Maruti Suzuki estimates production loss of up to 35k units due to supplier fire",
+     "received": "08:52"},
+    {"text": "VW faces January strikes and Stellantis is extending French factory shutdowns, a risk for Europe-exposed suppliers such as Motherson.",
+     "source": "Kotak - Kotak Auto News: Maruti Suzuki estimates production loss of up to 35k units due to supplier fire",
+     "received": "08:52"}
+   ]},
+   {"sector": "IT / AI-tech", "bullets": [
+    {"text": "I-Sec Q3FY27 preview: IT organic growth -0.1% to 3.5% QoQ cc; rupee appreciation cuts margins 40-70bps, driving 2-4% near-term EPS downgrades.",
+     "source": "ICICI Securities - Morning Note 23rd December'26",
+     "received": "09:13",
+     "detail": {"summary": "Demand is unchanged, resting on cost takeout and vendor consolidation, and short-cycle AI-led deals have yet to move growth. Furloughs and cross-currency weigh on the quarter, and rising cyber incidents could divert client budgets to security.",
+      "points": ["~100bps cross-currency headwind, plus furloughs", "40-70bps QoQ margin pressure from INR appreciation", "Security <5% of Indian IT revenue vs ~15% at Accenture", "Watch CY27 budgets, AI renewal pricing, security spend"],
+      "read": "body"}},
+    {"text": "I-Sec stays cautious, particularly on large-cap IT, and prefers Mphasis, Coforge, TechM and Persistent into Q3FY27.",
+     "source": "ICICI Securities - Morning Note 23rd December'26",
+     "received": "09:13",
+     "detail": {"summary": "The preference rests on demand staying status quo, with AI-led deals still too short-cycle to lift growth and security spend a risk to IT budgets, where Indian vendors have little revenue exposure.",
+      "points": ["Preferred: Mphasis, Coforge, TechM, Persistent", "Caution is sharpest on large caps", "Analyst: Ruchi Mukhija"],
+      "read": "body"}}
+   ]},
+   {"sector": "Macro & strategy", "bullets": [
+    {"text": "DMFs sold US$0.7bn in November, first time since April 2023; CLSA flags big unwinds in NTPC and Hindalco, cement positioning at three-year lows.",
+     "source": "CLSA - India strategy (PortfolioPulse): Cues from DMF portfolio shifts",
+     "received": "07:50",
+     "detail": {"summary": "Selling was profit booking after a sharp rally as inflows dropped. Buying power still shrank, with total dry powder at a record low. Money moved toward private banks and staples.",
+      "points": ["US$0.7bn sold in November vs US$4.4bn bought October", "6.8% of AUM total dry powder, down from 7%", "147bps private bank overweight, a three-year high", "Cement, chemicals, NBFCs, PSU bank positioning at three-year lows", "Hindalco, JSW Steel among under-owned stocks CLSA likes"],
+      "read": "body"}},
+    {"text": "BNPP expects MSCI Small Cap to delete Uno Minda (US$58m, 5.3 days) and add Cochin Shipyard (US$21m); announcement 10 February, effective 26 February.",
+     "source": "BNPP - INDIA QUICK NOTES: LAST one for 2026 | MSCI FEB 2027 Small cap rebal",
+     "received": "09:06",
+     "detail": {"summary": "These are BNPP's forecasts for the February 2027 review, ahead of MSCI's announcement. The same note argues China has little fiscal room left to add stimulus in 2027.",
+      "points": ["US$48m Motilal Oswal deletion, 2.5 days to trade", "US$23m Zetwerk and US$20m United Breweries additions", "0.1% China net fiscal impulse to growth expected in 2027", "US ownership of Asian equities at ten-year high, concentrated NE Asia"],
+      "read": "body"}},
+    {"text": "Ambit sees 8th Pay Commission arrears driving Rs2.5trn of extra FY28 payouts, adding 40-65bps to GDP growth.",
+     "source": "Ambit - The Fortnightly Edit - From 8th Pay Windfalls to Accounting Pitfalls (+2 more in Outlook)",
+     "received": "18:43",
+     "detail": {"summary": "Ambit lowers the expected pay hike but argues accumulated arrears still make a large FY28 payout. With most beneficiaries pensioners, it expects savings to benefit as much as consumption.",
+      "points": ["20% effective hike estimate, cut from 34%", "60% of beneficiaries are pensioners", "Fed 4-4.25%, median projects another 50bps tightening in 2027", "Rs2trn+ FII secondary selling vs Rs842bn primary buying"],
+      "read": "body"}}
+   ]},
+   {"sector": "Other coverage-adjacent", "bullets": [
+    {"text": "Daikin targets India as a $4 billion export hub by 2030; watch for component-sourcing read-across to Amber and EMS.",
+     "source": "Kotak - [Kotak] Consumer News Wrap: December 23, 2026",
+     "received": "09:16"}
+   ]}
+  ],
+  "quiet": ["EMS"]
+ },
+ "global": {
+  "ai_semis": [
+   {"text": "SOX closed +1.75% on 23-Dec with Nvidia +4.36%, Broadcom +2.75% and AMD +2.52%.", "source": "morning_markets.py - Yahoo closes, 2026-12-23"},
+   {"text": "Erste upgraded Broadcom to Buy on a $26 billion AI chip forecast.", "source": "GuruFocus.com headline"},
+   {"text": "GS China desk: clients are cautious or cautiously optimistic on 2027 AI investment, still preferring applications, including embodied AI, over hardware.", "source": "Goldman Sachs - China Front Row: AI adoption"}
+  ],
+  "bellwethers": [
+   {"name": "Accenture", "reason": null},
+   {"name": "Cognizant", "reason": null}
+  ]
+ }
+}
