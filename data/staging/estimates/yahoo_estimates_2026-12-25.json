@@ -1,0 +1,690 @@
+{
+  "captured": "2026-12-25",
+  "source": "yahoo quoteSummary earningsTrend",
+  "entities": {
+    "dixon": {
+      "symbol": "DIXON.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 167.09892,
+          "lags": {
+            "7daysAgo": 168.76341,
+            "30daysAgo": 168.76341,
+            "60daysAgo": 176.10889,
+            "90daysAgo": 183.07828
+          },
+          "n_analysts": 26,
+          "up_30d": 0,
+          "down_30d": 1,
+          "growth": -0.3796
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 272.3602,
+          "lags": {
+            "7daysAgo": 273.92572,
+            "30daysAgo": 273.92572,
+            "60daysAgo": 277.83887,
+            "90daysAgo": 281.26196
+          },
+          "n_analysts": 27,
+          "up_30d": 9,
+          "down_30d": 14,
+          "growth": 0.62990004
+        }
+      ],
+      "trailing_eps": 286.5
+    },
+    "amber": {
+      "symbol": "AMBER.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 84.70975,
+          "lags": {
+            "7daysAgo": 84.56192,
+            "30daysAgo": 101.74631,
+            "60daysAgo": 102.93322,
+            "90daysAgo": 103.96454
+          },
+          "n_analysts": 23,
+          "up_30d": 0,
+          "down_30d": 17,
+          "growth": 0.4483
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 172.13786,
+          "lags": {
+            "7daysAgo": 172.16988,
+            "30daysAgo": 185.8746,
+            "60daysAgo": 188.16699,
+            "90daysAgo": 190.02956
+          },
+          "n_analysts": 25,
+          "up_30d": 1,
+          "down_30d": 16,
+          "growth": 1.0321
+        }
+      ],
+      "trailing_eps": 13.72
+    },
+    "kaynes": {
+      "symbol": "KAYNES.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 43.34273,
+          "lags": {
+            "7daysAgo": 43.80995,
+            "30daysAgo": 44.64385,
+            "60daysAgo": 57.50035,
+            "90daysAgo": 59.47824
+          },
+          "n_analysts": 18,
+          "up_30d": 0,
+          "down_30d": 13,
+          "growth": -0.20799999
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 71.43774,
+          "lags": {
+            "7daysAgo": 71.79963,
+            "30daysAgo": 72.31309,
+            "60daysAgo": 87.45143,
+            "90daysAgo": 89.88803
+          },
+          "n_analysts": 21,
+          "up_30d": 0,
+          "down_30d": 13,
+          "growth": 0.6482
+        }
+      ],
+      "trailing_eps": 38.75
+    },
+    "pg_electroplast": {
+      "symbol": "PGEL.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 10.14444,
+          "lags": {
+            "7daysAgo": 10.5,
+            "30daysAgo": 10.58571,
+            "60daysAgo": 10.58571,
+            "90daysAgo": 11.21429
+          },
+          "n_analysts": 9,
+          "up_30d": 1,
+          "down_30d": 3,
+          "growth": 0.4875
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 16.12222,
+          "lags": {
+            "7daysAgo": 16.41111,
+            "30daysAgo": 16.48889,
+            "60daysAgo": 16.56,
+            "90daysAgo": 16.54444
+          },
+          "n_analysts": 9,
+          "up_30d": 2,
+          "down_30d": 4,
+          "growth": 0.5893
+        }
+      ],
+      "trailing_eps": 7.53
+    },
+    "syrma_sgs": {
+      "symbol": "SYRMA.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 23.11044,
+          "lags": {
+            "7daysAgo": 23.11044,
+            "30daysAgo": 23.09808,
+            "60daysAgo": 22.91985,
+            "90daysAgo": 22.51704
+          },
+          "n_analysts": 22,
+          "up_30d": 10,
+          "down_30d": 9,
+          "growth": 0.3508
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 33.03362,
+          "lags": {
+            "7daysAgo": 33.03362,
+            "30daysAgo": 33.03287,
+            "60daysAgo": 32.20568,
+            "90daysAgo": 31.11071
+          },
+          "n_analysts": 23,
+          "up_30d": 12,
+          "down_30d": 7,
+          "growth": 0.4294
+        }
+      ],
+      "trailing_eps": 21.88
+    },
+    "avalon": {
+      "symbol": "AVALON.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 25.74521,
+          "lags": {
+            "7daysAgo": 25.72155,
+            "30daysAgo": 25.72913,
+            "60daysAgo": 26.01814,
+            "90daysAgo": 26.01598
+          },
+          "n_analysts": 16,
+          "up_30d": 6,
+          "down_30d": 6,
+          "growth": 0.527
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 37.06656,
+          "lags": {
+            "7daysAgo": 36.81753,
+            "30daysAgo": 36.93228,
+            "60daysAgo": 36.64159,
+            "90daysAgo": 36.57361
+          },
+          "n_analysts": 18,
+          "up_30d": 6,
+          "down_30d": 7,
+          "growth": 0.4397
+        }
+      ],
+      "trailing_eps": 22.14
+    },
+    "ltimindtree": {
+      "symbol": "LTM.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 200.361,
+          "lags": {
+            "7daysAgo": 200.49416,
+            "30daysAgo": 200.63068,
+            "60daysAgo": 201.11127,
+            "90daysAgo": 206.62381
+          },
+          "n_analysts": 36,
+          "up_30d": 0,
+          "down_30d": 3,
+          "growth": 0.099700004
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 228.99532,
+          "lags": {
+            "7daysAgo": 229.32864,
+            "30daysAgo": 229.67523,
+            "60daysAgo": 230.13324,
+            "90daysAgo": 230.15277
+          },
+          "n_analysts": 36,
+          "up_30d": 1,
+          "down_30d": 2,
+          "growth": 0.1429
+        }
+      ],
+      "trailing_eps": 176.17
+    },
+    "infosys": {
+      "symbol": "INFY.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 76.25255,
+          "lags": {
+            "7daysAgo": 76.31471,
+            "30daysAgo": 76.38976,
+            "60daysAgo": 76.30226,
+            "90daysAgo": 76.54183
+          },
+          "n_analysts": 37,
+          "up_30d": 0,
+          "down_30d": 3,
+          "growth": 0.033800002
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 79.66196,
+          "lags": {
+            "7daysAgo": 79.74305,
+            "30daysAgo": 79.92695,
+            "60daysAgo": 79.95714,
+            "90daysAgo": 80.10768
+          },
+          "n_analysts": 37,
+          "up_30d": 0,
+          "down_30d": 3,
+          "growth": 0.044699997
+        }
+      ],
+      "trailing_eps": 75.1
+    },
+    "tcs": {
+      "symbol": "TCS.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 153.71573,
+          "lags": {
+            "7daysAgo": 153.93002,
+            "30daysAgo": 154.02156,
+            "60daysAgo": 154.09596,
+            "90daysAgo": 155.14996
+          },
+          "n_analysts": 35,
+          "up_30d": 0,
+          "down_30d": 1,
+          "growth": 0.056799997
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 160.42686,
+          "lags": {
+            "7daysAgo": 160.58902,
+            "30daysAgo": 160.73732,
+            "60daysAgo": 161.13028,
+            "90daysAgo": 162.63332
+          },
+          "n_analysts": 37,
+          "up_30d": 0,
+          "down_30d": 1,
+          "growth": 0.0437
+        }
+      ],
+      "trailing_eps": 142.66
+    },
+    "hcl_tech": {
+      "symbol": "HCLTECH.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 73.96205,
+          "lags": {
+            "7daysAgo": 74.02705,
+            "30daysAgo": 74.13126,
+            "60daysAgo": 74.14226,
+            "90daysAgo": 72.66952
+          },
+          "n_analysts": 40,
+          "up_30d": 1,
+          "down_30d": 3,
+          "growth": 0.1554
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 80.31333,
+          "lags": {
+            "7daysAgo": 79.46028,
+            "30daysAgo": 78.81195,
+            "60daysAgo": 78.67812,
+            "90daysAgo": 78.54987
+          },
+          "n_analysts": 40,
+          "up_30d": 0,
+          "down_30d": 3,
+          "growth": 0.083000004
+        }
+      ],
+      "trailing_eps": 67.59
+    },
+    "wipro": {
+      "symbol": "WIPRO.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 13.18464,
+          "lags": {
+            "7daysAgo": 13.20184,
+            "30daysAgo": 13.24693,
+            "60daysAgo": 13.24693,
+            "90daysAgo": 13.32088
+          },
+          "n_analysts": 35,
+          "up_30d": 0,
+          "down_30d": 2,
+          "growth": 0.03
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 13.79128,
+          "lags": {
+            "7daysAgo": 13.80817,
+            "30daysAgo": 13.86556,
+            "60daysAgo": 13.90636,
+            "90daysAgo": 13.91133
+          },
+          "n_analysts": 36,
+          "up_30d": 0,
+          "down_30d": 2,
+          "growth": 0.046
+        }
+      ],
+      "trailing_eps": 12.73
+    },
+    "tech_mahindra": {
+      "symbol": "TECHM.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 38.02522,
+          "lags": {
+            "7daysAgo": 38.0739,
+            "30daysAgo": 38.18727,
+            "60daysAgo": 38.19613,
+            "90daysAgo": 38.7856
+          },
+          "n_analysts": 38,
+          "up_30d": 3,
+          "down_30d": 3,
+          "growth": 0.3475
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 45.74842,
+          "lags": {
+            "7daysAgo": 45.82923,
+            "30daysAgo": 44.7536,
+            "60daysAgo": 44.75366,
+            "90daysAgo": 43.63812
+          },
+          "n_analysts": 38,
+          "up_30d": 3,
+          "down_30d": 4,
+          "growth": 0.2031
+        }
+      ],
+      "trailing_eps": 31.11
+    },
+    "persistent": {
+      "symbol": "PERSISTENT.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 137.6978,
+          "lags": {
+            "7daysAgo": 138.51967,
+            "30daysAgo": 139.05856,
+            "60daysAgo": 140.19177,
+            "90daysAgo": 144.36755
+          },
+          "n_analysts": 32,
+          "up_30d": 0,
+          "down_30d": 3,
+          "growth": 0.1171
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 174.78789,
+          "lags": {
+            "7daysAgo": 175.74817,
+            "30daysAgo": 176.59933,
+            "60daysAgo": 177.5129,
+            "90daysAgo": 176.89774
+          },
+          "n_analysts": 29,
+          "up_30d": 1,
+          "down_30d": 2,
+          "growth": 0.2694
+        }
+      ],
+      "trailing_eps": 114.32
+    },
+    "coforge": {
+      "symbol": "COFORGE.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 59.35961,
+          "lags": {
+            "7daysAgo": 59.408,
+            "30daysAgo": 59.54795,
+            "60daysAgo": 59.41155,
+            "90daysAgo": 58.6492
+          },
+          "n_analysts": 31,
+          "up_30d": 0,
+          "down_30d": 2,
+          "growth": 0.2167
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 75.13913,
+          "lags": {
+            "7daysAgo": 75.11223,
+            "30daysAgo": 75.15349,
+            "60daysAgo": 72.43947,
+            "90daysAgo": 71.32654
+          },
+          "n_analysts": 33,
+          "up_30d": 1,
+          "down_30d": 1,
+          "growth": 0.2658
+        }
+      ],
+      "trailing_eps": 50.97
+    },
+    "mphasis": {
+      "symbol": "MPHASIS.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 113.88322,
+          "lags": {
+            "7daysAgo": 114.0118,
+            "30daysAgo": 114.1513,
+            "60daysAgo": 112.65638,
+            "90daysAgo": 112.80814
+          },
+          "n_analysts": 35,
+          "up_30d": 28,
+          "down_30d": 4,
+          "growth": 0.1505
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 128.4254,
+          "lags": {
+            "7daysAgo": 128.56706,
+            "30daysAgo": 128.81212,
+            "60daysAgo": 126.89371,
+            "90daysAgo": 126.87938
+          },
+          "n_analysts": 36,
+          "up_30d": 27,
+          "down_30d": 5,
+          "growth": 0.1277
+        }
+      ],
+      "trailing_eps": 104.76
+    },
+    "kpit": {
+      "symbol": "KPITTECH.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 20.55221,
+          "lags": {
+            "7daysAgo": 20.62279,
+            "30daysAgo": 20.79997,
+            "60daysAgo": 22.10749,
+            "90daysAgo": 23.20801
+          },
+          "n_analysts": 17,
+          "up_30d": 5,
+          "down_30d": 9,
+          "growth": -0.1737
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 29.1383,
+          "lags": {
+            "7daysAgo": 29.20496,
+            "30daysAgo": 29.46023,
+            "60daysAgo": 31.0323,
+            "90daysAgo": 31.64858
+          },
+          "n_analysts": 18,
+          "up_30d": 4,
+          "down_30d": 11,
+          "growth": 0.41779998
+        }
+      ],
+      "trailing_eps": 19.5
+    },
+    "tata_elxsi": {
+      "symbol": "TATAELXSI.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 118.98406,
+          "lags": {
+            "7daysAgo": 119.3912,
+            "30daysAgo": 119.2412,
+            "60daysAgo": 119.75846,
+            "90daysAgo": 120.74295
+          },
+          "n_analysts": 14,
+          "up_30d": 1,
+          "down_30d": 0,
+          "growth": 0.056799997
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 141.34177,
+          "lags": {
+            "7daysAgo": 141.78462,
+            "30daysAgo": 141.73462,
+            "60daysAgo": 142.68564,
+            "90daysAgo": 143.76416
+          },
+          "n_analysts": 14,
+          "up_30d": 0,
+          "down_30d": 1,
+          "growth": 0.1879
+        }
+      ],
+      "trailing_eps": 107.57
+    },
+    "ofss": {
+      "symbol": "OFSS.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 445.2,
+          "lags": {
+            "7daysAgo": 436.2,
+            "30daysAgo": 437.1,
+            "60daysAgo": 437.1,
+            "90daysAgo": 437.1
+          },
+          "n_analysts": 2,
+          "up_30d": 1,
+          "down_30d": 1,
+          "growth": 0.4736
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 464.35,
+          "lags": {
+            "7daysAgo": 453.4,
+            "30daysAgo": 453.35,
+            "60daysAgo": 453.35,
+            "90daysAgo": 453.35
+          },
+          "n_analysts": 2,
+          "up_30d": 1,
+          "down_30d": 1,
+          "growth": 0.043
+        }
+      ],
+      "trailing_eps": 408.34
+    },
+    "ltts": {
+      "symbol": "LTTS.NS",
+      "trend": [
+        {
+          "period": "0y",
+          "end_date": "2027-03-31",
+          "eps": 145.51414,
+          "lags": {
+            "7daysAgo": 145.60448,
+            "30daysAgo": 145.26212,
+            "60daysAgo": 145.25258,
+            "90daysAgo": 141.85123
+          },
+          "n_analysts": 31,
+          "up_30d": 1,
+          "down_30d": 2,
+          "growth": 0.2053
+        },
+        {
+          "period": "+1y",
+          "end_date": "2028-03-31",
+          "eps": 164.78046,
+          "lags": {
+            "7daysAgo": 164.91916,
+            "30daysAgo": 165.18977,
+            "60daysAgo": 165.25722,
+            "90daysAgo": 162.52496
+          },
+          "n_analysts": 31,
+          "up_30d": 0,
+          "down_30d": 4,
+          "growth": 0.13239999
+        }
+      ],
+      "trailing_eps": 127.49
+    }
+  }
+}

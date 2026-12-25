@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T08:20:00+05:30",
+  "mail": {
+    "window": "24h to 08:07 IST",
+    "n_scanned": 38,
+    "sectors": [
+      {"sector": "Non-ferrous", "bullets": [
+        {"text": "LME aluminium fell 2.16% to $2,622.50/t on 23-Dec while zinc gained 0.77% to $3,592/t.",
+         "source": "Emkay - Daily Commodity Market Report: Gold and silver inch up on dip-buying; crude and natural gas fall on easing tensions and mild weather",
+         "received": "10:14",
+         "detail": {"summary": "Base metals were mixed, with zinc and lead outperforming and aluminium weakest. Emkay flags hotter US core PCE, strong GDP and a firm dollar, which raise January rate-hike odds and pressure dollar-priced commodities.",
+                    "points": ["Copper $11,899.50/t, then recovering toward $12,000", "Lead +0.45% to $1,881/t; nickel -0.81%", "MCX aluminium -1.45%, zinc +0.27%", "US core PCE 3.4% vs 3.3% prior"],
+                    "read": "body"}}
+      ]},
+      {"sector": "Steel", "bullets": [
+        {"text": "Kotak cuts Jindal Steel FV to Rs1,285 from Rs1,320, keeps BUY, trimming FY28/29 EBITDA ~2.4% on lower volumes.",
+         "source": "Kotak - Kotak Daily: Jindal Steel - Well Positioned",
+         "received": "08:31",
+         "detail": {"summary": "Kotak argues Jindal is moving from investment to earnings harvest as major expansions near completion. Improving 2HFY27 spreads, volume ramp-up, backward integration and operating leverage outweigh the lower volume assumption.",
+                    "points": ["~16% volume, ~29% EBITDA CAGR, FY2026-29E", "FV on Sep-2028E at unchanged 7.5x EV/EBITDA", "5.9x FY2029E EV/EBITDA called attractive"],
+                    "read": "body"}},
+        {"text": "Nuvama sees Jindal Steel Q3FY27 EBITDA/t up Rs2,000-2,500 QoQ, below its earlier Rs3,000-plus, and FY27 volumes missing guidance; REDUCE, TP Rs992.",
+         "source": "Nuvama - Nuvama Daily: Actionables: IC Reports: Adani Power; Paras Healthcare | Co Update: JINDALST",
+         "received": "09:02",
+         "detail": {"summary": "Higher steel prices and volumes lift Q3, partly offset by raw material costs. Nuvama stays cautious because cost savings arrive late and growth dries up after ramp-up, with the next expansion contributing only much later.",
+                    "points": ["FY27 sales below 10.5-11mt guidance low end", "Slurry pipeline, thermal coal savings visible FY28 onwards", "Ongoing capex completes by Q1FY28", "Next phase announcement likely Q4FY27, benefits FY31E", "7.6x FY28E EV/EBITDA; TP at 7x FY28E/29E average"],
+                    "read": "body"}},
+        {"text": "Morgan Stanley says India steel spreads are peaking: HRC Rs62.8k/t sits ~9% above import parity including safeguard duty, limiting further upside.",
+         "source": "Morgan Stanley - PULSE: India Materials: India Steel Tracker (+1 more in Outlook)",
+         "received": "11:14",
+         "detail": {"summary": "Supply should improve as plants return from seasonal shutdowns and new capacity ramps, allowing restocking. With little room for spreads to expand, Morgan Stanley expects stocks to differentiate on volume growth. Industry view In-Line.",
+                    "points": ["HRC Rs62.8k/t stable WoW, +9% since end-July", "Secondary rebar Rs50.1k/t, +15% since end-July", "Australian HCC $260/t, +1% WoW", "China CFR iron ore ~$86/t, -2% WoW", "Domestic spreads -1% WoW"],
+                    "read": "body"}}
+      ]},
+      {"sector": "Cement", "bullets": [
+        {"text": "December pan-India cement price fell Rs3 to Rs366/bag, a second monthly drop, led by North (-Rs6), East (-Rs5) and South (-Rs4).",
+         "source": "Elara - Cement - Weak demand keeps prices subdued - Monthly Update",
+         "received": "15:21",
+         "detail": {"summary": "Demand has not recovered after the festival season, and non-trade discounting is aggressive. Companies may try January hikes, but Elara sees absorption only in the second half, so profitability recovery stays modest.",
+                    "points": ["West +Rs2, Central -Rs1 month on month", "Q3FY27 pan-India price +4% QoQ, +10% YoY", "East +6%, Central +4%, South +3% QoQ", "January hike attempts of Rs5-10/bag possible"],
+                    "read": "body"}},
+        {"text": "Fuel stays a headwind: US petcoke is up ~19% and South African coal ~15% QoQ, despite petcoke easing ~11% from its October peak.",
+         "source": "Elara - Cement - Weak demand keeps prices subdued - Monthly Update",
+         "received": "15:21",
+         "detail": {"summary": "Higher fuel costs reach the P&L with a lag while demand limits pricing. Elara therefore expects only a modest recovery in profitability.",
+                    "points": ["Petcoke ~11% below October peak", "US petcoke ~19% higher QoQ", "South African coal ~15% higher QoQ", "International thermal coal remains firm"],
+                    "read": "body"}},
+        {"text": "Dalmia to invest Rs576 crore in a manufacturing plant in Bihar, per a BigMint headline carried by Kotak.",
+         "source": "Kotak - Basic materials - daily news and prices",
+         "received": "08:34"}
+      ]},
+      {"sector": "EMS", "bullets": [
+        {"text": "Cyient DLM profit warning cuts FY27 margin guide to 7.5-8% from 9-10%; JPM cuts FY27-28 EPS 18-28%, stays UW, PT Rs530.",
+         "source": "JPM - Cyient DLM: Profit warning drives 18-28% EPS cuts over FY27/28; remain UW",
+         "received": "21:09",
+         "detail": {"summary": "JPM views the raw-material shortage as company-specific, since Syrma and Avalon report improving supply. Cyient DLM's heavier aerospace and defence exposure may explain the divergence.",
+                    "points": ["FY27 revenue growth guide 20-25%, from 25-30%", "Implied 2H margin 6% versus 9.6% in 1H", "A&D 53% of revenue; Avalon 8-10%, Kaynes 3%", "Second margin guidance cut in three months", "Raw material issue expected to take couple of quarters"],
+                    "read": "body"}},
+        {"text": "JPM plant visits: Syrma on track for >41% FY27 and ~20% FY28 export growth; Avalon reiterates 30% FY27 revenue growth.",
+         "source": "JPM - India EMS: Demand>supply, automation increasing: Takeaways from Chennai plant visits",
+         "received": "12:05",
+         "detail": {"summary": "Demand, especially export demand, is strong and supply is the constraint. Supply is improving, with customers being asked for longer-duration orders, while rising automation helps offset higher minimum wages.",
+                    "points": ["Syrma plants run ~70% utilisation on average", "SMT automation: Syrma 100%, Avalon 80%", "Syrma monthly attrition 5-10%", "Functional testing success rate 99.5% at both"],
+                    "read": "body"}}
+      ]},
+      {"sector": "Power", "bullets": [
+        {"text": "Nuvama initiates Adani Power at BUY, TP Rs220: 23.7GW pipeline 62% contracted, capacity 18.2GW in FY26 to 42GW by FY33E.",
+         "source": "Nuvama - Nuvama Daily: Actionables: IC Reports: Adani Power; Paras Healthcare | Co Update: JINDALST",
+         "received": "09:02",
+         "detail": {"summary": "Thermal meets evening demand once solar fades. Cheap distressed acquisitions and low-capex brownfield expansion give a low-cost tariff moat. TP values the stock at 14x FY29E EV/EBITDA against 12.4x at CMP.",
+                    "points": ["FY26-29E EBITDA/EPS CAGR 22%/17%", "19-22% RoE, net debt/EBITDA below 2.4x", "Contracted capacity tariff Rs4/kWh vs Rs1.1 legacy", "~69% share of SHAKTI-linked PPA awards", "Risks: execution, slow PPA conversion, Godda payments"],
+                    "read": "body"}},
+        {"text": "Ambit buys Suzlon (TP Rs50) and sells Premier Energies (TP Rs825): each Rs1/Wp solar spread cut takes ~6pp off RoIC.",
+         "source": "Ambit - Ambit Sales: CY27 Outlook: Quality Trumps Volatility; Themes: Play Pricing, Avoid Burn; Aviation and Realty: Funded for Long Haul; Solar: Capex at the Peak",
+         "received": "11:55",
+         "detail": {"summary": "Annual reports show Suzlon staying asset-light while solar manufacturers lever up for backward integration at the top of the cycle. Spread compression of about Rs3/Wp would take returns down to the roughly 12% cost of capital.",
+                    "points": ["Suzlon TP Rs50, 13x FY28E EV/EBITDA", "Premier SELL TP Rs825; Emmvee SELL Rs285", "Suzlon caps developer arm at Rs5bn", "Premier funds cell, wafer, BESS with debt and equity"],
+                    "read": "body"}},
+        {"text": "Waaree fell 17% and Premier Energies 11% in the week to 24-Dec, among the largest losers in Kotak's coverage.",
+         "source": "Kotak - [Kotak] Strategy: Friday Flash: Happy holidays",
+         "received": "22:24",
+         "detail": {"summary": "Kotak's weekly wrap lists Waaree and Premier among its three largest losers, in a week when Indian equities underperformed a global risk-on rally. The mail gives no company-specific reason.",
+                    "points": ["Waaree -17% on the week", "Premier -11% on the week", "Nifty-50 -1.5%, Midcap 150 -1.8%", "Infrastructure -2.3%, underperformed benchmarks"],
+                    "read": "body"}}
+      ]},
+      {"sector": "Capital goods & defence", "bullets": [
+        {"text": "Siemens Energy India is expected to move from mid-cap to large-cap in SEBI's 1H27 list; Cochin Shipyard drops to small-cap.",
+         "source": "PhillipCapital - Strategy: SEBI Classification - Expected changes for 1H27",
+         "received": "12:18",
+         "detail": {"summary": "The expected reclassification is based on 23-December closing data and is unchanged from last week. PhillipCapital updates it weekly until 31-December.",
+                    "points": ["Siemens Energy: mid-cap to large-cap", "Cochin Shipyard: mid-cap to small-cap", "No changes since last week"],
+                    "read": "body"}}
+      ]},
+      {"sector": "Oil & gas", "bullets": [
+        {"text": "Ambit's CY27 outlook stays seller of HPCL (TP Rs317) and BPCL (TP Rs249), grouping OMCs under cyclical, policy and margin-reset risks.",
+         "source": "Ambit - Ambit Sales: CY27 Outlook: Quality Trumps Volatility; Themes: Play Pricing, Avoid Burn; Aviation and Realty: Funded for Long Haul; Solar: Capex at the Peak",
+         "received": "11:55",
+         "detail": {"summary": "OMCs sit in Ambit's themes to avoid, alongside upstream aluminium, ferrous metals, US generics and low-RoE lenders. Its macro view assumes crude at US$75-80 a barrel.",
+                    "points": ["HPCL SELL, TP Rs317", "BPCL SELL, TP Rs249", "Crude assumed US$75-80/bbl", "Rupee seen near 95.8 per dollar"],
+                    "read": "body"}},
+        {"text": "Nayara cut petrol Rs5 and diesel Rs3 a litre as crude eased, a pricing datapoint for IOC, BPCL and HPCL.",
+         "source": "Kotak - [Kotak] Energy News Wrap: December 24, 2026 (+1 more in Outlook)",
+         "received": "08:34",
+         "detail": {"summary": "Kotak's news wrap links the private retailer's cut to easing crude. It also lists BPCL's planned challenge to a proposed Tamil Nadu penalty and ONGC's new finds in Assam and Tripura.",
+                    "points": ["Petrol -Rs5/litre, diesel -Rs3/litre", "BPCL to challenge proposed Rs3,306cr penalty", "ONGC: Assam oil, Tripura gas discoveries", "Oil fell as Iran supply fears receded"],
+                    "read": "body"}}
+      ]},
+      {"sector": "Auto ancs", "bullets": [
+        {"text": "Centre approves a Rs259.38bn PLI scheme for the auto and auto-component industry.",
+         "source": "Kotak - Kotak Auto News: Hyundai India Names Ilsun Yoon As New CFO; Centre approves Rs259.38 bn auto PLI scheme; Ashok Leyland wins Rs8 bn order from Indian Army; U.S. new-vehicle annual sales set to fall for first time since 2022",
+         "received": "08:55"},
+        {"text": "Bosch is expected to move from mid-cap to large-cap in SEBI's 1H27 list, per PhillipCapital's 23-Dec prices, unchanged from last week.",
+         "source": "PhillipCapital - Strategy: SEBI Classification - Expected changes for 1H27",
+         "received": "12:18",
+         "detail": {"summary": "PhillipCapital re-runs the expected large, mid and small-cap reclassification weekly on closing market data. Market price moves since last week produced no changes to the list.",
+                    "points": ["Bosch: mid-cap to large-cap", "Data as of 23-Dec-26 close", "Weekly updates until 31-Dec-26"],
+                    "read": "body"}}
+      ]},
+      {"sector": "Macro & strategy", "bullets": [
+        {"text": "Ambit sees Nifty at 26,500-27,000 by December 2027, FY28 GDP slowing to 6.5-6.8% and one more 25bps hike in April 2027.",
+         "source": "Ambit - Ambit Sales: CY27 Outlook: Quality Trumps Volatility; Themes: Play Pricing, Avoid Burn; Aviation and Realty: Funded for Long Haul; Solar: Capex at the Peak",
+         "received": "11:55",
+         "detail": {"summary": "FY28 is a normalisation year as El Nino hits the rural economy, GST and rate-cut tailwinds fade and imports rebound. Ambit expects muted returns and prefers quality, low-volatility large-caps with positive EPS revisions over SMIDs.",
+                    "points": ["FY27 GDP 7.3%, FY28 6.5-6.8%", "FY28 inflation averages 5.3%", "BFSI carries 50% of incremental FY28E EPS", "SMIDs at 30-34x median TTM P/E"],
+                    "read": "body"}},
+        {"text": "US 10-year yield rose above 5% on November core PCE; Nifty fell 1.5% on the week despite US$457mn of FPI inflows.",
+         "source": "Kotak - [Kotak] Strategy: Friday Flash: Happy holidays",
+         "received": "22:24",
+         "detail": {"summary": "Global equities rallied while India underperformed, with volatile Brent and rising bond yields. Pharma and oil and gas outperformed; realty, FMCG and infrastructure lagged. Primary issuance stayed elevated.",
+                    "points": ["Midcap 150 -1.8%, Smallcap 250 -0.9%", "DII inflows US$1.3bn", "IPO issuance US$1.3bn in the week", "Realty -3.2%, FMCG -2.6%"],
+                    "read": "body"}},
+        {"text": "Avendus flags 25-Dec to 2-Jan: BSE SmallCap averaged +3.0% (15 of 15 years), MidCap +2.4% (14 of 15).",
+         "source": "Avendus - SEBI Circular on MIIs' MD Tenure | Alt Research Idea - Santa Rally in Midcap and Small cap (+2 more in Outlook)",
+         "received": "09:25",
+         "detail": {"summary": "If the seasonal pattern repeats, Avendus thinks stocks where one mutual fund scheme holds a large position relative to daily volume are likeliest to move sharply. It screens 20 midcaps and 20 smallcaps on that basis.",
+                    "points": ["SmallCap hit ratio 100% over 15 years", "MidCap hit ratio 93.3%", "Screen: dominant scheme holding versus ADV", "NSE and BSE CEOs change mid-2027"],
+                    "read": "body"}}
+      ]}
+    ],
+    "quiet": ["Mining", "IT / AI-tech", "Other coverage-adjacent"]
+  },
+  "global": {
+    "ai_semis": [
+      {"text": "SOX fell 0.90% on 24-Dec against a rising S&P 500 (+0.71%); AMD -1.34%, TSMC ADR -0.50%, Broadcom -0.32%, Nvidia +0.72%.",
+       "source": "markets file - Yahoo closes, 24-Dec"},
+      {"text": "Citi initiates Anthropic (ANT.O) at Buy with a $185 price target, calling it the leader in enterprise intelligence (23-Dec note).",
+       "source": "Citi - Your Friday Morning Flash from Citi Velocity"}
+    ],
+    "bellwethers": [
+      {"name": "Accenture", "reason": null},
+      {"name": "Cognizant", "reason": null}
+    ]
+  }
+}
