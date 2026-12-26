@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T08:12:00+05:30",
+  "mail": {
+    "window": "24h to 08:07 IST",
+    "n_scanned": 2,
+    "sectors": [
+      {
+        "sector": "Capital goods & defence",
+        "bullets": [
+          {
+            "text": "Aditya Birla Money downgrades Solar Industries to ADD from BUY while raising the target to Rs22,100 from Rs17,700; Omnia acquisition adds leverage and dilutes margins.",
+            "source": "Aditya Birla Money - Solar Industries | Company Update: Defence momentum intact; Valuations temper upside (ADD)",
+            "received": "16:11",
+            "detail": {
+              "summary": "The business view is unchanged: the defence order book, execution visibility and industrial-explosives expansion support the growth estimates. The downgrade is on valuation and on the proposed Omnia Holdings acquisition, which strengthens international presence and upstream integration but brings leverage and consolidated margin dilution, limiting near-term re-rating.",
+              "points": [
+                "ADD from BUY; target Rs22,100 (was Rs17,700)",
+                "Valued at 50x Dec'28E EPS, ex-Omnia",
+                "Defence order book Rs175.7bn",
+                "FY26-29E CAGR: revenue ~30%, EBITDA ~31%, PAT ~36%",
+                "Omnia Holdings deal: added leverage, margin dilution"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      }
+    ],
+    "quiet": [
+      "Non-ferrous",
+      "Steel",
+      "Cement",
+      "Mining",
+      "EMS",
+      "Power",
+      "Oil & gas",
+      "Auto ancs",
+      "IT / AI-tech",
+      "Macro & strategy",
+      "Other coverage-adjacent"
+    ]
+  },
+  "global": {
+    "ai_semis": [],
+    "bellwethers": [
+      {"name": "Accenture", "reason": null},
+      {"name": "Cognizant", "reason": null}
+    ]
+  }
+}
