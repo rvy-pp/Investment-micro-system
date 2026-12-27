@@ -1,0 +1,113 @@
+{
+ "date": "2026-12-27",
+ "generated_at": "2026-12-27T08:15:00+05:30",
+ "mail": {
+  "window": "24h to 08:07 IST",
+  "n_scanned": 3,
+  "sectors": [
+   {
+    "sector": "Non-ferrous",
+    "bullets": [
+     {
+      "text": "Aditya Birla Money initiates aluminium with NALCO at BUY and Vedanta Aluminium at ADD; expects LME to stabilise into 2027 after falling to ~$2,600/t from $3,850/t.",
+      "source": "Aditya Birla Money - Initiating Coverage | Aluminium: Pain in the price; structural transition on the anvil | NACL (BUY) | VAML (ADD)",
+      "received": "16:39",
+      "detail": {
+       "summary": "The note argues the narrative has unwound faster than the fundamentals. The AI power-scarcity and West Asia curtailment drivers are fading in the telling, but Middle East supply stays constrained and the cost curve has moved up. It expects consolidation at current prices, then a stable cycle into 2027.",
+       "points": [
+        "NALCO BUY, Vedanta Aluminium ADD (no targets in the mail)",
+        "LME ~$2,600/t now vs 2026 high of $3,850/t",
+        "Full restart of affected Middle East capacity not before end-2027",
+        "China capacity ceiling 45.0mt still binding",
+        "Full report is a link, not attached"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "Storage is the week's power theme: Uttar Pradesh cleared Rs120bn of grid-scale proposals, Gujarat capped renewable banking at 30%, and curtailment is rising.",
+      "source": "Kotak - ESG: Weekly Wrap | December 26, 2026",
+      "received": "11:28",
+      "detail": {
+       "summary": "A weekly news wrap, not a research call. Its thread is that India's transition is shifting from capacity addition to grid integration and storage, with curtailment climbing as grid and storage gaps widen. Items are links to public news that Kotak does not vouch for.",
+       "points": [
+        "Uttar Pradesh: Rs120bn grid-scale storage proposals approved",
+        "Coal India: 80 MW / 320 MWh BESS tender, Odisha",
+        "Tata Power: 36 MW Mumbai battery storage rollout planned",
+        "Solar module capacity 231 GW; Centre adds Rs306.1bn RE allocation",
+        "EU ETS carbon price down 7% yoy"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Macro & strategy",
+    "bullets": [
+     {
+      "text": "November core industries growth slowed to 4.5% from 11.6%; cement output fell 3.2% (October +15.4%), steel rose 8%, coal 5.1%, electricity 12.1%.",
+      "source": "Kotak - Economy Tracker: Markets Update; IN November INR REER; October FX intervention; November core IIP",
+      "received": "16:19",
+      "detail": {
+       "summary": "Kotak's weekly data tracker. The core-sector print is the sector-relevant part: growth more than halved from October, with cement the one covered industry that contracted. Liquidity tightened and yields edged up over the week while equities fell.",
+       "points": [
+        "Core industries +4.5% in November (October +11.6%)",
+        "Cement -3.2% (+15.4%); steel +8% (+5.6%)",
+        "Coal +5.1% (+23.1%); iron ore +5.3% (+26.4%); electricity +12.1% (+23.4%)",
+        "Nifty -1.7% on the week, mid-cap -2.5%",
+        "Brent ~$91.8/bbl on 24-Dec; LME copper index ~+1% on the week"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "RBI sold a net US$23.8bn in spot FX in October; USD-INR 92.85 on 25-Dec, old 10-year G-sec 7.27%, banking liquidity deficit Rs3.8tn.",
+      "source": "Kotak - Economy Tracker: Markets Update; IN November INR REER; October FX intervention; November core IIP",
+      "received": "16:19",
+      "detail": {
+       "summary": "The same tracker's rates and currency half. October's heavy spot intervention reversed September's net purchase, and the forward book stays deeply short. The rupee weakened over the week and the 10-year yield rose 5bp.",
+       "points": [
+        "October spot: bought US$25bn, sold US$48.8bn (September net purchase US$6.9bn)",
+        "Forward book net short US$231bn at end-October (US$239bn)",
+        "USD-INR 92.85 (92.48 on 18-Dec)",
+        "10-year G-sec (old) 7.27% (7.22%); liquidity deficit Rs3.8tn (Rs3.1tn)",
+        "REER 95.6 in November (93.1); CPI 6.2% (6.1%)"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   }
+  ],
+  "quiet": [
+   "Steel",
+   "Cement",
+   "Mining",
+   "EMS",
+   "Capital goods & defence",
+   "Oil & gas",
+   "Auto ancs",
+   "IT / AI-tech",
+   "Other coverage-adjacent"
+  ]
+ },
+ "global": {
+  "ai_semis": [],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": null
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ }
+}
