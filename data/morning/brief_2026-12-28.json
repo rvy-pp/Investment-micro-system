@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T08:25:00+05:30",
+  "mail": {
+    "window": "24h to 08:20 IST",
+    "n_scanned": 18,
+    "sectors": [
+      {
+        "sector": "Cement",
+        "bullets": [
+          {
+            "text": "Kotak upgrades Dalmia to ADD (FV Rs1,435 from Rs1,670) and Ambuja to REDUCE (FV Rs325 from Rs345) while cutting FY28/29E sector EBITDA 3-12%.",
+            "source": "Kotak - [Kotak] Construction Materials: Pockets of value amid sectoral headwinds",
+            "received": "08:14",
+            "detail": {
+              "summary": "Kotak stays cautious on the sector: Sep/Oct hikes did not fully hold, 2H demand is slowing and UltraTech's Phase 5 expansion signals it will not cede share. The upgrades are valuation calls after the correction, not a better sector view. Nuvoco and JSW Cement remain top picks.",
+              "points": [
+                "Dalmia ADD from REDUCE; FV Rs1,435 from Rs1,670",
+                "Ambuja REDUCE from SELL; FV Rs325 from Rs345",
+                "FY2028/29E EBITDA cut 3-12% across coverage",
+                "UltraTech multiple raised to 10X from 9.5X",
+                "UltraTech capacity 7-8% CAGR FY2026-31E; share ~30-32%"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "3QFY27E cement prices are 2.4% higher qoq pan-India after partial rollbacks; east +3.6% and south +3.5% lead, central +0.8% lags.",
+            "source": "Kotak - [Kotak] Construction Materials: Pockets of value amid sectoral headwinds",
+            "received": "08:14",
+            "detail": {
+              "summary": "October's hikes faded through November and December on a slow post-festive pick-up, low reservoir levels in the west and south and the NCR construction ban. Kotak expects cost relief only from 1QFY28E because freight and insurance stay elevated.",
+              "points": [
+                "North +1.6%, central +0.8%, east +3.6%, west +2.1%, south +3.5% qoq",
+                "Oct/Nov 2026 demand ~5.8% yoy vs ~7.7% in 1HFY27",
+                "Pet coke ~10% off recent peaks",
+                "International coal at a 3-year high",
+                "FY2027E industry volume growth ~8% yoy"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "EMS",
+        "bullets": [
+          {
+            "text": "Cyient DLM cuts FY27 guidance to 20-25% growth (from 25-30%) on memory-chip and PCB shortages: a read-across risk for Kaynes, Syrma, Avalon.",
+            "source": "Kotak - [Kotak] Cyient DLM (CMP: Rs931, FV: Rs710, SELL): Component shortages dent FY2027; execution uptick key",
+            "received": "08:07",
+            "detail": {
+              "summary": "Shortages of memory chips and PCBs have pushed execution into later quarters, with no orders lost. Kotak sees near-term margins pressured by fixed costs sized for the original volume plan, and wants a better execution record; retains SELL.",
+              "points": [
+                "FY27 EBITDA margin guide 7.5-8%, from 9-10%",
+                "FY27-29E EPS cut 14-31%; FV Rs710 from Rs790",
+                "1HFY27 revenue growth 30%; 3QFY27 hit by shortages",
+                "Recovery expected 4QFY27, stabilising 1QFY28",
+                "Aerospace & defence and industrial most affected; Rs28 bn order book"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "AC volumes should grow in 2027 on an El Nino summer, but unabated competition is dragging profitability across most players: mixed for Amber.",
+            "source": "Avendus Spark - White Goods Industry Update and FY26 Annual Report Analysis",
+            "received": "06:47",
+            "detail": {
+              "summary": "Demand has recovered off a weak base, helped by low-teens price rises, but new entrants keep crowding air conditioners. Avendus Spark thinks realisation-led growth is already in the base, while corrected raw material prices give some margin comfort.",
+              "points": [
+                "AC price increases were low-teens on raw material inflation",
+                "Fridge and washer festive revenue growth mid-teens, past 2-3 months",
+                "New AC entrants include Urban Company and Symphony",
+                "LG upgraded to Buy, TP Rs1,978",
+                "Voltas Reduce Rs1,173; Blue Star Sell Rs1,355"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "TV demand looks weak near term against the high base from last year's GST cuts, although buyers are shifting to 55-inch-plus sets: watch Dixon.",
+            "source": "Avendus Spark - White Goods Industry Update and FY26 Annual Report Analysis",
+            "received": "06:47",
+            "detail": {
+              "summary": "The shift to larger screens is lifting ticket size and realisation, but last year's GST cuts created a high base that weighs on near-term demand. LG's retail presence and premium mix give it better margins than Sony and Samsung.",
+              "points": [
+                "55-inch-plus TVs about 35% of industry",
+                "Over 50% of LG's TV sales are 55-inch-plus",
+                "Near-term demand weak on GST-cut high base"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "IT / AI-tech",
+        "bullets": [
+          {
+            "text": "Trump's 23-Dec memorandum targets white-collar offshoring, explicitly including GCCs; Kotak sees no immediate threat, with the first assessment due in 45 days.",
+            "source": "Kotak - [Kotak] IT Services: Offshoring faces fresh scrutiny",
+            "received": "07:49",
+            "detail": {
+              "summary": "Kotak argues the memorandum only orders investigations, and durable restrictions would be hard to impose administratively or legislatively. It would still be premature to dismiss meaningful policy action. Higher US exposure means greater vulnerability.",
+              "points": [
+                "45 days: industry and occupation employment and wage-loss assessment",
+                "90 days: federal-contractor offshoring recommendations, possibly an Executive Order",
+                "Select mid-tier and BPO firms have higher US exposure",
+                "Select ERD firms lower; Tier 1 in the middle",
+                "Data and AI-led cost take-out services can benefit"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Accenture's 1Q revenue rose 5% YoY to $19.44bn and new bookings 4%, which GS reads as strong demand for AI-led transformation and cybersecurity.",
+            "source": "GS China Equity Sales - China Front Row: AI safety belt",
+            "received": "07:19",
+            "detail": {
+              "summary": "GS uses Accenture as a regional read-across for Japan IT services, after reported AI-assisted cyberattacks on Chinese payment accounts. Management said clients are moving beyond emergency responses to upgrade systems with stronger security.",
+              "points": [
+                "$19.44bn 1Q revenue, up 5% YoY",
+                "$3.34bn operating profit, up 16% YoY",
+                "4% YoY growth in new bookings",
+                "Read-across drawn for Japan IT, not India"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Macro & strategy",
+        "bullets": [
+          {
+            "text": "Emkay sees Nifty range-bound at 24,500-26,000 through late March, bearish below 25,700, with weakness concentrated in the January-March quarter.",
+            "source": "Emkay - Technical Research: Jan-Mar pressure capped upside <25,700, tactical short setups",
+            "received": "07:58",
+            "detail": {
+              "summary": "After an 18% rally, Emkay argues the Nifty has entered a time correction: ~20% advances have typically led to ~6% pullbacks over ~70 trading days. A rebounding USDINR adds near-term pressure; broader participation is expected back late March.",
+              "points": [
+                "24,500-26,000 range; bearish bias below 25,700",
+                "January weakness led by Nifty and Metal",
+                "February: Midcap & FMCG; March: Auto",
+                "Shorts include CGPOWER (tgt Rs710) and MARUTI (tgt Rs11,800)"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Nifty closed at 25,280, down 1.0%; FIIs sold USD241mn on 24-Dec against USD5.7bn net buying over one month.",
+            "source": "Emkay - Emkay Morning Post: Logistics & Ports; Nov-26 freight and cargo monthly; and more...",
+            "received": "07:03",
+            "detail": {
+              "summary": "The note's lead report reads November freight as post-festive normalisation after October's inventory pre-loading: GST e-way bills fell sharply month on month, while port volumes still grew year on year.",
+              "points": [
+                "E-way bill volumes -18% MoM, -1% YoY; 3m average +10%",
+                "Port volumes +5% YoY, +10% YTD",
+                "FII CYTD -USD10.9bn; DII +USD72.3bn",
+                "India 10Y 7.27%; Nifty IT -2.4% on day"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Other coverage-adjacent",
+        "bullets": [
+          {
+            "text": "Avendus Spark initiates HEG Advance Materials at BUY, 1-year TP Rs450, on its battery-anode plant; first 20 kTA due June 2027.",
+            "source": "Avendus Spark - Initiating Coverage: HEG Advance Materials (Rating: BUY, TP: Rs.450) - Graphitization Roots, Battery-Grade payoffs",
+            "received": "06:59",
+            "detail": {
+              "summary": "Avendus argues HEG's graphitisation know-how, state and central subsidies and a US tariff edge make the anode plant competitive with China, while hydropower and battery-pack businesses underpin value. Particle engineering at commercial scale is the key risk.",
+              "points": [
+                "3-year TP Rs620; FY29E SOTP gives Rs450",
+                "Dewas 44 kTA; subsidies ~Rs11bn",
+                "~25% US tariff gap versus China",
+                "Hydro plus RE Plus floor ~Rs64bn",
+                "FY27-29E capex ~Rs54bn, 70% debt-funded"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "I-Sec upgrades Greenply to BUY, TP Rs343 from Rs324, citing healthy Q3 plywood demand and MDF margins staying within 15-16% in FY27.",
+            "source": "I-Sec - i-Opener (Ajax Engineering and Greenply Industries)",
+            "received": "06:47",
+            "detail": {
+              "summary": "After meeting management, I-Sec sees guidance on track, with easing raw material costs supporting MDF margins despite intense competition. The same note reiterates BUY on Ajax Engineering, arguing its Veerya acquisition reduces earnings cyclicality.",
+              "points": [
+                "Greenply upgraded from ADD; TP rolled to Dec-27",
+                "Plywood double-digit volume growth; MDF 20% guided",
+                "Ajax TP Rs973, rolled to FY29E",
+                "Veerya adds ~10% to Ajax FY28E earnings"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      }
+    ],
+    "quiet": [
+      "Non-ferrous",
+      "Steel",
+      "Mining",
+      "Power",
+      "Capital goods & defence",
+      "Oil & gas",
+      "Auto ancs"
+    ]
+  },
+  "global": {
+    "ai_semis": [
+      {
+        "text": "Morgan Stanley checks show some component suppliers have halted shipments to ODMs and OEMs exposed to customers hit by US BIS export controls.",
+        "source": "Morgan Stanley - US Chip Export Ban Implications: Key Charts/Views for Asia Powering AI"
+      },
+      {
+        "text": "About US$350bn is committed to Southeast Asian AI infrastructure; Morgan Stanley says US chip curbs on China's hyperscalers affect 2028 data-centre construction.",
+        "source": "Morgan Stanley - US Chip Export Ban Implications: Key Charts/Views for Asia Powering AI"
+      }
+    ],
+    "bellwethers": [
+      {
+        "name": "Accenture",
+        "reason": null
+      },
+      {
+        "name": "Cognizant",
+        "reason": null
+      }
+    ]
+  }
+}
