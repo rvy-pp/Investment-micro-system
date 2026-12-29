@@ -1,0 +1,485 @@
+{
+ "date": "2026-12-29",
+ "generated_at": "2026-12-29T08:10:40",
+ "mail": {
+  "window": "24h to 08:10 IST",
+  "n_scanned": 52,
+  "sectors": [
+   {
+    "sector": "Non-ferrous",
+    "bullets": [
+     {
+      "text": "Emkay: spot Al puts FY28E EBITDA below base for VAML -36%, NACL -19%, HNDL -10%; pecking order stays VAML, HNDL, NACL.",
+      "source": "Emkay - Metals & Mining: Metal Monitor #2 - Divergence continues to persist",
+      "received": "21:26",
+      "detail": {
+       "summary": "Spot Al sits 16% below Emkay's $3,100/t estimate, outweighing stronger copper, zinc and alumina. Emkay still expects a medium-term recovery on tight inventories and short new supply, and calls coverage broadly fairly valued at spot.",
+       "points": [
+        "$2,900/t medium-term Al view; 3M now $2,604/t",
+        "VAML BUY TP Rs550; HNDL ADD Rs1,150",
+        "NACL ADD Rs360; Vedanta BUY Rs350",
+        "VAML cost cuts: $100/t 1HFY28, another $100/t 2HFY28",
+        "Zinc +6.3% to $3,715/t over fortnight to 24-Dec"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Aditya Birla initiates NACL at BUY, VAML at ADD; expects aluminium, now ~$2,600/t, to stabilise into 2027 after consolidating.",
+      "source": "Aditya Birla Capital - Initiating Coverage | Aluminium: Pain in the price; structural transition on the anvil | NACL (BUY) | VAML (ADD)",
+      "received": "10:56",
+      "detail": {
+       "summary": "The AI-power and West Asia supply stories are unwinding in narrative, but Middle East supply stays constrained and a higher cost curve should support firmer prices. China's capacity ceiling, a tight balance and substitution demand remain in place.",
+       "points": [
+        "~$2,600/t now vs 2026 high of $3,850/t",
+        "Full restart of affected capacity not expected before end-2027",
+        "China capacity ceiling 45.0mt"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "LME aluminium 3M fell 4.88% last week to $2,604/t as cash-3M backwardation shrank to ~$21/t; exchange inventories rose 9,712t.",
+      "source": "Emkay - Weekly Base Metals Report: Aluminum- LME Backwardation Unwinds, Chinese Demand Softens, Rising Inventories Weigh on Sentiment",
+      "received": "13:12",
+      "detail": {
+       "summary": "Immediate metal tightness has eased considerably, while Chinese downstream demand is soft and speculative longs may be liquidating. Secondary-aluminium operating cuts could limit supply, but weak end demand caps recovery.",
+       "points": [
+        "312,831t combined LME, CME, MCX, SHFE stocks",
+        "60.9% China processing operating rate, -0.4pp w/w",
+        "~305,500t China three-region ingot stocks, -2,000t",
+        "57,667 contracts LME investment-fund net long"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Steel",
+    "bullets": [
+     {
+      "text": "Emkay: spot prices put FY28E EBITDA above base by SAIL +65%, JSW +48%, Jindal Steel +42%, Tata +35%; prefers JSW and Jindal Steel.",
+      "source": "Emkay - Metals & Mining: Metal Monitor #2 - Divergence continues to persist",
+      "received": "21:26",
+      "detail": {
+       "summary": "HRC and rebar sit 16% and 10% above Emkay's base case, outweighing coking coal about 16% above its estimate. Firm domestic realizations, softer coking coal and healthy 2HFY27 volumes should lift 3Q margins sequentially.",
+       "points": [
+        "HRC Rs62,800/t (-0.3%), rebar Rs58,500/t (-1.7%) over fortnight",
+        "9.4% domestic premium to Chinese import parity",
+        "Coking coal $255/t; -8.1% qoq",
+        "Ratings: Tata, Jindal Steel, SAIL BUY; JSW ADD",
+        "TPs Rs: Tata 190, JSW 1,400, Jindal 1,400, SAIL 190"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "India HRC eased Rs100/t w-w to Rs62,850, rebar fell Rs350 to Rs58,500; Nomura keeps Buy on Tata Steel, JSW and Jindal Steel.",
+      "source": "Nomura - India steel - Steel weekly trends (week ended 25 Dec 2026)",
+      "received": "08:07",
+      "detail": {
+       "summary": "Nomura says implemented price hikes more than absorb raw-material inflation, positioning Indian steel well for 2HFY27F. Demand is healthy, though India remains a net importer and China's exports have rebounded.",
+       "points": [
+        "HRC spot margin ~Rs35,775/t; +Rs2,500 vs 2QFY27",
+        "Coking coal USD257/t, +3 w-w; ~5% above 2QFY27 average",
+        "Iron ore 62% Fe USD86/t, lowest CY26",
+        "Nov consumption +7.8% y-y to 14MT; imports +72.5%",
+        "China Nov steel exports 10.72MT, +8.8% m-m"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "HRC-patra spread widened 1.7% w-w to Rs16,238/t, near its 3-month average; Nuvama says it stays unfavourable for HRC-based pipe makers.",
+      "source": "Nuvama - HRC-patra spread widens to INR 16,238/tonne",
+      "received": "09:57",
+      "detail": {
+       "summary": "The elevated spread of HRC over patra hurts HRC-based pipe manufacturers, particularly those in the lower-end HRC segment. Patra has fallen much faster than HRC over three months.",
+       "points": [
+        "HRC Rs63,438/t, +0.1% w-w",
+        "Patra Rs47,200/t, -0.5% w-w",
+        "3-month average spread Rs16,358/t",
+        "3 months: HRC -2%, patra -8%"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Cement",
+    "bullets": [
+     {
+      "text": "Kotak cuts FY28/29E EBITDA 3-12% as Sep/Oct hikes partly roll back; upgrades Dalmia to ADD (FV Rs1,435) and Ambuja to REDUCE (FV Rs325).",
+      "source": "Kotak - [Kotak] Construction Materials: Pockets of value amid sectoral headwinds",
+      "received": "08:14",
+      "detail": {
+       "summary": "Hikes did not fully sustain, slower 2H demand and UltraTech's Phase 5 expansion keep competition high, and cost relief slips to 1QFY28E. The upgrades rest on valuation after the correction; Kotak stays cautious on the sector.",
+       "points": [
+        "3QFY27E pan-India price +2.4% qoq",
+        "Oct/Nov demand ~5.8% yoy vs ~7.7% in 1H",
+        "UTCEM multiple raised to 10X from 9.5X",
+        "Dalmia FV Rs1,435 (Rs1,670); ACEM Rs325 (Rs345)",
+        "Top picks: Nuvoco and JSW Cement"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Elara: pan-India cement price down Rs3/bag MoM in December, still up ~4% QoQ in Q3FY27; North leads the decline.",
+      "source": "Elara - Elara Stinger: India needs INR 2.5tn annual investment in renewables ... - Monthly Update: Cement",
+      "received": "09:49",
+      "detail": {
+       "summary": "Weak demand keeps prices subdued and the demand recovery is uneven. North leads the December decline, followed by East, while South India continues to see price erosion.",
+       "points": [
+        "Rs3/bag down MoM, pan-India, December",
+        "~4% up QoQ in Q3FY27",
+        "Central sees the least correction",
+        "Maharashtra stable; Gujarat minor improvement"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "JK Cement Q3FY27 earnings call: Monday 18-Jan-2027, 12:00 PM IST, hosted by PhillipCapital.",
+      "source": "PhillipCapital - JK Cement (JKCE IN): Q3/9MFY27 Call Invite: Monday, 18th Jan '27 @ 12:00 PM IST",
+      "received": "14:14"
+     }
+    ]
+   },
+   {
+    "sector": "EMS",
+    "bullets": [
+     {
+      "text": "PG Electroplast commissioned Supra compressor and Sri City refrigerator plants on 26-Dec; BIS certification expected in weeks, capacity doubling indicated by April 2027.",
+      "source": "Nuvama - Nuvama Daily: Actionables: PG Electroplast | Sector Update: Banking/NBFC ...",
+      "received": "09:16",
+      "detail": {
+       "summary": "Nuvama flags the 26-Dec commencement of both facilities. It believes BIS certification could arrive in the next few weeks, opening commercial production, and notes the company's guidance for substantial utilisation in CY27.",
+       "points": [
+        "26-Dec-2026: compressor (Supra, MH) and refrigerator (Sri City, AP)",
+        "BIS certification possible in next few weeks",
+        "CY27: substantial utilisation guided",
+        "April 2027: capacity doubling decision indicated"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak cuts Cyient DLM FY2027-29E EPS 14-31% and FV to Rs710 from Rs790 after a component-shortage guidance cut; orders intact.",
+      "source": "Kotak - India Daily: Updates - Dr Reddy's Laboratories, Cyient DLM, Construction Materials, IT Services",
+      "received": "08:31",
+      "detail": {
+       "summary": "Component shortages dent FY2027 and an execution uptick is key, Kotak says. Orders are intact; semiconductor equipment is a long-term opportunity where execution needs to improve.",
+       "points": [
+        "14-31%: FY2027-29E EPS cut",
+        "Rs710 FV, from Rs790",
+        "Guidance cut on component shortages",
+        "Orders intact; execution uptick key"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Emkay expects Cyient DLM's revenue warning to overhang EMS into 3QFY27 results, though Syrma, Avalon and Dixon may be less affected.",
+      "source": "Emkay - EMS Pulse: Week of 21-27 Dec (+1 more in Outlook)",
+      "received": "08:27",
+      "detail": {
+       "summary": "The headwinds are industry-wide, so Emkay expects the market to focus on near-term execution and guidance. Peers may be hit less: Syrma's MD made no fresh reference to a weak near-term outlook.",
+       "points": [
+        "Syrma MD: $2bn revenue expected in 3-5 years",
+        "Rs55bn Gwalior telecom zone proposals, including Dixon, Syrma",
+        "DRAM prices supported on high plateau in CY27",
+        "DDR5 spot ~13% off Oct-26 peak"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "Power demand up 7.19% YoY December MTD (to 25-Dec); IEX December average Rs5.92/kWh, +50.9% YoY, evening Rs8.15, +44.3%.",
+      "source": "Nuvama (Mahir Moondra) - Daily Power Demand",
+      "received": "09:42",
+      "detail": {
+       "summary": "Nuvama's daily tracker shows December demand and coal generation both growing, though more slowly than the YTD rates, while IEX prices are sharply higher than a year ago, both round the clock and in evening hours.",
+       "points": [
+        "7.19% December MTD demand growth; YTD 11.21%",
+        "6.03% December MTD coal generation growth; YTD 11.81%",
+        "253,068 December peak demand, +4.9% YoY",
+        "Rs5.92/kWh IEX December average, +50.9% YoY",
+        "Rs8.15/kWh IEX 17:00-23:00 average, +44.3% YoY"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Elara: India needs Rs2.5tn of renewables investment a year from 2027 to meet the 500GW target.",
+      "source": "Elara - Elara Stinger: India needs INR 2.5tn annual investment in renewables from 2027 to meet 500GW target",
+      "received": "09:49",
+      "detail": {
+       "summary": "Elara's Stinger sizes the yearly spend required to reach 500GW. The same edition flags that China plans controls on solar and battery output capacity in 2027. The mail body carries headlines only.",
+       "points": [
+        "Rs2.5tn annual renewables investment needed from 2027",
+        "500GW target",
+        "China plans solar, battery capacity controls in 2027"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Capital goods & defence",
+    "bullets": [
+     {
+      "text": "Avendus: AC demand should recover in CY27 but pricing power stays elusive; Voltas ranks behind LG and Blue Star on Voltas-Beko losses.",
+      "source": "Avendus (Kishor Binwal) - Sp. Chem: IC on HEG Advanced Materials (BUY) | Cons. Durables: Industry Update - LGEL",
+      "received": "09:32",
+      "detail": {
+       "summary": "White goods demand is improving unevenly while competition caps margin recovery. Avendus favours premium positioning and growth beyond domestic consumer demand.",
+       "points": [
+        "El Nino-led strong CY27 summer expected",
+        "Low-teens AC price rises largely in base",
+        "Voltas: AC share recovery a positive",
+        "Voltas-Beko losses, slow projects growth a drag"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Oil & gas",
+    "bullets": [
+     {
+      "text": "Emkay: Hormuz risk keeps February Brent $2.58/bbl over March, while global crude floating storage fell 21.03mn bbl week-on-week to 70.70mn.",
+      "source": "Emkay (Saish Sawant Dessai) - Weekly Energy Market Report: Geopolitical Concerns Lift Backwardation Even as Funds Turn Short on Oil",
+      "received": "15:34",
+      "detail": {
+       "summary": "Emkay argues thinner Asian floating buffers leave prompt differentials far more sensitive to renewed Hormuz disruption. It cautions that the storage draw could narrow on revisions, and US product builds raise near-term margin risk for core transport fuels.",
+       "points": [
+        "$80.93/bbl WTI near month, +0.30% on week",
+        "$2.58/bbl February-March Brent backwardation",
+        "70.70mn bbl floating storage, lowest since before US-Iran conflict",
+        "98.2% US refinery utilisation, week to 18-Dec",
+        "$3.444/mmbtu NYMEX gas, -3.69%"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak news wrap: oil falls as US pushes for direct Iran talks; oil industry seeks an end to the windfall tax on fuel exports.",
+      "source": "Kotak (Anil Sharma) - [Kotak] Energy News Wrap: December 28, 2026",
+      "received": "09:01",
+      "detail": {
+       "summary": "A headline wrap of public news: crude eases on US diplomacy with Iran, while the domestic industry lobbies on fuel export taxation. India's crude bill also rose far faster than import volume.",
+       "points": [
+        "54% more paid for crude, imports up 1.6%",
+        "44% of FY27 offshore drilling target in seven months",
+        "Rs3,619 crore offshore seismic contracts targeted for January",
+        "108.2mn b/d OPEC 2027 demand view"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Auto ancs",
+    "bullets": [
+     {
+      "text": "BofA: Dec retail 2W >35% y/y, M&HCV ~20%, PV +9%, but PV dispatches soft on destocking; Motherson among key picks.",
+      "source": "BofA (Gunjan Prithyani) - Autos - India: Channel checks & Vahan tracker: who's winning; who's losing?",
+      "received": "13:11",
+      "detail": {
+       "summary": "Retail is healthy on a high base, but destocking and maintenance shutdowns leave dispatches mixed. CY27 should see moderation, so launches decide share, volumes and valuations.",
+       "points": [
+        "2W retail >35% y/y; underlying mid-single digit",
+        "PV retail +9% y/y; dispatches seen soft",
+        "MHCV +19%, LCV +10% y/y",
+        "Tractors -20% y/y",
+        "Picks: M&M, Hyundai, TMCV, Motherson"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Avendus: MHCV volumes flat in FY28E after 6-8% price hikes, with only modest FY29E growth - a read-across for CV component demand.",
+      "source": "Avendus Spark (Mukesh Saraf) - Commercial vehicle sector update: Shallower cycles, stronger earnings",
+      "received": "06:32",
+      "detail": {
+       "summary": "The MHCV cycle is structurally less volatile on OEM discipline and replacement demand. Price increases cap near-term volume, while OEM earnings still grow on cheaper materials and richer mix.",
+       "points": [
+        "~406k MHCV goods units FY27E, +14%",
+        "~2.5% volume CAGR FY27E-29E",
+        "Stability control Oct-27, ADAS Jan-28 pre-buy",
+        "LCV goods +22% y/y in 1HFY27"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Headline: DRDO asks a Bharat Forge-led consortium to form an SPV for a Rs15,000 cr AMCA prototype deal.",
+      "source": "Avendus Spark - AVENDUS SPARK DAILY NEWS - 28 December 2026 (+1 more in Outlook)",
+      "received": "09:29"
+     }
+    ]
+   },
+   {
+    "sector": "IT / AI-tech",
+    "bullets": [
+     {
+      "text": "Kotak flags fresh US scrutiny of IT offshoring: a new memorandum to protect white-collar jobs has new elements; past actions hit visas, not demand.",
+      "source": "Kotak Institutional Equities - India Daily: Updates - Dr Reddy's Laboratories, Cyient DLM, Construction Materials, IT Services",
+      "received": "08:31",
+      "detail": {
+       "summary": "The US government is seeking to protect white-collar jobs from offshoring, and Kotak says the memorandum's new elements deserve attention. Earlier actions did not affect demand but did affect visas.",
+       "points": [
+        "New memorandum targets offshoring of US white-collar jobs",
+        "Past actions: no demand impact, visas affected",
+        "Trump administration relatively successful in cutting H-1B petitions"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak keeps Sagility BUY, FV Rs57, trims FY2027-29E EPS about 1-2% on currency; AI will deflate FTE-linked revenue but open transformation work.",
+      "source": "Vamshi Krishna (Kotak) - [Kotak] Sagility (CMP: Rs41, FV: Rs57, BUY): Well positioned for sustained double-digit growth",
+      "received": "09:24",
+      "detail": {
+       "summary": "Kotak argues AI adoption deflates traditional FTE-linked engagements but shifts work to outcome-based transformation deals where Sagility can share productivity gains. It calls the discount to BPO peers unjustified.",
+       "points": [
+        "~14X FY2028E EPS, 30-35% discount to BPO peers",
+        "25.5% adjusted EBITDA margin expected this quarter",
+        "24.1% adjusted EBITDA margin expected FY2028E",
+        "INR up 3.3% QTD; PHP down 2.3% offsets much",
+        "New and expansion deal ACV US$35-40 mn near term"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Macro & strategy",
+    "bullets": [
+     {
+      "text": "Nov IIP grew 2.8% YoY, a 13-month low against 5.1% consensus; CLSA expects GDP to moderate in 2HFY27.",
+      "source": "Nikhil Gupta (CLSA) - CLSA: India economics: IIP growth nosedives in Nov 2026",
+      "received": "00:50",
+      "detail": {
+       "summary": "Unfavourable base effects and broad-based manufacturing weakness drove the miss. CLSA expects slower GDP on El Nino-hit rural demand, elevated inflation, slower fiscal spending and base effects.",
+       "points": [
+        "Manufacturing 2.8% YoY vs 15.5% in October",
+        "Capital goods growth 3.4%; consumer goods down 0.8%",
+        "Electricity generation up 9.8% YoY",
+        "8MFY27 IIP up 7.1% YoY"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Domestic MFs net sold $0.7bn in Nov, first month since April 2023; private banks now biggest overweight, HNDL and JSTL among notable underweights.",
+      "source": "Jai Mimani (CLSA) - PortfolioPulse: Cues from DMF portfolio shifts | Replay: Jim Chanos | Deals Brief",
+      "received": "09:34",
+      "detail": {
+       "summary": "CLSA's read of November domestic fund portfolios shows money moving into private banks and staples and out of chemicals, autos and NBFCs, with under-owned large caps offering contrarian openings.",
+       "points": [
+        "6.8% dry powder, 7% in October",
+        "Private banks +147bps active weight, 3-year high",
+        "Chemicals -21bps, autos -15bps, NBFCs -15bps",
+        "Cement, chemicals, NBFCs, PSU banks at 3-year lows",
+        "RELIANCE largest underweight, -134bps"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Listed funds put US$3bn into India in November; Asia ex-Japan allocation to India jumped to 10.7% from 8.2%.",
+      "source": "Sanjeev Prasad (Kotak) - [Kotak] Strategy: Fund flows in November 2026",
+      "received": "19:35",
+      "detail": {
+       "summary": "Kotak's fund-flow tracker shows positive listed-fund flows into all emerging markets, with India allocations rising sharply in both Asia ex-Japan and GEM portfolios while GEM allocations to Taiwan fell.",
+       "points": [
+        "US$1 bn into India-dedicated funds, ETF-led",
+        "US$697 mn non-ETF outflows from India-dedicated funds",
+        "GEM India allocation 14.9% vs 12.7%",
+        "China US$4.2 bn, Korea US$3.7 bn inflows"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Other coverage-adjacent",
+    "bullets": [
+     {
+      "text": "Emkay upgrades IndiGo to BUY, TP Rs6,900 from Rs5,300: 3QFY27 domestic fares up 35% y/y, India's active fleet down 4%.",
+      "source": "Emkay (Gagan Dixit) - InterGlobe Aviation: Fares rise, rivals shrink, FY28 growth returns; upgrade to BUY",
+      "received": "22:21",
+      "detail": {
+       "summary": "Rivals' aircraft shortage supports fares while IndiGo takes share. Capacity growth returns from FY28 as the pilot shortage resolves, with margins helped if crude settles near $80/bbl.",
+       "points": [
+        "FY27/28/29E EBITDA +19%/-2%/+12%",
+        "Domestic share record 68% in Nov-26",
+        "ASK growth 15-16% a year FY28-29E",
+        "8.5x forward EV/EBITDAR target multiple"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "I-Sec: Ajax Engineering buys 85% of Veerya Attachments for Rs9.1bn at ~15x trailing EPS, adding ~10% to FY28E EPS; BUY, TP Rs973.",
+      "source": "ICICI Securities (Darshit Shah) - ICICI Securities | Morning Note 28th December'26",
+      "received": "09:22",
+      "detail": {
+       "summary": "The export-heavy attachments business reduces Ajax's domestic concrete-equipment cyclicality, which I-Sec says warrants a re-rating.",
+       "points": [
+        "Veerya 95% exports, 32% FY26 EBITDA margin",
+        "~30% of consolidated EBITDA from FY28E",
+        "33% earnings CAGR FY26-28E",
+        "25x FY29E earnings"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   }
+  ],
+  "quiet": [
+   "Mining"
+  ]
+ },
+ "global": {
+  "ai_semis": [
+   {
+    "text": "Chanos, on a CLSA call replayed yesterday, is most bearish on neoclouds and favours shorting software and professional-services firms exposed to AI commoditisation.",
+    "source": "Suveer Chainani (CLSA) - Jim Chanos Call Notes & Replay"
+   },
+   {
+    "text": "Chanos estimates NVIDIA has recycled over 40% of net income into investments and customer financing, risking demand if funding dries up.",
+    "source": "Jai Mimani (CLSA) - PortfolioPulse: Cues from DMF portfolio shifts | Replay: Jim Chanos | Deals Brief"
+   },
+   {
+    "text": "Reuters, via GS: ICBC, ABC and CCB plan roughly 10-15% higher cybersecurity budgets in 2027; another bank plans 50%+ more AI-security spend.",
+    "source": "GS China Equity Sales - China Front Row: Cybersecurity From Themes to Budgets"
+   }
+  ],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": null
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ }
+}

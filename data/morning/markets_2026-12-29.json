@@ -1,0 +1,225 @@
+{
+ "date": "2026-12-29",
+ "fetched_at": "2026-12-29T08:11:38",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-28",
+    "close": 7418.97,
+    "prev_date": "2026-12-24",
+    "chg_pct": -0.16,
+    "weekdays_skipped": 1
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-28",
+    "close": 25090.63,
+    "prev_date": "2026-12-24",
+    "chg_pct": -0.38,
+    "weekdays_skipped": 1
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-28",
+    "close": 50481.92,
+    "prev_date": "2026-12-24",
+    "chg_pct": -0.11,
+    "weekdays_skipped": 1
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-28",
+    "close": 9825.07,
+    "prev_date": "2026-12-24",
+    "chg_pct": 0.84,
+    "weekdays_skipped": 1
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-28",
+    "close": 141.85,
+    "prev_date": "2026-12-24",
+    "chg_pct": 0.01,
+    "weekdays_skipped": 1
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-28",
+    "close": 484.13,
+    "prev_date": "2026-12-24",
+    "chg_pct": 0.63,
+    "weekdays_skipped": 1
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-28",
+    "close": 348.03,
+    "prev_date": "2026-12-24",
+    "chg_pct": -0.02,
+    "weekdays_skipped": 1
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-28",
+    "close": 404.12,
+    "prev_date": "2026-12-24",
+    "chg_pct": 1.44,
+    "weekdays_skipped": 1
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-28",
+    "close": 227.42,
+    "prev_date": "2026-12-24",
+    "chg_pct": 0.74,
+    "weekdays_skipped": 1
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-28",
+    "close": 61.06,
+    "prev_date": "2026-12-24",
+    "chg_pct": 0.69,
+    "weekdays_skipped": 1
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "Accenture Says Currency Alone Lowered Its Profit Forecast",
+    "publisher": "Trefis",
+    "when": "2026-12-28 13:10Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-says-currency-alone-lowered-131026558.html"
+   },
+   {
+    "title": "Accenture Stock And Other IT Services Names In Focus As Cybersecurity Spending Grows",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-24 10:10Z",
+    "link": "https://finance.yahoo.com/technology/articles/accenture-stock-other-services-names-101046809.html"
+   },
+   {
+    "title": "Earnings Hold Firm Could Be A Game Changer For Accenture (ACN)",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-23 16:08Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/earnings-hold-firm-could-game-160843861.html"
+   },
+   {
+    "title": "AI in Fashion Market Forecast to Grow from $3.8 Billion (2025) to $32.8 Billion by 2032, Profiling NVIDIA, Accenture, Heuritech & Other Key Players",
+    "publisher": "GlobeNewswire",
+    "when": "2026-12-23 14:55Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/ai-fashion-market-forecast-grow-145500985.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Cognizant Enhances Security Partnership With Palo Alto. What This Means for CTSH\u2019s Security Apparatus.",
+    "publisher": "Barchart",
+    "when": "2026-12-28 14:30Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-enhances-security-partnership-palo-143003465.html"
+   },
+   {
+    "title": "Cognizant Technology Solutions Corp. (CTSH) Rallied as AI Enthusiasm Broadens to IT Services",
+    "publisher": "Insider Monkey",
+    "when": "2026-12-24 14:55Z",
+    "link": "https://finance.yahoo.com/technology/articles/cognizant-technology-solutions-corp-ctsh-145507641.html"
+   },
+   {
+    "title": "Cognizant Technology Solutions (CTSH) Detracted Amid AI Transition Scrutiny",
+    "publisher": "Insider Monkey",
+    "when": "2026-12-22 18:10Z",
+    "link": "https://finance.yahoo.com/technology/articles/cognizant-technology-solutions-ctsh-detracted-181026544.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Did Anthropic Just Say \"Checkmate\" to Nvidia?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-29 01:20Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/did-anthropic-just-checkmate-nvidia-012003429.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "What Does Broadcom (AVGO) Joining AI Infrastructure Talks Mean As Debt Risk Rises?",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-28 20:07Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/does-broadcom-avgo-joining-ai-200740597.html"
+   },
+   {
+    "title": "Broadcom Stock Is Soaring. Here\u2019s How High It Can Go in 2027.",
+    "publisher": "Barchart",
+    "when": "2026-12-28 19:17Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-stock-soaring-high-2027-191702620.html"
+   },
+   {
+    "title": "Prediction: A $10,000 Investment in Broadcom Stock Will Be Worth This Much by Year-End 2027",
+    "publisher": "Motley Fool",
+    "when": "2026-12-28 18:50Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/prediction-10-000-investment-broadcom-185002950.html"
+   },
+   {
+    "title": "Is Broadcom Stock a Buy Right Now?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-28 18:35Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-stock-buy-now-183502376.html"
+   },
+   {
+    "title": "Nvidia Out-Earned Micron and Broadcom Combined in Free Cash Flow. Memory\u2019s Boom Still Trails Nvidia\u2019s",
+    "publisher": "TIKR",
+    "when": "2026-12-28 18:26Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-earned-micron-broadcom-combined-182618915.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": [
+   {
+    "title": "Dear AMD Stock Fans, Mark Your Calendars for January 1",
+    "publisher": "Barchart",
+    "when": "2026-12-28 20:25Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/dear-amd-stock-fans-mark-202534335.html"
+   },
+   {
+    "title": "Chip Stocks SanDisk, Micron, Nvidia, and AMD Are Falling in Premarket Today. Here\u2019s Why",
+    "publisher": "TipRanks",
+    "when": "2026-12-28 19:56Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/chip-stocks-sandisk-micron-nvidia-195605630.html"
+   },
+   {
+    "title": "Nvidia, AMD and Micron Stocks Leads Chip Sell-Off as U.S. Export Curbs Loom",
+    "publisher": "GuruFocus.com",
+    "when": "2026-12-28 18:15Z",
+    "link": "https://finance.yahoo.com/technology/articles/nvidia-amd-micron-stocks-leads-181511186.html"
+   }
+  ]
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 25511.5,
+  "chg_pct": -0.14,
+  "stamp": "29-Dec-2026 08:10:11",
+  "expiry": "25-Jan-2027",
+  "volume": 671,
+  "nifty_close": {
+   "close": 25390.65,
+   "stamp": "28-Dec-2026 15:30"
+  },
+  "gap_pts": 120.8,
+  "gap_pct": 0.48
+ }
+}
