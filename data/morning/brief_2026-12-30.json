@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-30",
+ "generated_at": "2026-12-30T08:25:00+05:30",
+ "mail": {
+  "window": "24h to 08:07 IST",
+  "n_scanned": 44,
+  "sectors": [
+   {"sector": "Non-ferrous", "bullets": [
+    {"text": "Vedanta Aluminium CFO Anup Agarwal resigns; Rahul Arora is named interim CFO.",
+     "source": "Kotak - Basic materials - daily news and prices", "received": "08:51",
+     "detail": {"summary": "Kotak's daily news list carries the CFO change at Vedanta Aluminium, linked to a BSE filing. The mail gives the headline only, with no reason or broker view.",
+      "points": ["Outgoing CFO: Anup Agarwal, resigned", "Interim CFO: Rahul Arora", "Linked source: BSE corporate filing"], "read": "body"}},
+    {"text": "Aluminium fell over 1% in early Asian trade on 29-Dec, extending its decline; MCX aluminium lost 1.11% overnight while zinc rose 0.71%.",
+     "source": "Emkay - Daily Commodity Market Report: Dollar and Fed hike expectations weigh on metals, gas sinks on mild weather", "received": "10:43",
+     "detail": {"summary": "Emkay sees base metals booking profits after recent gains, mainly in copper and zinc, despite firmer Asian equities. Aluminium remains under selling pressure and was the weakest performer, while zinc showed better resilience.",
+      "points": ["1.11% fall in MCX aluminium, weakest base metal", "0.56% fall in MCX copper", "0.71% rise in MCX zinc, the leader", "0.46% nickel gain; 0.08% lead fall"], "read": "body"}}
+   ]},
+   {"sector": "Cement", "bullets": [
+    {"text": "Seaborne coal is up over one month: Newcastle $158/t (+7%), Richards Bay $133/t (+6%), Indonesian 6,322 kcal $136/t (+4%).",
+     "source": "Avendus Spark - Weekly Update on Commodity Prices - For the week ended 28th December, 2026", "received": "11:41",
+     "detail": {"summary": "Avendus Spark's weekly price sheet shows non-coking coal higher over one and three months, while Brent has fallen. Week on week the move was mixed: Richards Bay rose, Newcastle slipped and Indonesian coal was flat.",
+      "points": ["Newcastle: $158/t, -1% week, +24% YoY", "Richards Bay: $133/t, +1% week, +25% YoY", "Indonesian: $136/t, flat week, +10% three months", "Brent: $90/bbl, -6% month, -14% three months"], "read": "body"}}
+   ]},
+   {"sector": "EMS", "bullets": [
+    {"text": "Dixon calls off the HKC display-module JV and will build alone at 100% ownership; JPM stays OW, PT Rs16,800, calling it sentiment-negative.",
+     "source": "J.P. Morgan - Dixon Technologies: HKC JV called off; Dixon to go ahead with display modules manufacturing on its own", "received": "00:30",
+     "detail": {"summary": "Certain shareholder-agreement conditions were not met. Dixon sees no financial impact, but JPM flags possible ramp delays without a technology partner and keeps estimates unchanged.",
+      "points": ["100% ownership, against 74% under the JV", "Notebook and auto lines installed; commercial production 4QFY27", "Mobile lines by Feb-27; commercial production 1QFY28", "Price Rs12,120 (29-Dec), Sep-27 PT Rs16,800"], "read": "body"}},
+    {"text": "JPM's Dixon bear case (display modules never start) cuts FY28/FY29 EPS 9%/17% and fair value to Rs14,500 from Rs16,800.",
+     "source": "J.P. Morgan - Dixon Technologies: HKC JV called off; Dixon to go ahead with display modules manufacturing on its own", "received": "00:30",
+     "detail": {"summary": "JPM strips display-module EBITDA out entirely and still sees upside, with a 34% FY27-29E EPS CAGR in line with Syrma and Avalon at a lower multiple.",
+      "points": ["EBITDA cut 9% FY28E, 16% FY29E", "EPS FY28E Rs272 vs Rs300; FY29E Rs309 vs Rs372", "Rs14,500 still implies 20% upside", "FY28 P/E 45x against peers' 52-62x"], "read": "body"}}
+   ]},
+   {"sector": "Power", "bullets": [
+    {"text": "Power demand up 6.8% YoY in December to the 27th; IEX average price Rs5.86/kWh, up 49.5%, evening hours Rs8.05, up 42.6%.",
+     "source": "Nuvama - Daily Power Demand", "received": "10:22",
+     "detail": {"summary": "Nuvama's daily file, with data to 27-December, shows demand and coal generation both up year on year. IEX prices have risen far faster than demand, including in the 17:00-23:00 window.",
+      "points": ["Dec MTD demand +6.77% YoY; YTD +11.14%", "Dec MTD coal generation +5.51% YoY; YTD +11.71%", "Dec peak demand 2,53,068, +4.9% YoY", "IEX Dec average Rs5.86/kWh, +49.5% YoY", "17:00-23:00 average Rs8.05/kWh, +42.6% YoY"], "read": "body"}},
+    {"text": "BESS experts, including Waaree and Premier: export margins 22-26% against 9% for utility-scale; India LFP cells seen at USD49/kWh by 2030.",
+     "source": "Nuvama - Nuvama Daily: Economy IIP data | Sector Update: Dec-26 auto volumes exp; New Energy expert KTA; Nov-26 Real estate print", "received": "09:21",
+     "detail": {"summary": "Nuvama hosted S&P Global, Waaree Energies and Premier Energies. BESS economics differ sharply by market: exports and C&I/retail earn well, utility-scale is thin. India is expected to become the second lowest-cost LFP cell producer.",
+      "points": ["Exports: USD30-35/kWh spread, 22-26% margin", "C&I and retail: USD18-23/kWh, 17-20% margin", "Utility-scale: USD8/kWh spread, 9% margin", "LFP cell 2030: India USD49/kWh, China USD40", "BESS seen at 562GW by 2060"], "read": "body"}},
+    {"text": "Elara headlines India laying the groundwork for a 100GW nuclear build-out.",
+     "source": "Elara - Elara Stinger: India lays groundwork for new power play: 100GW nuclear leap", "received": "09:44"}
+   ]},
+   {"sector": "Capital goods & defence", "bullets": [
+    {"text": "Electrical equipment makers to invest USD4bn in capacity expansion, per Elara's sector headlines.",
+     "source": "Elara - Elara Stinger: India lays groundwork for new power play: 100GW nuclear leap", "received": "09:44"},
+    {"text": "L&T's Vyoma.AI unveiled LTN Compute with NVIDIA; BHEL cleared a key propulsion-system testing milestone for 80 Vande Bharat trains.",
+     "source": "Kotak - [Kotak] Infra Daily Wrap: L&T's Vyoma AI unveils LTN Compute with NVIDIA; BHEL clears key testing milestone for propulsion systems of Vande Bharat trains", "received": "08:47"}
+   ]},
+   {"sector": "Oil & gas", "bullets": [
+    {"text": "Gujarat CGD Policy 2026 subsidises LNG trucks and PNG switching; Morgan Stanley stays Underweight Gujarat Energy on near-term challenges.",
+     "source": "Morgan Stanley - PULSE: India Gas: Raising Energy Security", "received": "14:43",
+     "detail": {"summary": "Morgan Stanley argues faster infrastructure rollout, incentives and recent long-term contracts should support profitable gas growth as energy security stays a government priority. Near-term challenges at Gujarat Energy keep it Underweight.",
+      "points": ["100% road tax exemption: heavy CNG, LNG vehicles", "Up to INR0.5mn per new LNG truck", "INR3,000-6,000 per household switching LPG to PNG", "Gujarat CNG ~3.4t/outlet/day vs national ~2.7t", "Industry view In-Line"], "read": "body"}},
+    {"text": "OMC LPG under-recovery rose a third straight month to Rs339 a cylinder in November; oil firms absorbed Rs5,323 crore to shield airlines' ATF.",
+     "source": "Kotak - [Kotak] Energy News Wrap: December 29, 2026", "received": "08:55"}
+   ]},
+   {"sector": "Auto ancs", "bullets": [
+    {"text": "Apollo Tyres: Emkay keeps BUY, TP Rs600; management sees 2HFY27 growth value-led, with margins below the normal 14-15% on raw-material costs.",
+     "source": "Emkay - Emkay Morning Post: Apollo Tyres; Demand intact; pricing actions to support margins; BUY; Target: Rs600; and more...", "received": "07:08",
+     "detail": {"summary": "Emkay's management discussion supports its positive view on tyres: strong demand and pricing should drive H2 recovery. Growth is likely value-led, with modest volume growth on a higher base.",
+      "points": ["BUY, target Rs600", "Normalised margin band 14-15%; currently below", "Elevated raw-material costs weigh near term", "Volume and value growth expected to sustain beyond 2HFY27"], "read": "body"}},
+    {"text": "CV read-across: Avendus sees MHCV volumes largely flat in FY28E, with margins the driver; Ashok Leyland BUY Rs170, TMCV initiated BUY Rs500.",
+     "source": "Avendus Spark - Auto: CV Sector Update | Recent Reports: Avendus IE", "received": "10:43",
+     "detail": {"summary": "Replacement demand and OEM pricing discipline make the truck cycle shallower. Easing input costs, limited discounting and richer mix should lift margins even without volume growth.",
+      "points": ["MHCV volume CAGR ~2.5% over FY27-29E", "Average truck age over 10 years vs 8-8.5", "TMCV 49% MHCV goods share, Ashok Leyland 31%", "AL EBITDA margin 10.4% FY27E to 12.9% FY29E", "LCV goods volumes +22% YoY in 1HFY27"], "read": "body"}},
+    {"text": "December wholesales preview: Nuvama sees CV volumes up single digit, TMCV +15%, Ashok Leyland +4%; PV down on Maruti's production constraints.",
+     "source": "Nuvama - Nuvama Daily: Economy IIP data | Sector Update: Dec-26 auto volumes exp; New Energy expert KTA; Nov-26 Real estate print", "received": "09:21",
+     "detail": {"summary": "Nuvama expects 2W and CV growth, with PV and tractors down. CV growth has slowed on weaker freight availability and higher transporter costs. CLSA instead expects double-digit PV growth.",
+      "points": ["TMCV 49,000 units (+15%), VECV 11,050 (+6%)", "Ashok Leyland 22,300 units, +4% YoY", "2W double-digit; Royal Enfield +30%", "Maruti -20% (Nuvama) vs CLSA +1.4%", "Tractors ~-9% YoY"], "read": "body"}}
+   ]},
+   {"sector": "IT / AI-tech", "bullets": [
+    {"text": "LTTS reports Q3FY27 on Tuesday 19-Jan-2027, with the earnings call at 6:15 pm IST the same day.",
+     "source": "LTTS IR - LTTS Q3 FY27 Earnings call on January 19 | 6:15 pm IST", "received": "10:40",
+     "detail": {"summary": "LTTS investor relations gives the results date and call time for the quarter ending 31-Dec-2026, with the call invite attached.",
+      "points": ["19-Jan-2027: results and call", "6:15 pm IST call", "Quarter ending 31-Dec-2026"], "read": "body"}},
+    {"text": "Straive, an AI-operationalisation services firm, filed a DRHP for an offer for sale of up to Rs30,000mn.",
+     "source": "BofA India Sales - Straive Limited ~ DRHP Filed ~", "received": "10:51",
+     "detail": {"summary": "The IPO is entirely a promoter sale, listing on NSE and BSE. Price range and issue dates are not yet set.",
+      "points": ["Offer for sale up to Rs30,000mn", "DRHP filed with SEBI 24-Dec-2026", "Sellers: SPI Global Content Holding, Starnmeer B.V.", "Price band and dates to be decided"], "read": "body"}}
+   ]},
+   {"sector": "Macro & strategy", "bullets": [
+    {"text": "November IIP grew 2.8% YoY against 5.1% consensus, a 13-month low; CLSA sees slowdown through 2HFY27, Nuvama blames base and working days.",
+     "source": "CLSA - IIP nosedives | Autos: Dec Wholesale Preview | PortfolioPulse | Deals Brief", "received": "09:16",
+     "detail": {"summary": "CLSA reads weaker 3QFY27 GDP momentum from El Niño-hit rural demand, inflation, slower fiscal spending and base effects. Nuvama says adjusted growth is 7.7% but nearing a cyclical peak.",
+      "points": ["Manufacturing 2.8% from 15.5%", "Electricity +9.8%, mining -4.7%", "Adjusted IIP 7.7% (Nuvama)", "Capital goods growth 11.8%, moderated (Nuvama)"], "read": "body"}},
+    {"text": "Momentum 30 rebalance starts at today's close: NTPC -$61mn, Hindalco -$61mn, Tata Steel -$56mn, Vedanta -$50mn, NALCO -$30mn; TechM +$65mn.",
+     "source": "Kotak - [Kotak] Nifty Indices Changes at Close Tomorrow", "received": "09:32",
+     "detail": {"summary": "NSE's quarterly index adjustments take effect at the 30-Dec close. Nifty200 Momentum 30 changes phase in over three tranches; Nifty 50 weight changes are marginal.",
+      "points": ["Tranches: 30-Dec, 6-Jan, 13-Jan closes", "NTPC 1.9x ADV, NALCO 1.8x, Vedanta 1.6x", "Also SAIL -$19mn, Polycab -$29mn, KEI -$15mn", "Nifty 50: BAF +$72mn, UltraTech +$12mn", "CPSE: Power Grid +$12mn, BEL -$35mn"], "read": "body"}},
+    {"text": "December expiry: market-wide rollover 91.6% vs 90.2%, but Nifty 70.7% vs 75.5%; IT open interest fell most, 9.2%.",
+     "source": "Emkay Quant - Alternative and Quantitative Research: Post Expiry Analysis – December 2026 (+2 more in Outlook)", "received": "22:44",
+     "detail": {"summary": "Index rollover was light while single-stock rollover ran above the three-month average. Industrials added the most open interest and IT shed the most.",
+      "points": ["Nifty -0.7% over the series", "Bank Nifty rollover 69% vs 70.3%", "Industrials OI +33%", "IT rollover 88.4%; Energy 94%", "Stock futures roll basis 63bps vs 71bps"], "read": "body"}}
+   ]}
+  ],
+  "quiet": ["Steel", "Mining", "Other coverage-adjacent"]
+ },
+ "global": {
+  "ai_semis": [
+   {"text": "SOX fell 1.94% on 29-Dec; Nvidia -1.23%, AMD -1.48%, TSMC ADR -1.56%, Broadcom -1.52%.", "source": "markets file (Yahoo closes, 2026-12-29)"},
+   {"text": "AWS is reported to have raised Nvidia B200 rental rates by 10%.", "source": "Stocktwits headline (Yahoo, NVDA)"},
+   {"text": "L&T's Vyoma.AI unveiled LTN Compute with NVIDIA.", "source": "Kotak - [Kotak] Infra Daily Wrap, 29-Dec"}
+  ],
+  "bellwethers": [
+   {"name": "Accenture", "reason": null},
+   {"name": "Cognizant", "reason": null}
+  ]
+ }
+}

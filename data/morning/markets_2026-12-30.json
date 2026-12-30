@@ -1,0 +1,200 @@
+{
+ "date": "2026-12-30",
+ "fetched_at": "2026-12-30T08:11:37",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-29",
+    "close": 7393.4,
+    "prev_date": "2026-12-28",
+    "chg_pct": -0.34,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-29",
+    "close": 24936.33,
+    "prev_date": "2026-12-28",
+    "chg_pct": -0.61,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-29",
+    "close": 50455.94,
+    "prev_date": "2026-12-28",
+    "chg_pct": -0.05,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-29",
+    "close": 9634.8,
+    "prev_date": "2026-12-28",
+    "chg_pct": -1.94,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-29",
+    "close": 140.11,
+    "prev_date": "2026-12-28",
+    "chg_pct": -1.23,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-29",
+    "close": 476.95,
+    "prev_date": "2026-12-28",
+    "chg_pct": -1.48,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-29",
+    "close": 342.59,
+    "prev_date": "2026-12-28",
+    "chg_pct": -1.56,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-29",
+    "close": 397.98,
+    "prev_date": "2026-12-28",
+    "chg_pct": -1.52,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-29",
+    "close": 230.71,
+    "prev_date": "2026-12-28",
+    "chg_pct": 1.45,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-29",
+    "close": 61.41,
+    "prev_date": "2026-12-28",
+    "chg_pct": 0.57,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "Accenture Says Currency Alone Lowered Its Profit Forecast",
+    "publisher": "Trefis",
+    "when": "2026-12-28 13:10Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-says-currency-alone-lowered-131026558.html"
+   },
+   {
+    "title": "Accenture Stock And Other IT Services Names In Focus As Cybersecurity Spending Grows",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-24 10:10Z",
+    "link": "https://finance.yahoo.com/technology/articles/accenture-stock-other-services-names-101046809.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Cognizant Enhances Security Partnership With Palo Alto. What This Means for CTSH\u2019s Security Apparatus.",
+    "publisher": "Barchart",
+    "when": "2026-12-28 14:30Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-enhances-security-partnership-palo-143003465.html"
+   },
+   {
+    "title": "Cognizant Technology Solutions Corp. (CTSH) Rallied as AI Enthusiasm Broadens to IT Services",
+    "publisher": "Insider Monkey",
+    "when": "2026-12-24 14:55Z",
+    "link": "https://finance.yahoo.com/technology/articles/cognizant-technology-solutions-corp-ctsh-145507641.html"
+   },
+   {
+    "title": "Cognizant Technology Solutions (CTSH) Detracted Amid AI Transition Scrutiny",
+    "publisher": "Insider Monkey",
+    "when": "2026-12-22 18:10Z",
+    "link": "https://finance.yahoo.com/technology/articles/cognizant-technology-solutions-ctsh-detracted-181026544.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Rapid7 Stock Gets New AI Testing Tools With NVIDIA Deal",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-30 02:11Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/rapid7-stock-gets-ai-testing-021109924.html"
+   },
+   {
+    "title": "AWS Raises Nvidia B200 Rental Rates By 10% \u2014 What's Driving The Hikes",
+    "publisher": "Stocktwits",
+    "when": "2026-12-30 02:05Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/aws-raises-nvidia-b200-rental-020534426.html"
+   },
+   {
+    "title": "Prediction: A $10,000 Investment in Nvidia Right Now Could Be Worth This Much by the End of 2027 in a Best-Case Scenario",
+    "publisher": "Motley Fool",
+    "when": "2026-12-30 01:32Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/prediction-10-000-investment-nvidia-013201421.html"
+   },
+   {
+    "title": "Scott Bessent: America\u2019s \u201cInvestment Supercycle Is in Full Swing.\u201d Dell and Nvidia Are Cashing the Checks",
+    "publisher": "TIKR",
+    "when": "2026-12-29 23:48Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/scott-bessent-america-investment-supercycle-234847300.html"
+   }
+  ],
+  "AVGO": [],
+  "TSM": [],
+  "AMD": [
+   {
+    "title": "AMD vs. Nvidia: Here's the Deciding Factor on Which Is the Better Buy for 2027",
+    "publisher": "Motley Fool",
+    "when": "2026-12-29 23:25Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-vs-nvidia-heres-deciding-232502625.html"
+   },
+   {
+    "title": "Nvidia faces rising chip competition as customers weigh Google and AMD - Reuters",
+    "publisher": "Investing.com",
+    "when": "2026-12-29 21:30Z",
+    "link": "https://finance.yahoo.com/technology/articles/nvidia-faces-rising-chip-competition-213003484.html"
+   },
+   {
+    "title": "OpenAI's Warrant on AMD Stock Is Worth $77 Billion. What Does AMD Get?",
+    "publisher": "GuruFocus.com",
+    "when": "2026-12-29 20:55Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/openais-warrant-amd-stock-worth-205533263.html"
+   }
+  ]
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 25458.0,
+  "chg_pct": -0.05,
+  "stamp": "30-Dec-2026 08:11:39",
+  "expiry": "25-Jan-2027",
+  "volume": 1788,
+  "nifty_close": {
+   "close": 25274.850000000002,
+   "stamp": "29-Dec-2026 15:30"
+  },
+  "gap_pts": 183.1,
+  "gap_pct": 0.72
+ }
+}
