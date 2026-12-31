@@ -1,0 +1,127 @@
+{
+ "date": "2026-12-31",
+ "generated_at": "2026-12-31T08:30:00+05:30",
+ "mail": {
+  "window": "24h to 08:10 IST",
+  "n_scanned": 33,
+  "sectors": [
+   {"sector": "Non-ferrous", "bullets": [
+    {"text": "LME aluminium fell 2.05% to $2,590/t and zinc 1.00% to $3,622.50/t on 29-Dec, amid profit booking and a stronger dollar.",
+     "source": "Emkay - Daily Commodity Market Report: Rising yields pressure bullion ahead of Fed minutes", "received": "10:52",
+     "detail": {"summary": "Emkay reports broad base-metal weakness in the prior session, attributed to profit booking, a stronger US dollar and caution ahead of Federal Reserve minutes. Copper alone was modestly higher on the morning of 30-Dec.",
+      "points": ["$2,590/t LME aluminium, down 2.05%", "$3,622.50/t zinc, down 1.00%", "Rs272.25/kg MCX aluminium, down 1.41%", "$14,636/t nickel, down 2.27%", "106.83: approximate US Dollar Index level"], "read": "body"}},
+    {"text": "Bauxite mining curbs could hit India's aluminium industry, with 215 companies in the firing line, per an AlCircle headline.",
+     "source": "Kotak - Basic materials - daily news and prices", "received": "09:03"}
+   ]},
+   {"sector": "Steel", "bullets": [
+    {"text": "India's HRC export offers to the EU are unchanged amid quota constraints, per a BigMint headline.",
+     "source": "Kotak - Basic materials - daily news and prices", "received": "09:03"},
+    {"text": "China's steel market faces renewed pressure ahead of year-end, per a BigMint headline with no price given in the mail.",
+     "source": "Kotak - Basic materials - daily news and prices", "received": "09:03"}
+   ]},
+   {"sector": "EMS", "bullets": [
+    {"text": "Kotak cuts Dixon FY27 estimates 6% on lower mobile volumes (Vivo 34mn from 37mn); FV Rs14,700 from Rs14,900, BUY retained.",
+     "source": "Kotak - [Kotak] Dixon Technologies (CMP: Rs11,400, FV: Rs14,700, BUY): HKC JV ends; display plans remain unchanged", "received": "17:29",
+     "detail": {"summary": "The cut rests on modest festive sales and a delayed Vivo ramp, not the JV exit, which leaves display guidance unchanged. Kotak expects recovery as memory prices stabilise, and says regulatory developments at Dixon's Chinese partnerships need monitoring.",
+      "points": ["FY27 estimates -6%; FY28-29 -2.2% to +4.5%", "Vivo FY27 volume 34mn units, earlier 37mn", "Display: Rs65-70bn revenue over four years, Rs11-12bn capex", "Dixon owns 100% of DDTPL; HKC stays technology partner"], "read": "body"}},
+    {"text": "Nuvama flags Dixon's HKC JV exit as negative: it and the street had the JV at 5%/14% of FY28/FY29 consolidated EBITDA.",
+     "source": "Nuvama - Nuvama Daily: (-) Dixon JV called off | Company Update: Allcargo | Nuvama Alt Research- AMFI categorization, Long Short momentum portfolio, India Insights, Insider trades", "received": "10:38",
+     "detail": {"summary": "Nuvama suspects nothing materially negative behind the call-off, but losing a non-technical equity partner could bring modest or larger delays in SKU customer approvals. It expects the stock to react negatively, although Dixon says financials are unaffected.",
+      "points": ["5%/14% of FY28/FY29 consolidated EBITDA assumed from JV", "Reason: expiry of certain condition fulfillment", "HKC remains a display vendor for existing volume", "Facility set up; commissioning and ramp took longer than expected"], "read": "body"}},
+    {"text": "JPM keeps Dixon OW, Rs16,800 PT and estimates despite possible display ramp delays; its ex-display bear case gives Rs14,500 fair value.",
+     "source": "J.P. Morgan - Dixon Technologies: HKC JV conference call takeaways: Display facility execution on track with no changes to financials (+1 more in Outlook)", "received": "12:02",
+     "detail": {"summary": "JPM calls the exit sentiment-negative and wants to see the display ramp without a technology partner. It stays OW because even without display, it estimates a 34% FY27-29 EPS CAGR. Management says HKC remains a technology partner and execution is on plan.",
+      "points": ["Ex-display FY28E/FY29E EPS 9%/17% below current estimates", "Commercial production for mobile, laptop, auto starts 1QFY28", "Rs3bn capex done of Rs11-12bn planned", "Mobile line installation completes end-February 2027"], "read": "body"}}
+   ]},
+   {"sector": "Power", "bullets": [
+    {"text": "December IEX price Rs5.84 vs Rs3.92 (+49% YoY), evening Rs8.03 (+42%); DAM peaks near Rs10/kWh almost daily this week.",
+     "source": "Nuvama - Weekly Power Demand", "received": "09:51",
+     "detail": {"summary": "Nuvama's weekly data shows December exchange prices far above last year, especially in evening hours, while total IEX volume is down. The year-to-date volume picture is still positive, led by term-ahead and real-time markets.",
+      "points": ["Evening 17:00-23:00 price: Rs8.03 vs Rs5.64", "December IEX volume 10,227 MU, -6% YoY", "DAM volume -16% YoY; RTM +32%", "YTD FY27 IEX volume +14% YoY"], "read": "body"}},
+    {"text": "December power demand +6.76% YoY, peak 253GW (+4.4%), coal generation +5.25%; YTD FY27 demand +11.13% (data to 21-Dec).",
+     "source": "Nuvama - Weekly Power Demand", "received": "09:51",
+     "detail": {"summary": "Demand is still growing in December, but more slowly than the year-to-date rate. Coal generation shows the same pattern, running well below its year-to-date growth.",
+      "points": ["Dec-26 peak demand 2,53,068MW", "Dec coal generation +5.25% YoY", "YTD coal generation +11.66% YoY"], "read": "body"}},
+    {"text": "November demand +10.9% YoY off a weak base; DAM tariff up to Rs4.9/kWh in December from Rs3.6; coal stocks rise to 9.7 days.",
+     "source": "Kotak - [Kotak] Electric Utilities: Power Monthly Tracker, December 2026", "received": "14:31",
+     "detail": {"summary": "Kotak shows demand recovering sharply against a weak year-ago base, led by the south, east and west. New capacity in November was entirely renewable, while gas generation stays marginal with spot gas elevated by the West Asia crisis.",
+      "points": ["8MFY27 demand +11.3% YoY vs FY26 +1.5%", "Coal PLF 65% in Nov, 70% 8MFY27", "6.2GW added in Nov, all renewable", "Imported coal ~US$126/t in December", "Spot gas ~US$25/mmbtu"], "read": "body"}}
+   ]},
+   {"sector": "Capital goods & defence", "bullets": [
+    {"text": "Genus Power: Emkay cuts target 17.8% to Rs370 (from Rs450), keeps BUY; FY27 goal of 10mn meter installations could be difficult.",
+     "source": "Emkay - Genus Power Infra: Looking beyond the near-term weakness; BUY; Target: Rs370", "received": "22:44",
+     "detail": {"summary": "Emkay sees multi-year smart meter visibility because much of the market is still unawarded or uninstalled. Near-term execution is at risk from elections in states that make up much of Genus's portfolio.",
+      "points": ["~160mn of 310-320mn meters awarded; ~80mn installed", "Rajasthan and UP ~56% of portfolio", "Exports target >Rs5bn annually by CY29", "Valued at 14x Sep-28E EPS"], "read": "body"}},
+    {"text": "India's data centre capacity seen doubling to 3.9GW by 2029, drawing Rs1.7 lakh crore of investment (press report in Kotak wrap).",
+     "source": "Kotak - [Kotak] Infra Daily Wrap: Private equity eyes opportunities in manufacturing, financial services and infra; TOESL targets Rs10 bn revenue in two years; IndiGo to begin international flights from NMIAL in Feb'26;", "received": "08:54"},
+    {"text": "Avendus hosts Standard Engineering and its AI data centre arm GScale, Tuesday 5-Jan 4:45PM at Platina, BKC; RSVP needed.",
+     "source": "Avendus - Physical Grp Mgmt Meeting - Standard Engg Technology & GScale Energy (MD & CFO) | Tue, 5th Jan, 4.45PM | Platina BKC : Avendus IE", "received": "17:00",
+     "detail": {"summary": "The meeting covers GScale's data centre power, cooling and modular offerings alongside Standard Engineering's order book and margins. Neither is a covered name; the interest is the data centre demand commentary.",
+      "points": ["Standard Engineering market cap Rs10,955cr", "GScale founded 2026 by Brahma Reddy Kasu", "Topics: hyperscaler demand, power systems, AI cooling"], "read": "body"}}
+   ]},
+   {"sector": "Oil & gas", "bullets": [
+    {"text": "Indian state oil refiners have shifted the bulk of their dollar purchases back to the open market, Reuters-sourced reporting says.",
+     "source": "Kotak - [Kotak] Energy News Wrap: December 30, 2026", "received": "08:28"},
+    {"text": "Fresh Houthi strikes hit Saudi energy facilities on 30-Dec, yet oil prices dipped; API reportedly sees US crude inventories surging.",
+     "source": "Kotak - [Kotak] Energy News Wrap: December 30, 2026", "received": "08:28"},
+    {"text": "ATF prices fell 17% in December 2026 alone, though I-Sec says an expected sustained decline in crude remains elusive.",
+     "source": "I-Sec - i-Opener (Aviation)", "received": "07:00"}
+   ]},
+   {"sector": "Auto ancs", "bullets": [
+    {"text": "Sona Comstar has signed ancillary agreements for its EV business transfer, per a headline in Kotak's 30-Dec auto news.",
+     "source": "Kotak - Kotak Auto News: Mahindra Beacon teased with frameless windows, soft-close doors; Govt seeks to clear air on concerns over vehicle classification", "received": "08:59"},
+    {"text": "Avendus sees MHCV volumes largely flat in FY28E, about 2.5% CAGR over FY27-29E, after a record ~406K goods units estimated for FY27E.",
+     "source": "Avendus - Research Reports Compilation : Avendus IE Sales", "received": "09:23",
+     "detail": {"summary": "Avendus argues the MHCV cycle is less volatile: an ageing fleet supports replacement, while OEM pricing discipline, richer mix and lower input costs let margins recover even without volume growth. Renewed discounting or weaker fleet profitability would challenge this.",
+      "points": ["~406K MHCV goods units FY27E, up 14%", "Average truck age over 10 years vs 8-8.5", "~60% of fleet BS IV or older", "Freight rates +~5% vs diesel +~9% since Jan'26", "ADAS rules could pull purchases into 1HFY28"], "read": "body"}},
+    {"text": "Timken, Schaeffler and SKF group plan ~Rs60bn capex over FY26-30E; Avendus prefers Timken (BUY, TP Rs3,700), then Schaeffler (BUY, TP Rs4,440).",
+     "source": "Avendus - Research Reports Compilation : Avendus IE Sales", "received": "09:23",
+     "detail": {"summary": "Localisation is the margin lever: traded bearings earn far less gross margin than manufactured ones, and new capacity replaces imports through FY27-30E. Exports, higher content per vehicle and industrial capex add demand.",
+      "points": ["~Rs60bn capex, ~96% of FY25 gross block", "Gross margin: traded ~10-14%, manufactured ~50-55%", "Imports still meet 25-30% of domestic demand", "SKF Industrial BUY, TP Rs3,295", "SKF Auto BUY, TP Rs1,930"], "read": "body"}}
+   ]},
+   {"sector": "IT / AI-tech", "bullets": [
+    {"text": "Q3 cc QoQ previews: Kotak has HCLT 4%, Persistent 3.9%, Coforge 3%, Infosys 0.3%; PhillipCapital has HCLT 2.7%, Persistent 4.4%, Coforge 3.5%.",
+     "source": "Kotak - [Kotak] IT Services: Muted growth and currency headwinds; PhillipCapital - IT Services Q3FY27 Results Preview - Midcaps to Lead Growth; Margins Likely to Contract", "received": "07:42",
+     "detail": {"summary": "Both houses expect furloughs and AI-led pricing deflation to hold large-cap growth down while midcaps lead. Kotak's headline sentence gives Infosys 0.9% and TCS 0.3%, but its company section gives Infosys 0.3%.",
+      "points": ["Kotak: LTM 2.1%, Mphasis 2%, TechM 0.4%", "Kotak organic YoY: TCS 2.4%, Infosys -0.5%, HCLT 1.1%, Wipro -4.6%", "PhillipCapital Tier I organic range: -0.7% to +2.4%", "PhillipCapital: LTM 1.9%, LTTS 2.3%", "Kotak large-deal TCV: Infosys US$3bn, down 38% YoY"], "read": "body"}},
+    {"text": "Kotak sees TCS EBIT margin at 23%, down 100bps QoQ, and Infosys down 60bps; rupee gains could bring YoY profit declines at several firms.",
+     "source": "Kotak - [Kotak] IT Services: Muted growth and currency headwinds", "received": "07:42",
+     "detail": {"summary": "Rupee appreciation hits margins with few levers to absorb it, plus forex losses on receivables revaluation and a cross-currency drag. Kotak calls sector risk-reward unfavorable for incumbents and moderate for challengers.",
+      "points": ["50-100bps EBIT pressure from rupee appreciation", "50-150bps cross-currency revenue headwind", "TechM forex loss forecast US$40mn", "PhillipCapital: large caps down 30-90bps QoQ, except TechM", "PhillipCapital midcap margins: -30bps to +50bps"], "read": "body"}},
+    {"text": "HCLT FY27 guide splits the houses: Kotak expects narrowing to 3-3.5% from 2.5-4%, PhillipCapital expects it maintained; both see Infosys unchanged.",
+     "source": "PhillipCapital - IT Services Q3FY27 Results Preview - Midcaps to Lead Growth; Margins Likely to Contract (+1 more in Outlook)", "received": "21:36",
+     "detail": {"summary": "Both expect Wipro to guide Q4 at -1% to +1% cc. Preferred names overlap on TechM and Coforge but differ on large caps: PhillipCapital likes Infosys on valuations, Kotak prefers TCS.",
+      "points": ["PhillipCapital mid-cap picks: Coforge, Mphasis, LTTS", "PhillipCapital large-cap picks: TechM, Infosys", "Kotak picks: TechM, Persistent, Coforge, Indegene, Sagility, TCS", "Kotak: Infosys low end hard if manufacturing client ramps down", "PhillipCapital: Coforge TCV likely ~$1bn"], "read": "body"}}
+   ]},
+   {"sector": "Macro & strategy", "bullets": [
+    {"text": "AMFI list due early January: Nuvama sees Ambuja, Vedanta, Jindal Steel slipping large- to mid-cap, Dalmia Bharat mid- to small-cap, Siemens Energy entering large-cap.",
+     "source": "Nuvama - Nuvama Daily: (-) Dixon JV called off | Company Update: Allcargo | Nuvama Alt Research- AMFI categorization", "received": "10:38",
+     "detail": {"summary": "Nuvama Alternative Research gives its final predictions for the H1 CY27 recategorisation, which AMFI is expected to announce in the first week of January 2027. These are the broker's forecasts, not the official list.",
+      "points": ["Announcement expected first week of January 2027", "Large to mid: Ambuja, Vedanta, Jindal Steel (asterisked)", "Mid to small: Dalmia Bharat, NLC India", "Potential large-cap entrant: Siemens Energy India"], "read": "body"}},
+    {"text": "Retail cut net single-stock futures longs by USD 900mn in December expiry's last four sessions; Kotak flags weak rollovers and a slight negative bias.",
+     "source": "Kotak - Kotak Daily: Vinati Organics - Benefits of PTBP ADD limited", "received": "08:23",
+     "detail": {"summary": "Kotak reads positioning as weak: FII index shorts falling at expiry is a slight positive but can be added back, while retail long reduction and pressure on rollover spreads point to fading appetite.",
+      "points": ["USD 900mn retail SSF net longs cut, four sessions", "FII index shorts back to early December-expiry levels", "Rollovers weak, spread pressure across the board", "FII shorts often rebuilt in following sessions"], "read": "body"}},
+    {"text": "China's national trade-in subsidy seen falling to about RMB 150bn in 2027 from RMB 250bn, per GS; central SOEs are being pushed towards buybacks.",
+     "source": "Goldman Sachs - China Front Row: Ring in the New Year (+2 more in Outlook)", "received": "07:02",
+     "detail": {"summary": "Goldman's onshore desk sees light turnover, with investors split between high-dividend defensives and added thematic exposure. Its research expects a smaller subsidy boost to retail sales, with narrower appliance support and no digital-product subsidies.",
+      "points": ["RMB 150bn subsidy in 2027 vs 250bn in 2026", "Retail sales growth 2.0% in 2027 vs 1.0%", "Appliance and digital product sales could weaken", "SASAC wants buybacks and cancellations, backed by dedicated loans"], "read": "body"}}
+   ]}
+  ],
+  "quiet": ["Cement", "Mining", "Other coverage-adjacent"]
+ },
+ "global": {
+  "ai_semis": [
+   {"text": "SOX fell 1.49% on 30-Dec; Nvidia -2.46%, Broadcom -1.08%, AMD -0.82%, TSMC ADR -0.35%.",
+    "source": "markets file (Yahoo closes, 2026-12-30)"},
+   {"text": "Micron and SK Hynix slid as the US removed a major Chinese chipmaker from its military companies list.",
+    "source": "Kotak - TECHNOLOGY NEWS WRAP DECEMBER 30, 2026 (headline only)"},
+   {"text": "Trump warned Republicans that a chip export bill would make an attack on Taiwan \"inevitable\".",
+    "source": "Kotak - TECHNOLOGY NEWS WRAP DECEMBER 30, 2026 (headline only)"}
+  ],
+  "bellwethers": [
+   {"name": "Accenture", "reason": null},
+   {"name": "Cognizant", "reason": null}
+  ]
+ }
+}

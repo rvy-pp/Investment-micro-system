@@ -1,0 +1,200 @@
+{
+ "date": "2026-12-31",
+ "fetched_at": "2026-12-31T08:13:46",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-30",
+    "close": 7331.44,
+    "prev_date": "2026-12-29",
+    "chg_pct": -0.84,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-30",
+    "close": 24729.82,
+    "prev_date": "2026-12-29",
+    "chg_pct": -0.83,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-30",
+    "close": 49962.51,
+    "prev_date": "2026-12-29",
+    "chg_pct": -0.98,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-30",
+    "close": 9491.35,
+    "prev_date": "2026-12-29",
+    "chg_pct": -1.49,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-30",
+    "close": 136.67,
+    "prev_date": "2026-12-29",
+    "chg_pct": -2.46,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-30",
+    "close": 473.05,
+    "prev_date": "2026-12-29",
+    "chg_pct": -0.82,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-30",
+    "close": 341.38,
+    "prev_date": "2026-12-29",
+    "chg_pct": -0.35,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-30",
+    "close": 393.69,
+    "prev_date": "2026-12-29",
+    "chg_pct": -1.08,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-30",
+    "close": 231.25,
+    "prev_date": "2026-12-29",
+    "chg_pct": 0.23,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-30",
+    "close": 61.02,
+    "prev_date": "2026-12-29",
+    "chg_pct": -0.64,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "Accenture (ACN), What Is Behind Its Latest Update?",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-30 17:09Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-acn-behind-latest-170938133.html"
+   },
+   {
+    "title": "$1 Million In Accenture Pays Just $2,471 a Month",
+    "publisher": "Trefis",
+    "when": "2026-12-30 13:45Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/1-million-accenture-pays-just-134515309.html"
+   },
+   {
+    "title": "Here is What to Know Beyond Why Accenture PLC (ACN) is a Trending Stock",
+    "publisher": "Zacks",
+    "when": "2026-12-30 13:00Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-accenture-plc-130003355.html"
+   },
+   {
+    "title": "Ken Fisher and 10 Other Big Funds Sold Accenture Last Quarter, While 6 Bought. Who\u2019s Right?",
+    "publisher": "TIKR",
+    "when": "2026-12-30 12:22Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/ken-fisher-10-other-big-122216828.html"
+   },
+   {
+    "title": "Can Accenture Stock Jump 30% From Here?",
+    "publisher": "Trefis",
+    "when": "2026-12-30 12:00Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-stock-jump-30-120033330.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Cognizant Enhances Security Partnership With Palo Alto. What This Means for CTSH\u2019s Security Apparatus.",
+    "publisher": "Barchart",
+    "when": "2026-12-28 14:30Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-enhances-security-partnership-palo-143003465.html"
+   },
+   {
+    "title": "Cognizant Technology Solutions Corp. (CTSH) Rallied as AI Enthusiasm Broadens to IT Services",
+    "publisher": "Insider Monkey",
+    "when": "2026-12-24 14:55Z",
+    "link": "https://finance.yahoo.com/technology/articles/cognizant-technology-solutions-corp-ctsh-145507641.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "Nvidia-linked stock hits 52-week high despite declining revenue",
+    "publisher": "TheStreet",
+    "when": "2026-12-31 01:37Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-linked-stock-hits-52-013700151.html"
+   },
+   {
+    "title": "What Is Nvidia (NVDA) CEO Jensen Huang Set To Tell Congress On AI?",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-31 01:09Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-nvda-ceo-jensen-huang-010924170.html"
+   },
+   {
+    "title": "Elon Musk\u2019s Nvidia post misses a big 2027 stock warning",
+    "publisher": "TheStreet",
+    "when": "2026-12-31 00:37Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-nvidia-post-misses-003700652.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Broadcom vs. Dell Technologies: Which AI-Driven Stock Is a Better Buy for 2027?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-31 01:20Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-vs-dell-technologies-ai-012003225.html"
+   },
+   {
+    "title": "Should You Buy Broadcom Stock After It Reportedly Agreed to Lend Oracle Up to $15.7 Billion?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-31 00:52Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/buy-broadcom-stock-reportedly-agreed-005201952.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": []
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 25173.5,
+  "chg_pct": -0.33,
+  "stamp": "31-Dec-2026 08:13:45",
+  "expiry": "25-Jan-2027",
+  "volume": 803,
+  "nifty_close": {
+   "close": 25078.65,
+   "stamp": "30-Dec-2026 15:30"
+  },
+  "gap_pts": 94.8,
+  "gap_pct": 0.38
+ }
+}
