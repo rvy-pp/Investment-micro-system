@@ -1,0 +1,533 @@
+{
+ "date": "2027-01-01",
+ "generated_at": "2027-01-01T08:09:46+05:30",
+ "mail": {
+  "window": "24h to 08:06 IST",
+  "n_scanned": 54,
+  "sectors": [
+   {
+    "sector": "Non-ferrous",
+    "bullets": [
+     {
+      "text": "Emkay 2027 outlook trims aluminium price assumptions, sees prices trending toward $2,800; prefers VAML, then Hindalco, in non-ferrous.",
+      "source": "Emkay - Metals & Mining: Forging ahead - What's next for metals in 2027",
+      "received": "22:39",
+      "detail": {
+       "summary": "Indonesian smelting capacity and Middle East restarts should moderate the aluminium deficit, but slow ramp-ups, China's capacity curbs, low inventories and energy costs limit downside. Zinc looks balanced, with tight concentrate supporting prices despite a possible modest surplus.",
+       "points": [
+        "Aluminium: prices to trend toward $2,800 over medium term",
+        "VAML: $200/t cost cuts targeted by 2HFY28",
+        "HNDL: Novelis recovery and hedging give downside protection",
+        "NACL: strong net cash supports valuation",
+        "Zinc: measured outlook, possible modest refined surplus"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Vedanta group targets $50 billion revenue and $20 billion profit over next two years; EGA's Al Taweelah aluminium facility is back to full production.",
+      "source": "Kotak - Basic materials - daily news and prices",
+      "received": "09:01",
+      "detail": {
+       "summary": "Both items are news headlines carried in Kotak's daily, with no Kotak view attached. The Vedanta target is a group-level ambition; the EGA restoration adds back aluminium supply.",
+       "points": [
+        "Vedanta group: $50bn revenue target over two years",
+        "Vedanta group: $20bn profit target, same period",
+        "EGA Al Taweelah: restored to full production"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Steel",
+    "bullets": [
+     {
+      "text": "Emkay raises HRC/rebar price assumptions a notch for 2027; ferrous picks are JSTL and JINDALST, with safeguard duty running to Apr-28.",
+      "source": "Emkay - Metals & Mining: Forging ahead - What's next for metals in 2027",
+      "received": "22:39",
+      "detail": {
+       "summary": "Emkay expects ferrous to offer the stronger earnings recovery in 2027, resting on Indian demand, safeguard protection, volume operating leverage and improving domestic spreads. Softer coking coal should add to margins, and spot steel above its base case gives upside if it holds.",
+       "points": [
+        "HRC/rebar assumptions up one notch; safeguard duty until Apr-28",
+        "Spot steel prices above Emkay's revised base case",
+        "TATA: near-term earnings recovery",
+        "JSTL, JINDALST: stronger medium-term volume-led growth",
+        "SAIL cheap, but prefers better flexibility and volume visibility"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Chinese share of India's 4.9mt finished steel imports rose 10% in April-October; JSW Steel's CEO calls India's steel protection small.",
+      "source": "Kotak - Basic materials - daily news and prices",
+      "received": "09:01",
+      "detail": {
+       "summary": "Kotak's daily carries these as news headlines only. The JSW Steel CEO item points to FTAs as the route into top export markets, set against what it calls small protection at home.",
+       "points": [
+        "4.9mt finished steel imports, April-October",
+        "Chinese share up 10% (headline wording)",
+        "JSW CEO Acharya: FTAs to help tap top markets"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Mining",
+    "bullets": [
+     {
+      "text": "US copper cathode tariff of 15% from Jan'27 and 30% from Jan'28 removes inventory-unwind risk; Ambit calls it the bull case.",
+      "source": "Ambit (Satyadeep Jain) - Copper tariff - implications (Bull case has played our for now)",
+      "received": "09:52",
+      "detail": {
+       "summary": "The 2028 step-up keeps the Comex arbitrage alive through 2027, so US hoarding can continue. Macro risks (rates, recession, AI capex slowdown) remain. For Indian stocks, watch LME rather than Comex, and wait 1-2 days for LME to settle.",
+       "points": [
+        "15% tariff from Jan'27, 30% from Jan'28",
+        "US has hoarded 1 million tonnes of copper",
+        "5-8% storage and financing cost to hold metal",
+        "Risk: bilateral agreements could dilute the tariff"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Emkay keeps copper as its preferred base metal for 2027 on constrained mine supply, but expects a broadly balanced-to-tight refined market.",
+      "source": "Emkay (Akhilesh Kumar) - Metals & Mining: Forging ahead - What's next for metals in 2027",
+      "received": "22:39",
+      "detail": {
+       "summary": "Mine-supply constraints, a limited project pipeline and demand from electrification, grids and data centres support copper. Concentrate tightness may not become a large refined deficit, given inventory normalisation and improving mine supply, so the price view is positive but measured.",
+       "points": [
+        "Copper: preferred base metal for 2027",
+        "Price outlook positive but measured",
+        "Refined market balanced-to-tight, no significant deficit expected",
+        "Moderation in coking coal prices expected to aid steel margins"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "EMS",
+    "bullets": [
+     {
+      "text": "Dixon: Kotak cuts FY27 estimates 6% on lower mobile volumes and lowers fair value to Rs14,700 (BUY) as HKC equity JV ends.",
+      "source": "Kotak - Kotak Daily: IT Services - 3Q Preview ; Dixon - HKV JV Ends; Banks - December FSR",
+      "received": "08:39",
+      "detail": {
+       "summary": "Dixon now owns all of the display venture, with HKC staying as technology and component partner. Kotak reads the approval problem as specific to this deal; display plans stand, while lower mobile volumes drive the FY27 cut.",
+       "points": [
+        "FV Rs14,700, BUY",
+        "FY27E -6%; FY28-29E -2.2% to +4.5%",
+        "Display revenue Rs65-70bn over four years",
+        "Capex Rs11-12bn",
+        "Commercial production April-July 2027"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Dixon: Nuvama trims FY27E/28E EPS 5%/4% on a modest display and Vivo JV ramp delay; retains BUY, Dec-27E TP Rs13,800.",
+      "source": "Nuvama - Nuvama Daily: Actionable: (-) 22 stocks to req 15% higher margin; +Yes Bank | Company Update: Dixon JV",
+      "received": "10:53",
+      "detail": {
+       "summary": "The HKC equity JV was mutually terminated. Per management only the financial structure changes: technology partnership, execution and operating assumptions are unchanged, and guidance stands.",
+       "points": [
+        "TP Rs13,800 (Dec-27E), BUY",
+        "FY27E/28E EPS cut 5%/4%",
+        "Dixon to own 100% of the business",
+        "HKC still supplies technology, engineering, open cells"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kaynes and PG Electroplast: extra 15% exposure margin on F&O from 1 January 2027 through the January expiry, on client concentration.",
+      "source": "Nuvama - Nuvama Daily: Actionable: (-) 22 stocks to req 15% higher margin; +Yes Bank | Company Update: Dixon JV",
+      "received": "10:53",
+      "detail": {
+       "summary": "NSE and BSE clearing corporations imposed the additional margin on 22 F&O stocks where the top 10 clients hold more than 20% of market-wide position limit.",
+       "points": [
+        "Extra 15% exposure margin",
+        "Effective 1 January 2027, January expiry",
+        "Trigger: top 10 clients >20% of MWPL",
+        "KAYNES and PGEL among 22 names"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Power",
+    "bullets": [
+     {
+      "text": "December IEX price INR5.81/kWh, +48.3% YoY (evening INR7.98, +41.4%); MTD power demand +6.69% YoY, data to 29-Dec.",
+      "source": "Nuvama (Mahir Moondra) - Daily Power Demand",
+      "received": "09:58",
+      "detail": {
+       "summary": "Nuvama's price and volume summary shows IEX prices up far more than demand in December. Coal generation rose less than total demand month to date.",
+       "points": [
+        "Dec MTD demand +6.69% YoY; YTD +11.10%",
+        "Dec MTD coal generation +4.89%; YTD +11.59%",
+        "Dec'26 peak demand 2,53,068, +4.9% YoY",
+        "IEX all-day INR5.81/kWh, +48.3% YoY",
+        "IEX 17:00-23:00 INR7.98/kWh, +41.4% YoY"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Tata Power eyes over 3.8 GW of data centre opportunities in 2027; BHEL bags LNTP for Rs100 bn Odisha power plant.",
+      "source": "Kotak - Infra Daily Wrap: RBI sees signs of capex revival; BHEL bags LNTP for Rs100 bn Odisha power plant",
+      "received": "08:56",
+      "detail": {
+       "summary": "These are public news headlines that Kotak relays with links and no analysis of its own. Kotak says it does not confirm their accuracy.",
+       "points": [
+        "Tata Power: 3.8+ GW data centre opportunities, 2027",
+        "BHEL: Rs100 bn Odisha power plant LNTP",
+        "Headline: power delivery constraints challenge 2027 data centre plans"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "I-Sec cites ~INR4.9trn transmission capex over 2027-32: ~76,800ckm of lines and ~530,000MVA of transformation capacity.",
+      "source": "I-Sec - [Thematic] White Goods: Cables & wires, India's electricity super-cycle",
+      "received": "11:11",
+      "detail": {
+       "summary": "A cables and wires initiation that rests part of its demand case on power investment. It draws on the CEA adequacy plan and the National Electricity Plan for transmission.",
+       "points": [
+        "Transmission capex ~INR4.9trn over 2027-32 (NEP)",
+        "~76,800ckm lines, ~530,000MVA transformation, including HVDC",
+        "CEA: energy demand CAGR ~7%, FY26-36E",
+        "CEA: peak demand CAGR ~6.5%, FY26-36E"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Capital goods & defence",
+    "bullets": [
+     {
+      "text": "Kotak 3Q preview sees downside to consensus: Polycab/KEI/Havells W&C EBIT margins 12.2%/10%/5.8% as high-cost inventory bites, Havells worst hit.",
+      "source": "Kotak - Consumer Durables & Apparel: Durables 3Q preview: margins under pressure",
+      "received": "07:22",
+      "detail": {
+       "summary": "Price-led wire and cable revenue growth masks volume declines from a high base and destocking, while high-cost inventory compresses margins. Havells does not hedge and spends more on A&P; appliance price hikes lag raw material inflation.",
+       "points": [
+        "Polycab/KEI/RR EBITDA growth 12%/5%/2% YoY, vs 36%/46%/78% in 1H",
+        "Polycab volume -8% YoY; KEI could do better on favorable base",
+        "Havells ECD: revenue +12% YoY, EBIT margin 8.2%, down 190 bps",
+        "Voltas RAC growth ~25% YoY; UCP EBIT margin 4%",
+        "Crompton ECD: revenue +16% YoY, EBIT margin 10.5%, down 250 bps"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "I-Sec initiates KEI at ADD, TP Rs3,800; warns of Q3 wire inventory losses with copper ~18% below its Oct'26 average.",
+      "source": "I-Sec - [Thematic] White Goods: Cables & wires, India's electricity super-cycle",
+      "received": "11:11",
+      "detail": {
+       "summary": "Power T&D, infrastructure capex and formalisation support an 11-13% industry CAGR over FY25-30. The risks are new entrants and, near term, falling copper hitting companies that carry 2-3 months of stock.",
+       "points": [
+        "KEI initiated ADD, TP Rs3,800; RR Kabel ADD, TP Rs1,640",
+        "Leading brands cut house-wire prices 3% in late Nov'26",
+        "UltraTech launched Ultravolt wires in Sept'26, ~1.1mn km capacity",
+        "Crompton, Bajaj Electricals and Philips also launched wires in 2026"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "I-Sec: inter-state transmission bidding already 3x last fiscal's level, positive for Hitachi Energy, GE Vernova T&D and Siemens Energy.",
+      "source": "I-Sec - i-Opener (White Goods and Capital Goods): Transmission: The flywheel effect (+1 more in Outlook)",
+      "received": "06:48",
+      "detail": {
+       "summary": "Transmission capex is entering its next phase on elevated inter-state approvals, rising intra-state bidding, the new green energy corridor and HVDC projects. Slower bidding or right-of-way delays are the risks.",
+       "points": [
+        "Bidding at three times last fiscal, after FY26 decline",
+        "Four HVDC projects awarded over past 18 months",
+        "Five to six HVDC tenders likely finalised in 24-36 months",
+        "Risks: bidding slowdown, right-of-way delays"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Oil & gas",
+    "bullets": [
+     {
+      "text": "Oil rose more than 2% after fresh Houthi strikes on Riyadh; Iran says two more tankers exploded near the Strait of Hormuz.",
+      "source": "Kotak - Energy News Wrap: December 31, 2026",
+      "received": "08:18",
+      "detail": {
+       "summary": "Headline wrap, not analysis: Gulf supply-route risk is back in the price even as another headline says the market is bracing for a 2027 surplus.",
+       "points": [
+        "Oil up more than 2%",
+        "Fresh Houthi strikes on Riyadh",
+        "Two more tankers exploded near Hormuz, per Iran",
+        "Oil market braces for 2027 surplus"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Russian crude discount doubles to $12 with little edge for India; China's diesel exports are set to surge in January.",
+      "source": "Kotak - Energy News Wrap: December 31, 2026",
+      "received": "08:18",
+      "detail": {
+       "summary": "Two headlines that bear on refiners: a wider Russian discount that reportedly gives India little advantage, and more Chinese diesel supply due next month.",
+       "points": [
+        "Russian oil discount doubles to $12",
+        "Headline: little edge for India",
+        "China January diesel exports to surge, gasoline to dip"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Auto ancs",
+    "bullets": [
+     {
+      "text": "PhillipCapital dealer check: Dec-26 wholesales seen at Hero +15%, TVS +21%, M&M Auto +18%, Tata PV +14%, but Maruti -8% YoY.",
+      "source": "PhillipCapital - Auto Dealers Check - December 2026 | Mixed Ground Signals; Stay Selective!",
+      "received": "15:09",
+      "detail": {
+       "summary": "Wedding-season, industrial and government demand support retail and inventory is largely manageable, but PhillipCapital stays selective, expecting 5-10% industry growth excluding tractors. Royal Enfield, M&M and Maruti need more supply.",
+       "points": [
+        "Estimates: Bajaj +19%, Royal Enfield +26%, Hyundai +10% YoY",
+        "CV estimates: Tata +10%, Ashok Leyland +5%, VECV +4%",
+        "Tractor estimates: M&M -9%, Escorts -6% YoY",
+        "Heavy CVs improving; small CVs largely flat",
+        "Neutral-to-negative dealers: Bajaj, HMSI, Tata PV, tractors"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Avendus: Timken (BUY, Rs3,700) is top bearing pick over Schaeffler (Rs4,440) and SKF Industrial (Rs3,295); about Rs60bn capex over FY26-30E.",
+      "source": "Avendus Spark - Research Reports Compilation (Indian Bearings Industry: Sector Update)",
+      "received": "09:48",
+      "detail": {
+       "summary": "Avendus argues localisation, not just volume, drives profits: manufactured bearings earn far higher gross margins than traded imports, while auto content, parent-led export sourcing and industrial capex support demand.",
+       "points": [
+        "Gross margin: traded ~10-14%, manufactured ~50-55%",
+        "25-30% of domestic bearing demand still imported",
+        "Timken FY27-29E EBITDA CAGR 19%, PAT 22%",
+        "Aftermarket is ~40% of bearing demand",
+        "Risk: e-axle competition constraining Schaeffler platform wins"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Avendus CV read-across: MHCV volumes seen only ~2.5% CAGR over FY27-29E after a record ~406K units in FY27E; margins, not volumes, drive earnings.",
+      "source": "Avendus Spark - Research Reports Compilation (CV sector update: Shallower cycles, stronger earnings)",
+      "received": "09:48",
+      "detail": {
+       "summary": "Replacement demand and OEM pricing discipline make the truck cycle shallower. Volumes stay broadly flat in FY28E, while softer input costs, limited discounting and richer tonnage mix support OEM margin recovery.",
+       "points": [
+        "MHCV goods volumes: +16% FY26, ~14% FY27E",
+        "Average truck age over 10 years vs 8-8.5 historically",
+        "ADAS and stability rules may pull forward into 1HFY28",
+        "LCV goods volumes +22% YoY in 1HFY27"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "IT / AI-tech",
+    "bullets": [
+     {
+      "text": "Emkay upgrades Mphasis and Hexaware to BUY from Add; further IT rerating needs faster growth, margins holding against the rupee and AI offsetting deflation.",
+      "source": "Emkay (Dipeshkumar Mehta) - Information Technology: 3QFY27 preview - No surprises; all eyes on CY27",
+      "received": "23:24",
+      "detail": {
+       "summary": "Demand is broadly stable but seasonality keeps 3Q muted. After NIFTY IT's rally and valuation expansion, Emkay stays selective and expects select midcaps to keep beating larger peers, with CY27 IT budgets the next source of clarity.",
+       "points": [
+        "MPHL & HEXT: BUY from Add",
+        "NIFTY IT +16% 3M, +22% 6M",
+        "Outperformed broader market by 4% 3M, 16% 6M",
+        "CY27 budget clarity over next couple of months"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Emkay 3Q: Tier-1 CC growth -0.8% to 3.6% QoQ, HCL Tech strongest at 3.6%, Infosys 0.2%; rupee appreciation squeezes margins.",
+      "source": "Emkay (Dipeshkumar Mehta) - Information Technology: 3QFY27 preview - No surprises; all eyes on CY27",
+      "received": "23:24",
+      "detail": {
+       "summary": "Furloughs, fewer working days and cross-currency weigh on growth. Margins face rupee appreciation on top of wage hikes, large-deal transition costs and pricing pressure; Tier-1 margins are seen flat to lower except at HCL Tech.",
+       "points": [
+        "Cross-currency cuts Tier-1 USD growth 40-110bps",
+        "INR up ~2% vs USD over 3M",
+        "Midcap margins: -190bps to +100bps QoQ",
+        "PSYS & Coforge lead Tier-2; Wipro likely lags"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak 3Q preview: weak growth for IT incumbents, better for hybrids and challengers; guidance mostly unchanged, currency a triple headwind.",
+      "source": "Kotak Institutional Equities - India Daily: Updates - Dixon Technologies, Banks, IT Services",
+      "received": "08:34",
+      "detail": {
+       "summary": "Kotak frames the quarter as muted growth with currency headwinds, with a split between incumbents and hybrid or challenger firms. It also says sector positioning has weakened even as medium-term visibility improves.",
+       "points": [
+        "Incumbents: weak growth",
+        "Hybrids & challengers: better",
+        "Guidance unchanged for the most part",
+        "Sector positioning weakened; medium-term visibility improving"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Macro & strategy",
+    "bullets": [
+     {
+      "text": "Extra 15% exposure margin on 22 F&O stocks from today to Jan expiry: includes Kaynes, PGEL, SAIL, NMDC, Ambuja, APL Apollo, Adani Energy.",
+      "source": "Nuvama (Sneha Baxi) - Nuvama Daily: Actionable: (-) 22 stocks to req 15% higher margin; +Yes Bank",
+      "received": "10:53",
+      "detail": {
+       "summary": "NSE and BSE Clearing imposed the margin because of high client concentration: top 10 clients hold more than 20% of market-wide position limit.",
+       "points": [
+        "Effective 1 Jan 2027 to Jan 2027 expiry",
+        "Also: Crompton, PFC, LIC, LIC Housing, Vodafone Idea, NBCC",
+        "Also: Canara, Bandhan, IDFC First, Manappuram, Biocon, Glenmark",
+        "Also: Anand Rathi, Godrej Properties, Patanjali"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "AMFI list due first week of January: Ambuja, Vedanta, TMPV likely drop to midcap; Dalmia to smallcap; Siemens Energy moves to largecap.",
+      "source": "PhillipCapital (Anjali Verma) - Strategy: SEBI Classification - Expected changes for 1H27",
+      "received": "16:36",
+      "detail": {
+       "summary": "Estimate of SEBI market-cap category changes for 1H27, based on closing data at 31 December. Since last week, price moves push Laurus Labs up to largecap and Muthoot Finance down to midcap. Nuvama's Daily gives the announcement timing.",
+       "points": [
+        "Largecap entrants include Jio Platforms, NSE, Bosch, Lodha, Zydus",
+        "Midcap to smallcap: Astral, Blue Star, NLC, Container Corp",
+        "Ather Energy moves smallcap to midcap",
+        "Data as of 31 Dec 2026 close"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "Kotak: metals & mining plus oil, gas & fuels will deliver 46% of Nifty-50's FY27E incremental profits, after a flat CY2026 for the market.",
+      "source": "Kotak (Sanjeev Prasad) - [Kotak] Strategy: Maximum volatility, minimum return (+2 more in Outlook)",
+      "received": "08:01",
+      "detail": {
+       "summary": "Flat CY2026 returns reflect de-rating in banks, staples and IT services plus war and weather headwinds. Earnings held up on low bases, commodity inflation and sector-specific positives in telecom and transportation.",
+       "points": [
+        "46% of Nifty-50 incremental FY27E profits: metals, oil & gas",
+        "IT multiples cracked in 1QCY26 on AI threat",
+        "Consumption and investment multiples corrected in 2HCY26",
+        "Nifty Smallcap 250 outperformed Nifty-50 in CY2026"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   },
+   {
+    "sector": "Other coverage-adjacent",
+    "bullets": [
+     {
+      "text": "Eicher Motors: Kotak keeps ADD, raises FV to Rs8,900 from Rs8,200 and lifts FY2028-29 EBITDA estimates 3-4%.",
+      "source": "Kotak - Eicher Motors: Multiple growth levers in place across segments",
+      "received": "07:39",
+      "detail": {
+       "summary": "The case rests on Royal Enfield premiumization, a supply-limited order backlog and capacity additions. Draft ABS norms could narrow the price gap with commuter bikes, and softer commodities should help margins recover.",
+       "points": [
+        "FV Rs8,900 (Rs8,200 earlier), ADD; CMP Rs8,486",
+        "RE volume CAGR 13% over FY2026-29E",
+        "Annual capacity to 1.8 mn units by end-FY2027",
+        "Margin recovery expected from 4QFY27",
+        "Draft norms: dual-wheel ABS from April 2028"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "3PL logistics: Kotak downgrades Shadowfax to REDUCE (FV Rs305 from Rs335), cuts Delhivery FV to Rs525 from Rs560, keeps Delhivery BUY.",
+      "source": "Kotak - Transportation: A hurdle in the growth journey",
+      "received": "21:53",
+      "detail": {
+       "summary": "Meesho's insourcing of logistics is a near-term risk to third-party logistics growth, though the GST change limits how far it goes beyond target. Delhivery is preferred for its mid-mile network and broader customer base.",
+       "points": [
+        "Meesho likely at 65% in-house mix in 2HFY27",
+        "FY2029E 3PL revenue/adj. EBITDA cut 3-4%/6-7%",
+        "Meesho share of FY2029 revenue: Shadowfax ~33-34%, Delhivery ~25%",
+        "Upside risk: Flipkart shifting volumes to third parties"
+       ],
+       "read": "body"
+      }
+     },
+     {
+      "text": "NBFC 3Q preview: BofA sees resilient loan growth but NIM compression and slightly higher credit costs; prefers Bajaj Finance, AB Capital, Shriram.",
+      "source": "BofA - NBFCs 3Q: growth holding up, softer NIMs and AQ headwinds (+1 more in Outlook)",
+      "received": "02:01",
+      "detail": {
+       "summary": "Growth holds up year on year, while higher funding costs squeeze margins. Concerns around rural cashflows could keep asset quality and growth volatile in the near term, and gold lender Muthoot is expected to see higher provisions.",
+       "points": [
+        "3Q loan growth YoY: BAF 26.7%, SHFL 17.2%",
+        "HDB 12.3%, MMFS 15.2% YoY",
+        "SBI Cards credit cost 572bp vs 562bp in 2Q",
+        "MUTH gold loan growth +3.6% QoQ (9% in 2Q)"
+       ],
+       "read": "body"
+      }
+     }
+    ]
+   }
+  ],
+  "quiet": [
+   "Cement"
+  ]
+ },
+ "global": {
+  "ai_semis": [
+   {
+    "text": "SOX fell 1.60% on 2026's last session; Nvidia closed down 1.33% amid an AI chip probe, Broadcom down 1.74%.",
+    "source": "markets file; Motley Fool - Stock Market Today, Dec. 31: Nvidia Ends 2026 Down Amid AI Chip Probe"
+   },
+   {
+    "text": "Broadcom reportedly agrees to lend Oracle up to $15.7 billion for OpenAI's own chips.",
+    "source": "TIKR headline (AVGO); Kotak - TECHNOLOGY NEWS WRAP DECEMBER 31, 2026"
+   },
+   {
+    "text": "Google expects to match Nvidia on AI chip volume in 2027, per a Reuters report.",
+    "source": "Kotak (Sathishkumar S) - TECHNOLOGY NEWS WRAP DECEMBER 31, 2026"
+   }
+  ],
+  "bellwethers": [
+   {
+    "name": "Accenture",
+    "reason": null
+   },
+   {
+    "name": "Cognizant",
+    "reason": null
+   }
+  ]
+ }
+}

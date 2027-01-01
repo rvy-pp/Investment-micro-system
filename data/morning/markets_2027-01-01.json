@@ -1,0 +1,243 @@
+{
+ "date": "2027-01-01",
+ "fetched_at": "2027-01-01T08:11:24",
+ "quotes": {
+  "us": [
+   {
+    "symbol": "^GSPC",
+    "label": "S&P 500",
+    "date": "2026-12-31",
+    "close": 7265.61,
+    "prev_date": "2026-12-30",
+    "chg_pct": -0.9,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^IXIC",
+    "label": "Nasdaq",
+    "date": "2026-12-31",
+    "close": 24493.17,
+    "prev_date": "2026-12-30",
+    "chg_pct": -0.96,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "^DJI",
+    "label": "Dow",
+    "date": "2026-12-31",
+    "close": 49520.78,
+    "prev_date": "2026-12-30",
+    "chg_pct": -0.88,
+    "weekdays_skipped": 0
+   }
+  ],
+  "semis": [
+   {
+    "symbol": "^SOX",
+    "label": "SOX (semis)",
+    "date": "2026-12-31",
+    "close": 9339.92,
+    "prev_date": "2026-12-30",
+    "chg_pct": -1.6,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "NVDA",
+    "label": "Nvidia",
+    "date": "2026-12-31",
+    "close": 134.85,
+    "prev_date": "2026-12-30",
+    "chg_pct": -1.33,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AMD",
+    "label": "AMD",
+    "date": "2026-12-31",
+    "close": 466.37,
+    "prev_date": "2026-12-30",
+    "chg_pct": -1.41,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "TSM",
+    "label": "TSMC (ADR)",
+    "date": "2026-12-31",
+    "close": 339.09,
+    "prev_date": "2026-12-30",
+    "chg_pct": -0.67,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "AVGO",
+    "label": "Broadcom",
+    "date": "2026-12-31",
+    "close": 386.85,
+    "prev_date": "2026-12-30",
+    "chg_pct": -1.74,
+    "weekdays_skipped": 0
+   }
+  ],
+  "it": [
+   {
+    "symbol": "ACN",
+    "label": "Accenture",
+    "date": "2026-12-31",
+    "close": 234.04,
+    "prev_date": "2026-12-30",
+    "chg_pct": 1.21,
+    "weekdays_skipped": 0
+   },
+   {
+    "symbol": "CTSH",
+    "label": "Cognizant",
+    "date": "2026-12-31",
+    "close": 61.56,
+    "prev_date": "2026-12-30",
+    "chg_pct": 0.88,
+    "weekdays_skipped": 0
+   }
+  ]
+ },
+ "news": {
+  "ACN": [
+   {
+    "title": "Accenture vs. Adobe: Which Tech Stock Is a Better Buy for 2027?",
+    "publisher": "Motley Fool",
+    "when": "2026-12-31 19:07Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-vs-adobe-tech-stock-190701254.html"
+   },
+   {
+    "title": "A White House Memo Targets Jobs Sent Overseas. 7% Of Accenture's Sales Could Be At Risk",
+    "publisher": "Trefis",
+    "when": "2026-12-31 12:15Z",
+    "link": "https://finance.yahoo.com/economy/policy/articles/white-house-memo-targets-jobs-121526815.html"
+   },
+   {
+    "title": "Accenture Stock Rallied. What Changed, And What Did Not?",
+    "publisher": "Trefis",
+    "when": "2026-12-31 11:23Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-stock-rallied-changed-did-112337000.html"
+   },
+   {
+    "title": "Accenture (ACN), What Is Behind Its Latest Update?",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-30 17:09Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-acn-behind-latest-170938133.html"
+   },
+   {
+    "title": "$1 Million In Accenture Pays Just $2,471 a Month",
+    "publisher": "Trefis",
+    "when": "2026-12-30 13:45Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/1-million-accenture-pays-just-134515309.html"
+   },
+   {
+    "title": "Here is What to Know Beyond Why Accenture PLC (ACN) is a Trending Stock",
+    "publisher": "Zacks",
+    "when": "2026-12-30 13:00Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-accenture-plc-130003355.html"
+   },
+   {
+    "title": "Ken Fisher and 10 Other Big Funds Sold Accenture Last Quarter, While 6 Bought. Who\u2019s Right?",
+    "publisher": "TIKR",
+    "when": "2026-12-30 12:22Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/ken-fisher-10-other-big-122216828.html"
+   },
+   {
+    "title": "Can Accenture Stock Jump 30% From Here?",
+    "publisher": "Trefis",
+    "when": "2026-12-30 12:00Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/accenture-stock-jump-30-120033330.html"
+   }
+  ],
+  "CTSH": [
+   {
+    "title": "Cognizant Enhances Security Partnership With Palo Alto. What This Means for CTSH\u2019s Security Apparatus.",
+    "publisher": "Barchart",
+    "when": "2026-12-28 14:30Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cognizant-enhances-security-partnership-palo-143003465.html"
+   }
+  ],
+  "NVDA": [
+   {
+    "title": "SpaceX Is Reportedly Nvidia's Biggest Customer. Is That Good News or Bad News for SpaceX Stock?",
+    "publisher": "Motley Fool",
+    "when": "2027-01-01 00:05Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/spacex-reportedly-nvidias-biggest-customer-000501629.html"
+   },
+   {
+    "title": "Prediction: Nvidia Stock Will Trade at This Price by the End of 2027",
+    "publisher": "Motley Fool",
+    "when": "2026-12-31 22:53Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/prediction-nvidia-stock-trade-price-225301026.html"
+   },
+   {
+    "title": "Stock Market Today, Dec. 31: Nvidia Ends 2026 Down Amid AI Chip Probe Fallout",
+    "publisher": "Motley Fool",
+    "when": "2026-12-31 22:39Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-31-223921054.html"
+   }
+  ],
+  "AVGO": [
+   {
+    "title": "Broadcom Reportedly Agrees to Lend Oracle Up to $15.7 Billion for OpenAI\u2019s Chips as Nvidia Pushes Back. That\u2019s More OpenAI Risk for Broadcom",
+    "publisher": "TIKR",
+    "when": "2026-12-31 21:20Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-reportedly-agrees-lend-oracle-212025271.html"
+   },
+   {
+    "title": "Broadcom (AVGO) Customers Face Up To Two Year Waits For AI Chips",
+    "publisher": "Simply Wall St.",
+    "when": "2026-12-31 21:07Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-customers-face-two-210756010.html"
+   },
+   {
+    "title": "OpenAI\u2019s Own Chips Just Got $15.7 Billion of Broadcom Financing. AMD Has a Big Problem",
+    "publisher": "TIKR",
+    "when": "2026-12-31 20:37Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/openai-own-chips-just-got-203715016.html"
+   },
+   {
+    "title": "In 2028, Anthropic \u201cWill Be Broadcom\u2019s Largest Customer,\u201d per Gil Luria. Broadcom\u2019s Growth Now Rides on Two AI Labs",
+    "publisher": "TIKR",
+    "when": "2026-12-31 18:26Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/2028-anthropic-broadcom-largest-customer-182659743.html"
+   },
+   {
+    "title": "Broadcom\u2019s Reported $15.7B Oracle Deal Locks Out Nvidia\u2014Buy the Custom Silicon Breakout",
+    "publisher": "24/7 Wall St.",
+    "when": "2026-12-31 17:55Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-reported-15-7b-oracle-175508436.html"
+   }
+  ],
+  "TSM": [],
+  "AMD": [
+   {
+    "title": "AMD vs. Intel: Here\u2019s the 1 I\u2019d Buy Heading Into 2027",
+    "publisher": "Motley Fool",
+    "when": "2026-12-31 20:44Z",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-vs-intel-1-d-204402089.html"
+   },
+   {
+    "title": "OpenAI\u2019s Own Chips Just Got $15.7 Billion of Broadcom Financing. AMD Has a Big Problem",
+    "publisher": "TIKR",
+    "when": "2026-12-31 20:37Z",
+    "link": "https://finance.yahoo.com/technology/ai/articles/openai-own-chips-just-got-203715016.html"
+   }
+  ]
+ },
+ "errors": [],
+ "gift_nifty": {
+  "last": 25211.0,
+  "chg_pct": 0.01,
+  "stamp": "01-Jan-2027 07:54:25",
+  "expiry": "25-Jan-2027",
+  "volume": 47,
+  "nifty_close": {
+   "close": 25309.9,
+   "stamp": "31-Dec-2026 15:30"
+  },
+  "gap_pts": -98.9,
+  "gap_pct": -0.39
+ }
+}
