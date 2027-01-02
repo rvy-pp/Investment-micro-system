@@ -1,0 +1,322 @@
+{
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T08:30:00+05:30",
+  "mail": {
+    "window": "24h to 08:07 IST",
+    "n_scanned": 41,
+    "sectors": [
+      {
+        "sector": "Mining",
+        "bullets": [
+          {
+            "text": "Coal India's December e-auction premium hit 119% against 79% for April-December; dispatches rose 16.1% YoY to 76.6mt.",
+            "source": "Kotak - [Kotak] Coal India | dispatch volumes increased 16.1% yoy in December 2026; production volumes increased 8.6% yoy",
+            "received": "23:08",
+            "detail": {
+              "summary": "Dispatch growth came from a weak base and roughly 7% power demand growth, with power plants restocking. Kotak argues high allocation rates and strong premiums likely kept October-December e-auction earnings healthy.",
+              "points": [
+                "82.2mt December production, +8.6% YoY",
+                "600.9mt YTD dispatches, +10.1% YoY",
+                "89% of 12.0mt offered in December allocated",
+                "9.7 days power plant coal stock, from 8.2",
+                "US$126/t average imported coal price in December"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Emkay keeps Coal India ADD, TP Rs425: April-December output runs ~15mt below seasonal target, requiring a sharp Q4 ramp-up.",
+            "source": "Emkay - Coal India: Production ramp-up and strong offtake ease volume concerns; ADD; Target: Rs425",
+            "received": "19:48",
+            "detail": {
+              "summary": "Leaner inventories and better mining conditions should support a Q4 ramp-up, while e-auction premiums back earnings. Weak thermal power demand and rising renewables remain headwinds, and the holdco discount limits the multiple.",
+              "points": [
+                "55.8mt YTD offtake above production, liquidating inventory",
+                "800mt FY27E offtake estimate retained",
+                "1.9% YoY December thermal generation growth",
+                "4.5x EV/EBITDA target multiple, TP unchanged",
+                "Rs387 CMP, 9.8% upside"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Hindustan Copper plans to take over Chile mines and is eyeing a tripling of ore output by FY30.",
+            "source": "Elara - Elara Stinger: Government meets 62% of FY27 capex target in Apr-Nov as spending rises nearly 15% - Quarterly Preview - Hotels",
+            "received": "09:51"
+          }
+        ]
+      },
+      {
+        "sector": "Non-ferrous",
+        "bullets": [
+          {
+            "text": "LME copper rose 4.72% to $12,481.50/t in 2026's final session, with cash-to-3M backwardation reportedly above $400/t signalling tight near-term supply.",
+            "source": "Emkay - Daily Commodity Market Report: Year-end rally offers relief; gold posts steepest loss since 2013",
+            "received": "10:59",
+            "detail": {
+              "summary": "Emkay links the rally to a repricing of tariff risk after US plans to impose duties on refined copper imports, which could redirect trade flows and tighten non-US availability. The sharp retreat from intraday highs suggests elevated volatility.",
+              "points": [
+                "$12,481.50/t: LME copper close, up 4.72%",
+                "$13,088/t: intraday high before sharp retreat",
+                ">$400/t: reported cash-to-three-month backwardation",
+                "US plans duties on refined copper imports"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "LME aluminium in rupees fell 5% week on week and 18% year on year, while copper rose 4% on the week, Kotak's 1 January wrap shows.",
+            "source": "Kotak - [Kotak] India durables/electricals: Weekly wrap on news flow, weather patterns, and valuations",
+            "received": "16:57",
+            "detail": {
+              "summary": "Kotak's weekly input-price check, written for durables makers, puts LME aluminium and copper in rupees per tonne. Aluminium is down both on the week and the year; copper is up on the week but lower year on year.",
+              "points": [
+                "-5% WoW, -18% YoY: LME aluminium, Rs/t",
+                "+4% WoW, -3% YoY: LME copper, Rs/t"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "EMS",
+        "bullets": [
+          {
+            "text": "Kotak 3Q durables preview: Blue Star and Voltas RAC growth of +30% and +25% but weak profitability; downside risk to consensus across most names.",
+            "source": "Kotak - Kotak Daily: Happy New Year!! | Logistics: Delhivery better placed, downgrade shadowfax; Durables 3Q Preview; Eicher Motors - Growth Levers in place; India Fiscal; Strategy",
+            "received": "09:00",
+            "detail": {
+              "summary": "Kotak expects healthy white goods revenue growth from RAC demand, price hikes and a weak base, with margins still under pressure. It sees downside risk to consensus across most durables names. The mail names no EMS company; any read to Amber is the reader's.",
+              "points": [
+                "+30% / +25%: Blue Star / Voltas RAC growth",
+                "-7% LG EBITDA, -59% Whirlpool EBITDA",
+                "Weak profitability despite strong RAC growth",
+                "Downside risk to consensus across most names"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Kaynes fell 14% and Avalon 13% in the week to 31 Dec, among Kotak's three largest losers across covered stocks.",
+            "source": "Kotak - [Kotak] Strategy: Friday Flash: Happy new year",
+            "received": "13:25",
+            "detail": {
+              "summary": "Kotak's weekly market wrap lists both among the largest losers for the week ending Thursday, 31 December. The mail gives no reason for either move.",
+              "points": [
+                "-32% Cyient DLM, the largest loser",
+                "-14% Kaynes, -13% Avalon",
+                "-2% Nifty Smallcap 250 over the week",
+                "No company-specific reason given"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Power",
+        "bullets": [
+          {
+            "text": "December power generation rose 7.1% YoY to 161.6BU; FY27 year-to-date generation is up 11.0% to 1,543BU.",
+            "source": "Elara - Power Generation increased 7.1% YoY to 161.6BU in December'26. Generation had increased 6.36% YoY to 150.8BU in Dec'2025 for the same period",
+            "received": "15:27",
+            "detail": {
+              "summary": "Elara shows December growth led by renewables, with coal up modestly while hydro and gas-based generation fell. Peak demand stayed high through the month, averaging 243.2GW.",
+              "points": [
+                "Renewables 27,306MU, up 32.1% YoY",
+                "Coal 1,16,484MU, up 4.1% YoY",
+                "Hydro down 13.2%, gas/naphtha/diesel down 31.7%",
+                "253.07GW highest December peak, 18 December"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "December day-ahead power prices rose 46% YoY to Rs5.7/unit and real-time prices 36% to Rs5.26/unit.",
+            "source": "Elara - Power Generation increased 7.1% YoY to 161.6BU in December'26. Generation had increased 6.36% YoY to 150.8BU in Dec'2025 for the same period",
+            "received": "15:27",
+            "detail": {
+              "summary": "Exchange prices rose sharply in December while volume shifted from the day-ahead market to the real-time market. Total collective volume grew modestly.",
+              "points": [
+                "Day-ahead volume 5,127MU, down 14% YoY",
+                "Real-time volume 5,139MU, up 34% YoY",
+                "Collective volume 10,266MU, up 5% YoY"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Kotak's weekly wrap links a headline that NTPC Green's 14,820MWh battery storage EPC tender has entered its final week.",
+            "source": "Kotak - [Kotak] ESG: Weekly Wrap | January 01, 2027",
+            "received": "23:52",
+            "detail": {
+              "summary": "Kotak says the week's news centres on India's rapid battery storage build-out, with continued policy support for renewables. NTPC Green items appear as linked headlines only.",
+              "points": [
+                "21GWh grid-scale battery storage commissioned in India",
+                "NTPC Green installed capacity 11,452.64MW",
+                "5GW floating solar plus 10GWh storage guidelines notified",
+                "Rs2.5tn annual investment needed from 2027 for 500GW"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Capital goods & defence",
+        "bullets": [
+          {
+            "text": "Transmission bidding hit a record INR 1.8trn in 9MFY27, 3x FY26; I-Sec has BUY on Hitachi Energy, GE Vernova T&D and Siemens Energy.",
+            "source": "ICICI Securities - ICICI Securities | Morning Note 1st January 2027",
+            "received": "09:57",
+            "detail": {
+              "summary": "I-Sec argues transmission capex is entering a new phase, with inter-state approvals elevated, intra-state bidding rising and more HVDC tenders ahead. It sees this favouring large incumbents, with bidding slowdowns and right-of-way delays the key risks.",
+              "points": [
+                "INR 0.5trn: 9MFY27 intra-state bidding, approximate",
+                "INR 1trn: likely annual inter-state capex by FY30E, about double",
+                "INR 4.9trn HVDC pipeline; 5-6 tenders upcoming",
+                "Also BUY: Power Grid, Adani Energy Solutions"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "I-Sec initiates KEI Industries at ADD, TP INR 3,800, flagging Q3FY27 inventory-loss risk from stock build-up and falling copper.",
+            "source": "ICICI Securities - ICICI Securities | Morning Note 1st January 2027",
+            "received": "09:57",
+            "detail": {
+              "summary": "I-Sec sees KEI as a pure-play cables and wires leader whose Sanand and Salarpur capex unlocks multi-year capacity as EPC winds down. The near-term risk is the INR 12bn H1FY27 inventory build meeting lower copper.",
+              "points": [
+                ">25% FY27 revenue growth guided; >20% medium term",
+                "11-12% EBITDA margin guided; I-Sec models 10.9%",
+                "22.1% / 19.9% FY26-28E revenue / PAT CAGR",
+                "INR 20bn Sanand capex; 500kV EHV by Mar'27",
+                "Exports target 17-18% of FY27 revenue"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Copper is ~18% below its Oct'26 average and leading brands cut house-wire prices 3% in late November; I-Sec sees Q3FY27 inventory losses.",
+            "source": "ICICI Securities - i-Opener (White Goods and Capital Goods)",
+            "received": "06:48",
+            "detail": {
+              "summary": "I-Sec's cables and wires thematic expects 11-13% industry CAGR over FY25-30 as organised players gain share. It names new entrants as the key risk, led by UltraTech, alongside the near-term copper hit.",
+              "points": [
+                "~1.1mn km: UltraTech Ultravolt wire capacity, launched Sept'26",
+                "Crompton, Bajaj Electricals, Signify also launched wires in 2026",
+                "RR Kabel FY27 volume guide cut to 14-15% from 16-18%",
+                "RR Kabel initiated ADD, TP INR 1,640"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Oil & gas",
+        "bullets": [
+          {
+            "text": "Petronet LNG has declared force majeure on supplies to IOCL, BPCL and GAIL, per a headline in Kotak's news wrap.",
+            "source": "Kotak - [Kotak] Energy News Wrap: January 01, 2027",
+            "received": "09:07"
+          },
+          {
+            "text": "Oil surged 7% as Trump weighs resuming Iran strikes, per a headline linked in Kotak's 1 January energy wrap.",
+            "source": "Kotak - [Kotak] Energy News Wrap: January 01, 2027",
+            "received": "09:07"
+          }
+        ]
+      },
+      {
+        "sector": "Auto ancs",
+        "bullets": [
+          {
+            "text": "PhillipCapital raises Lumax Auto Tech's fair value to Rs3,698, keeping BUY, lifting the multiple from 35x to 40x FY29e EPS.",
+            "source": "PhillipCapital - Lumax Auto Technologies Ltd (LMAX IN) - Company Update - Ready to take-off beyond auto! (PhillipCapital India)",
+            "received": "23:41",
+            "detail": {
+              "summary": "The board has approved a plan to enter aerospace, defence and railways, which PhillipCapital sees as a higher-margin extension of existing engineering strengths. Estimates are unchanged and include no non-auto gains.",
+              "points": [
+                "Rs3,698 fair value, 28% upside on Rs2,879 price",
+                "40x FY29e EPS of Rs92",
+                "Non-auto margins expected above 13.7% H1FY27 EBITDA margin",
+                "Sunil Koparkar becomes CEO from 1 April 2027"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      },
+      {
+        "sector": "Macro & strategy",
+        "bullets": [
+          {
+            "text": "Kotak expects moderate-to-strong Indian returns in CY2027, modelling Nifty-50 profit growth of 13% in FY2028 and 14% in FY2029.",
+            "source": "Kotak - [Kotak] Strategy: Lower volatility, higher returns",
+            "received": "20:58",
+            "detail": {
+              "summary": "Returns rest on earnings growth and a modest re-rating if oil and inflation ease, though oil and bond markets have partly priced this. Only financials look reasonably valued; the rest appears fair to full.",
+              "points": [
+                "Nifty-50 profit growth: 17.4% FY27, 13% FY28, 14% FY29",
+                "KIE coverage: 16% FY28, 15% FY29",
+                "Commodity share of incremental profits far smaller in FY28-29",
+                "Domestic and global inflation seen decelerating from 2HCY27"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "Kotak sees the India 10Y at 7.20-7.40% and USDINR at 93-94.25 near term, with rupee pressure continuing.",
+            "source": "Kotak - [Kotak] Economy: Fortnightly Rates and FX View",
+            "received": "17:52",
+            "detail": {
+              "summary": "Banking liquidity should stay mostly in deficit in coming fortnights despite durable surplus. OMC dollar demand, RBI reversing its FERR measure, possible reserve rebuilding and dollar strength keep the rupee under pressure.",
+              "points": [
+                "System liquidity deficit Rs1.5 tn on 31-Dec; low Rs3.8 tn",
+                "Government cash seen around Rs8 tn on 15-Jan",
+                "Repo rate raised to 6% from 5.25%",
+                "Watch: inflation, Bloomberg bond index inclusion, 4QFY27 borrowing calendar"
+              ],
+              "read": "body"
+            }
+          },
+          {
+            "text": "India ETF inflows reached $2.3bn since November while long-only funds lost $1.2bn, which Elara reads as tactical re-risking, not conviction.",
+            "source": "Elara - Global Liquidity Tracker:  Hyperscaler dominance begins to fade as Tech flows slow; India's allocation recovery remains narrow (+3 more in Outlook)",
+            "received": "14:39",
+            "detail": {
+              "summary": "Foreign money returning to India is largely ETF-driven, as investors shift some regional exposure from Taiwan and South Korea. Long-only redemptions have run uninterrupted since July 2025.",
+              "points": [
+                "GEM funds took $1.4bn this week",
+                "US equity inflow $3.9bn, lowest in three months",
+                "India ETF inflow pace moderated this week",
+                "Global Industrial and Energy funds: three months of outflows"
+              ],
+              "read": "body"
+            }
+          }
+        ]
+      }
+    ],
+    "quiet": ["Steel", "Cement", "IT / AI-tech", "Other coverage-adjacent"]
+  },
+  "global": {
+    "ai_semis": [
+      {
+        "text": "US technology fund flows have moderated for two weeks after leading for nearly two years, Elara says.",
+        "source": "Elara - Global Liquidity Tracker:  Hyperscaler dominance begins to fade as Tech flows slow; India's allocation recovery remains narrow"
+      },
+      {
+        "text": "The S&P 500 top-10 weight is declining for the first time since January 2023; the 2022-23 decline coincided with a 28% market correction.",
+        "source": "Elara - Global Liquidity Tracker:  Hyperscaler dominance begins to fade as Tech flows slow; India's allocation recovery remains narrow"
+      }
+    ],
+    "bellwethers": [
+      {"name": "Accenture", "reason": null},
+      {"name": "Cognizant", "reason": null}
+    ]
+  }
+}
